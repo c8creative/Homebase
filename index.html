@@ -1638,8 +1638,8 @@ async function restoreBackup(file){
 }
 async function aiVerify(c){try{const r=c.prov==='openai'?await fetch('https://api.openai.com/v1/models',{headers:{authorization:'Bearer '+c.key}}):await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':c.key}});return r.ok?'ok':[400,401,403].includes(r.status)?'bad':'unknown'}catch(e){return 'unknown'}}
 /* ---------- Google Drive mode: sign in with Google, data in the user's own Drive app folder ---------- */
-const GOOGLE_CLIENT_ID=''; // filled in once Homeba$e is registered for Google sign-in
-const DRIVE_ON=LOCAL&&!!GOOGLE_CLIENT_ID&&location.protocol.startsWith('http');
+const GOOGLE_CLIENT_ID='1050287445455-aurhhogvr6i3sd5j82lsg0j8kbe5ogs2.apps.googleusercontent.com'; // Homebase project, Google Auth Platform web client (not a secret)
+const DRIVE_ON=LOCAL&&!!GOOGLE_CLIENT_ID&&(/\.github\.io$/i.test(location.hostname)||/[?&]gh\b/.test(location.search)); // only where Google allows this app's sign-in
 const GSCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile';
 const GD={tok:null,exp:0,file:null,docs:null,dirty:false,saving:false,again:false,timer:null,err:null};
 function gisLoad(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>no({code:'gis',message:'Google sign-in couldn\'t load'});document.head.append(s)})}
