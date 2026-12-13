@@ -248,6 +248,24 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 [data-theme=dark] .hh .hico{background:color-mix(in srgb,var(--hc,#4f8cff) 22%,transparent)!important;color:color-mix(in srgb,var(--hc,#4f8cff) 70%,#fff)!important}
 .hh .hico svg{width:24px!important;height:24px!important;stroke:currentColor!important}
 @media(max-width:600px){.hh .hico{width:40px!important;height:40px!important;border-radius:12px!important}.hh .hico svg{width:21px!important;height:21px!important}}
+
+/* ---------- phone month picker ---------- */
+.mpop{display:none}
+@media(max-width:600px){
+ .mon{display:none!important}
+ .mpop{display:block;margin-left:auto}
+ .mbtn{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 10px 0 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer}
+ .mbtn .ic{width:18px;height:18px;color:var(--mute)}
+ .mbtn[aria-expanded=true]{border-color:var(--sky)}
+ #mon-pop .mp-h{display:flex;align-items:center;gap:10px;font-size:17px;margin:2px 2px 6px}
+ #mon-pop .mp-h .ic{width:20px;height:20px;color:var(--sky)}
+ .mp-y h4{margin:12px 2px 8px;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+ .mp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ .mp-m{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+ .mp-m:disabled{opacity:.35;cursor:default;background:transparent}
+ .mp-m.on{background:var(--sky);border-color:var(--sky);color:var(--onacc)}
+ .mp-m:not(:disabled):not(.on):active{background:rgba(var(--skyrgb),.12)}
+}
 </style>
 <div class="shell" id="shell">
 <aside class="side" id="side" aria-label="Main menu">
@@ -289,6 +307,11 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
     <button class="iconbtn menu" id="menu" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <h1 class="ptitle" id="ptitle">Overview</h1>
     <div class="mon"><button id="mprev" aria-label="Previous month">‹</button><span id="mlabel">Loading…</span><button id="mnext" aria-label="Next month">›</button></div>
+    <div class="pop mpop"><button class="mbtn" id="mon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose month"><span id="mon-btn-l">—</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>
+      <div class="popm" id="mon-pop" hidden role="dialog" aria-label="Choose a month"><div class="grab" aria-hidden="true"></div>
+        <div class="mp-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><b>Choose a month</b></div><div id="mp-body"></div>
+      </div>
+    </div>
     <button class="aib" id="ins-btn" aria-expanded="false" aria-controls="drawer" aria-label="Insights" title="Insights"><svg class="ic aig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8cff"/><stop offset=".55" stop-color="#7b61ff"/><stop offset="1" stop-color="#e0457b"/></linearGradient></defs><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nb" id="ins-n" hidden></span></button>
     <div class="pop"><button class="iconbtn" id="set-btn" aria-label="Settings" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <div class="popm" id="set-pop" hidden role="dialog" aria-label="Settings"><div class="grab" aria-hidden="true"></div>
@@ -1697,7 +1720,7 @@ const HELP_URL='help.html';
 const TOUR=[
   {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
   {sel:'#tabs',ph:'#tabbar',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, they\'re in the bar at the bottom, with the rest under More.'},
-  {sel:'.mon',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
+  {sel:'.mon',ph:'#mon-btn',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
   {sel:'#ins-btn',t:'Insights & chat',x:()=>LOCAL?'Connect your Gemini key here to get a monthly review against your budgets and to chat about your money.':'Claude reviews each month against your budgets and answers questions about your money. The badge counts this month\'s findings.'},
@@ -2344,10 +2367,10 @@ $('#collapse').onclick=()=>setSide(document.documentElement.dataset.side!=='c');
 
 /* ---------- phone menus as bottom sheets ---------- */
 const PHONE=matchMedia('(max-width:600px)');
-function syncSheet(){const mo=!!$('#more-pop')&&!$('#more-pop').hidden,open=!$('#set-pop').hidden||!$('#acct-pop').hidden||mo;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('more-open',mo);document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
+function syncSheet(){const mo=!!$('#more-pop')&&!$('#more-pop').hidden,mp=!!$('#mon-pop')&&!$('#mon-pop').hidden,open=mp||!$('#set-pop').hidden||!$('#acct-pop').hidden||mo;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('more-open',mo);document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
 {const c=closePops,t=togglePop;closePops=function(x){c(x);syncSheet()};togglePop=function(b,p){t(b,p);syncSheet()}}
 $('#pop-scrim').addEventListener('click',e=>{e.stopPropagation();closePops()});
-for(const id of ['#set-pop','#acct-pop','#more-pop']){const el=$(id);let y0=null,dy=0;
+for(const id of ['#set-pop','#acct-pop','#more-pop','#mon-pop']){const el=$(id);let y0=null,dy=0;
   el.addEventListener('touchstart',e=>{if(!PHONE.matches)return;const onGrab=e.target.closest('.grab');if(!onGrab&&el.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
   el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else{el.style.transform=''}},{passive:false});
   el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>90)closePops();dy=0});
@@ -2355,7 +2378,7 @@ for(const id of ['#set-pop','#acct-pop','#more-pop']){const el=$(id);let y0=null
 PHONE.addEventListener('change',syncSheet);
 
 /* ---------- phone tab bar ---------- */
-{const c0=closePops;closePops=function(x){c0(x);const m=$('#more-pop');if(m&&x!=='#more-pop'){m.hidden=true;$('#more-btn').setAttribute('aria-expanded','false')}syncSheet()}}
+{const c0=closePops;closePops=function(x){c0(x);for(const [b,q] of [['#more-btn','#more-pop'],['#mon-btn','#mon-pop']]){const m=$(q);if(m&&x!==q){m.hidden=true;$(b).setAttribute('aria-expanded','false')}}syncSheet()}}
 $$('#tabbar [data-ico]').forEach(i=>{const s=$(`#tabs a[data-v="${i.dataset.ico}"] svg`);if(s)i.outerHTML=s.outerHTML});
 function syncTabbar(){const v=S.view||'overview';$$('#tabbar .tb[data-tb]').forEach(a=>{const on=a.dataset.tb===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $('#more-btn').classList.toggle('on',['debts','data','accounts'].includes(v))}
@@ -2365,6 +2388,17 @@ $$('#more-pop .mi[href]').forEach(a=>a.addEventListener('click',()=>closePops())
 $('#more-pop [data-open-ins]').addEventListener('click',()=>setTimeout(()=>closePops()));
 $('#more-set').onclick=e=>{e.stopPropagation();closePops();togglePop('#set-btn','#set-pop')};
 $('#more-tour').onclick=()=>{closePops();$('#tour-btn').click()};
+
+/* ---------- phone month picker ---------- */
+function rMonPick(){const ms=months(),cur=S.month,by={};for(const m of ms)(by[m.slice(0,4)]=by[m.slice(0,4)]||new Set()).add(m);
+  const yrs=Object.keys(by).sort().reverse();if(cur&&!by[cur.slice(0,4)])yrs.unshift(cur.slice(0,4));
+  $('#mp-body').innerHTML=yrs.length?yrs.map(y=>`<div class="mp-y"><h4>${y}</h4><div class="mp-g">${MN.map((n,k)=>{const m=y+'-'+pad(k+1),has=by[y]&&by[y].has(m);
+    return `<button type="button" class="mp-m${m===cur?' on':''}" data-mp="${m}"${has?'':' disabled'} ${m===cur?'aria-current="true"':''}>${n.slice(0,3)}</button>`}).join('')}</div></div>`).join(''):'<p class="mute">Import transactions to see your months here.</p>';
+  const on=$('#mp-body .mp-m.on');on&&on.scrollIntoView({block:'nearest'})}
+$('#mon-btn').onclick=e=>{e.stopPropagation();rMonPick();togglePop('#mon-btn','#mon-pop')};
+$('#mp-body').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b||b.disabled)return;S.month=b.dataset.mp;S.shown=150;closePops();render()});
+new MutationObserver(()=>{$('#mon-btn-l').textContent=$('#mlabel').textContent}).observe($('#mlabel'),{childList:true,characterData:true,subtree:true});
+$('#mon-btn-l').textContent=$('#mlabel').textContent;
 $('#set-btn').onclick=e=>{e.stopPropagation();togglePop('#set-btn','#set-pop')};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
 $('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
