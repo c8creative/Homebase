@@ -233,10 +233,25 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  .dacts .btn:not(#imp-open){flex-direction:column;gap:4px!important;padding:10px 6px;font-size:13px;justify-content:center;min-height:62px;border-radius:14px}
  .dacts .dl{display:none}.dacts .ds{display:inline}
 }
+
+/* ---------- brand mark, Insights button, heading icons: one loud thing at a time ---------- */
+.mark{background:none!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important;width:36px;height:36px}
+.mark svg{width:100%!important;height:100%!important}
+.logo .mark{width:34px;height:34px}
+.ptitle .hb-brand .mark,.ptitle .mark{width:30px!important;height:30px!important}
+.foot .fb .mark{width:28px;height:28px}
+.aib{background:var(--panel)!important;border:1px solid var(--line)!important;box-shadow:none!important;color:var(--ink)}
+.aib:hover{filter:none;border-color:var(--sky)!important}
+.aib[aria-expanded=true]{border-color:var(--sky)!important;background:rgba(var(--skyrgb),.12)!important;box-shadow:none!important}
+.aib .ic.aig{stroke:url(#aig);width:22px;height:22px}
+.hh .hico{width:48px!important;height:48px!important;border-radius:14px!important;box-shadow:none!important;background:color-mix(in srgb,var(--hc,#4f8cff) 13%,transparent)!important;color:var(--hc,#4f8cff)!important}
+[data-theme=dark] .hh .hico{background:color-mix(in srgb,var(--hc,#4f8cff) 22%,transparent)!important;color:color-mix(in srgb,var(--hc,#4f8cff) 70%,#fff)!important}
+.hh .hico svg{width:24px!important;height:24px!important;stroke:currentColor!important}
+@media(max-width:600px){.hh .hico{width:40px!important;height:40px!important;border-radius:12px!important}.hh .hico svg{width:21px!important;height:21px!important}}
 </style>
 <div class="shell" id="shell">
 <aside class="side" id="side" aria-label="Main menu">
-  <a class="logo" href="#overview" aria-label="Homebase"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M13.8 11.6c-.4-.6-1-.9-1.8-.9-1 0-1.7.5-1.7 1.3 0 1.9 3.6 1 3.6 2.9 0 .8-.8 1.4-1.9 1.4-.8 0-1.5-.3-1.9-1M12 9.6v1.1M12 16.3v1.1"/></svg></span><span class="lname">Homeba<b>$</b>e</span></a>
+  <a class="logo" href="#overview" aria-label="Homebase"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="296 293 1340 1340" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"><path d="M419 1230V835Q419 765 474 721L880 391Q965 322 1050 391L1456 721Q1513 765 1513 835V1230M965 358V764M965 764A276 276 0 0 0 689 1030M726 1178A276 276 0 0 0 1095 1284M1204 1178A276 276 0 0 0 1111 806M726 1178L474 1340Q419 1375 419 1440V1460Q419 1572 535 1572H1397Q1513 1572 1513 1460V1440Q1513 1375 1458 1340L1204 1178"/><path d="M1034 966C1021 935 995 918 963 918C921 918 895 941 895 974C895 1044 1036 1020 1036 1104C1036 1142 1005 1164 963 1164C926 1164 899 1148 887 1120M963 882V918M963 1164V1204" stroke-width="78"/><circle cx="965" cy="764" r="78" fill="currentColor" stroke="none"/><circle cx="726" cy="1178" r="78" fill="currentColor" stroke="none"/><circle cx="1204" cy="1178" r="78" fill="currentColor" stroke="none"/></svg></span><span class="lname">Homeba<b>$</b>e</span></a>
   <nav id="tabs">
     <a href="#overview" data-v="overview" title="Overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="lbl">Overview</span></a>
     <a href="#spending" data-v="spending" title="Spending"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg><span class="lbl">Spending</span></a>
@@ -274,7 +289,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
     <button class="iconbtn menu" id="menu" aria-label="Open menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <h1 class="ptitle" id="ptitle">Overview</h1>
     <div class="mon"><button id="mprev" aria-label="Previous month">‹</button><span id="mlabel">Loading…</span><button id="mnext" aria-label="Next month">›</button></div>
-    <button class="aib" id="ins-btn" aria-expanded="false" aria-controls="drawer" aria-label="Insights" title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nb" id="ins-n" hidden></span></button>
+    <button class="aib" id="ins-btn" aria-expanded="false" aria-controls="drawer" aria-label="Insights" title="Insights"><svg class="ic aig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8cff"/><stop offset=".55" stop-color="#7b61ff"/><stop offset="1" stop-color="#e0457b"/></linearGradient></defs><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nb" id="ins-n" hidden></span></button>
     <div class="pop"><button class="iconbtn" id="set-btn" aria-label="Settings" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <div class="popm" id="set-pop" hidden role="dialog" aria-label="Settings"><div class="grab" aria-hidden="true"></div>
         <h4>Appearance</h4>
@@ -774,7 +789,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </main>
 <footer class="wrap foot">
   <div class="fgrid">
-    <div><div class="fb"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M13.8 11.6c-.4-.6-1-.9-1.8-.9-1 0-1.7.5-1.7 1.3 0 1.9 3.6 1 3.6 2.9 0 .8-.8 1.4-1.9 1.4-.8 0-1.5-.3-1.9-1M12 9.6v1.1M12 16.3v1.1"/></svg></span><span>Homeba<b style="color:var(--sky)">$</b>e</span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
+    <div><div class="fb"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="296 293 1340 1340" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"><path d="M419 1230V835Q419 765 474 721L880 391Q965 322 1050 391L1456 721Q1513 765 1513 835V1230M965 358V764M965 764A276 276 0 0 0 689 1030M726 1178A276 276 0 0 0 1095 1284M1204 1178A276 276 0 0 0 1111 806M726 1178L474 1340Q419 1375 419 1440V1460Q419 1572 535 1572H1397Q1513 1572 1513 1460V1440Q1513 1375 1458 1340L1204 1178"/><path d="M1034 966C1021 935 995 918 963 918C921 918 895 941 895 974C895 1044 1036 1020 1036 1104C1036 1142 1005 1164 963 1164C926 1164 899 1148 887 1120M963 882V918M963 1164V1204" stroke-width="78"/><circle cx="965" cy="764" r="78" fill="currentColor" stroke="none"/><circle cx="726" cy="1178" r="78" fill="currentColor" stroke="none"/><circle cx="1204" cy="1178" r="78" fill="currentColor" stroke="none"/></svg></span><span>Homeba<b style="color:var(--sky)">$</b>e</span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
     <div id="foot-links" style="display:contents"></div>
   </div>
   <div class="fbot"><span>© 2026 Homeba$e · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Charts colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
@@ -1585,7 +1600,7 @@ function emptyArt(ic,t,x,btn){return `<div class="eart"><span class="eico">${ico
 const HICO={overview:['#4f8cff','#7b61ff'],spending:['#ff8a4c','#f0447a'],transactions:['#14b8a6','#3b82f6'],bills:['#f59e0b','#f97316'],debts:['#f43f5e','#a855f7'],data:['#22c55e','#0ea5e9'],accounts:['#6366f1','#0ea5e9']};
 for(const [v,[a,b]] of Object.entries(HICO)){const sec=$('#v-'+v),h1=sec&&sec.querySelector('.hero h1');if(!h1||h1.parentElement.classList.contains('hh'))continue;
   const src=$(`#tabs a[data-v="${v}"] svg`),wrap=document.createElement('div');wrap.className='hh';
-  const ico=document.createElement('span');ico.className='hico';ico.setAttribute('aria-hidden','true');ico.style.background=`linear-gradient(135deg,${a},${b})`;
+  const ico=document.createElement('span');ico.className='hico';ico.setAttribute('aria-hidden','true');ico.style.setProperty('--hc',a);
   ico.innerHTML=src?src.outerHTML:icon('bank');h1.before(wrap);wrap.append(ico,h1)}
 function openImport(){const s=$('#imp-sheet');if(!s.hidden)return;s.hidden=false;setTimeout(()=>$('#drop').focus&&$('#imp-close').focus(),30)}
 function closeImport(){$('#imp-sheet').hidden=true}
