@@ -159,7 +159,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .fbot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
 
 /* ---------- tablets: icon rail with short labels ---------- */
-.slbl,.side-x,.side-close,.dm-s,.ds,.pmenu{display:none}
+.slbl,.side-x,.side-close,.dm-s,.ds{display:none}
 @media(min-width:601px) and (max-width:1023px){
  .shell{grid-template-columns:84px minmax(0,1fr)!important}
  .side{position:sticky!important;top:0;height:100vh;width:auto!important;transform:none!important;visibility:visible!important;box-shadow:none!important;padding:14px 6px!important;transition:none!important}
@@ -180,11 +180,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  .menu{display:inline-flex!important;align-items:center;gap:4px;height:44px;min-width:0;padding:0 8px 0 5px;border-radius:14px;border:1px solid transparent;background:none}
  .menu:active,.menu[aria-expanded=true]{background:rgba(var(--skyrgb),.1)}
  .menu .mark{width:32px!important;height:32px!important}
- .menu{padding:0 6px!important}
- .pmenu{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
- .pmenu .ic{width:21px;height:21px}
- .pmenu:active{background:rgba(var(--skyrgb),.12)}
- .hh .hico{display:none!important}
+ .menu .mlines{width:16px;height:16px;color:var(--mute);stroke-width:2}
  .mon{flex:1 1 auto!important;min-width:0}
  .demobar{flex-wrap:nowrap;justify-content:space-between;padding:6px 12px 6px 16px;font-size:13.5px}
  .demobar .dm-l{display:none}.demobar .dm-s{display:inline}
@@ -1884,7 +1880,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bill-edit]
 const HELP_URL='help.html';
 const TOUR=[
   {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
-  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, tap the ☰ button beside the page title, or the logo, to open them.'},
+  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, tap the logo at the top left to open them.'},
   {sel:'.mon',ph:'#mon-btn',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
@@ -2545,13 +2541,11 @@ PHONE.addEventListener('change',syncSheet);
 /* ---------- phone tab bar ---------- */
 {const c0=closePops;closePops=function(x){c0(x);for(const [b,q] of [['#mon-btn','#mon-pop']]){const m=$(q);if(m&&x!==q){m.hidden=true;$(b).setAttribute('aria-expanded','false')}}syncSheet()}}
 /* phone drawer: the logo opens it */
-{const mk=$('.side .logo .mark');if(mk){$('#menu').innerHTML=mk.outerHTML;$('#menu').setAttribute('aria-label','Open menu')}}
+{const mk=$('.side .logo .mark');if(mk){$('#menu').innerHTML=mk.outerHTML+'<svg class="ic mlines" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';$('#menu').setAttribute('aria-label','Open menu')}}
 const PH=matchMedia('(max-width:600px)');
 new MutationObserver(()=>{const o=$('#shell').classList.contains('navopen');document.documentElement.classList.toggle('nav-lock',o&&PH.matches);$('#menu').setAttribute('aria-expanded',String(o))}).observe($('#shell'),{attributes:true,attributeFilter:['class']});
 $('#nav-close').onclick=()=>closeNav();
-/* phones: a menu button beside each page title (the logo opens the menu too) */
-setTimeout(()=>$$('.hero .hh').forEach(hh=>{if(hh.querySelector('.pmenu'))return;const b=document.createElement('button');b.type='button';b.className='pmenu';b.setAttribute('aria-label','Open menu');
-  b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';b.onclick=e=>{e.stopPropagation();$('#menu').click()};hh.prepend(b)}));
+
 $$('.side-x a[href^="#"], #tabs a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900)closeNav()}));
 $('#nav-set').onclick=e=>{e.stopPropagation();closeNav();togglePop('#set-btn','#set-pop')};
 $('#nav-tour').onclick=()=>{closeNav();$('#tour-btn').click()};
