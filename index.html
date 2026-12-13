@@ -93,7 +93,20 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
 .popm .gin{gap:10px}.popm .gchip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;flex:none}.popm .gchip svg{width:14px;height:14px}
 
 #set-pop{max-height:calc(100vh - 90px);overflow:auto}
-@media(max-width:600px){.popm{position:fixed;left:12px;right:12px;width:auto;top:calc(var(--navh,64px) + 8px)}#set-pop{max-height:calc(100vh - var(--navh,64px) - 24px)}}
+.popm .grab,#pop-scrim{display:none}
+@media(max-width:600px){
+html.sheet-open,html.sheet-open body{overflow:hidden}
+html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index:200}
+#pop-scrim:not([hidden]){display:block;position:fixed;inset:0;background:rgba(2,10,24,.55);z-index:60;touch-action:none;animation:scrimIn .18s ease}
+.popm,#set-pop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:min(86dvh,calc(100dvh - 40px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  border-radius:22px 22px 0 0;border-bottom:0;padding:6px 18px calc(18px + env(safe-area-inset-bottom));z-index:70;animation:sheetUp .22s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.popm .grab{display:block;position:sticky;top:-6px;margin:0 -18px 2px;padding:10px 0 8px;background:var(--panel);z-index:1;cursor:grab;touch-action:none}
+.popm .grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+.popm .mi{padding:13px 10px;font-size:15px}
+.popm.drag{animation:none;transition:none}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes scrimIn{from{opacity:0}to{opacity:1}}
 .lset{display:grid;gap:10px}.lset[hidden]{display:none}
 .popm .fl{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 .popm .fl input,.popm .fl select{font:inherit;font-size:14px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
@@ -169,7 +182,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
     <div class="mon"><button id="mprev" aria-label="Previous month">‹</button><span id="mlabel">Loading…</span><button id="mnext" aria-label="Next month">›</button></div>
     <button class="aib" id="ins-btn" aria-expanded="false" aria-controls="drawer" aria-label="Insights" title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nb" id="ins-n" hidden></span></button>
     <div class="pop"><button class="iconbtn" id="set-btn" aria-label="Settings" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-      <div class="popm" id="set-pop" hidden role="dialog" aria-label="Settings">
+      <div class="popm" id="set-pop" hidden role="dialog" aria-label="Settings"><div class="grab" aria-hidden="true"></div>
         <h4>Appearance</h4>
         <div class="seg" id="theme-seg"><button data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>Light</button><button data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</button><button data-theme-set="system" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>System</button></div>
         <h4>Accounts</h4>
@@ -193,7 +206,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
       </div>
     </div>
     <div class="pop"><button class="acct" id="acct-btn" aria-label="Account" aria-expanded="false" aria-haspopup="true"><span class="avatar" id="av"> <i class="dot" id="sync-dot"></i></span><span class="aname" id="aname"></span></button>
-      <div class="popm" id="acct-pop" hidden role="dialog" aria-label="Account">
+      <div class="popm" id="acct-pop" hidden role="dialog" aria-label="Account"><div class="grab" aria-hidden="true"></div>
         <div class="who"><span class="avatar big" id="av2"></span><div><b id="aname2"></b><span id="who-sub">Signed in with your Claude account</span></div></div>
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="priv-txt">Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.</span></div>
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/></svg><span id="sync-state">Synced</span></div>
@@ -209,6 +222,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
       </div>
     </div>
   </div>
+<div id="pop-scrim" hidden></div>
 </header>
 
 <style>
@@ -2218,6 +2232,18 @@ function rChrome(){
 $('#menu').onclick=()=>{$('#shell').classList.add('navopen');$('#scrim').hidden=false;$('#tabs a.on')?.focus()};
 $('#scrim').onclick=closeNav;
 $('#collapse').onclick=()=>setSide(document.documentElement.dataset.side!=='c');
+
+/* ---------- phone menus as bottom sheets ---------- */
+const PHONE=matchMedia('(max-width:600px)');
+function syncSheet(){const open=!$('#set-pop').hidden||!$('#acct-pop').hidden;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
+{const c=closePops,t=togglePop;closePops=function(x){c(x);syncSheet()};togglePop=function(b,p){t(b,p);syncSheet()}}
+$('#pop-scrim').addEventListener('click',e=>{e.stopPropagation();closePops()});
+for(const id of ['#set-pop','#acct-pop']){const el=$(id);let y0=null,dy=0;
+  el.addEventListener('touchstart',e=>{if(!PHONE.matches)return;const onGrab=e.target.closest('.grab');if(!onGrab&&el.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else{el.style.transform=''}},{passive:false});
+  el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>90)closePops();dy=0});
+}
+PHONE.addEventListener('change',syncSheet);
 $('#set-btn').onclick=e=>{e.stopPropagation();togglePop('#set-btn','#set-pop')};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
 $('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
