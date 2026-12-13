@@ -237,6 +237,8 @@ h2{font-size:24px;margin-bottom:12px}
 .tag.sky{background:var(--sky)}
 .tag.dim{background:var(--panel2);color:var(--ink)}
 .empty{padding:40px 0;color:var(--mute)}
+html[data-gate="1"] #tabs,html[data-gate="1"] .sidebtn,html[data-gate="1"] #collapse,html[data-gate="1"] #menu,html[data-gate="1"] .mon,html[data-gate="1"] #ins-btn,html[data-gate="1"] .pop,html[data-gate="1"] #foot-links{display:none!important}
+html[data-gate="1"] .ptitle{margin-right:auto}
 @media(max-width:640px){.ptitle{flex:1 1 calc(100% - 64px)}.mon{flex:1;justify-content:space-between}.mon span{min-width:0;text-align:center;white-space:nowrap}}
 .panel>summary h2{margin:0!important}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(var(--skyrgb),.14);color:var(--sky)}
@@ -1325,7 +1327,8 @@ async function saveEdit(e){
 let tt;
 function toast(msg,undo){const t=$('#toast');$('#toast-t').textContent=msg;const u=$('#toast-u');u.hidden=!undo;u.onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?7000:3500)}
 const VIEWS=['overview','spending','transactions','bills','debts','data','accounts'],VNAME={accounts:'Connected accounts',overview:'Overview',spending:'Spending',transactions:'Transactions',bills:'Bills & subscriptions',debts:'Debts',data:'Import & budgets'};
-function route(){const h=location.hash.slice(1);if(h==='import'){history.replaceState(null,'','#data');S.view='data';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}S.view=VIEWS.includes(h)?h:'overview';closeNav();render()}
+function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();$('#ptitle').textContent='Welcome';document.title='Welcome · Homeba$e'}}
+function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history.replaceState(null,'',location.pathname+location.search);S.gate();return}if(h==='import'){history.replaceState(null,'','#data');S.view='data';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}S.view=VIEWS.includes(h)?h:'overview';closeNav();render()}
 function render(){
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
   $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+S.view));
@@ -1347,7 +1350,7 @@ function showEmpty(){
   for(const v of VIEWS){const s=$('#v-'+v);let e=s.querySelector('.empty.boot');if(!e){e=document.createElement('p');e.className='empty boot';s.prepend(e)}e.textContent=msg}
   $$('section.view').forEach(s=>{for(const c of s.children)if(!c.classList.contains('boot'))c.style.visibility='hidden'});
 }
-function clearEmpty(){$('#onb').hidden=true;$$('.empty.boot').forEach(e=>e.remove());$$('section.view > *').forEach(c=>c.style.visibility='')}
+function clearEmpty(){if(S.gate)setGate(null);$('#onb').hidden=true;$$('.empty.boot').forEach(e=>e.remove());$$('section.view > *').forEach(c=>c.style.visibility='')}
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
@@ -1633,7 +1636,7 @@ async function restoreBackup(file){
     $('#sheet2').hidden=true;
     try{await queue(()=>R.cfg.set(b.cfg));for(const [m,rows] of Object.entries(b.tx))if(/^\d{4}-\d{2}$/.test(m)&&Array.isArray(rows))await queue(()=>txDoc(m).set({rows}));
       for(const [m,v] of Object.entries(b.ins||{}))if(/^\d{4}-\d{2}$/.test(m)&&v&&Array.isArray(v.items))await queue(()=>insDoc(m).set(v));
-      S.noData=false;location.hash='overview';render();toast('Backup restored.')}catch(e){toast('Couldn\'t restore the backup.')}
+      S.noData=false;setGate(null);location.hash='overview';render();toast('Backup restored.')}catch(e){toast('Couldn\'t restore the backup.')}
   });
 }
 async function aiVerify(c){try{const r=c.prov==='openai'?await fetch('https://api.openai.com/v1/models',{headers:{authorization:'Bearer '+c.key}}):await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':c.key}});return r.ok?'ok':[400,401,403].includes(r.status)?'bad':'unknown'}catch(e){return 'unknown'}}
@@ -1686,9 +1689,9 @@ function driveStatus(){
   else el.textContent=GD.saving||GD.dirty?'Saving to your Google Drive…':'';
   rChrome();
 }
-function driveGateHTML(inner){$$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';const o=$('#onb');o.hidden=false;o.innerHTML=inner}
+function driveGateHTML(inner){setGate(driveGateHTML.cur||null);$$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';const o=$('#onb');o.hidden=false;o.innerHTML=inner}
 const G_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>';
-function driveChooser(){
+function driveChooser(){driveGateHTML.cur=driveChooser;
   driveGateHTML(`<h1>Welcome to Homeba<span style="color:var(--sky)">$</span>e</h1>
   <p class="mute" style="font-size:17px;max-width:60ch;margin:0">Choose where your data lives. You can switch later by downloading a backup and restoring it.</p>
   <div class="steps">
@@ -1698,7 +1701,7 @@ function driveChooser(){
   <div class="line"><button class="btn pri" type="button" id="g-in" style="display:inline-flex;gap:8px;align-items:center">${G_ICON}Sign in with Google</button><button class="btn" type="button" id="g-local">Use without an account</button><a class="btn" href="help.html#privacy" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Privacy</a></div>`);
   $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');startReal().then(rChrome)};
 }
-function driveSignin(){
+function driveSignin(){driveGateHTML.cur=driveSignin;
   const n=LS.get('mt.gname');
   driveGateHTML(`<h1>Welcome back${n?', '+esc(n):''}</h1>
   <p class="mute" style="font-size:17px;max-width:60ch;margin:0 0 22px">Your Homeba$e data is in your Google Drive. Continue with Google to open it.</p>
@@ -1710,7 +1713,7 @@ async function gStart(){
   try{await gSignIn();LS.set('mt.mode','drive');await driveOpen()}
   catch(e){if(b)b.disabled=false;toast(e&&e.message?e.message:'Couldn\'t sign in with Google.')}
 }
-async function driveOpen(){
+async function driveOpen(){driveGateHTML.cur=driveSignin;
   driveGateHTML(`<p class="empty">Opening your data from Google Drive…</p>`);
   let seed;
   try{seed=await driveLoad()}catch(e){driveGateHTML(`<h1>Couldn't reach Google Drive</h1><p class="mute">${e.code==='auth'?'Your Google sign-in ended.':'Check your internet connection.'}</p><div class="line"><button class="btn pri" type="button" id="g-retry">Try again</button></div>`);$('#g-retry').onclick=()=>gLive()?driveOpen():gStart();return}
@@ -1719,7 +1722,7 @@ async function driveOpen(){
   if(pr&&pr.ai&&pr.ai.key&&!aiCfg().key){LS.set('mt.ai',JSON.stringify(pr.ai));S.sample=aiAdapter(pr.ai);localChrome()}
   if(pr&&pr.name&&!LS.get('mt.name')){LS.set('mt.name',pr.name);S.me={...(S.me||{}),name:pr.name}}
   try{const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();if(u&&u.given_name)LS.set('mt.gname',u.given_name);if(u&&u.name)S.gname=u.name;if(!LS.get('mt.name')&&u&&u.name)S.me={...(S.me||{}),name:u.name}}catch(e){}
-  $('#onb').hidden=true;S.drive=true;
+  setGate(null);$('#onb').hidden=true;S.drive=true;
   $('#dt-priv').textContent='Saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it. A downloaded backup is still a good idea now and then.';$('#foot-priv').textContent='Saved to your own Google Drive';
   bindStore(memDB(seed,(p,v)=>{v==null?GD.docs.delete(p):GD.docs.set(p,v);GD.dirty=true;clearTimeout(GD.timer);GD.timer=setTimeout(driveSave,1200);driveStatus()}),'');
   listen();rChrome();
@@ -1731,7 +1734,7 @@ async function driveGate(){ // true when Drive mode handled startup
   try{const db=await idbDB();if((await db.doc('cfg/main').get()).exists){LS.set('mt.mode','local');return false}}catch(e){}
   driveChooser();return true;
 }
-function gSignOut(){
+function gSignOut(){driveGateHTML.cur=null;
   const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','');location.reload()};
   if(GD.dirty){sheet2(`<h2 style="margin:0">Sign out with unsaved changes?</h2><p class="mute" style="margin:0">Your latest changes haven't reached Google Drive yet.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Sign out anyway</button><button class="btn" type="button" data-x>Cancel</button></div>`,()=>{$('#sheet2').hidden=true;go()});return}
   go();
@@ -1770,7 +1773,7 @@ async function startReal(){
   listen();
 }
 function startDemo(announce){
-  resetState();S.demo=true;LS.set('mt.demo','1');document.documentElement.dataset.demo='1';
+  setGate(null);resetState();S.demo=true;LS.set('mt.demo','1');document.documentElement.dataset.demo='1';
   bindStore(memDB(makeDemo()),'');{const d=new Date(NOW.getFullYear(),NOW.getMonth()-1,1);S.month=d.getFullYear()+'-'+pad(d.getMonth()+1)}listen();
   let bar=$('#demobar');
   if(!bar){bar=document.createElement('div');bar.id='demobar';bar.className='demobar';bar.setAttribute('role','status');
@@ -1933,7 +1936,7 @@ function starterCfg(){
     rules:STARTER_RULES,names:[],aiNotes:[],bills:[],subs:[],debts:[],flags:[],done:[],
     accounts:[{id:'chk',n:'Checking',inst:'My bank',type:'Checking',src:'csv',k:'chk',grp:'bank'}]};
 }
-function showOnboard(){
+function showOnboard(){setGate(showOnboard);
   $$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';
   const o=$('#onb');o.hidden=false;
   o.innerHTML=`<h1>Welcome to Homeba<span style="color:var(--sky)">$</span>e</h1>
@@ -1945,7 +1948,7 @@ function showOnboard(){
     ${LOCAL?`<div class="step"><span class="n">4</span><div><h3>Turn on AI insights (optional)</h3><p>Connect your own Google Gemini key for monthly insights and chat about your money. Open Insights (the sparkle button, top right) to set it up.</p></div></div>`:''}
   </div>
   <div class="line"><button class="btn pri" type="button" id="onb-go">Start my budget</button><button class="btn" type="button" id="onb-tour">Take a quick tour</button><button class="btn" type="button" id="onb-demo">Explore the demo first</button><label class="btn" style="cursor:pointer">Restore a backup<input type="file" accept=".json,application/json" id="onb-restore" hidden></label></div>`;
-  $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;location.hash='data';render();toast('Budget created. Import a CSV next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
+  $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='data';render();toast('Budget created. Import a CSV next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
   $('#onb-demo').onclick=()=>startDemo(true);
   $('#onb-tour').onclick=()=>{startDemo(false);location.hash='overview';setTimeout(startTour,700)};
   $('#onb-restore').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
@@ -2154,7 +2157,7 @@ $('#drawer-x').onclick=closeDrawer;
 $$('.dtabs button').forEach(b=>b.onclick=()=>drawerTab(b.dataset.dt));
 document.addEventListener('click',e=>{
   if(!e.target.closest('.pop'))closePops();
-  const oi=e.target.closest('[data-open-ins]');if(oi){closeNav();openDrawer('ins');return}
+  const oi=e.target.closest('[data-open-ins]');if(oi){if(S.gate)return;closeNav();openDrawer('ins');return}
   const sg=e.target.closest('[data-sugg]');if(sg){ask(sg.dataset.sugg);return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();closeNav();$('#sheet2').hidden=true;if(S.drawer&&$('#sheet').hidden)closeDrawer()}});
