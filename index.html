@@ -237,6 +237,12 @@ h2{font-size:24px;margin-bottom:12px}
 .tag.sky{background:var(--sky)}
 .tag.dim{background:var(--panel2);color:var(--ink)}
 .empty{padding:40px 0;color:var(--mute)}
+.ptitle .hb-brand{display:none;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+.ptitle .hb-brand b{color:var(--sky);font-weight:700}
+.ptitle .hb-brand .mark{width:30px;height:30px;border-radius:9px;box-shadow:none}.ptitle .hb-brand .mark svg{width:17px;height:17px}
+.ptitle .hb-greet{font-weight:500;color:var(--ink)}
+@media(max-width:900px){.ptitle .hb-brand{display:inline-flex}.ptitle .hb-greet{display:none}}
+.acct .aname{display:none}.acct{padding-right:3px}
 html[data-gate="1"] #tabs,html[data-gate="1"] .sidebtn,html[data-gate="1"] #collapse,html[data-gate="1"] #menu,html[data-gate="1"] .mon,html[data-gate="1"] #ins-btn,html[data-gate="1"] .pop,html[data-gate="1"] #foot-links{display:none!important}
 html[data-gate="1"] .ptitle{visibility:hidden}
 .onb h1{margin:0 0 8px}.gate-sub{font-size:17px;max-width:62ch;margin:0 0 24px}
@@ -1354,7 +1360,7 @@ function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history
 function render(){
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
   $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+S.view));
-  $('#ptitle').textContent=VNAME[S.view]||'';document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+'Homeba$e';
+  rHead();document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+'Homeba$e';
   if(!S.cfg||(!months().length&&!S.fresh.tx)){showEmpty();return}
   clearEmpty();
   const ms=months();
@@ -1409,6 +1415,15 @@ window.addEventListener('hashchange',route);
 const balObs=new ResizeObserver(()=>{if(S.cfg&&S.view==='overview')drawBal()});balObs.observe($('#balwrap'));
 
 /* ---------- boot ---------- */
+/* top bar: a greeting on wide screens (the sidebar already shows the logo), the logo where the sidebar is hidden */
+function rHead(){
+  const el=$('#ptitle');if(!el||S.gate)return;
+  const hr=new Date().getHours(),g=hr<5?'Good evening':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  const n=S.demo?'Alex':((S.me&&S.me.name)||(S.cfg&&S.cfg.owner)||''),first=n.trim().split(/\s+/)[0]||'';
+  const mk=($('.side .logo .mark')||{}).outerHTML||'';
+  el.innerHTML=`<span class="hb-brand">${mk}<span>Homeba<b>$</b>e</span></span><span class="hb-greet">${esc(g)}${first?', '+esc(first):''}</span>`;
+  document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+'Homeba$e';
+}
 
 /* ---------- shared UI bits ---------- */
 const monLabel=()=>S.month?(innerWidth<640?MN[+S.month.slice(5,7)-1]+' '+S.month.slice(0,4):mLabel(S.month)):'—';
@@ -2157,7 +2172,7 @@ function rChrome(){
   $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Saved in this browser':'Signed in with your Claude account';
   $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'Your data stays in this browser on this computer. Download a backup now and then from Import & budgets.':'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
   $('#demo-btn').textContent=S.demo?'Exit demo':'Explore demo';
-  rFootLinks();$('#gout').hidden=!S.drive;
+  rFootLinks();$('#gout').hidden=!S.drive;rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
   $('#foot-data').textContent=lt?`Data through ${fullDate(lt)}${li?` · last import ${fullDate(li)}`:''}.`:'';
   $('#set-last').textContent=lt?`Transactions through ${fullDate(lt)}.`:'';
