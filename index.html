@@ -159,7 +159,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .fbot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
 
 /* ---------- tablets: icon rail with short labels ---------- */
-.slbl,.tabbar,.dm-s,.ds{display:none}
+.slbl,.side-x,.side-close,.dm-s,.ds{display:none}
 @media(min-width:601px) and (max-width:1023px){
  .shell{grid-template-columns:84px minmax(0,1fr)!important}
  .side{position:sticky!important;top:0;height:100vh;width:auto!important;transform:none!important;visibility:visible!important;box-shadow:none!important;padding:14px 6px!important;transition:none!important}
@@ -174,29 +174,23 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 }
 /* ---------- phones ---------- */
 @media(max-width:600px){
- .menu,#set-btn,.foot{display:none!important}
+ #set-btn,.foot{display:none!important}
  .top{flex-wrap:nowrap!important;gap:8px!important;padding-block:8px!important}
- .ptitle{flex:0 0 auto!important;font-size:0!important}
- .ptitle .hb-brand>span:not(.mark){display:none}
- .ptitle .mark{width:34px;height:34px;border-radius:11px}
+ .ptitle{display:none!important}
+ .menu{display:inline-flex!important;align-items:center;gap:4px;height:44px;min-width:0;padding:0 8px 0 5px;border-radius:14px;border:1px solid transparent;background:none}
+ .menu:active,.menu[aria-expanded=true]{background:rgba(var(--skyrgb),.1)}
+ .menu .mark{width:32px!important;height:32px!important}
+ .menu .mlines{width:18px;height:18px;color:var(--mute)}
  .mon{flex:1 1 auto!important;min-width:0}
  .demobar{flex-wrap:nowrap;justify-content:space-between;padding:6px 12px 6px 16px;font-size:13.5px}
  .demobar .dm-l{display:none}.demobar .dm-s{display:inline}
- .maincol{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
- .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:44;background:var(--panel);border-top:1px solid var(--line);
-   padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(10,37,64,.08)}
- html.more-open .tabbar{z-index:210}
- html[data-gate="1"] .tabbar{display:none}
- .tabbar .tbm{position:static}
- .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 2px;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:600;text-decoration:none;border-radius:14px;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent}
- .tb .ic{width:23px;height:23px}
- .tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
- .tb.on{color:var(--sky)}.tb.on .ic{stroke-width:2.2}
- .tb:active{background:rgba(var(--skyrgb),.1)}
- #more-pop .mfoot{display:flex;gap:8px;align-items:flex-start;margin:6px 4px 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
- #more-pop .mfoot .ic{width:15px;height:15px;flex:none;margin-top:1px}
- #more-pop .mlist{border-top:0;padding-top:0;margin-top:0}
+ html.nav-lock,html.nav-lock body{overflow:hidden}
+ .side{width:min(304px,86vw)!important;padding:16px 12px calc(16px + env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
+ .side-x{display:grid;gap:4px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+ .side-x .mfoot{display:flex;gap:8px;align-items:flex-start;margin:10px 12px 0;font-size:12.5px;color:var(--mute)}
+ .side-x .mfoot .ic{width:15px;height:15px;flex:none;margin-top:1px}
+ .side-close{display:inline-flex;position:absolute;top:14px;right:12px;width:40px;height:40px;min-width:40px;padding:0}
+ .side{position:fixed}
  /* page heads */
  .hero h1{font-size:28px!important}
  .hero p{font-size:15px}
@@ -325,28 +319,18 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
     <a href="#data" data-v="data" title="Import &amp; budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Import &amp; budgets</span><span class="slbl">Import</span></a>
   </nav>
   <button class="sidebtn" data-open-ins title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="lbl">Insights &amp; chat</span><span class="slbl">Insights</span></button>
+  <div class="side-x">
+    <a class="sidebtn" href="#accounts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span class="lbl">Connected accounts</span></a>
+    <button class="sidebtn" type="button" id="nav-set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></button>
+    <button class="sidebtn" type="button" id="nav-tour"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></svg><span class="lbl">Take the tour</span></button>
+    <a class="sidebtn" href="help.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg><span class="lbl">Help &amp; privacy</span></a>
+    <p class="mfoot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Private by design · no ads or tracking · Not financial advice</span></p>
+  </div>
+  <button class="iconbtn side-close" type="button" id="nav-close" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="grow"></div>
   <button class="sidebtn colbtn" id="collapse" title="Collapse menu"><svg class="ic colic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M15.5 10l-2 2 2 2"/></svg><span class="lbl">Collapse menu</span></button>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
-<nav class="tabbar" id="tabbar" aria-label="Main">
-  <a class="tb" href="#overview" data-tb="overview"><i data-ico="overview"></i><span>Overview</span></a><a class="tb" href="#spending" data-tb="spending"><i data-ico="spending"></i><span>Spending</span></a><a class="tb" href="#transactions" data-tb="transactions"><i data-ico="transactions"></i><span>Transactions</span></a><a class="tb" href="#bills" data-tb="bills"><i data-ico="bills"></i><span>Bills</span></a>
-  <div class="pop tbm"><button class="tb" type="button" id="more-btn" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button>
-    <div class="popm" id="more-pop" hidden role="dialog" aria-label="More"><div class="grab" aria-hidden="true"></div>
-      <div class="mlist" role="menu">
-      <a class="mi" role="menuitem" href="#debts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span>Debts</span></a>
-      <a class="mi" role="menuitem" href="#data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span>Import &amp; budgets</span></a>
-      <a class="mi" role="menuitem" href="#accounts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span>Connected accounts</span></a>
-      <button class="mi" role="menuitem" type="button" data-open-ins><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span>Insights &amp; chat</span></button>
-      <button class="mi" role="menuitem" type="button" id="more-set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
-      <button class="mi" role="menuitem" type="button" id="more-tour"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></svg><span>Take the tour</span></button>
-      <a class="mi" role="menuitem" href="help.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg><span>Help &amp; privacy</span></a>
-      </div>
-      <p class="mfoot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Private by design · no ads or tracking · Not financial advice</span></p>
-    </div>
-  </div>
-</nav>
-
 <div class="maincol">
 <header>
   <div class="wrap top">
@@ -1896,7 +1880,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bill-edit]
 const HELP_URL='help.html';
 const TOUR=[
   {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
-  {sel:'#tabs',ph:'#tabbar',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, they\'re in the bar at the bottom, with the rest under More.'},
+  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, tap the logo at the top left to open them.'},
   {sel:'.mon',ph:'#mon-btn',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
@@ -1905,7 +1889,7 @@ const TOUR=[
   {v:'data',sel:'#bud',t:'Set your budgets',x:'Type a monthly amount for each category. Totals update as you go, changes save as you type, and the dashboard flags anything over budget.'},
   {v:'accounts',sel:'#ac-add',t:'Add your accounts',x:'Add each checking account, card and loan. For a card or loan, enter the balance, limit, payment and APR to see it under Debts.'},
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
-  {sel:'#set-btn',ph:'#more-btn',t:'Settings',x:()=>'Light or dark theme'+(LOCAL?', your name and your AI key':'')+', the tour and Help & docs.'},
+  {sel:'#set-btn',ph:'#menu',t:'Settings',x:()=>'Light or dark theme'+(LOCAL?', your name and your AI key':'')+', the tour and Help & docs.'},
   {sel:'#acct-btn',t:'Account & backups',x:'Download a backup, open your connected accounts or explore the demo with made-up data.'},
   {t:'You\'re all set',x:'Help & docs (in Settings) covers every feature in more detail, including how your data is kept private.',end:true}];
 let TI=-1;
@@ -2547,7 +2531,7 @@ const PHONE=matchMedia('(max-width:600px)');
 function syncSheet(){const mo=!!$('#more-pop')&&!$('#more-pop').hidden,mp=!!$('#mon-pop')&&!$('#mon-pop').hidden,open=mp||!$('#set-pop').hidden||!$('#acct-pop').hidden||mo;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('more-open',mo);document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
 {const c=closePops,t=togglePop;closePops=function(x){c(x);syncSheet()};togglePop=function(b,p){t(b,p);syncSheet()}}
 $('#pop-scrim').addEventListener('click',e=>{e.stopPropagation();closePops()});
-for(const id of ['#set-pop','#acct-pop','#more-pop','#mon-pop']){const el=$(id);let y0=null,dy=0;
+for(const id of ['#set-pop','#acct-pop','#mon-pop']){const el=$(id);let y0=null,dy=0;
   el.addEventListener('touchstart',e=>{if(!PHONE.matches)return;const onGrab=e.target.closest('.grab');if(!onGrab&&el.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
   el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else{el.style.transform=''}},{passive:false});
   el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>90)closePops();dy=0});
@@ -2555,16 +2539,19 @@ for(const id of ['#set-pop','#acct-pop','#more-pop','#mon-pop']){const el=$(id);
 PHONE.addEventListener('change',syncSheet);
 
 /* ---------- phone tab bar ---------- */
-{const c0=closePops;closePops=function(x){c0(x);for(const [b,q] of [['#more-btn','#more-pop'],['#mon-btn','#mon-pop']]){const m=$(q);if(m&&x!==q){m.hidden=true;$(b).setAttribute('aria-expanded','false')}}syncSheet()}}
-$$('#tabbar [data-ico]').forEach(i=>{const s=$(`#tabs a[data-v="${i.dataset.ico}"] svg`);if(s)i.outerHTML=s.outerHTML});
-function syncTabbar(){const v=S.view||'overview';$$('#tabbar .tb[data-tb]').forEach(a=>{const on=a.dataset.tb===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  $('#more-btn').classList.toggle('on',['debts','data','accounts'].includes(v))}
-addEventListener('hashchange',()=>setTimeout(syncTabbar));setTimeout(syncTabbar);
-$('#more-btn').onclick=e=>{e.stopPropagation();togglePop('#more-btn','#more-pop')};
-$$('#more-pop .mi[href]').forEach(a=>a.addEventListener('click',()=>closePops()));
-$('#more-pop [data-open-ins]').addEventListener('click',()=>setTimeout(()=>closePops()));
-$('#more-set').onclick=e=>{e.stopPropagation();closePops();togglePop('#set-btn','#set-pop')};
-$('#more-tour').onclick=()=>{closePops();$('#tour-btn').click()};
+{const c0=closePops;closePops=function(x){c0(x);for(const [b,q] of [['#mon-btn','#mon-pop']]){const m=$(q);if(m&&x!==q){m.hidden=true;$(b).setAttribute('aria-expanded','false')}}syncSheet()}}
+/* phone drawer: the logo opens it */
+{const mk=$('.side .logo .mark');if(mk){$('#menu').innerHTML=mk.outerHTML+'<svg class="ic mlines" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';$('#menu').setAttribute('aria-label','Open menu')}}
+const PH=matchMedia('(max-width:600px)');
+new MutationObserver(()=>{const o=$('#shell').classList.contains('navopen');document.documentElement.classList.toggle('nav-lock',o&&PH.matches);$('#menu').setAttribute('aria-expanded',String(o))}).observe($('#shell'),{attributes:true,attributeFilter:['class']});
+$('#nav-close').onclick=()=>closeNav();
+$$('.side-x a[href^="#"], #tabs a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900)closeNav()}));
+$('#nav-set').onclick=e=>{e.stopPropagation();closeNav();togglePop('#set-btn','#set-pop')};
+$('#nav-tour').onclick=()=>{closeNav();$('#tour-btn').click()};
+{const sd=$('#side');let x0=null,dx=0;
+  sd.addEventListener('touchstart',e=>{if(innerWidth>900||!$('#shell').classList.contains('navopen'))return;x0=e.touches[0].clientX;dx=0},{passive:true});
+  sd.addEventListener('touchmove',e=>{if(x0==null)return;dx=Math.min(0,e.touches[0].clientX-x0);sd.style.transition='none';sd.style.transform=`translateX(${dx}px)`},{passive:true});
+  sd.addEventListener('touchend',()=>{if(x0==null)return;x0=null;sd.style.transition='';sd.style.transform='';if(dx<-70)closeNav();dx=0})}
 
 /* ---------- phone month picker ---------- */
 function rMonPick(){const ms=months(),cur=S.month,by={};for(const m of ms)(by[m.slice(0,4)]=by[m.slice(0,4)]||new Set()).add(m);
