@@ -51,9 +51,9 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <a class="brand" href="./"><img src="icon-192.png" alt=""><span>Homeba<b>$</b>e</span></a>
   <nav aria-label="Help topics">
     <div class="grp">Start here</div>
-    <a href="#ways">Ways to use it</a><a href="#start">Getting started</a><a href="#tour">The tour &amp; demo</a>
+    <a href="#ways">Ways to use it</a><a href="#start">Getting started</a><a href="#around">Getting around</a><a href="#tour">The tour &amp; demo</a>
     <div class="grp">Using the app</div>
-    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#accounts">Accounts &amp; debts</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
+    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#categories">Managing categories</a><a href="#accounts">Accounts &amp; debts</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
     <div class="grp">Policies</div>
     <a href="#privacy">Privacy policy</a><a href="#faq">Troubleshooting</a>
   </nav>
@@ -79,10 +79,23 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <li><b>Make a backup.</b> Once things look right, download a backup. See <a href="#backup">Backup &amp; restore</a>.</li>
 </ol>
 <p>Already have a backup from another copy of Homeba$e? Choose <b>Restore a backup</b> on the welcome screen.</p>
+<h3>Moving a browser-only budget to Google Drive</h3>
+<p>If you started without an account, open the account menu (your initial, top right) and choose <b>Sign in with Google</b>. Your budget is copied into your private Homeba$e folder in Google Drive, and from then on it follows you to any device where you sign in. If your Drive already has Homeba$e data, you choose which copy to keep. <b>Sign out</b> is at the bottom of the same menu.</p>
+
+<h2 id="around">Getting around</h2>
+<p>Homeba$e adapts to your screen:</p>
+<table>
+  <tr><th>Screen</th><th>Sections</th><th>Month</th><th>Settings</th></tr>
+  <tr><td>Computer</td><td>The sidebar on the left. <b>Collapse menu</b> shrinks it to icons.</td><td>The ‹ month › switcher at the top</td><td>The gear, top right</td></tr>
+  <tr><td>Tablet</td><td>A slim rail of icons on the left (landscape tablets get the full sidebar)</td><td>The ‹ month › switcher at the top</td><td>The gear, top right</td></tr>
+  <tr><td>Phone</td><td>The bar at the bottom: Overview, Spending, Transactions, Bills and <b>More</b> (Debts, Import &amp; budgets, Connected accounts, Insights, Settings, the tour and Help)</td><td>Tap the month button at the top to pick from a grid of months</td><td><b>More → Settings</b></td></tr>
+</table>
+<p>The sparkle button at the top opens <b>Insights &amp; chat</b>. Your initial at the top right opens the account menu: sign-in status, downloads, the demo and <b>Sign out</b>. On a phone, menus slide up from the bottom; tap the dimmed page or swipe down to close them.</p>
+<p><b>Light or dark:</b> the app starts in light mode. Choose Light, Dark or System under Settings → Appearance.</p>
 
 <h2 id="tour">The tour &amp; demo</h2>
-<p><b>The tour</b> points out each part of the app with short callouts: sections, the month picker, the dashboard, Insights, importing, budgets, accounts, debts, settings and backups. Start it from the welcome screen or any time from <b>Settings (the gear) → Take the tour</b>. Use the arrow keys or the buttons; <kbd>Esc</kbd> ends it.</p>
-<p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (the round badge, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
+<p><b>The tour</b> points out each part of the app with short callouts: sections, the month picker, the dashboard, Insights, importing, budgets, accounts, debts, settings and backups. Start it from the welcome screen or any time from <b>Settings (the gear) → Take the tour</b>, or on a phone from <b>More → Take the tour</b>. Use the arrow keys or the buttons; <kbd>Esc</kbd> ends it.</p>
+<p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (your initial, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
 
 <h2 id="import">Importing transactions</h2>
 <p>On <b>Import &amp; budgets</b>, choose <b>Import transactions</b>. In the window that opens, drop one or more CSV or Quicken files, or tap to choose them. The <b>Import</b> buttons on Transactions and Connected accounts open the same window. Homeba$e recognizes:</p>
@@ -98,13 +111,24 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <h3>No Rocket Money? No problem</h3>
 <p>Download transactions straight from each bank's or card's website. Look for <b>Download</b> or <b>Export</b> on the transactions or activity page, and choose CSV, or Quicken/QFX if that's offered. Bills and subscriptions aren't imported: add them once on the Bills page.</p>
 <h3>Adding a transaction by hand</h3>
-<p>For cash, a one-off, or anything not in an export, open <b>Transactions</b> and choose <b>Add a transaction</b>. Enter the date, description, amount, whether it's money out or in, a category and the account (or Cash). You can undo right after adding it.</p>
+<p>For cash, a one-off, or anything not in an export, open <b>Transactions</b> and choose <b>Add a transaction</b>. Enter the date, description, amount, whether it's money out or in, a category and the account (or Cash). Tap the category to search for one, or type a new name to create it on the spot. You can undo right after adding it.</p>
 <h3>Fixing a category later</h3>
-<p>Open <b>Transactions</b> (or drill into Spending), tap a transaction, and pick a new category, or choose <b>+ New category…</b> to make one. You can apply the change to the other transactions from the same store and save it as a rule for future imports.</p>
+<p>Open <b>Transactions</b> (or drill into Spending) and tap a transaction. Tap its category to open a searchable list: type a few letters to find a category, or type a new name and choose <b>+ Add “…” as a new category</b>, then pick the group it belongs to. You can apply the change to the other transactions from the same store and save it as a rule for future imports.</p>
 <div class="note"><p>Payments from checking to a card are counted as transfers when that card's own purchases are imported, so nothing is counted twice.</p></div>
 
 <h2 id="budgets">Budgets &amp; categories</h2>
-<p>On <b>Import &amp; budgets</b>, budgets are grouped into cards (Bills, Food, Shopping and so on), each with its total. Type a monthly amount for each category; changes save as you type, and the line above the cards shows how much you've budgeted against your expected income. The dashboard and Spending page show how each category and group is tracking, and anything over budget is flagged in Needs attention.</p>
+<p>On <b>Import &amp; budgets</b>, budgets are grouped into cards (Bills, Food, Shopping and so on), each with its total. Type a monthly amount for each category; changes save as you type, and the line above the cards shows how much you've budgeted against your expected income. The dashboard and Spending page show how each category and group is tracking, and anything over budget is flagged in Needs attention. Use <b>Add or rename categories</b> above the cards to change the list.</p>
+
+<h2 id="categories">Managing categories</h2>
+<p>On <b>Spending</b>, choose <b>Manage categories</b>. (Inside a category, the button reads <b>Edit this category</b> and opens it directly.) You can:</p>
+<ul>
+  <li><b>Find</b> a category by typing in the search box.</li>
+  <li><b>Rename</b> a category or <b>move it to another group</b>: tap its pencil, change the name or group, and choose Save. Its transactions, rules and budget come with it.</li>
+  <li><b>Add</b> a category: choose <b>+ Add</b> on a group.</li>
+  <li><b>Delete</b> a category: open it and choose <b>Delete</b>. If it has transactions, pick the category they should move to first. Import rules that used it move too, and its budget is removed. You can undo right after.</li>
+  <li><b>Add or rename groups</b> with <b>+ New group</b> and a group's pencil. An empty group you added can be deleted.</li>
+</ul>
+<p>A few built-in categories and groups (Uncategorized, Money in, Transfers, card payments and PayPal) can be renamed but not deleted, because the app relies on them. Set the monthly budget for a new category on <b>Import &amp; budgets</b>.</p>
 
 <h2 id="accounts">Accounts &amp; debts</h2>
 <p>Open <b>Connected accounts</b> (in Settings or the account menu) and choose <b>Add an account</b>:</p>
@@ -125,7 +149,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>Choose <b>Customize</b> to rearrange cards by dragging, change their size, remove them, or add others: upcoming bills, debt overview, monthly trend, subscriptions and insights. Choose <b>Done</b> to save the layout.</p>
 
 <h2 id="ai">Insights &amp; chat (AI)</h2>
-<p>The round AI button (top right) opens <b>Insights</b>, a review of the month against your budgets and earlier months with suggestions, and <b>Chat</b>, where you ask questions such as "Where did most of my money go this month?". The badge counts the month's findings.</p>
+<p>The sparkle button at the top opens <b>Insights</b>, a review of the month against your budgets and earlier months with suggestions, and <b>Chat</b>, where you ask questions such as "Where did most of my money go this month?". The badge counts the month's findings.</p>
 <h3>Turning on AI</h3>
 <p>Open <b>Insights</b> (the sparkle button) and use <b>Connect Gemini</b>: get a key from Google AI Studio, paste it in and choose Connect. The app checks the key right away. You can also manage it under <b>Settings → AI for Insights &amp; chat</b>, where OpenAI is available as an alternative. With Google sign-in, your key is saved in your private Drive folder, so your other devices pick it up. Without a key, everything except Insights and chat still works. Inside Claude, AI works automatically.</p>
 <table>
@@ -140,11 +164,11 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <h2 id="backup">Backup &amp; restore</h2>
 <p><b>Download backup</b> (on Import &amp; budgets, or in the account menu) saves one file with everything: settings, budgets, accounts, debts, bills, transactions and insights. <b>Export transactions (CSV)</b> gives a spreadsheet of your transactions.</p>
 <p><b>Restore backup</b> loads a backup file. Your settings, budgets and debts are replaced with the backup's, and each month in the backup replaces that month here. Use it to move between copies of Homeba$e, such as from the web version to Google Drive mode.</p>
-<div class="note"><p><b>On the web, back up regularly.</b> Your data lives only in that browser. Clearing browsing data, or Safari removing data for sites you haven't visited in a while, can erase it. Adding Homeba$e to your Dock (below) helps, and a backup always protects you.</p></div>
+<div class="note"><p><b>Without an account, back up regularly.</b> Your data lives only in that browser. Clearing browsing data, or Safari removing data for sites you haven't visited in a while, can erase it. Adding Homeba$e to your Dock (below) helps, and a backup always protects you.</p></div>
 
 <h2 id="install">Install, offline &amp; updates</h2>
 <ul>
-  <li><b>Install:</b> In Chrome, choose <b>Install as an app</b> in Settings or the install icon in the address bar. In Safari on a Mac, choose <b>File → Add to Dock</b>. On a phone, use <b>Add to Home Screen</b>.</li>
+  <li><b>Install:</b> In Chrome, choose <b>Install as an app</b> in Settings or the install icon in the address bar. On a phone, use your browser's <b>Add to Home Screen</b>; the Homeba$e logo becomes the app icon. In Safari on a Mac, choose <b>File → Add to Dock</b>.</li>
   <li><b>Offline:</b> once it has been opened, Homeba$e loads without internet. AI features need a connection.</li>
   <li><b>Updates:</b> new versions arrive automatically the next time you open the app, with a short note about what changed. Your data isn't touched by updates.</li>
 </ul>
@@ -182,7 +206,13 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 
 <h2 id="faq">Troubleshooting</h2>
 <h3>My data is gone on the web version</h3>
-<p>Check that you're using the same browser on the same computer, at the same web address. If browsing data was cleared, restore your latest backup.</p>
+<p>If you sign in with Google, sign in again with the same Google account; your data is in that account's Drive. Without an account, check that you're using the same browser on the same computer, at the same web address. If browsing data was cleared, restore your latest backup.</p>
+<h3>It says my data is only in this browser, but I want it in Google Drive</h3>
+<p>You're using Homeba$e without an account. Open the account menu (your initial, top right) and choose <b>Sign in with Google</b> to move it to your Drive.</p>
+<h3>Google says "Access blocked" or asks me to choose an account</h3>
+<p>Choose the Google account you use for Homeba$e. If you see "Google hasn't verified this app", choose <b>Continue</b>: the app only asks for its own private folder in your Drive and can't see your other files.</p>
+<h3>I can't delete a category</h3>
+<p>Built-in categories (Uncategorized, card payments, PayPal and the Money in and Transfers groups) can only be renamed. For any other category, open it under Spending → Manage categories and choose Delete.</p>
 <h3>"Your AI key didn't work"</h3>
 <p>Copy the key again with no spaces, check the service matches the key, and for Gemini make sure the key's project is active in Google AI Studio. Clear the Model box to use the default.</p>
 <h3>"AI is busy — try again in a minute"</h3>

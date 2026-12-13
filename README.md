@@ -2,33 +2,37 @@
 
 A personal finance dashboard: spending, bills, debts and trends in one place.
 
-**Help & docs:** `help.html` on the app's site (also linked inside the app) · **Privacy:** [PRIVACY.md](PRIVACY.md)
+**Open it:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
-**Open it:** the GitHub Pages address for this repo. Add it to your Dock (Safari: File > Add to Dock; Chrome: the install icon in the address bar) to use it like an app. It also works offline once it's been opened.
+It works on computers, tablets and phones, installs like an app (Chrome's install icon, Safari's File > Add to Dock, or Add to Home Screen on a phone), and works offline once it's been opened.
 
-## Your data stays on your computer
+## Where your data lives
 
-Everything you enter is saved in your browser on that computer. Nothing is uploaded. Because of that:
+- **Sign in with Google (recommended):** your data is saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it, and it follows you to any device where you sign in. The app asks only for its own folder and can't see your other Drive files.
+- **Without an account:** everything stays in that browser on that computer and nothing is uploaded. Download a backup now and then (**Import & budgets → Download backup**). You can switch to Google later from the account menu: **Sign in with Google** moves your budget into your Drive.
 
-- Use the same browser each time. Data in Safari doesn't show up in Chrome, and the reverse.
-- Download a backup now and then from **Import & budgets → Download backup**, and always before clearing your browser's data. **Restore backup** brings it back.
+There are no ads, no tracking and no Homeba$e server that holds your data.
 
 ## Getting started
 
 1. **Start my budget** sets up categories and sorting rules.
-2. **Import** a CSV export from your bank, card or Rocket Money.
-3. Add your cards and loans in **Connected accounts** to see Debts.
+2. **Import** a CSV or Quicken (.qfx/.ofx) export from your bank or card, or a Rocket Money export, or add transactions by hand.
+3. Add your cards and loans in **Connected accounts** to see Debts, and your bills on the Bills page.
 
-Not sure yet? **Explore the demo** shows the app with made-up data.
+Not sure yet? **Explore the demo** shows the app with made-up data, and **Take the tour** walks through each part.
+
+## Categories
+
+Tap a transaction to change its category: search the list, or type a new name to create one. **Spending → Manage categories** lets you rename, regroup, add and delete categories and groups.
 
 ## AI insights and chat (optional)
 
-Open **Settings** (the gear) and paste an API key:
+Open **Insights** (the sparkle button) and choose **Connect Gemini**, or use **Settings**:
 
 - **Google Gemini:** a key from [Google AI Studio](https://aistudio.google.com/apikey). Turn on billing for its project: on Gemini's free tier, Google may use and review what's sent.
 - **OpenAI:** a key from your OpenAI API account (billed per use, separate from ChatGPT Plus).
 
-The key stays in your browser and is sent only to the service you pick.
+The key is sent only to the service you pick.
 
 ## Updates
 

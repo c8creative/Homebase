@@ -266,6 +266,52 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  .mp-m.on{background:var(--sky);border-color:var(--sky);color:var(--onacc)}
  .mp-m:not(:disabled):not(.on):active{background:rgba(var(--skyrgb),.12)}
 }
+/* ---------- category picker ---------- */
+.cp-src{display:none!important}
+.cp{display:grid;gap:8px;color:var(--ink)}
+.cp-b{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--ink);font:inherit;font-size:15.5px;text-align:left;cursor:pointer}
+.cp-b:focus-visible,.cp-b[aria-expanded=true]{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(var(--skyrgb),.18)}
+.cp-b .cp-v{font-weight:600}.cp-b .cp-g{color:var(--mute);font-size:13.5px;margin-right:auto}
+.cp-b .ic{width:18px;height:18px;color:var(--mute);flex:none}
+.cp-dot{width:10px;height:10px;border-radius:50%;background:var(--sky);flex:none}
+.cp-p{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.cp-p[hidden]{display:none}
+.cp-q{width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:12px 14px!important;font:inherit;font-size:15.5px;background:transparent!important;color:var(--ink);outline:none}
+.cp-l{list-style:none;margin:0;padding:4px;max-height:min(300px,42vh);overflow:auto;overscroll-behavior:contain}
+.cp-l .cp-h{padding:10px 10px 4px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.cp-l .cp-o{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;cursor:pointer;font-size:15px}
+.cp-l .cp-o.act,.cp-l .cp-o:hover{background:rgba(var(--skyrgb),.12)}
+.cp-l .cp-o.sel{font-weight:600}.cp-l .cp-o.sel::after{content:"✓";margin-left:auto;color:var(--sky)}
+.cp-l .cp-new{color:var(--sky);font-weight:600}
+.cp-l .cp-none{padding:12px 10px;color:var(--mute);font-size:14px}
+.cp-gp{padding:12px;display:grid;gap:10px}.cp-gp p{margin:0;font-size:14.5px;color:var(--mute)}.cp-gp p b{color:var(--ink)}
+.cp-gs{display:flex;flex-wrap:wrap;gap:8px}
+.cp-gs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}
+.cp-gs button:hover{border-color:var(--sky)}
+/* ---------- category manager ---------- */
+.hbtn{margin-top:14px}.hbtn .btn{display:inline-flex;align-items:center;gap:8px}
+.cmbox{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;display:grid;gap:14px;max-height:92vh;overflow:auto;overscroll-behavior:contain;align-content:start}
+@media(min-width:700px){.cmbox{border-radius:20px}}
+.cm-top{display:flex;align-items:center;gap:10px}.cm-top h2{margin:0;flex:1;font-size:22px}
+.cm-tools{display:flex;gap:8px}.cm-tools input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cm-g{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cm-gh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;background:rgba(var(--inkrgb),.03)}
+.cm-gh b{font-size:15.5px}.cm-gh .ct{color:var(--mute);font-size:13px;margin-right:auto}
+.cm-g ul{list-style:none;margin:0;padding:0}
+.cm-r{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-top:1px solid var(--line)}
+.cm-r .n{font-weight:600}.cm-r small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.cm-r>div{flex:1;min-width:0}
+.cm-r.ed{display:grid;gap:10px;background:rgba(var(--skyrgb),.06)}
+.cm-r.ed .f{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+@media(max-width:520px){.cm-r.ed .f{grid-template-columns:1fr}}
+.cm-r.ed input,.cm-r.ed select{font:inherit;font-size:15px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+.cm-r.ed .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cm-r.ed .acts .del{margin-left:auto;color:var(--pink);border-color:rgba(255,92,138,.4)}
+.cm-del{display:grid;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,92,138,.08);font-size:14px}
+.cm-del .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cm-hl{animation:cmhl 1.6s ease}
+@keyframes cmhl{0%,40%{background:rgba(var(--skyrgb),.18)}100%{background:transparent}}
+.cm-empty{padding:14px;color:var(--mute);font-size:14px}
 </style>
 <div class="shell" id="shell">
 <aside class="side" id="side" aria-label="Main menu">
@@ -693,7 +739,7 @@ a.util:hover{border-color:var(--sky)}
 </style>
 <section class="view wrap" id="v-spending">
   <div class="crumbs" id="sp-crumbs"></div>
-  <div class="hero"><h1 id="sp-h"></h1><p id="sp-p"></p></div>
+  <div class="hero"><h1 id="sp-h"></h1><p id="sp-p"></p><div class="line hbtn"><button class="btn" type="button" id="cat-manage"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg><span id="cat-manage-l">Manage categories</span></button></div></div>
   <div class="tiles ptiles" id="sp-tiles"></div>
   <div id="sp-body" class="where"></div>
 </section>
@@ -805,7 +851,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </div>
   <div class="tiles" id="dt-tiles"></div>
   <p class="dpriv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="dt-priv">Saved privately to your Claude account. Only you can read or change it, on any device where you're signed in to Claude.</span></p>
-  <div class="bhead"><div><h2 style="margin:0">Monthly budgets</h2><p class="mute" style="margin:4px 0 0">Type an amount for each category. Changes save as you type.</p></div><div class="bsum" id="bud-sum"></div></div>
+  <div class="bhead"><div><h2 style="margin:0">Monthly budgets</h2><p class="mute" style="margin:4px 0 0">Type an amount for each category. Changes save as you type. <button class="linkbtn" type="button" data-cat-manage>Add or rename categories</button></p></div><div class="bsum" id="bud-sum"></div></div>
   <div class="bgrid" id="bud"></div>
 </section>
 <div class="wrap onb" id="onb" hidden></div>
@@ -866,6 +912,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="imp" id="imp"></div>
 </div></div>
 <div class="sheet" id="sheet2" hidden><form id="f2"></form></div>
+<div class="sheet" id="cat-sheet" hidden><div class="cmbox" role="dialog" aria-modal="true" aria-labelledby="cm-t" id="cm"></div></div>
 <div class="toast" id="toast" hidden><span id="toast-t"></span><button id="toast-u" hidden>Undo</button></div>
 
 <script>
@@ -1065,6 +1112,7 @@ function drawBal(){
 
 /* ---------- spending drill-down ---------- */
 function rSpending(){
+  {const l=S.drill[S.drill.length-1]||'';$('#cat-manage-l').textContent=l.startsWith('c:')?'Edit this category':'Manage categories'}
   const m=S.month,s=sum(m),[lvl,id]=S.drill.length?S.drill[S.drill.length-1].split(/:(.*)/s):['',''];
   const crumbs=[`<button data-crumb="0">All spending</button>`];
   S.drill.forEach((d,i)=>{const [k,v]=d.split(/:(.*)/s);crumbs.push('›',`<button data-crumb="${i+1}">${esc(k==='g'?G(v).n:k==='c'?C(v).n:v)}</button>`)});
@@ -1476,17 +1524,146 @@ async function exportCSV(){
 }
 async function exportJSON(){try{await S.dl.save({filename:`finance-backup-${TODAY}.json`,data:JSON.stringify({cfg:S.cfg,tx:S.tx,ins:S.ins},null,1)})}catch(e){if(e&&e.code!=='declined')toast('Couldn\'t download here.')}}
 
+/* ---------- categories: searchable picker and manager ---------- */
+const CAT_LOCK=new Set(['other','cards','pp']),GRP_LOCK=new Set(['in','xfer','other']);
+const XIC='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const gDot=g=>(typeof GCOL!=='undefined'&&GCOL&&GCOL[g])||'var(--mute)';
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,12);
+function newCatId(n){const base=slug(n)||'cat';let id=base,k=2;while(S.cfg.cats.some(x=>x.id===id))id=base+(k++);return id}
+function newGrpId(n){const base=slug(n)||'grp';let id=base,k=2;while(S.cfg.groups.some(x=>x.id===id))id=base+(k++);return id}
+const catByName=(n,not)=>S.cfg.cats.find(c=>c.id!==not&&c.n.trim().toLowerCase()===n.trim().toLowerCase());
+async function addCategory(name,g){name=name.trim();if(!name)return null;const ex=catByName(name);if(ex)return ex;
+  const c={id:newCatId(name),n:name,g,b:0};await saveCfg({...S.cfg,cats:[...S.cfg.cats,c]});return c}
+function addOpt(sel,c){if([...sel.options].some(o=>o.value===c.id))return;const gl=G(c.g).n;let og=[...sel.querySelectorAll('optgroup')].find(o=>o.label===gl);
+  if(!og){og=document.createElement('optgroup');og.label=gl;const nw=sel.querySelector('option[value="__new"]');nw?sel.insertBefore(og,nw):sel.append(og)}
+  const o=document.createElement('option');o.value=c.id;o.textContent=c.n;og.append(o)}
+
+function catPick(sel){
+  let w=sel.nextElementSibling&&sel.nextElementSibling.classList.contains('cp')?sel.nextElementSibling:null;
+  if(!w){
+    sel.classList.add('cp-src');w=document.createElement('div');w.className='cp';
+    w.innerHTML=`<button type="button" class="cp-b" aria-haspopup="listbox" aria-expanded="false"><i class="cp-dot"></i><span class="cp-v"></span><span class="cp-g"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="cp-p" hidden><input type="search" class="cp-q" placeholder="Search or add a category" autocomplete="off" spellcheck="false" aria-label="Search or add a category"><ul class="cp-l" role="listbox" aria-label="Categories"></ul></div>`;
+    sel.after(w);
+    const b=w.querySelector('.cp-b'),pn=w.querySelector('.cp-p'),q=w.querySelector('.cp-q'),ul=w.querySelector('.cp-l');let act=-1;
+    const groups=()=>[...sel.querySelectorAll('optgroup')].map(og=>({g:og.label,o:[...og.querySelectorAll('option')].filter(o=>o.value!=='__new')}));
+    const sync=()=>{const o=sel.selectedOptions[0],id=o&&o.value!=='__new'?o.value:'';b.querySelector('.cp-v').textContent=id?o.text:'Choose a category';
+      b.querySelector('.cp-g').textContent=id?G(C(id).g).n:'';b.querySelector('.cp-dot').style.background=id?gDot(C(id).g):''};
+    const items=()=>[...ul.querySelectorAll('.cp-o')];
+    const draw=()=>{const raw=q.value.trim(),t=raw.toLowerCase();let html='';
+      for(const grp of groups()){const os=grp.o.filter(o=>!t||o.text.toLowerCase().includes(t)||grp.g.toLowerCase().includes(t));if(!os.length)continue;
+        html+=`<li class="cp-h" role="presentation">${esc(grp.g)}</li>`+os.map(o=>`<li class="cp-o${o.value===sel.value?' sel':''}" role="option" data-v="${esc(o.value)}" aria-selected="${o.value===sel.value}"><i class="cp-dot" style="background:${gDot(C(o.value).g)}"></i>${esc(o.text)}</li>`).join('')}
+      if(t&&!catByName(raw))html+=`<li class="cp-o cp-new" role="option" data-new="1">+ Add “${esc(raw)}” as a new category</li>`;
+      ul.innerHTML=html||'<li class="cp-none">No categories match.</li>';act=-1;
+      if(t){const f=ul.querySelector('.cp-o');if(f){f.classList.add('act');act=0}}};
+    const mv=d=>{const it=items();if(!it.length)return;act=(act+d+it.length)%it.length;it.forEach((x,i)=>x.classList.toggle('act',i===act));it[act].scrollIntoView({block:'nearest'})};
+    const close=()=>{pn.hidden=true;b.setAttribute('aria-expanded','false')};
+    const open=()=>{pn.hidden=false;b.setAttribute('aria-expanded','true');q.value='';draw();const s=ul.querySelector('.sel');if(s)ul.scrollTop=s.offsetTop-ul.clientHeight/2;q.focus()};
+    const pick=id=>{sel.value=id;sel.dispatchEvent(new Event('change',{bubbles:true}));sync();close();b.focus()};
+    const groupStep=name=>{const gs=S.cfg.groups.filter(g=>g.id!=='xfer');
+      ul.innerHTML=`<li class="cp-gp" role="presentation"><p>Which group does <b>${esc(name)}</b> belong to?</p><div class="cp-gs">${gs.map(g=>`<button type="button" data-ng="${esc(g.id)}">${esc(g.n)}</button>`).join('')}</div></li>`;
+      ul.querySelector('[data-ng]').focus();
+      ul.querySelectorAll('[data-ng]').forEach(x=>x.onclick=async ev=>{ev.stopPropagation();
+        try{const c=await addCategory(name,x.dataset.ng);if(!c)return;addOpt(sel,c);pick(c.id);toast(`Added “${c.n}” to ${G(c.g).n}.`)}
+        catch(e){if(!e||e.code!=='not_ready')toast('Couldn\'t add the category — try again.')}})};
+    const choose=li=>{if(!li)return;if(li.dataset.new)groupStep(q.value.trim());else pick(li.dataset.v)};
+    b.onclick=()=>pn.hidden?open():close();
+    q.oninput=draw;
+    q.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();mv(1)}else if(e.key==='ArrowUp'){e.preventDefault();mv(-1)}
+      else if(e.key==='Enter'){e.preventDefault();const it=items();choose(it[act]||(it.length===1?it[0]:null))}
+      else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();b.focus()}};
+    ul.addEventListener('click',e=>{const li=e.target.closest('.cp-o');if(li)choose(li)});
+    w.addEventListener('click',e=>e.preventDefault());
+    sel.addEventListener('change',sync);
+    w._sync=sync;w._close=close;
+  }
+  w._sync();w._close();return w;
+}
+document.addEventListener('click',e=>{for(const w of $$('.cp')){if(!w.contains(e.target)&&w._close)w._close()}},true);
+
+/* manager */
+let CM={};
+function catCounts(){const n={};for(const m of months())for(const r of S.tx[m]||[]){const c=r.c||'other';n[c]=(n[c]||0)+1}return n}
+function openCatMgr(focus){CM={...(focus||{})};rCatMgr();$('#cat-sheet').hidden=false;
+  setTimeout(()=>{const t=CM.edit?$(`#cm [data-cm="${CSS.escape(CM.edit)}"]`):CM.g?$(`#cm .cm-g[data-g="${CSS.escape(CM.g)}"]`):null;
+    if(t){t.scrollIntoView({block:'center'});t.classList.add('cm-hl')}
+    const f=CM.edit&&$('#cm .cm-name');(f||$('#cm [data-cm-close]')).focus()},40)}
+const cmFocus=(s='.cm-name')=>setTimeout(()=>{const i=$('#cm '+s);if(i){i.focus();i.select&&i.select()}});
+function rCatMgr(){
+  const n=catCounts(),t=(CM.q||'').trim().toLowerCase(),gs=S.cfg.groups.filter(g=>g.id!=='xfer');
+  const gsel=cur=>gs.map(g=>`<option value="${esc(g.id)}"${g.id===cur?' selected':''}>${esc(g.n)}</option>`).join('');
+  const row=c=>{const cnt=n[c.id]||0,meta=[cnt?`${cnt} transaction${cnt===1?'':'s'}`:'No transactions yet',c.b?`${money(c.b)} budget`:''].filter(Boolean).join(' · ');
+    if(CM.edit!==c.id)return `<li class="cm-r" data-cm="${esc(c.id)}"><i class="cp-dot" style="background:${gDot(c.g)}"></i><div><span class="n">${esc(c.n)}</span><small>${esc(meta)}</small></div><button class="ebtn" type="button" data-cm-edit="${esc(c.id)}" aria-label="Edit ${esc(c.n)}" title="Edit">${PENCIL}</button></li>`;
+    const lock=CAT_LOCK.has(c.id);
+    const others=S.cfg.groups.map(g=>{const cs=S.cfg.cats.filter(x=>x.g===g.id&&x.id!==c.id);return cs.length?`<optgroup label="${esc(g.n)}">${cs.map(x=>`<option value="${esc(x.id)}"${x.id==='other'?' selected':''}>${esc(x.n)}</option>`).join('')}</optgroup>`:''}).join('');
+    const del=CM.del!==c.id?'':`<div class="cm-del">${cnt?`<span>Move its ${cnt} transaction${cnt===1?'':'s'} to:</span><div class="row"><select id="cm-to" aria-label="Move transactions to">${others}</select><button class="btn sm" type="button" data-cm-delgo="${esc(c.id)}" style="color:var(--pink)">Move and delete</button></div>`
+      :`<div class="row"><span>Delete “${esc(c.n)}”? It has no transactions.</span><button class="btn sm" type="button" data-cm-delgo="${esc(c.id)}" style="color:var(--pink)">Delete</button></div>`}${c.b?`<span class="mute">Its ${money(c.b)} monthly budget goes with it.</span>`:''}</div>`;
+    return `<li class="cm-r ed" data-cm="${esc(c.id)}"><div class="f"><input class="cm-name" value="${esc(c.n)}" aria-label="Category name" maxlength="40"><select class="cm-grp" aria-label="Group"${c.g==='xfer'?' disabled':''}>${c.g==='xfer'?`<option>${esc(G('xfer').n)}</option>`:gsel(c.g)}</select></div><div class="acts"><button class="btn sm pri" type="button" data-cm-save="${esc(c.id)}">Save</button><button class="btn sm" type="button" data-cm-x>Cancel</button>${lock?'<span class="mute" style="font-size:13px">Built in, so it can be renamed but not deleted.</span>':`<button class="btn sm del" type="button" data-cm-del="${esc(c.id)}">Delete</button>`}</div>${del}</li>`};
+  const grp=g=>{let cs=S.cfg.cats.filter(c=>c.g===g.id);if(t)cs=cs.filter(c=>c.n.toLowerCase().includes(t)||g.n.toLowerCase().includes(t));if(t&&!cs.length)return '';
+    const head=CM.gedit===g.id?`<div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" value="${esc(g.n)}" aria-label="Group name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-gsave="${esc(g.id)}">Save</button><button class="btn sm" type="button" data-cm-x>Cancel</button>${!GRP_LOCK.has(g.id)&&!S.cfg.cats.some(c=>c.g===g.id)?`<button class="btn sm del" type="button" data-cm-gdel="${esc(g.id)}">Delete group</button>`:''}</div></div>`
+      :`<div class="cm-gh"><i class="cp-dot" style="background:${gDot(g.id)}"></i><b>${esc(g.n)}</b><span class="ct">${S.cfg.cats.filter(c=>c.g===g.id).length}</span><button class="ebtn" type="button" data-cm-gedit="${esc(g.id)}" aria-label="Rename ${esc(g.n)}" title="Rename group">${PENCIL}</button><button class="btn sm" type="button" data-cm-add="${esc(g.id)}">+ Add</button></div>`;
+    const add=CM.add===g.id?`<li class="cm-r ed"><div class="f"><input class="cm-name" placeholder="New category name" aria-label="New category name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-addgo="${esc(g.id)}">Add</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></li>`:'';
+    return `<section class="cm-g" data-g="${esc(g.id)}">${head}<ul>${add}${cs.map(row).join('')||(add?'':'<li class="cm-empty">No categories yet.</li>')}</ul></section>`};
+  $('#cm').innerHTML=`<div class="cm-top"><h2 id="cm-t">Categories</h2><button class="iconbtn" type="button" data-cm-close aria-label="Close">${XIC}</button></div>
+    <p class="mute" style="margin:0">Rename, regroup or remove categories, or add your own. Monthly budgets for each one are under Import &amp; budgets.</p>
+    <div class="cm-tools"><input id="cm-q" type="search" placeholder="Find a category" value="${esc(CM.q||'')}" autocomplete="off" aria-label="Find a category"><button class="btn" type="button" data-cm-newg>+ New group</button></div>
+    ${CM.newg?`<div class="cm-g"><div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" placeholder="New group name" aria-label="New group name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-gaddgo>Add group</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></div></div>`:''}
+    ${gs.map(grp).join('')||`<p class="cm-empty">No categories match “${esc(CM.q)}”.</p>`}`;
+}
+const cmDone=(msg,undo)=>{CM={q:CM.q};rCatMgr();render();toast(msg,undo)};
+$('#cm').addEventListener('input',e=>{if(e.target.id!=='cm-q')return;CM.q=e.target.value;rCatMgr();const i=$('#cm-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)});
+$('#cm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cm-name,.cm-gname')){e.preventDefault();const b=e.target.closest('.ed').querySelector('.btn.pri');b&&b.click()}});
+$('#cm').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  const reset={edit:null,add:null,gedit:null,del:null,newg:false};
+  if('cmClose' in d){$('#cat-sheet').hidden=true;return}
+  if('cmX' in d){CM={...CM,...reset};rCatMgr();return}
+  if(d.cmEdit){CM={...CM,...reset,edit:d.cmEdit};rCatMgr();cmFocus();return}
+  if(d.cmAdd){CM={...CM,...reset,add:d.cmAdd};rCatMgr();cmFocus();return}
+  if(d.cmGedit){CM={...CM,...reset,gedit:d.cmGedit};rCatMgr();cmFocus('.cm-gname');return}
+  if('cmNewg' in d){CM={...CM,...reset,newg:true};rCatMgr();cmFocus('.cm-gname');return}
+  if(d.cmDel){CM.del=CM.del===d.cmDel?null:d.cmDel;rCatMgr();return}
+  try{
+    if(d.cmSave){const c=C(d.cmSave),li=t.closest('.ed'),nm=li.querySelector('.cm-name').value.trim(),gs=li.querySelector('.cm-grp');
+      if(!nm){toast('Give the category a name.');return}if(catByName(nm,c.id)){toast(`You already have a category called “${nm}”.`);return}
+      const g=gs&&!gs.disabled?gs.value:c.g;await saveCfg({...S.cfg,cats:S.cfg.cats.map(x=>x.id===c.id?{...x,n:nm,g}:x)});cmDone('Category saved.');return}
+    if(d.cmAddgo){const nm=t.closest('.ed').querySelector('.cm-name').value.trim();if(!nm){toast('Give the category a name.');return}
+      if(catByName(nm)){toast(`You already have a category called “${nm}”.`);return}
+      const c=await addCategory(nm,d.cmAddgo);cmDone(`Added “${c.n}” to ${G(c.g).n}.`);
+      setTimeout(()=>{const r=$(`#cm [data-cm="${CSS.escape(c.id)}"]`);if(r){r.scrollIntoView({block:'nearest'});r.classList.add('cm-hl')}},30);return}
+    if(d.cmGsave){const nm=t.closest('.ed').querySelector('.cm-gname').value.trim();if(!nm){toast('Give the group a name.');return}
+      await saveCfg({...S.cfg,groups:S.cfg.groups.map(g=>g.id===d.cmGsave?{...g,n:nm}:g)});cmDone('Group renamed.');return}
+    if(d.cmGdel){const g=G(d.cmGdel);await saveCfg({...S.cfg,groups:S.cfg.groups.filter(x=>x.id!==g.id)});cmDone(`Removed the ${g.n} group.`);return}
+    if('cmGaddgo' in d){const nm=t.closest('.ed').querySelector('.cm-gname').value.trim();if(!nm){toast('Give the group a name.');return}
+      if(S.cfg.groups.some(g=>g.n.trim().toLowerCase()===nm.toLowerCase())){toast(`You already have a group called “${nm}”.`);return}
+      const g={id:newGrpId(nm),n:nm},gr=[...S.cfg.groups],at=gr.findIndex(x=>x.id==='other');gr.splice(at<0?gr.length:at,0,g);
+      await saveCfg({...S.cfg,groups:gr});CM={q:CM.q,add:g.id};rCatMgr();render();cmFocus();toast(`Added the ${nm} group. Now add a category to it.`);return}
+    if(d.cmDelgo){const c=C(d.cmDelgo);if(CAT_LOCK.has(c.id))return;const to=($('#cm-to')||{}).value||'other';
+      if(!S.db||!S.fresh.tx){toast('Still syncing your data — try again in a moment.');return}
+      const cfgBefore=S.cfg,txBefore={};let moved=0;
+      for(const m of months()){const rows=S.tx[m];if(!rows.some(r=>(r.c||'other')===c.id))continue;txBefore[m]=rows;
+        const nx=rows.map(r=>(r.c||'other')===c.id?(moved++,{...r,c:to}):r);S.tx[m]=nx;await queue(()=>txDoc(m).set({rows:nx}))}
+      await saveCfg({...S.cfg,cats:S.cfg.cats.filter(x=>x.id!==c.id),rules:(S.cfg.rules||[]).map(r=>r[1]===c.id?[r[0],to,...r.slice(2)]:r)});
+      if(S.drill.some(x=>x==='c:'+c.id))S.drill=[];
+      cmDone(`Deleted “${c.n}”${moved?` and moved ${moved} transaction${moved===1?'':'s'} to ${C(to).n}`:''}.`,async()=>{
+        for(const [m,rows] of Object.entries(txBefore)){S.tx[m]=rows;await queue(()=>txDoc(m).set({rows}))}await saveCfg(cfgBefore);
+        if(!$('#cat-sheet').hidden)rCatMgr();render();toast('Undone.')});return}
+  }catch(err){if(!err||err.code!=='not_ready')toast('Couldn\'t save — try again.')}
+});
+$('#cat-sheet').addEventListener('click',e=>{if(e.target.id==='cat-sheet')$('#cat-sheet').hidden=true});
+$('#cat-manage').onclick=()=>{const l=S.drill[S.drill.length-1]||'',[k,v]=l.split(/:(.*)/s);openCatMgr(k==='c'?{edit:v}:k==='g'?{g:v}:null)};
+document.addEventListener('click',e=>{if(e.target.closest('[data-cat-manage]'))openCatMgr()});
+if(/[?&]test\b/.test(location.search))window.__S=()=>S;
+
 /* ---------- editing a transaction ---------- */
 function findTx(id,m){return (S.tx[m]||[]).find(r=>r.id===id)}
 function openEdit(id,m){
   const r=findTx(id,m);if(!r)return;S.edit={id,m};
   $('#ef-h').textContent='Edit · '+merch(r)+' · '+cents(r.a);$('#ef-d').textContent=`${dLabel(r.d)} ${r.d.slice(0,4)} — ${r.s}`;
-  fillCatSelect($('#ef-c'),r.c);$('#ef-new').hidden=true;$('#ef-nn').value='';$('#ef-ng').innerHTML=S.cfg.groups.filter(g=>g.id!=='xfer').map(g=>`<option value="${esc(g.id)}">${esc(g.n)}</option>`).join('');$('#ef-ng').value=C(r.c).g||'other';$('#ef-h').dataset.k='';$('#ef-m').value=r.m||'';$('#ef-m').placeholder=merch(r);$('#ef-n').value=r.n||'';
+  fillCatSelect($('#ef-c'),r.c);catPick($('#ef-c'));$('#ef-new').hidden=true;$('#ef-nn').value='';$('#ef-ng').innerHTML=S.cfg.groups.filter(g=>g.id!=='xfer').map(g=>`<option value="${esc(g.id)}">${esc(g.n)}</option>`).join('');$('#ef-ng').value=C(r.c).g||'other';$('#ef-h').dataset.k='';$('#ef-m').value=r.m||'';$('#ef-m').placeholder=merch(r);$('#ef-n').value=r.n||'';
   const same=months().reduce((a,mm)=>a+S.tx[mm].filter(x=>merch(x)===merch(r)&&x.id!==r.id).length,0);
   $('#ef-all').checked=false;$('#ef-all').parentElement.hidden=!same;$('#ef-all-l').textContent=`Also recategorize the other ${same} transaction${same===1?'':'s'} from ${merch(r)}`;
   $('#ef-rule').checked=false;
   const D=r.s.toUpperCase().replace(/^(DEBIT CARD PURCHASE|DIGITAL CARD PURCHASE|WITHDRAWAL FROM|DEPOSIT FROM|INSTANT TRANSFER RECEIVED FROM|ZELLE MONEY (RECEIVED FROM|SENT TO)|ATM CASH DEPOSIT|TOTAL CONTROL CHECKING CARD ADJUSTMENT SIGNATURE \(CREDIT\))\s*-?\s*/,'').replace(/^(TST|SQ|DD)\s+/,'');$('#ef-pat').value=D.split(/\s+/).filter(w=>!/\d{3,}/.test(w)).slice(0,2).join(' ');
-  $('#sheet').hidden=false;$('#ef-c').focus();
+  $('#sheet').hidden=false;($('#ef .cp-b')||$('#ef-c')).focus();
 }
 async function saveEdit(e){
   e.preventDefault();const {id,m}=S.edit,r=findTx(id,m);if(!r)return;
@@ -1559,7 +1736,7 @@ $('#tx-q').oninput=()=>{S.shown=150;rTx()};$('#tx-c').onchange=()=>{S.shown=150;
 $('#tx-more').onclick=()=>{S.shown+=150;rTx()};
 $('#ef').onsubmit=saveEdit;$('#ef-c').onchange=()=>{$('#ef-new').hidden=$('#ef-c').value!=='__new';if(!$('#ef-new').hidden)$('#ef-nn').focus()};$('#ef-x').onclick=()=>{$('#sheet').hidden=true};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true}});
 $('#in-go').onclick=analyze;$('#ask-go').onclick=()=>ask();$('#ask-new').onclick=()=>{S.chat=[];$('#ask-log').innerHTML='';$('#ask-new').hidden=true;rChatEmpty()};
 const files=async list=>{if(!S.cfg)return;const parsed=[];for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');if(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000))){parsed.push(parseOFX(t,f.name));continue}const rows=parseCSV(t);parsed.push(rows.length>1?normalize(rows,f.name):{name:f.name,fmt:'Empty',err:'No rows found.'})}catch(e){parsed.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp=prepare(parsed);rImport();openImport()};
 $('#files').onchange=e=>{files([...e.target.files]);e.target.value=''};
@@ -1672,7 +1849,7 @@ function txForm(){
       catch(e){S.tx[m]=before;toast('Couldn\'t save the transaction.')}
     });
 }
-$('#tx-add').onclick=txForm;
+$('#tx-add').onclick=()=>{txForm();const s=$('#f2 select[name=c]');if(s)catPick(s)};
 
 /* ---------- add / edit bills and subscriptions ---------- */
 const BILL_CATS=['Housing','Utilities','Phone','Insurance','Debt','Other'];
@@ -1772,7 +1949,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='1.0.0',APP_NEWS='Homeba$e Local: your data stays in this browser. Add an AI key in Settings for Insights and chat.';
+const APP_VER='1.1.0',APP_NEWS='New: search or add categories right from a transaction, Manage categories on Spending, and a phone-friendly layout.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
