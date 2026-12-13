@@ -159,7 +159,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .fbot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
 
 /* ---------- tablets: icon rail with short labels ---------- */
-.slbl,.side-x,.side-close,.dm-s,.ds{display:none}
+.slbl,.side-x,.side-close,.dm-s,.ds,.pmenu{display:none}
 @media(min-width:601px) and (max-width:1023px){
  .shell{grid-template-columns:84px minmax(0,1fr)!important}
  .side{position:sticky!important;top:0;height:100vh;width:auto!important;transform:none!important;visibility:visible!important;box-shadow:none!important;padding:14px 6px!important;transition:none!important}
@@ -180,7 +180,11 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  .menu{display:inline-flex!important;align-items:center;gap:4px;height:44px;min-width:0;padding:0 8px 0 5px;border-radius:14px;border:1px solid transparent;background:none}
  .menu:active,.menu[aria-expanded=true]{background:rgba(var(--skyrgb),.1)}
  .menu .mark{width:32px!important;height:32px!important}
- .menu .mlines{width:18px;height:18px;color:var(--mute)}
+ .menu{padding:0 6px!important}
+ .pmenu{display:inline-grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+ .pmenu .ic{width:21px;height:21px}
+ .pmenu:active{background:rgba(var(--skyrgb),.12)}
+ .hh .hico{display:none!important}
  .mon{flex:1 1 auto!important;min-width:0}
  .demobar{flex-wrap:nowrap;justify-content:space-between;padding:6px 12px 6px 16px;font-size:13.5px}
  .demobar .dm-l{display:none}.demobar .dm-s{display:inline}
@@ -307,9 +311,9 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 @keyframes cmhl{0%,40%{background:rgba(var(--skyrgb),.18)}100%{background:transparent}}
 .cm-empty{padding:14px;color:var(--mute);font-size:14px}
 </style>
-<div class="shell" id="shell">
+<div class="shell" id="shell"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="hbg" gradientUnits="userSpaceOnUse" x1="925" y1="805" x2="1005" y2="1135"><stop offset="0" stop-color="#00e5ff"/><stop offset=".4" stop-color="#3f8cff"/><stop offset=".75" stop-color="#9b3cf5"/><stop offset="1" stop-color="#d63ae8"/></linearGradient></defs></svg>
 <aside class="side" id="side" aria-label="Main menu">
-  <a class="logo" href="#overview" aria-label="Homebase"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="296 293 1340 1340" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"><path d="M419 1230V835Q419 765 474 721L880 391Q965 322 1050 391L1456 721Q1513 765 1513 835V1230M965 358V764M965 764A276 276 0 0 0 689 1030M726 1178A276 276 0 0 0 1095 1284M1204 1178A276 276 0 0 0 1111 806M726 1178L474 1340Q419 1375 419 1440V1460Q419 1572 535 1572H1397Q1513 1572 1513 1460V1440Q1513 1375 1458 1340L1204 1178"/><path d="M1034 966C1021 935 995 918 963 918C921 918 895 941 895 974C895 1044 1036 1020 1036 1104C1036 1142 1005 1164 963 1164C926 1164 899 1148 887 1120M963 882V918M963 1164V1204" stroke-width="78"/><circle cx="965" cy="764" r="78" fill="currentColor" stroke="none"/><circle cx="726" cy="1178" r="78" fill="currentColor" stroke="none"/><circle cx="1204" cy="1178" r="78" fill="currentColor" stroke="none"/></svg></span><span class="lname">Homeba<b>$</b>e</span></a>
+  <a class="logo" href="#overview" aria-label="Homebase"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="265 252 1400 1400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="90" d="M861 362Q965 300 1069 362L1438 582Q1542 644 1542 755L1542 1151Q1542 1262 1438 1324L1069 1544Q965 1606 861 1544L492 1324Q388 1262 388 1151L388 755Q388 644 492 582ZM965 331V603M884 698A276 276 0 0 0 689 952M773 1161A276 276 0 0 0 1090 1208M1235 1019A276 276 0 0 0 1107 725M649 1133L414 1250M1281 1133L1516 1250"/><g stroke-width="62"><circle cx="965" cy="686" r="58"/><circle cx="724" cy="1096" r="58"/><circle cx="1206" cy="1096" r="58"/></g><path stroke="url(#hbg)" stroke-width="80" d="M1034 892C1021 861 995 845 963 845C921 845 895 868 895 901C895 971 1036 947 1036 1031C1036 1069 1005 1091 963 1091C926 1091 899 1075 887 1047M963 809V845M963 1091V1131"/></svg></span><span class="lname">Homeba<b>$</b>e</span></a>
   <nav id="tabs">
     <a href="#overview" data-v="overview" title="Overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="lbl">Overview</span></a>
     <a href="#spending" data-v="spending" title="Spending"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg><span class="lbl">Spending</span></a>
@@ -842,7 +846,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </main>
 <footer class="wrap foot">
   <div class="fgrid">
-    <div><div class="fb"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="296 293 1340 1340" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"><path d="M419 1230V835Q419 765 474 721L880 391Q965 322 1050 391L1456 721Q1513 765 1513 835V1230M965 358V764M965 764A276 276 0 0 0 689 1030M726 1178A276 276 0 0 0 1095 1284M1204 1178A276 276 0 0 0 1111 806M726 1178L474 1340Q419 1375 419 1440V1460Q419 1572 535 1572H1397Q1513 1572 1513 1460V1440Q1513 1375 1458 1340L1204 1178"/><path d="M1034 966C1021 935 995 918 963 918C921 918 895 941 895 974C895 1044 1036 1020 1036 1104C1036 1142 1005 1164 963 1164C926 1164 899 1148 887 1120M963 882V918M963 1164V1204" stroke-width="78"/><circle cx="965" cy="764" r="78" fill="currentColor" stroke="none"/><circle cx="726" cy="1178" r="78" fill="currentColor" stroke="none"/><circle cx="1204" cy="1178" r="78" fill="currentColor" stroke="none"/></svg></span><span>Homeba<b style="color:var(--sky)">$</b>e</span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
+    <div><div class="fb"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="265 252 1400 1400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="90" d="M861 362Q965 300 1069 362L1438 582Q1542 644 1542 755L1542 1151Q1542 1262 1438 1324L1069 1544Q965 1606 861 1544L492 1324Q388 1262 388 1151L388 755Q388 644 492 582ZM965 331V603M884 698A276 276 0 0 0 689 952M773 1161A276 276 0 0 0 1090 1208M1235 1019A276 276 0 0 0 1107 725M649 1133L414 1250M1281 1133L1516 1250"/><g stroke-width="62"><circle cx="965" cy="686" r="58"/><circle cx="724" cy="1096" r="58"/><circle cx="1206" cy="1096" r="58"/></g><path stroke="url(#hbg)" stroke-width="80" d="M1034 892C1021 861 995 845 963 845C921 845 895 868 895 901C895 971 1036 947 1036 1031C1036 1069 1005 1091 963 1091C926 1091 899 1075 887 1047M963 809V845M963 1091V1131"/></svg></span><span>Homeba<b style="color:var(--sky)">$</b>e</span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
     <div id="foot-links" style="display:contents"></div>
   </div>
   <div class="fbot"><span>© 2026 Homeba$e · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Charts colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
@@ -1880,7 +1884,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bill-edit]
 const HELP_URL='help.html';
 const TOUR=[
   {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
-  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, tap the logo at the top left to open them.'},
+  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, tap the ☰ button beside the page title, or the logo, to open them.'},
   {sel:'.mon',ph:'#mon-btn',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
@@ -2541,10 +2545,13 @@ PHONE.addEventListener('change',syncSheet);
 /* ---------- phone tab bar ---------- */
 {const c0=closePops;closePops=function(x){c0(x);for(const [b,q] of [['#mon-btn','#mon-pop']]){const m=$(q);if(m&&x!==q){m.hidden=true;$(b).setAttribute('aria-expanded','false')}}syncSheet()}}
 /* phone drawer: the logo opens it */
-{const mk=$('.side .logo .mark');if(mk){$('#menu').innerHTML=mk.outerHTML+'<svg class="ic mlines" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';$('#menu').setAttribute('aria-label','Open menu')}}
+{const mk=$('.side .logo .mark');if(mk){$('#menu').innerHTML=mk.outerHTML;$('#menu').setAttribute('aria-label','Open menu')}}
 const PH=matchMedia('(max-width:600px)');
 new MutationObserver(()=>{const o=$('#shell').classList.contains('navopen');document.documentElement.classList.toggle('nav-lock',o&&PH.matches);$('#menu').setAttribute('aria-expanded',String(o))}).observe($('#shell'),{attributes:true,attributeFilter:['class']});
 $('#nav-close').onclick=()=>closeNav();
+/* phones: a menu button beside each page title (the logo opens the menu too) */
+setTimeout(()=>$$('.hero .hh').forEach(hh=>{if(hh.querySelector('.pmenu'))return;const b=document.createElement('button');b.type='button';b.className='pmenu';b.setAttribute('aria-label','Open menu');
+  b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';b.onclick=e=>{e.stopPropagation();$('#menu').click()};hh.prepend(b)}));
 $$('.side-x a[href^="#"], #tabs a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900)closeNav()}));
 $('#nav-set').onclick=e=>{e.stopPropagation();closeNav();togglePop('#set-btn','#set-pop')};
 $('#nav-tour').onclick=()=>{closeNav();$('#tour-btn').click()};
