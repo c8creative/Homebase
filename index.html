@@ -84,6 +84,14 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
 .who{display:flex;gap:12px;align-items:center}.who b{display:block;font-size:17px}.who span{font-size:14px;color:var(--mute)}
 .prow{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute)}.prow .ic{color:var(--sky);margin-top:1px}
 .popm .btn{width:100%;justify-content:center}
+.popm .mlist{display:grid;gap:2px;margin:2px -6px 0;padding-top:8px;border-top:1px solid var(--line)}
+.popm .mi{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.popm .mi .ic{width:18px;height:18px;color:var(--mute)}
+.popm .mi:hover,.popm .mi:focus-visible{background:var(--panel2,rgba(255,255,255,.06))}.popm .mi:hover .ic{color:var(--sky)}
+.popm .mi[hidden]{display:none}
+.popm .mi.out{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding-top:13px}
+.popm .gin{gap:10px}.popm .gchip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;flex:none}.popm .gchip svg{width:14px;height:14px}
+
 #set-pop{max-height:calc(100vh - 90px);overflow:auto}
 @media(max-width:600px){.popm{position:fixed;left:12px;right:12px;width:auto;top:calc(var(--navh,64px) + 8px)}#set-pop{max-height:calc(100vh - var(--navh,64px) - 24px)}}
 .lset{display:grid;gap:10px}.lset[hidden]{display:none}
@@ -190,12 +198,14 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="priv-txt">Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.</span></div>
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/></svg><span id="sync-state">Synced</span></div>
         <div class="sync" id="sync"></div>
-        <button class="btn sm pri" id="gin-btn" type="button" hidden>Sign in with Google</button>
-        <button class="btn sm" id="demo-btn">Explore demo</button>
-        <button class="btn sm" id="gout" type="button" hidden>Sign out of Google</button>
-        <a class="btn sm" href="#accounts" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">Connected accounts</a>
-        <button class="btn sm" id="acct-csv">Download transactions (CSV)</button>
-        <button class="btn sm" id="acct-json">Download full backup</button>
+        <button class="btn sm pri gin" id="gin-btn" type="button" hidden><span class="gchip" id="gin-g"></span>Sign in with Google</button>
+        <div class="mlist" role="menu">
+        <a class="mi" role="menuitem" href="#accounts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span>Connected accounts</span></a>
+        <button class="mi" role="menuitem" type="button" id="acct-csv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M4 9.5h16M4 14.5h16M10 9.5v10"/></svg><span>Download transactions (CSV)</span></button>
+        <button class="mi" role="menuitem" type="button" id="acct-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span>Download full backup</span></button>
+        <button class="mi" role="menuitem" type="button" id="demo-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></svg><span class="ml">Explore demo</span></button>
+        <button class="mi out" role="menuitem" type="button" id="gout" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5h3.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H14M10 8l-4 4 4 4M6 12h10"/></svg><span>Sign out</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -1440,7 +1450,7 @@ async function gUpgrade(){
     $('#up-drive').onclick=()=>{$('#sheet2').hidden=true;go(false)};$('#up-local').onclick=()=>{$('#sheet2').hidden=true;go(true)};
   }else go(!!local['cfg/main']);
 }
-$('#gin-btn').onclick=gUpgrade;
+$('#gin-btn').onclick=gUpgrade;setTimeout(()=>{const g=$('#gin-g');if(g&&typeof G_ICON==='string')g.innerHTML=G_ICON});$$('#acct-pop .mi[href]').forEach(a=>a.addEventListener('click',()=>closePops()));
 /* top bar: a greeting on wide screens (the sidebar already shows the logo), the logo where the sidebar is hidden */
 function rHead(){
   const el=$('#ptitle');if(!el||S.gate)return;
@@ -2199,7 +2209,7 @@ function rChrome(){
   $('#sync-dot').classList.toggle('off',!ok&&!S.demo);$('#sync-state').textContent=S.demo?'Demo mode: sample data, changes aren\'t saved':S.drive?(GD.err?'Not saved yet — see the note below':GD.dirty||GD.saving?'Saving…':'All changes saved'):LOCAL?'':ok?'Synced and saved to your account':'Syncing…';
   $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Not signed in':'Signed in with your Claude account';
   $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Import & budgets.'):'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
-  $('#demo-btn').textContent=S.demo?'Exit demo':'Explore demo';
+  $('#demo-btn .ml').textContent=S.demo?'Exit demo':'Explore demo';
   rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
   $('#foot-data').textContent=lt?`Data through ${fullDate(lt)}${li?` · last import ${fullDate(li)}`:''}.`:'';
