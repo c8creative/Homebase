@@ -238,8 +238,30 @@ h2{font-size:24px;margin-bottom:12px}
 .tag.dim{background:var(--panel2);color:var(--ink)}
 .empty{padding:40px 0;color:var(--mute)}
 html[data-gate="1"] #tabs,html[data-gate="1"] .sidebtn,html[data-gate="1"] #collapse,html[data-gate="1"] #menu,html[data-gate="1"] .mon,html[data-gate="1"] #ins-btn,html[data-gate="1"] .pop,html[data-gate="1"] #foot-links{display:none!important}
-html[data-gate="1"] .ptitle{margin-right:auto}
+html[data-gate="1"] .ptitle{visibility:hidden}
+.onb h1{margin:0 0 8px}.gate-sub{font-size:17px;max-width:62ch;margin:0 0 24px}
+.choices{display:grid;gap:14px}.choices.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.choices.three{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.choice{font:inherit;text-align:left;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:border-color .15s,transform .15s,box-shadow .15s;width:100%;box-sizing:border-box}
+.choice:hover,.choice:focus-visible{border-color:var(--sky);transform:translateY(-1px);box-shadow:var(--shadow);outline:none}
+.choice:disabled{opacity:.6;cursor:progress;transform:none}
+.choice.pri{border-color:rgba(var(--skyrgb),.55);background:linear-gradient(135deg,rgba(var(--skyrgb),.12),rgba(123,97,255,.10))}
+.choice .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--skyrgb),.14);color:var(--sky)}
+.choice .ci svg{width:22px;height:22px}
+.choice h3{margin:2px 0 4px;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.choice p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.45}
+.choice .arr{font-size:28px;line-height:1;color:var(--sky);align-self:center;opacity:.8}
+.choice:hover .arr{opacity:1}
+html[data-gate="1"] header{display:none}
+@media(max-width:900px){.side{box-shadow:none!important;visibility:hidden;transition:transform .22s,visibility 0s .22s}.navopen .side{box-shadow:var(--shadow)!important;visibility:visible;transition:transform .22s,visibility 0s}}
+.choices.three .choice{grid-template-columns:auto minmax(0,1fr);padding:14px}.choices.three .choice h3{font-size:16px}.choices.three .ci{width:38px;height:38px;border-radius:12px}
+.choice.wide{max-width:760px}
+.gate-or{margin:26px 0 10px;color:var(--mute);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.gate-foot{margin:18px 0 0;font-size:14.5px}.gate-foot a,.linkbtn{color:var(--sky)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
 @media(max-width:640px){.ptitle{flex:1 1 calc(100% - 64px)}.mon{flex:1;justify-content:space-between}.mon span{min-width:0;text-align:center;white-space:nowrap}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;line-height:1.2;box-sizing:border-box;vertical-align:middle;cursor:pointer}
+a.btn,label.btn{color:inherit}a.btn.pri,label.btn.pri{color:var(--onacc)}
+.btn[hidden]{display:none!important}
 .panel>summary h2{margin:0!important}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(var(--skyrgb),.14);color:var(--sky)}
 .pill.ok{background:rgba(34,197,94,.14);color:var(--okink)}
@@ -305,7 +327,7 @@ li.eli{list-style:none;padding:0;border:0}
 body.touring .demobar{z-index:1}
 .demobar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:rgba(var(--skyrgb),.14);border-bottom:1px solid rgba(var(--skyrgb),.35);color:var(--ink);font-size:14px}
 .demobar b{color:var(--sky)}.demobar .btn{padding:4px 12px;font-size:13px}
-.onb{padding:48px 0 64px;max-width:760px}
+.onb{padding-block:48px 64px;max-width:760px}
 .onb h1{font-size:clamp(28px,4vw,38px);margin:0 0 10px}
 .onb .steps{display:grid;gap:12px;margin:24px 0}
 .onb .step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
@@ -1327,7 +1349,7 @@ async function saveEdit(e){
 let tt;
 function toast(msg,undo){const t=$('#toast');$('#toast-t').textContent=msg;const u=$('#toast-u');u.hidden=!undo;u.onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?7000:3500)}
 const VIEWS=['overview','spending','transactions','bills','debts','data','accounts'],VNAME={accounts:'Connected accounts',overview:'Overview',spending:'Spending',transactions:'Transactions',bills:'Bills & subscriptions',debts:'Debts',data:'Import & budgets'};
-function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();$('#ptitle').textContent='Welcome';document.title='Welcome · Homeba$e'}}
+function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();document.title='Homeba$e'}}
 function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history.replaceState(null,'',location.pathname+location.search);S.gate();return}if(h==='import'){history.replaceState(null,'','#data');S.view='data';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}S.view=VIEWS.includes(h)?h:'overview';closeNav();render()}
 function render(){
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
@@ -1612,7 +1634,7 @@ function localChrome(){
   const c=aiCfg();$('#ai-prov').value=c.prov||'gemini';$('#ai-key').value=c.key||'';$('#ai-model').value=c.model||'';$('#me-name').value=LS.get('mt.name')||'';
   $('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];
   $('#dt-priv').textContent='Saved in this browser on this computer. Nothing is uploaded. Download a backup now and then, and before clearing your browser data.';
-  $('#foot-priv').textContent='Your data stays in this browser';
+  $('#foot-priv').textContent='Private by design · no ads or tracking';
   if(!document.querySelector('link[rel=manifest]')){for(const [r,h] of [['manifest','manifest.json'],['apple-touch-icon','icon-180.png'],['icon','icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)}}
   if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=$('#install');b.textContent='Install as an app';b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}});
@@ -1693,19 +1715,20 @@ function driveGateHTML(inner){setGate(driveGateHTML.cur||null);$$('section.view'
 const G_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>';
 function driveChooser(){driveGateHTML.cur=driveChooser;
   driveGateHTML(`<h1>Welcome to Homeba<span style="color:var(--sky)">$</span>e</h1>
-  <p class="mute" style="font-size:17px;max-width:60ch;margin:0">Choose where your data lives. You can switch later by downloading a backup and restoring it.</p>
-  <div class="steps">
-    <div class="step"><span class="n">${G_ICON}</span><div><h3>Sign in with Google <span class="tag sky">Recommended</span></h3><p>Your data is saved in a private, hidden Homeba$e folder in your own Google Drive and follows you to any device. Only you can open it.</p></div></div>
-    <div class="step"><span class="n">${icon('lock')}</span><div><h3>Use without an account</h3><p>Your data stays in this browser on this computer only. Nothing is uploaded.</p></div></div>
+  <p class="mute gate-sub">Your money dashboard. Choose where your data lives; you can move it later with a backup.</p>
+  <div class="choices two">
+    <button class="choice pri" type="button" id="g-in"><span class="ci">${G_ICON}</span><span class="ct"><h3>Sign in with Google <span class="tag sky">Recommended</span></h3><p>Saved to a private, hidden Homeba$e folder in your own Google Drive. Works on all your devices, and only you can open it.</p></span><span class="arr" aria-hidden="true">›</span></button>
+    <button class="choice" type="button" id="g-local"><span class="ci">${icon('lock')}</span><span class="ct"><h3>Use without an account</h3><p>Saved in this browser on this computer only. Nothing is uploaded.</p></span><span class="arr" aria-hidden="true">›</span></button>
   </div>
-  <div class="line"><button class="btn pri" type="button" id="g-in" style="display:inline-flex;gap:8px;align-items:center">${G_ICON}Sign in with Google</button><button class="btn" type="button" id="g-local">Use without an account</button><a class="btn" href="help.html#privacy" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Privacy</a></div>`);
+  <p class="gate-foot"><a href="help.html#privacy" target="_blank" rel="noopener">How your data stays private</a></p>`);
   $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');startReal().then(rChrome)};
 }
 function driveSignin(){driveGateHTML.cur=driveSignin;
   const n=LS.get('mt.gname');
   driveGateHTML(`<h1>Welcome back${n?', '+esc(n):''}</h1>
-  <p class="mute" style="font-size:17px;max-width:60ch;margin:0 0 22px">Your Homeba$e data is in your Google Drive. Continue with Google to open it.</p>
-  <div class="line"><button class="btn pri" type="button" id="g-in" style="display:inline-flex;gap:8px;align-items:center">${G_ICON}Continue with Google</button><button class="btn" type="button" id="g-local">Use this browser only instead</button></div>`);
+  <p class="mute gate-sub">Your Homeba$e data is in your Google Drive.</p>
+  <button class="choice pri wide" type="button" id="g-in"><span class="ci">${G_ICON}</span><span class="ct"><h3>Continue with Google</h3><p>Opens your data from your Google Drive.</p></span><span class="arr" aria-hidden="true">›</span></button>
+  <p class="gate-foot"><button class="linkbtn" type="button" id="g-local">Use this browser only instead</button></p>`);
   $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');startReal().then(rChrome)};
 }
 async function gStart(){
@@ -1939,19 +1962,21 @@ function starterCfg(){
 function showOnboard(){setGate(showOnboard);
   $$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';
   const o=$('#onb');o.hidden=false;
-  o.innerHTML=`<h1>Welcome to Homeba<span style="color:var(--sky)">$</span>e</h1>
-  <p class="mute" style="font-size:17px;max-width:60ch;margin:0">Your own money dashboard. ${S.drive?'It starts empty and saves to a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'It starts empty and saves in this browser on this computer. Nothing is uploaded.':'It starts empty and saves to your Claude account. Nobody else who uses Homeba$e can see what you add here.'}</p>
-  <div class="steps">
-    <div class="step"><span class="n">1</span><div><h3>Start your budget</h3><p>Sets up spending categories and common rules for sorting transactions. Set your monthly amounts later under Import & budgets.</p></div></div>
-    <div class="step"><span class="n">2</span><div><h3>Import your transactions</h3><p>Export a CSV from your bank, card or Rocket Money and drop it in. Each line is sorted into a category, and duplicates are skipped.</p></div></div>
-    <div class="step"><span class="n">3</span><div><h3>Add your cards and loans</h3><p>In Connected accounts, add each card or loan with its balance to see your debts and card use.</p></div></div>
-    ${LOCAL?`<div class="step"><span class="n">4</span><div><h3>Turn on AI insights (optional)</h3><p>Connect your own Google Gemini key for monthly insights and chat about your money. Open Insights (the sparkle button, top right) to set it up.</p></div></div>`:''}
-  </div>
-  <div class="line"><button class="btn pri" type="button" id="onb-go">Start my budget</button><button class="btn" type="button" id="onb-tour">Take a quick tour</button><button class="btn" type="button" id="onb-demo">Explore the demo first</button><label class="btn" style="cursor:pointer">Restore a backup<input type="file" accept=".json,application/json" id="onb-restore" hidden></label></div>`;
-  $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='data';render();toast('Budget created. Import a CSV next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
+  const where=S.drive?'Saved to a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'Saved in this browser on this computer. Nothing is uploaded.':'Saved to your Claude account. Nobody else who uses Homeba$e can see it.';
+  o.innerHTML=`<h1>${S.drive||LOCAL?'Set up your budget':'Welcome to Homeba<span style="color:var(--sky)">$</span>e'}</h1>
+  <p class="mute gate-sub">${where}</p>
+  <button class="choice pri wide" type="button" id="onb-go"><span class="ci">${icon('bag')}</span><span class="ct"><h3>Start my budget</h3><p>Creates spending categories and sorting rules. Next you'll import transactions, add your cards and loans${LOCAL?', and can connect Gemini for AI insights':''}.</p></span><span class="arr" aria-hidden="true">›</span></button>
+  <p class="gate-or">Not ready yet?</p>
+  <div class="choices three">
+    <button class="choice" type="button" id="onb-tour"><span class="ci">${icon('check')}</span><span class="ct"><h3>Take a quick tour</h3><p>A one-minute walkthrough on sample data.</p></span></button>
+    <button class="choice" type="button" id="onb-demo"><span class="ci">${icon('pct')}</span><span class="ct"><h3>Explore the demo</h3><p>Try every feature with made-up numbers.</p></span></button>
+    <label class="choice" tabindex="0"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Restore a backup</h3><p>Bring in a backup file from another copy.</p></span><input type="file" accept=".json,application/json" id="onb-restore" hidden></label>
+  </div>`;
+  $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='data';render();toast('Budget created. Import your transactions next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
   $('#onb-demo').onclick=()=>startDemo(true);
   $('#onb-tour').onclick=()=>{startDemo(false);location.hash='overview';setTimeout(startTour,700)};
   $('#onb-restore').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
+  $('#onb-restore').parentElement.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#onb-restore').click()}};
 }
 function rFootLinks(){
   const el=$('#foot-links');if(!el)return;
