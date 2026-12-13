@@ -157,6 +157,82 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .foot .fb{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:700;font-size:17px;margin-bottom:6px}
 .foot .fb .mark{width:30px;height:30px;font-size:16px;border-radius:9px}.foot .fb .mark svg{width:18px;height:18px}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
+
+/* ---------- tablets: icon rail with short labels ---------- */
+.slbl,.tabbar,.dm-s,.ds{display:none}
+@media(min-width:601px) and (max-width:1023px){
+ .shell{grid-template-columns:84px minmax(0,1fr)!important}
+ .side{position:sticky!important;top:0;height:100vh;width:auto!important;transform:none!important;visibility:visible!important;box-shadow:none!important;padding:14px 6px!important;transition:none!important}
+ #scrim,.menu,.colbtn{display:none!important}
+ .side .logo{justify-content:center;padding:4px 0 14px!important}.side .lname{display:none!important}
+ #tabs a,.side .sidebtn{flex-direction:column;justify-content:center!important;gap:5px;padding:9px 2px!important;min-height:60px;text-align:center;white-space:normal;border-radius:14px}
+ .side .lbl{display:none!important}.side .slbl{display:block}
+ #tabs a:not(:has(.slbl)) .lbl{display:block!important}
+ #tabs a .lbl,.side .slbl{font-size:11.5px;line-height:1.15;font-weight:600;letter-spacing:.01em}
+ .ptitle{flex:1 1 auto!important}.mon{flex:0 0 auto!important}
+ .top{flex-wrap:nowrap}
+}
+/* ---------- phones ---------- */
+@media(max-width:600px){
+ .menu,#set-btn,.foot{display:none!important}
+ .top{flex-wrap:nowrap!important;gap:8px!important;padding-block:8px!important}
+ .ptitle{flex:0 0 auto!important;font-size:0!important}
+ .ptitle .hb-brand>span:not(.mark){display:none}
+ .ptitle .mark{width:34px;height:34px;border-radius:11px}
+ .mon{flex:1 1 auto!important;min-width:0}
+ .demobar{flex-wrap:nowrap;justify-content:space-between;padding:6px 12px 6px 16px;font-size:13.5px}
+ .demobar .dm-l{display:none}.demobar .dm-s{display:inline}
+ .maincol{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:44;background:var(--panel);border-top:1px solid var(--line);
+   padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(10,37,64,.08)}
+ html.more-open .tabbar{z-index:210}
+ html[data-gate="1"] .tabbar{display:none}
+ .tabbar .tbm{position:static}
+ .tb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 2px;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:600;text-decoration:none;border-radius:14px;cursor:pointer;width:100%;-webkit-tap-highlight-color:transparent}
+ .tb .ic{width:23px;height:23px}
+ .tb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .tb.on{color:var(--sky)}.tb.on .ic{stroke-width:2.2}
+ .tb:active{background:rgba(var(--skyrgb),.1)}
+ #more-pop .mfoot{display:flex;gap:8px;align-items:flex-start;margin:6px 4px 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+ #more-pop .mfoot .ic{width:15px;height:15px;flex:none;margin-top:1px}
+ #more-pop .mlist{border-top:0;padding-top:0;margin-top:0}
+ /* page heads */
+ .hero h1{font-size:28px!important}
+ .hero p{font-size:15px}
+ /* chart card header wraps cleanly */
+ [data-w=bal] .panel>summary{flex-wrap:wrap;row-gap:4px}
+ #bal-meta{order:3;flex-basis:100%;margin:0}
+ #bal-seg{order:1;margin-left:auto}
+ [data-w=bal] .panel>summary .chev{order:2}
+ #bal-seg button{padding:4px 10px;font-size:13px;min-height:32px}
+ .panel>summary h2{font-size:17.5px!important}
+ /* stat tiles: tighter */
+ .tiles{gap:8px!important}
+ .tile{padding:12px!important;gap:10px!important;align-items:flex-start}
+ .tile .ibox{width:30px;height:30px;border-radius:9px;flex:none}
+ .tile .ibox svg{width:16px;height:16px}
+ .tile b{font-size:22px!important}
+ .tile span.l{font-size:12.5px!important;line-height:1.3;display:block;margin-top:2px}
+ /* transactions: search on its own row, two filters side by side */
+ .filters{display:grid!important;grid-template-columns:1fr 1fr}
+ .filters input{grid-column:1/-1}
+ .filters select{min-width:0;width:100%}
+ /* bills: name gets the full width, amount below on the right */
+ .bill{grid-template-columns:46px minmax(0,1fr) auto 34px!important;grid-template-areas:"d t t e" "d g a a" "n n n n";gap:2px 12px!important;align-items:start!important}
+ .bill>.dbadge{grid-area:d;align-self:center}
+ .bill>div:has(>.t){display:contents}
+ .bill .t{grid-area:t;align-self:center;line-height:1.3}
+ .bill .bdgs{grid-area:g;margin-top:4px!important;align-self:center}
+ .bill>.amt2{grid-area:a;align-self:end}
+ .bill>.bact{grid-area:e;justify-content:flex-end}
+ .bill>.nt{grid-area:n}
+ /* import page: one main action, three small ones */
+ .dacts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px!important}
+ .dacts #imp-open{grid-column:1/-1;justify-content:center;min-height:48px}
+ .dacts .btn:not(#imp-open){flex-direction:column;gap:4px!important;padding:10px 6px;font-size:13px;justify-content:center;min-height:62px;border-radius:14px}
+ .dacts .dl{display:none}.dacts .ds{display:inline}
+}
 </style>
 <div class="shell" id="shell">
 <aside class="side" id="side" aria-label="Main menu">
@@ -165,15 +241,33 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
     <a href="#overview" data-v="overview" title="Overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="lbl">Overview</span></a>
     <a href="#spending" data-v="spending" title="Spending"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/></svg><span class="lbl">Spending</span></a>
     <a href="#transactions" data-v="transactions" title="Transactions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="lbl">Transactions</span></a>
-    <a href="#bills" data-v="bills" title="Bills &amp; subscriptions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="lbl">Bills &amp; subscriptions</span></a>
+    <a href="#bills" data-v="bills" title="Bills &amp; subscriptions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="lbl">Bills &amp; subscriptions</span><span class="slbl">Bills</span></a>
     <a href="#debts" data-v="debts" title="Debts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span class="lbl">Debts</span></a>
-    <a href="#data" data-v="data" title="Import &amp; budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Import &amp; budgets</span></a>
+    <a href="#data" data-v="data" title="Import &amp; budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Import &amp; budgets</span><span class="slbl">Import</span></a>
   </nav>
-  <button class="sidebtn" data-open-ins title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="lbl">Insights &amp; chat</span></button>
+  <button class="sidebtn" data-open-ins title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="lbl">Insights &amp; chat</span><span class="slbl">Insights</span></button>
   <div class="grow"></div>
   <button class="sidebtn colbtn" id="collapse" title="Collapse menu"><svg class="ic colic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M15.5 10l-2 2 2 2"/></svg><span class="lbl">Collapse menu</span></button>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <a class="tb" href="#overview" data-tb="overview"><i data-ico="overview"></i><span>Overview</span></a><a class="tb" href="#spending" data-tb="spending"><i data-ico="spending"></i><span>Spending</span></a><a class="tb" href="#transactions" data-tb="transactions"><i data-ico="transactions"></i><span>Transactions</span></a><a class="tb" href="#bills" data-tb="bills"><i data-ico="bills"></i><span>Bills</span></a>
+  <div class="pop tbm"><button class="tb" type="button" id="more-btn" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>More</span></button>
+    <div class="popm" id="more-pop" hidden role="dialog" aria-label="More"><div class="grab" aria-hidden="true"></div>
+      <div class="mlist" role="menu">
+      <a class="mi" role="menuitem" href="#debts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span>Debts</span></a>
+      <a class="mi" role="menuitem" href="#data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span>Import &amp; budgets</span></a>
+      <a class="mi" role="menuitem" href="#accounts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span>Connected accounts</span></a>
+      <button class="mi" role="menuitem" type="button" data-open-ins><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span>Insights &amp; chat</span></button>
+      <button class="mi" role="menuitem" type="button" id="more-set"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+      <button class="mi" role="menuitem" type="button" id="more-tour"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8l5 3.2-5 3.2z"/></svg><span>Take the tour</span></button>
+      <a class="mi" role="menuitem" href="help.html" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/></svg><span>Help &amp; privacy</span></a>
+      </div>
+      <p class="mfoot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>Private by design · no ads or tracking · Not financial advice</span></p>
+    </div>
+  </div>
+</nav>
+
 <div class="maincol">
 <header>
   <div class="wrap top">
@@ -266,7 +360,7 @@ h2{font-size:24px;margin-bottom:12px}
 .ptitle .hb-brand b{color:var(--sky);font-weight:700}
 .ptitle .hb-brand .mark{width:30px;height:30px;border-radius:9px;box-shadow:none}.ptitle .hb-brand .mark svg{width:17px;height:17px}
 .ptitle .hb-greet{font-weight:500;color:var(--ink)}
-@media(max-width:900px){.ptitle .hb-brand{display:inline-flex}.ptitle .hb-greet{display:none}}
+@media(max-width:600px){.ptitle .hb-brand{display:inline-flex}.ptitle .hb-greet{display:none}}
 .acct .aname{display:none}.acct{padding-right:3px}
 html[data-gate="1"] #tabs,html[data-gate="1"] .sidebtn,html[data-gate="1"] #collapse,html[data-gate="1"] #menu,html[data-gate="1"] .mon,html[data-gate="1"] #ins-btn,html[data-gate="1"] .pop,html[data-gate="1"] #foot-links{display:none!important}
 html[data-gate="1"] .ptitle{visibility:hidden}
@@ -667,9 +761,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="hero"><h1>Import &amp; budgets</h1><p id="dt-p">Bring in transactions from your bank, card or Rocket Money, set a monthly budget for each category, and keep a backup of everything.</p></div>
   <div class="dacts">
     <button class="btn pri" type="button" id="imp-open"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>Import transactions</button>
-    <button class="btn" type="button" id="ex-csv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>Export transactions (CSV)</button>
-    <button class="btn" type="button" id="ex-json"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>Download backup</button>
-    <label class="btn" style="cursor:pointer"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4.5v4h4"/></svg>Restore backup<input type="file" accept=".json,application/json" id="restore-f" hidden></label>
+    <button class="btn" type="button" id="ex-csv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dl">Export transactions (CSV)</span><span class="ds">Export CSV</span></button>
+    <button class="btn" type="button" id="ex-json"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dl">Download backup</span><span class="ds">Backup</span></button>
+    <label class="btn" style="cursor:pointer"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4.5v4h4"/></svg><span class="dl">Restore backup</span><span class="ds">Restore</span><input type="file" accept=".json,application/json" id="restore-f" hidden></label>
   </div>
   <div class="tiles" id="dt-tiles"></div>
   <p class="dpriv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="dt-priv">Saved privately to your Claude account. Only you can read or change it, on any device where you're signed in to Claude.</span></p>
@@ -921,8 +1015,8 @@ function drawBal(){
   g+=`<path d="${d}V${H-B}H${x(pts[0].d)}Z" style="fill:rgba(var(--skyrgb),.10)"/><path d="${d}" fill="none" style="stroke:var(--sky)" stroke-width="2"/>`;
   const low=pts.reduce((a,p)=>p.v<a.v?p:a,pts[0]);
   {const lx=x(low.d),ly=y(low.v),txt=`Lowest ${money(low.v)} · ${dLabel(low.d)}`,anchor=lx>W-160?'end':lx<L+80?'start':'middle';
-    g+=`<circle cx="${lx}" cy="${ly}" r="6" style="fill:var(--pink);stroke:var(--panel)" stroke-width="2"/><text x="${lx}" y="${Math.min(H-B-8,ly+22)}" text-anchor="${anchor}" style="fill:var(--ink)" font-size="13" font-weight="600">${esc(txt)}</text>`}
-  const last=pts.at(-1);g+=`<circle cx="${x(last.d)}" cy="${y(last.v)}" r="4" style="fill:var(--ink)"/><text x="${Math.min(W-R-2,x(last.d))}" y="${y(last.v)-12}" text-anchor="end" style="fill:var(--ink)" font-size="13" font-weight="600">${esc(money(last.v))}</text>`;
+    g+=`<circle cx="${lx}" cy="${ly}" r="6" style="fill:var(--pink);stroke:var(--panel)" stroke-width="2"/><text x="${lx}" y="${ly-16>T+16?ly-16:Math.min(H-B-8,ly+22)}" text-anchor="${anchor}" style="fill:var(--ink);stroke:var(--panel);stroke-width:4px;paint-order:stroke;stroke-linejoin:round" font-size="13" font-weight="600">${esc(txt)}</text>`}
+  const last=pts.at(-1);g+=`<circle cx="${x(last.d)}" cy="${y(last.v)}" r="4" style="fill:var(--ink)"/><text x="${Math.min(W-R-2,x(last.d))}" y="${y(last.v)-12}" text-anchor="end" style="fill:var(--ink);stroke:var(--panel);stroke-width:4px;paint-order:stroke;stroke-linejoin:round" font-size="13" font-weight="600">${esc(money(last.v))}</text>`;
   g+=`<line id="hx" y1="${T}" y2="${H-B}" style="stroke:var(--ink)" stroke-opacity=".5" visibility="hidden"/><rect id="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
   svg.innerHTML=g;
   $('#bal-meta').textContent=rng==='month'?`${mLabel(m)} · ${money(last.v)} on ${dLabel(last.d)}`:`${yr} · ${money(last.v)} now`;
@@ -1587,7 +1681,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bill-edit]
 const HELP_URL='help.html';
 const TOUR=[
   {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
-  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, they\'re behind this menu button.'},
+  {sel:'#tabs',ph:'#tabbar',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, they\'re in the bar at the bottom, with the rest under More.'},
   {sel:'.mon',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
@@ -1596,11 +1690,11 @@ const TOUR=[
   {v:'data',sel:'#bud',t:'Set your budgets',x:'Type a monthly amount for each category. Totals update as you go, changes save as you type, and the dashboard flags anything over budget.'},
   {v:'accounts',sel:'#ac-add',t:'Add your accounts',x:'Add each checking account, card and loan. For a card or loan, enter the balance, limit, payment and APR to see it under Debts.'},
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
-  {sel:'#set-btn',t:'Settings',x:()=>'Light or dark theme'+(LOCAL?', your name and your AI key':'')+', the tour and Help & docs.'},
+  {sel:'#set-btn',ph:'#more-btn',t:'Settings',x:()=>'Light or dark theme'+(LOCAL?', your name and your AI key':'')+', the tour and Help & docs.'},
   {sel:'#acct-btn',t:'Account & backups',x:'Download a backup, open your connected accounts or explore the demo with made-up data.'},
   {t:'You\'re all set',x:'Help & docs (in Settings) covers every feature in more detail, including how your data is kept private.',end:true}];
 let TI=-1;
-function tourEl(s){if(!s)return null;const e=(innerWidth<900&&s.ph)?$(s.ph):$(s.sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height?e:null}
+function tourEl(s){if(!s)return null;const e=(innerWidth<=600&&s.ph)?$(s.ph):$(s.sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height?e:null}
 function tourShow(i){
   TI=i;const s=TOUR[i];closePops();
   if(s.v&&S.view!==s.v){location.hash=s.v;setTimeout(()=>tourPlace(s),380)}else tourPlace(s);
@@ -1867,7 +1961,7 @@ function startDemo(announce){
   bindStore(memDB(makeDemo()),'');{const d=new Date(NOW.getFullYear(),NOW.getMonth()-1,1);S.month=d.getFullYear()+'-'+pad(d.getMonth()+1)}listen();
   let bar=$('#demobar');
   if(!bar){bar=document.createElement('div');bar.id='demobar';bar.className='demobar';bar.setAttribute('role','status');
-    bar.innerHTML='<span><b>Demo mode</b> · a made-up person\'s finances. Nothing you change here is saved.</span><button class="btn sm" type="button" id="demo-exit">Exit demo</button>';
+    bar.innerHTML='<span><b>Demo mode</b><span class="dm-l"> · a made-up person\'s finances. Nothing you change here is saved.</span><span class="dm-s"> · nothing is saved</span></span><button class="btn sm" type="button" id="demo-exit">Exit demo</button>';
     document.querySelector('header').before(bar);$('#demo-exit').onclick=exitDemo}
   bar.hidden=false;rChrome();setNav();
   if(announce){location.hash='overview';toast('Showing the demo. Exit any time from the banner or the account menu.')}
@@ -2235,15 +2329,27 @@ $('#collapse').onclick=()=>setSide(document.documentElement.dataset.side!=='c');
 
 /* ---------- phone menus as bottom sheets ---------- */
 const PHONE=matchMedia('(max-width:600px)');
-function syncSheet(){const open=!$('#set-pop').hidden||!$('#acct-pop').hidden;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
+function syncSheet(){const mo=!!$('#more-pop')&&!$('#more-pop').hidden,open=!$('#set-pop').hidden||!$('#acct-pop').hidden||mo;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('more-open',mo);document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
 {const c=closePops,t=togglePop;closePops=function(x){c(x);syncSheet()};togglePop=function(b,p){t(b,p);syncSheet()}}
 $('#pop-scrim').addEventListener('click',e=>{e.stopPropagation();closePops()});
-for(const id of ['#set-pop','#acct-pop']){const el=$(id);let y0=null,dy=0;
+for(const id of ['#set-pop','#acct-pop','#more-pop']){const el=$(id);let y0=null,dy=0;
   el.addEventListener('touchstart',e=>{if(!PHONE.matches)return;const onGrab=e.target.closest('.grab');if(!onGrab&&el.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
   el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else{el.style.transform=''}},{passive:false});
   el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>90)closePops();dy=0});
 }
 PHONE.addEventListener('change',syncSheet);
+
+/* ---------- phone tab bar ---------- */
+{const c0=closePops;closePops=function(x){c0(x);const m=$('#more-pop');if(m&&x!=='#more-pop'){m.hidden=true;$('#more-btn').setAttribute('aria-expanded','false')}syncSheet()}}
+$$('#tabbar [data-ico]').forEach(i=>{const s=$(`#tabs a[data-v="${i.dataset.ico}"] svg`);if(s)i.outerHTML=s.outerHTML});
+function syncTabbar(){const v=S.view||'overview';$$('#tabbar .tb[data-tb]').forEach(a=>{const on=a.dataset.tb===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $('#more-btn').classList.toggle('on',['debts','data','accounts'].includes(v))}
+addEventListener('hashchange',()=>setTimeout(syncTabbar));setTimeout(syncTabbar);
+$('#more-btn').onclick=e=>{e.stopPropagation();togglePop('#more-btn','#more-pop')};
+$$('#more-pop .mi[href]').forEach(a=>a.addEventListener('click',()=>closePops()));
+$('#more-pop [data-open-ins]').addEventListener('click',()=>setTimeout(()=>closePops()));
+$('#more-set').onclick=e=>{e.stopPropagation();closePops();togglePop('#set-btn','#set-pop')};
+$('#more-tour').onclick=()=>{closePops();$('#tour-btn').click()};
 $('#set-btn').onclick=e=>{e.stopPropagation();togglePop('#set-btn','#set-pop')};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
 $('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
