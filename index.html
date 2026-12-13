@@ -190,6 +190,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="priv-txt">Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.</span></div>
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/></svg><span id="sync-state">Synced</span></div>
         <div class="sync" id="sync"></div>
+        <button class="btn sm pri" id="gin-btn" type="button" hidden>Sign in with Google</button>
         <button class="btn sm" id="demo-btn">Explore demo</button>
         <button class="btn sm" id="gout" type="button" hidden>Sign out of Google</button>
         <a class="btn sm" href="#accounts" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">Connected accounts</a>
@@ -837,7 +838,7 @@ function rOverview(){
   const rate=s.inc>0?Math.round(s.kept/s.inc*100):0;
   $('#ov-h').textContent=`${MF[+m.slice(5,7)-1]} at a glance`;
   const latest=(S.tx[m]||[]).reduce((a,r)=>r.d>a?r.d:a,'');
-  $('#ov-p').innerHTML=`<span class="pill ${s.kept>=0?'ok':'bad'}">${s.kept>=0?'Kept':'Overspent'} ${money(Math.abs(s.kept))}${s.inc>0&&s.kept>0?` · ${rate}% of money in`:''}</span><span class="pl">`+esc(`Take-home ${money(s.pay)}, spent ${money(s.spent)}${s.inc-s.pay>1?`, plus ${money(s.inc-s.pay)} of other money in`:''}. Data through ${dLabel(latest)}${m===ms[ms.length-1]&&latest<TODAY?' — import newer exports to bring it up to date':''}.`)+'</span>';
+  $('#ov-p').innerHTML=!latest?`<span class="pill">No transactions yet</span><span class="pl">Import a file from your bank or card, or add transactions by hand, to fill in ${esc(MF[+m.slice(5,7)-1])}.</span>`:`<span class="pill ${s.kept>=0?'ok':'bad'}">${s.kept>=0?'Kept':'Overspent'} ${money(Math.abs(s.kept))}${s.inc>0&&s.kept>0?` · ${rate}% of money in`:''}</span><span class="pl">`+esc(`Take-home ${money(s.pay)}, spent ${money(s.spent)}${s.inc-s.pay>1?`, plus ${money(s.inc-s.pay)} of other money in`:''}. Data through ${dLabel(latest)}${m===ms[ms.length-1]&&latest<TODAY?' — import newer exports to bring it up to date':''}.`)+'</span>';
   $('#ov-figs').innerHTML=[[money(s.pay),'Take-home pay'],[money(s.spent),'Spent'],[money(s.kept),'Kept (not spent)'],[s.low?money(s.low.v):'—',s.low?'Lowest balance, '+dLabel(s.low.d):'Lowest balance']].map(([b,l])=>`<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
   const gs=spendGroups().map(g=>({g,v:s.grp[g.id]||0,b:gBudget(g.id)})).filter(x=>Math.abs(x.v)>0.5||x.b>0).sort((a,b)=>b.v-a.v);
   const mx=Math.max(1,...gs.map(x=>Math.max(x.v,x.b)));
@@ -1415,6 +1416,31 @@ window.addEventListener('hashchange',route);
 const balObs=new ResizeObserver(()=>{if(S.cfg&&S.view==='overview')drawBal()});balObs.observe($('#balwrap'));
 
 /* ---------- boot ---------- */
+
+/* ---------- move from browser-only to Google Drive ---------- */
+async function gUpgrade(){
+  closePops();
+  try{await gSignIn()}catch(e){toast(e&&e.message?e.message:'Couldn\'t sign in with Google.');return}
+  let remote;try{remote=await driveLoad()}catch(e){toast('Signed in, but Google Drive couldn\'t be reached. Try again in a moment.');return}
+  const local={};
+  try{const c=await R.cfg.get();if(c.exists)local['cfg/main']=c.data();
+    for(const d of (await R.txc.get()).docs)local['tx/'+d.id]=d.data();
+    for(const d of (await R.insc.get()).docs)local['ins/'+d.id]=d.data();}catch(e){}
+  const ai=aiCfg();if(ai.key||LS.get('mt.name'))local['prefs/main']={ai,name:LS.get('mt.name')||''};
+  const go=async useLocal=>{
+    if(useLocal){GD.docs=new Map(Object.entries(local));await driveSave();if(GD.err){toast('Couldn\'t save to Google Drive. Your data is still in this browser.');return}}
+    LS.set('mt.mode','drive');resetState();await driveOpen();
+    toast(useLocal?'Signed in. Your data is now saved to your Google Drive.':'Signed in. Showing the data in your Google Drive.');
+  };
+  if(remote['cfg/main']&&local['cfg/main']){
+    sheet2(`<h2 style="margin:0">Which data should Homeba$e use?</h2><p class="mute" style="margin:0">Your Google Drive already has Homeba$e data, and this browser has some too.</p>
+      <div class="choices" style="margin:4px 0 0"><button class="choice" type="button" id="up-drive"><span class="ci">${G_ICON}</span><span class="ct"><h3>Use my Google Drive data</h3><p>This browser's copy stays here, untouched.</p></span></button>
+      <button class="choice" type="button" id="up-local"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Replace it with this browser's data</h3><p>Copies what's in this browser to your Drive.</p></span></button></div>
+      <div class="line" style="margin:0"><button class="btn" type="button" data-x>Cancel</button></div>`,()=>{});
+    $('#up-drive').onclick=()=>{$('#sheet2').hidden=true;go(false)};$('#up-local').onclick=()=>{$('#sheet2').hidden=true;go(true)};
+  }else go(!!local['cfg/main']);
+}
+$('#gin-btn').onclick=gUpgrade;
 /* top bar: a greeting on wide screens (the sidebar already shows the logo), the logo where the sidebar is hidden */
 function rHead(){
   const el=$('#ptitle');if(!el||S.gate)return;
@@ -2168,11 +2194,11 @@ function rChrome(){
   const n=S.demo?'Alex (demo)':(S.me&&S.me.name)||(S.cfg&&S.cfg.owner)||'You',ini=n.trim().charAt(0).toUpperCase()||'?';
   $('#aname').textContent=n;$('#aname2').textContent=n;$('#av2').textContent=ini;$('#av').firstChild.nodeValue=ini;
   const syncTxt=$('#sync').textContent,ok=!syncTxt&&S.fresh.cfg;
-  $('#sync-dot').classList.toggle('off',!ok&&!S.demo);$('#sync-state').textContent=S.demo?'Demo mode: sample data, changes aren\'t saved':S.drive?(GD.err?'Not saved yet — see the note below':GD.dirty||GD.saving?'Saving to your Google Drive…':'Saved to your Google Drive'):LOCAL?'Saved in this browser':ok?'Synced and saved to your account':'Syncing…';
-  $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Saved in this browser':'Signed in with your Claude account';
-  $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'Your data stays in this browser on this computer. Download a backup now and then from Import & budgets.':'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
+  $('#sync-dot').classList.toggle('off',!ok&&!S.demo);$('#sync-state').textContent=S.demo?'Demo mode: sample data, changes aren\'t saved':S.drive?(GD.err?'Not saved yet — see the note below':GD.dirty||GD.saving?'Saving…':'All changes saved'):LOCAL?'':ok?'Synced and saved to your account':'Syncing…';
+  $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Not signed in':'Signed in with your Claude account';
+  $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Import & budgets.'):'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
   $('#demo-btn').textContent=S.demo?'Exit demo':'Explore demo';
-  rFootLinks();$('#gout').hidden=!S.drive;rHead();
+  rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
   $('#foot-data').textContent=lt?`Data through ${fullDate(lt)}${li?` · last import ${fullDate(li)}`:''}.`:'';
   $('#set-last').textContent=lt?`Transactions through ${fullDate(lt)}.`:'';
