@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homeba$e</title>
-<script>try{var t=localStorage.getItem('mt.theme')||'dark';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="claude:search" content="A personal finance tracker and budget dashboard. Shows money in, spending and what was kept each month, a checking-balance chart, and spending by group that drills down to categories, merchants and single transactions. Includes bills, subscriptions, debt balances, AI budget insights, CSV import from bank exports and CSV export. Similar to Mint, Copilot or YNAB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -2207,7 +2207,7 @@ const LINKNAME=l=>{const [k,a,b]=l.split(':');if(k==='spending')return a==='g'?'
 /* ---------- app chrome: theme, side menu, popovers, drawer ---------- */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 function setTheme(t){LS.set('mt.theme',t);const eff=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;document.documentElement.dataset.theme=eff;applyPalette();$$('#theme-seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));if(S.cfg)render()}
-matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if((LS.get('mt.theme')||'dark')==='system')setTheme('system')});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if((LS.get('mt.theme')||'light')==='system')setTheme('system')});
 function setSide(c){document.documentElement.dataset.side=c?'c':'';LS.set('mt.side',c?'c':'');$('#collapse .lbl').textContent=c?'Expand menu':'Collapse menu';setTimeout(setNav,250)}
 function closeNav(){$('#shell').classList.remove('navopen');$('#scrim').hidden=true}
 function closePops(except){for(const [b,p] of [['#set-btn','#set-pop'],['#acct-btn','#acct-pop']]){if(p===except)continue;$(p).hidden=true;$(b).setAttribute('aria-expanded','false')}}
@@ -2266,7 +2266,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();closeNav();$('#sheet2').hidden=true;if(S.drawer&&$('#sheet').hidden)closeDrawer()}});
 $('#ask-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
-setTheme(LS.get('mt.theme')||'dark');setSide(LS.get('mt.side')==='c');
+setTheme(LS.get('mt.theme')||'light');setSide(LS.get('mt.side')==='c');
 }
 </script>
 </body>
