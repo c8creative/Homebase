@@ -969,6 +969,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .fbar .ic{color:var(--sky)}
 .fbar .btn{margin-left:auto}
 #bl-proj .panel{margin-top:16px}
+.gate-ios{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(242,166,0,.12);border:1px solid rgba(242,166,0,.35);font-size:14.5px;line-height:1.45}
+.gate-ios .ic{color:var(--amberink);margin-top:1px}
+.ios-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45}
 #bl-proj details[open]>summary .meta{display:none}
 @media(max-width:600px){.tile.tbtn .tch{display:none}}
 #db-bars .sleg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
@@ -1919,7 +1922,7 @@ const balObs=new ResizeObserver(()=>{if(S.cfg&&S.view==='overview')drawBal()});b
 /* ---------- move from browser-only to Google Drive ---------- */
 async function gUpgrade(){
   closePops();
-  if(!gLive())try{await gSignIn()}catch(e){toast(e&&e.message?e.message:'Couldn\'t sign in with Google.');return}
+  if(!gLive())try{await gSignIn()}catch(e){gErr(e);return}
   let remote;try{remote=await driveLoad()}catch(e){toast('Signed in, but Google Drive couldn\'t be reached. Try again in a moment.');return}
   const local={};
   try{const c=await R.cfg.get();if(c.exists)local['cfg/main']=c.data();
@@ -2115,7 +2118,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='1.2.0',APP_NEWS='New: a next-month bills projection, a breakdown of what you owe, Bills tiles you can tap into, and a clearer Overview.';
+const APP_VER='1.2.1',APP_NEWS='New: a next-month bills projection, a breakdown of what you owe, Bills tiles you can tap into, and a clearer Overview.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -2208,7 +2211,23 @@ const DRIVE_ON=LOCAL&&!!GOOGLE_CLIENT_ID&&(/\.github\.io$/i.test(location.hostna
 const GSCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile';
 const GD={tok:null,exp:0,file:null,docs:null,dirty:false,saving:false,again:false,timer:null,err:null};
 function gisLoad(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>no({code:'gis',message:'Google sign-in couldn\'t load'});document.head.append(s)})}
+// iPhone/iPad Home Screen web apps: Google treats them as embedded browsers and refuses sign-in ("This browser or app may not be secure")
+const IOS_APP=(()=>{try{return (navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&navigator.maxTouchPoints>1&&/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)}catch(e){return false}})();
+let G_FORCE=false;
+const APP_URL='https://c8creative.github.io/Homebase/';
+function iosHelp(){
+  sheet2(`<h2 style="margin:0">Sign in from Safari on iPhone and iPad</h2>
+  <p class="mute" style="margin:0">Google doesn't allow sign-in inside apps added to the Home Screen on iPhone and iPad, so Homeba$e can't open your Drive from here. Your data is safe in your Drive.</p>
+  <ol class="ios-steps"><li>Open <b>Safari</b>, go to <b>c8creative.github.io/Homebase</b> and sign in there.</li><li>To keep an icon, delete this one. Then in Safari tap <b>Share → Add to Home Screen</b>, turn off <b>Open as Web App</b> and tap <b>Add</b>. The new icon opens Homeba$e in Safari, where sign-in works.</li></ol>
+  <div class="line" style="margin:0"><button class="btn pri" type="button" id="ios-copy">Copy link</button><button class="btn" type="button" data-x>Close</button><button class="linkbtn" type="button" id="ios-try" style="margin-left:auto">Try signing in anyway</button></div>`,()=>{});
+  $('#ios-copy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(APP_URL):Promise.reject()).then(()=>toast('Link copied. Paste it into Safari.'),()=>toast('Open Safari and go to c8creative.github.io/Homebase'))};
+  $('#ios-try').onclick=()=>{G_FORCE=true;$('#sheet2').hidden=true;toast('OK. Tap the Google button again.')};
+}
+const iosNote=()=>IOS_APP?`<p class="gate-ios">${icon('info')}<span>On iPhone and iPad, Google sign-in works in Safari but not in a Home Screen app. <button class="linkbtn" type="button" data-ios-help>How to fix</button></span></p>`:'';
+document.addEventListener('click',e=>{if(e.target.closest('[data-ios-help]'))iosHelp()});
+const gErr=(e,fb='Couldn\'t sign in with Google.')=>{if(e&&e.code==='ios')return;toast(e&&e.message?e.message:fb)};
 function gSignIn(){ // must run from a click: it opens Google's sign-in window
+  if(IOS_APP&&!G_FORCE){iosHelp();return Promise.reject({code:'ios'})}
   return gisLoad().then(()=>new Promise((ok,no)=>{
     const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:GSCOPE,
       callback:r=>{if(r&&r.access_token&&google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/drive.appdata')){GD.tok=r.access_token;GD.exp=Date.now()+(+r.expires_in||3600)*1000;ok(GD.tok)}else no({code:'denied',message:'Homeba$e needs access to its own app folder in your Drive to save your data.'})},
@@ -2247,7 +2266,7 @@ async function driveSave(){
 function driveStatus(){
   if(!S.drive)return;const el=$('#sync');
   if(GD.err){el.innerHTML=GD.err.code==='auth'?'Signed out of Google for now — changes aren\'t saved yet. <button class="btn sm" type="button" id="g-re">Reconnect</button>':'Couldn\'t save to Google Drive. <button class="btn sm" type="button" id="g-re">Try again</button>';
-    $('#g-re').onclick=()=>(gLive()?Promise.resolve():gSignIn()).then(driveSave).catch(e=>toast(e.message||'Couldn\'t reconnect.'))}
+    $('#g-re').onclick=()=>(gLive()?Promise.resolve():gSignIn()).then(driveSave).catch(e=>gErr(e,'Couldn\'t reconnect.'))}
   else el.textContent=GD.saving||GD.dirty?'Saving to your Google Drive…':'';
   rChrome();
 }
@@ -2261,8 +2280,8 @@ function driveChooser(has){driveGateHTML.cur=()=>driveChooser(has);
     <div class="choice pri cw"><span class="ci">${G_ICON}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-in" aria-describedby="g-in-d">Sign in with Google</button> <span class="tag sky">Recommended</span></h3><p><span id="g-in-d">${has?'Moves this budget into your own Google Drive.':'Saved privately to your own Google Drive.'}</span>${hintHTML('g-in-h',has?'Moves this budget into a private, hidden Homeba$e folder in your own Google Drive. It then works on all your devices, and only you can open it. Homeba$e can\'t see your other Drive files.':'Your data is saved in a private, hidden Homeba$e folder in your own Google Drive. It follows you to every device where you sign in, and only you can open it. Homeba$e can\'t see your other Drive files.','help.html#privacy','How your data stays private')}</p></span><span class="arr" aria-hidden="true">›</span></div>
     <div class="choice cw"><span class="ci">${icon('lock')}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-local" aria-describedby="g-local-d">${has?'Keep it in this browser only':'Use without an account'}</button></h3><p><span id="g-local-d">${has?'Stays on this computer. Nothing is uploaded.':'Stays in this browser. Nothing is uploaded.'}</span>${hintHTML('g-local-h',has?'Your budget stays in this browser on this computer, and nothing is uploaded. Download a backup now and then. You can sign in with Google later from the account menu.':'Everything stays in this browser on this computer, and nothing is uploaded. It won\'t follow you to other devices, so download a backup now and then. You can sign in with Google later from the account menu.','help.html#ways','Ways to use Homeba$e')}</p></span><span class="arr" aria-hidden="true">›</span></div>
   </div>
-  <p class="gate-foot"><a href="help.html#privacy" target="_blank" rel="noopener">How your data stays private</a></p>`);
-  $('#g-in').onclick=has?async()=>{try{await gSignIn()}catch(e){toast(e&&e.message?e.message:'Couldn\'t sign in with Google.');return}
+  ${iosNote()}<p class="gate-foot"><a href="help.html#privacy" target="_blank" rel="noopener">How your data stays private</a></p>`);
+  $('#g-in').onclick=has?async()=>{try{await gSignIn()}catch(e){gErr(e);return}
     LS.set('mt.mode','local');LS.set('mt.chose','1');await startReal();rChrome();gUpgrade()}:gStart;
   $('#g-local').onclick=()=>{LS.set('mt.mode','local');LS.set('mt.chose','1');startReal().then(rChrome)};
 }
@@ -2271,13 +2290,13 @@ function driveSignin(){driveGateHTML.cur=driveSignin;
   driveGateHTML(`<h1>Welcome back${n?', '+esc(n):''}</h1>
   <p class="mute gate-sub">Your Homeba$e data is in your Google Drive.</p>
   <button class="choice pri wide" type="button" id="g-in"><span class="ci">${G_ICON}</span><span class="ct"><h3>Continue with Google</h3><p>Opens your data from your Google Drive.</p></span><span class="arr" aria-hidden="true">›</span></button>
-  <p class="gate-foot"><button class="linkbtn" type="button" id="g-local">Use this browser only instead</button></p>`);
+  ${iosNote()}<p class="gate-foot"><button class="linkbtn" type="button" id="g-local">Use this browser only instead</button></p>`);
   $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');LS.set('mt.chose','1');startReal().then(rChrome)};
 }
 async function gStart(){
   const b=$('#g-in');if(b){b.disabled=true}
   try{await gSignIn();LS.set('mt.mode','drive');await driveOpen()}
-  catch(e){if(b)b.disabled=false;toast(e&&e.message?e.message:'Couldn\'t sign in with Google.')}
+  catch(e){if(b)b.disabled=false;gErr(e)}
 }
 async function driveOpen(){driveGateHTML.cur=driveSignin;
   driveGateHTML(`<p class="empty">Opening your data from Google Drive…</p>`);
