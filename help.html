@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help &amp; privacy · Homeba$e</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0a2540;--panel:#10304f;--line:#1f4468;--ink:#eaf2fb;--mute:#a9bdd3;--sky:#8fd3ff;--warn:#ffb4a8;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f4f7fb;--panel:#fff;--line:#d9e2ee;--ink:#10263d;--mute:#4f6278;--sky:#1f6fd1;--warn:#b3261e;color-scheme:light}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--sky)}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-bottom:20px}
+.brand img{width:32px;height:32px;border-radius:9px}
+.brand b{color:var(--sky)}
+aside nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:15px}
+aside nav a:hover{background:var(--panel);color:var(--ink)}
+aside nav .grp{margin:16px 10px 4px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+main{padding:40px 44px 80px;max-width:820px}
+h1{font-size:clamp(30px,4vw,40px);line-height:1.15;margin:0 0 10px}
+h2{font-size:26px;margin:56px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:19px;margin:28px 0 6px}
+p,li{color:var(--ink)}
+.lead{font-size:18px;color:var(--mute);margin:0 0 20px}
+.mute{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(143,211,255,.16);color:var(--sky);margin-left:6px;vertical-align:2px}
+.note{border-left:3px solid var(--sky);background:var(--panel);padding:12px 16px;border-radius:0 12px 12px 0;margin:16px 0}
+.note.warn{border-color:var(--warn)}
+.note p{margin:0}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 12px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(143,211,255,.16);color:var(--sky);font-weight:700;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+.top{display:none}
+@media(max-width:860px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside nav .grp{width:100%;margin:8px 0 0}main{padding:28px 20px 60px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <a class="brand" href="./"><img src="icon-192.png" alt=""><span>Homeba<b>$</b>e</span></a>
+  <nav aria-label="Help topics">
+    <div class="grp">Start here</div>
+    <a href="#ways">Ways to use it</a><a href="#start">Getting started</a><a href="#tour">The tour &amp; demo</a>
+    <div class="grp">Using the app</div>
+    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#accounts">Accounts &amp; debts</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
+    <div class="grp">Policies</div>
+    <a href="#privacy">Privacy policy</a><a href="#faq">Troubleshooting</a>
+  </nav>
+</aside>
+<main>
+<h1>Homeba$e help</h1>
+<p class="lead">A personal finance dashboard: spending, bills, debts and trends in one place. This guide covers setup, everyday use, and exactly where your data goes.</p>
+
+<h2 id="ways">Ways to use it</h2>
+<p>Homeba$e is one app that runs in different places. What you can do is the same; what differs is where your data is saved and which AI it uses.</p>
+<div class="cards">
+  <div class="card"><h3>Sign in with Google <span class="tag">Coming soon</span></h3><p>The recommended way. Your data is saved in a private, hidden Homeba$e folder in your own Google Drive and follows you to any device. AI uses your own Gemini key.</p></div>
+  <div class="card"><h3>Without an account</h3><p>Your data stays in that browser on that computer, and nothing is uploaded. AI is optional, with your own key.</p></div>
+  <div class="card"><h3>Inside Claude</h3><p>For people who already use Claude: open it as a Claude artifact, your data saves to your Claude account, and Claude powers the AI.</p></div>
+</div>
+
+<h2 id="start">Getting started</h2>
+<ol class="steps">
+  <li><b>Start your budget.</b> On the welcome screen, choose <b>Start my budget</b>. It sets up spending categories and common rules for sorting transactions. Set monthly amounts any time, and add new categories when you need them.</li>
+  <li><b>Import your transactions.</b> Export a file from your bank, card or Rocket Money, then on <b>Import &amp; budgets</b> choose <b>Import transactions</b> and drop it in. See <a href="#import">Importing transactions</a>.</li>
+  <li><b>Add your accounts.</b> In <b>Connected accounts</b>, add your checking account, cards and loans. Enter a card's or loan's balance to see it under Debts. See <a href="#accounts">Accounts &amp; debts</a>.</li>
+  <li><b>Add your bills and subscriptions</b> on the Bills page so due dates show up in Needs attention.</li>
+  <li><b>Make a backup.</b> Once things look right, download a backup. See <a href="#backup">Backup &amp; restore</a>.</li>
+</ol>
+<p>Already have a backup from another copy of Homeba$e? Choose <b>Restore a backup</b> on the welcome screen.</p>
+
+<h2 id="tour">The tour &amp; demo</h2>
+<p><b>The tour</b> points out each part of the app with short callouts: sections, the month picker, the dashboard, Insights, importing, budgets, accounts, debts, settings and backups. Start it from the welcome screen or any time from <b>Settings (the gear) → Take the tour</b>. Use the arrow keys or the buttons; <kbd>Esc</kbd> ends it.</p>
+<p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (the round badge, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
+
+<h2 id="import">Importing transactions</h2>
+<p>On <b>Import &amp; budgets</b>, choose <b>Import transactions</b>. In the window that opens, drop one or more CSV or Quicken files, or tap to choose them. The <b>Import</b> buttons on Transactions and Connected accounts open the same window. Homeba$e recognizes:</p>
+<table>
+  <tr><th>Source</th><th>What happens</th></tr>
+  <tr><td>Rocket Money export</td><td>All accounts in the file are imported.</td></tr>
+  <tr><td>Quicken files (.qfx, .ofx)</td><td>Offered by most banks as "Quicken" or "Money" downloads. Card files go to the matching card account, or a new one named by the card's last four digits.</td></tr>
+  <tr><td>Capital One checking or card, Citi card</td><td>Recognized from their column layout.</td></tr>
+  <tr><td>PayPal activity</td><td>Used to name "PayPal" lines in your checking account with the real store.</td></tr>
+  <tr><td>Any other bank CSV</td><td>Works if it has date, description and amount columns (or separate debit and credit columns).</td></tr>
+</table>
+<p>Before anything is saved you see a preview. Lines already in Homeba$e are skipped, and each new line gets a category from your rules. Change any category in the preview, or let the AI suggest categories for the unknown ones if you've turned AI on.</p>
+<h3>No Rocket Money? No problem</h3>
+<p>Download transactions straight from each bank's or card's website. Look for <b>Download</b> or <b>Export</b> on the transactions or activity page, and choose CSV, or Quicken/QFX if that's offered. Bills and subscriptions aren't imported: add them once on the Bills page.</p>
+<h3>Adding a transaction by hand</h3>
+<p>For cash, a one-off, or anything not in an export, open <b>Transactions</b> and choose <b>Add a transaction</b>. Enter the date, description, amount, whether it's money out or in, a category and the account (or Cash). You can undo right after adding it.</p>
+<h3>Fixing a category later</h3>
+<p>Open <b>Transactions</b> (or drill into Spending), tap a transaction, and pick a new category, or choose <b>+ New category…</b> to make one. You can apply the change to the other transactions from the same store and save it as a rule for future imports.</p>
+<div class="note"><p>Payments from checking to a card are counted as transfers when that card's own purchases are imported, so nothing is counted twice.</p></div>
+
+<h2 id="budgets">Budgets &amp; categories</h2>
+<p>On <b>Import &amp; budgets</b>, budgets are grouped into cards (Bills, Food, Shopping and so on), each with its total. Type a monthly amount for each category; changes save as you type, and the line above the cards shows how much you've budgeted against your expected income. The dashboard and Spending page show how each category and group is tracking, and anything over budget is flagged in Needs attention.</p>
+
+<h2 id="accounts">Accounts &amp; debts</h2>
+<p>Open <b>Connected accounts</b> (in Settings or the account menu) and choose <b>Add an account</b>:</p>
+<ul>
+  <li><b>Name, bank and type</b>: for example "Discover it", Discover, Credit card.</li>
+  <li><b>How its data gets here</b>: a CSV you import, or a balance you enter by hand.</li>
+  <li><b>Sign-in page</b> (optional): a link to the bank's website, shown on the account and in the footer.</li>
+  <li><b>Balance owed, credit limit, monthly payment and APR</b>: for cards and loans. These put the account on the <b>Debts</b> page and in the card-use meter.</li>
+</ul>
+<p>On <b>Debts</b>, tap an account to see its terms and notes, and use <b>Update balance</b> whenever you have a fresh number. Card use (utilization) shows your balances against your limits, with a mark at 30%.</p>
+
+<h2 id="bills">Bills &amp; subscriptions</h2>
+<p>On the Bills page, choose <b>Add a bill</b> for anything you pay monthly: rent, utilities, phone, insurance, loan payments. Give it a due day and say whether it's on autopay. Bills due soon, and bills you pay by hand, appear in Needs attention.</p>
+<p>Choose <b>Add a subscription</b> for streaming, apps and memberships. Mark one canceled when you stop it; it moves to the Canceled list so you can see what you've cut. Every bill and subscription has an <b>Edit</b> button to change or remove it.</p>
+
+<h2 id="dashboard">The dashboard</h2>
+<p>The Overview shows the month you pick at the top. Cards include your checking balance (Month or Year view), the month at a glance, card use, where the money went, and what needs attention. Tap any bar or slice to drill into it.</p>
+<p>Choose <b>Customize</b> to rearrange cards by dragging, change their size, remove them, or add others: upcoming bills, debt overview, monthly trend, subscriptions and insights. Choose <b>Done</b> to save the layout.</p>
+
+<h2 id="ai">Insights &amp; chat (AI)</h2>
+<p>The round AI button (top right) opens <b>Insights</b>, a review of the month against your budgets and earlier months with suggestions, and <b>Chat</b>, where you ask questions such as "Where did most of my money go this month?". The badge counts the month's findings.</p>
+<h3>Turning on AI</h3>
+<p>Open <b>Insights</b> (the sparkle button) and use <b>Connect Gemini</b>: get a key from Google AI Studio, paste it in and choose Connect. The app checks the key right away. You can also manage it under <b>Settings → AI for Insights &amp; chat</b>, where OpenAI is available as an alternative. With Google sign-in, your key is saved in your private Drive folder, so your other devices pick it up. Without a key, everything except Insights and chat still works. Inside Claude, AI works automatically.</p>
+<table>
+  <tr><th>Service</th><th>Where to get a key</th><th>Privacy</th></tr>
+  <tr><td>Google Gemini</td><td><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a></td><td>Turn on billing for the key's project (see below). Costs are typically a few cents a month for personal use.</td></tr>
+  <tr><td>OpenAI</td><td>Your OpenAI API account (billed per use, separate from ChatGPT Plus)</td><td>OpenAI's API data policy applies; check its current terms.</td></tr>
+</table>
+<div class="note warn"><p><b>Why billing matters for Gemini:</b> Google's terms say that on Gemini's free tier, the content you send is used to improve Google's products, and human reviewers may read it. Google advises not to send sensitive or personal information to the free tier. With a billing account turned on for the key's project, Google treats all your Gemini API use, including free quota, as a paid service with stricter data handling. Financial data is sensitive, so Homeba$e recommends billing be on.</p></div>
+<h3>What the AI sees</h3>
+<p>Only what's needed for the request: for Insights, the month's totals by category, budgets, your biggest stores, debts, bills and open items; for chat, the figures and transactions the AI looks up to answer your question. Your key is stored in your browser and sent only to the service you choose. Homeba$e itself has no server and never receives your key or your data.</p>
+
+<h2 id="backup">Backup &amp; restore</h2>
+<p><b>Download backup</b> (on Import &amp; budgets, or in the account menu) saves one file with everything: settings, budgets, accounts, debts, bills, transactions and insights. <b>Export transactions (CSV)</b> gives a spreadsheet of your transactions.</p>
+<p><b>Restore backup</b> loads a backup file. Your settings, budgets and debts are replaced with the backup's, and each month in the backup replaces that month here. Use it to move between copies of Homeba$e, such as from the web version to Google Drive mode.</p>
+<div class="note"><p><b>On the web, back up regularly.</b> Your data lives only in that browser. Clearing browsing data, or Safari removing data for sites you haven't visited in a while, can erase it. Adding Homeba$e to your Dock (below) helps, and a backup always protects you.</p></div>
+
+<h2 id="install">Install, offline &amp; updates</h2>
+<ul>
+  <li><b>Install:</b> In Chrome, choose <b>Install as an app</b> in Settings or the install icon in the address bar. In Safari on a Mac, choose <b>File → Add to Dock</b>. On a phone, use <b>Add to Home Screen</b>.</li>
+  <li><b>Offline:</b> once it has been opened, Homeba$e loads without internet. AI features need a connection.</li>
+  <li><b>Updates:</b> new versions arrive automatically the next time you open the app, with a short note about what changed. Your data isn't touched by updates.</li>
+</ul>
+
+<h2 id="privacy">Privacy policy</h2>
+<p class="mute">Effective December 12, 2026</p>
+<p>Homeba$e is a personal project, not a company. It has no advertising, no analytics, no tracking and no server of its own. This policy explains what data the app handles and where it goes, for each way of using it.</p>
+<h3>What the app handles</h3>
+<p>Only what you put in: transactions you import, budgets, categories, accounts, debts, bills, subscriptions, notes, saved insights, your display name and, on the web, your AI key and settings.</p>
+<h3>Where it's stored and who can see it</h3>
+<table>
+  <tr><th>Mode</th><th>Where your data is</th><th>Who can read it</th></tr>
+  <tr><td>Sign in with Google <span class="tag">Coming soon</span></td><td>In Homeba$e's hidden app folder in your own Google Drive.</td><td>Only you. The app asks only for access to its own folder, not the rest of your Drive. The app's maker cannot open your Drive.</td></tr>
+  <tr><td>Without an account</td><td>In your browser on your computer (browser storage). Nothing is uploaded.</td><td>Only you, on that computer and browser.</td></tr>
+  <tr><td>Inside Claude</td><td>In the artifact's storage on your Claude account, operated by Anthropic.</td><td>Only you. Other people using the same app keep separate, private data that you can't see, and they can't see yours.</td></tr>
+</table>
+<h3>AI services</h3>
+<p>AI is optional. When you use Insights, chat or AI categorizing, the data needed for that request is sent directly from your browser to the service you chose (Google Gemini or OpenAI on the web; Anthropic's Claude inside Claude) and is handled under that company's terms and privacy policy. See <a href="#ai">what the AI sees</a>, and the note on Gemini's free tier.</p>
+<h3>Other connections</h3>
+<p>The web version loads from GitHub Pages, which, like any web host, receives standard request information such as your IP address. The app may load fonts from Google Fonts. Links to your banks open their own websites, which Homeba$e doesn't control.</p>
+<h3>Cookies and storage</h3>
+<p>Homeba$e sets no cookies. It uses your browser's storage only to save your data and preferences (theme, menu state, layout, AI settings).</p>
+<h3>Deleting your data</h3>
+<ul>
+  <li><b>On the web:</b> clear site data for the Homeba$e address in your browser settings. Download a backup first if you want to keep anything.</li>
+  <li><b>Google Drive:</b> in Google Drive settings, under Manage apps, choose Homeba$e and delete its hidden app data. Remove its access in your Google Account's security settings.</li>
+  <li><b>Inside Claude:</b> remove accounts and their imported data on the Connected accounts page. Deleting the artifact erases all of its stored data.</li>
+</ul>
+<h3>Security</h3>
+<p>The app's code is public on GitHub, so anyone can see exactly what it does, and every change is visible in its history. Keep your device, browser and accounts secure; anyone using your unlocked computer and browser can open your data.</p>
+<h3>Not financial advice</h3>
+<p>Homeba$e and its AI suggestions help you understand your spending. They aren't financial, tax or legal advice.</p>
+<h3>Changes and questions</h3>
+<p>Changes to this policy are published here with a new effective date. Questions or problems: open an issue on the app's GitHub repository.</p>
+
+<h2 id="faq">Troubleshooting</h2>
+<h3>My data is gone on the web version</h3>
+<p>Check that you're using the same browser on the same computer, at the same web address. If browsing data was cleared, restore your latest backup.</p>
+<h3>"Your AI key didn't work"</h3>
+<p>Copy the key again with no spaces, check the service matches the key, and for Gemini make sure the key's project is active in Google AI Studio. Clear the Model box to use the default.</p>
+<h3>"AI is busy — try again in a minute"</h3>
+<p>The service hit a rate limit, which is common on free tiers. Wait a minute and try again.</p>
+<h3>An import says "Unrecognized"</h3>
+<p>The file needs date, description and amount columns (or debit and credit). Some banks offer several export formats; choose CSV or "spreadsheet".</p>
+<h3>Something looks wrong in a month</h3>
+<p>Open Transactions, filter by the month, and check for duplicates or a wrong category. Fix categories as described in <a href="#import">Importing transactions</a>.</p>
+</main>
+</div>
+</body>
+</html>
