@@ -2118,7 +2118,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='1.2.1',APP_NEWS='New: a next-month bills projection, a breakdown of what you owe, Bills tiles you can tap into, and a clearer Overview.';
+const APP_VER='1.2.2',APP_NEWS='New: a next-month bills projection, a breakdown of what you owe, Bills tiles you can tap into, and a clearer Overview.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -2178,7 +2178,9 @@ function localChrome(){
   $('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];
   $('#dt-priv').textContent='Saved in this browser on this computer. Nothing is uploaded. Download a backup now and then, and before clearing your browser data.';
   $('#foot-priv').textContent='Private by design · no ads or tracking';
-  if(!document.querySelector('link[rel=manifest]')){for(const [r,h] of [['manifest','manifest.json'],['apple-touch-icon','icon-180.png'],['icon','icon-192.png']]){const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)}}
+  if(!document.querySelector('link[rel=manifest]')){ // light icons normally; dark ones while the device is in dark mode (iPhone and Chrome keep whichever is showing when you add or install the app)
+    const dk=matchMedia('(prefers-color-scheme: dark)'),setIcons=()=>{for(const [r,h,hd] of [['manifest','manifest.json','manifest-dark.json'],['apple-touch-icon','icon-180.png','icon-dark-180.png'],['icon','icon-192.png','icon-dark-192.png']]){let l=document.head.querySelector(`link[rel="${r}"][data-hb]`);if(!l){l=document.createElement('link');l.rel=r;l.dataset.hb='1';document.head.append(l)}l.href=dk.matches?hd:h}};
+    setIcons();try{dk.addEventListener('change',setIcons)}catch(e){}}
   if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=$('#install');b.textContent='Install as an app';b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}});
   const seen=LS.get('mt.ver');if(seen&&seen!==APP_VER)setTimeout(()=>toast('Updated to '+APP_VER+'. '+APP_NEWS),1500);LS.set('mt.ver',APP_VER);
