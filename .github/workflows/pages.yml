@@ -1,0 +1,47 @@
+# Publishes the site: the main branch at /Homebase/ (the app everyone uses)
+# and the beta branch at /Homebase/beta/ (Homeba$e Beta, for trying the next version).
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the main app
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Get the beta
+        id: beta
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: beta
+          path: beta-src
+      - name: Put the beta in /beta/
+        run: |
+          rm -rf site/.git site/.github
+          if [ -f beta-src/index.html ]; then
+            mkdir -p site/beta
+            rsync -a --exclude .git --exclude .github --exclude README.md --exclude PRIVACY.md --exclude .gitattributes beta-src/ site/beta/
+          fi
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5
