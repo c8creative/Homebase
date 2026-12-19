@@ -1,0 +1,15 @@
+# A push to the beta branch rebuilds the site (from main), which picks up the new beta at /Homebase/beta/.
+name: Publish beta
+on:
+  push:
+    branches: [beta]
+permissions:
+  actions: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the site
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -38,6 +38,7 @@ input,select,textarea{font-size:16px;background:var(--input);border:1px solid va
 .logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:var(--ink)}
 .mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--sky),#7b61ff);color:#fff;font-weight:700;font-size:20px;flex:none;box-shadow:0 6px 16px rgba(var(--skyrgb),.25)}
 .lname{font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}.lname b{color:var(--sky);font-weight:700}
+html:not(.beta) .betaonly{display:none!important}
 html.beta .lname::after,html.beta .hb-brand>span:not(.mark)::after{content:'Beta';display:inline-block;margin-left:7px;padding:2px 7px;border-radius:999px;background:#ffb020;color:#0a2540;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:3px}
 #tabs{display:grid;gap:4px}
 #tabs a,.sidebtn{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap;min-height:44px;border:0;background:none;width:100%;text-align:left}
@@ -838,6 +839,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <button class="btn" type="button" id="ex-csv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dl">Export transactions (CSV)</span><span class="ds">Export CSV</span></button>
     <button class="btn" type="button" id="ex-json"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dl">Download backup</span><span class="ds">Backup</span></button>
     <label class="btn" style="cursor:pointer"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4.5v4h4"/></svg><span class="dl">Restore backup</span><span class="ds">Restore</span><input type="file" accept=".json,application/json" id="restore-f" hidden></label>
+    <button class="btn betaonly" type="button" id="beta-copy"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4.5v4h4"/></svg><span class="dl">Copy data from Homeba$e</span><span class="ds">Copy data</span></button>
   </div>
   <div class="tiles" id="dt-tiles"></div>
   <p class="dpriv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="dt-priv">Saved privately to your Claude account. Only you can read or change it, on any device where you're signed in to Claude.</span></p>
@@ -1065,7 +1067,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <script>
 {
-const BETA=document.documentElement.classList.contains('beta'),APP_NAME=BETA?'Homeba$e Beta':'Homeba$e'; // the beta copy lives in /beta/ and shares your data
+const BETA=document.documentElement.classList.contains('beta'),APP_NAME=BETA?'Homeba$e Beta':'Homeba$e'; // the beta lives in /beta/
+const DATA_FILE=BETA?'homebase-beta.json':'homebase.json',IDB_NAME=BETA?'homebase-beta':'homebase'; // the beta keeps its own copy of your data, so a half-finished version can't touch the real thing
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -2364,7 +2367,7 @@ function aiAdapter(c){
 let IDB_P=null;
 function idbDB(){
   if(IDB_P)return IDB_P;
-  IDB_P=new Promise((ok,no)=>{let rq;try{rq=indexedDB.open('homebase',1)}catch(e){no(e);return}
+  IDB_P=new Promise((ok,no)=>{let rq;try{rq=indexedDB.open(IDB_NAME,1)}catch(e){no(e);return}
     rq.onupgradeneeded=()=>rq.result.createObjectStore('docs');
     rq.onerror=()=>no(rq.error);
     rq.onsuccess=()=>{const idb=rq.result,seed={};const tx=idb.transaction('docs','readonly'),st=tx.objectStore('docs');
@@ -2402,10 +2405,30 @@ async function restoreBackup(file){
   if(!b||!b.cfg||!Array.isArray(b.cfg.cats)||!b.tx){toast('That file isn\'t a Homeba$e backup.');return}
   if(!R.cfg){toast('Still loading — try again in a moment.');return}
   sheet2(`<h2 style="margin:0">Restore this backup?</h2><p class="mute" style="margin:0">It has ${Object.keys(b.tx).length} months of transactions. Your settings, budgets and debts are replaced with the backup's, and each month in it replaces the same month here.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Restore</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
-    $('#sheet2').hidden=true;
-    try{await queue(()=>R.cfg.set(b.cfg));for(const [m,rows] of Object.entries(b.tx))if(/^\d{4}-\d{2}$/.test(m)&&Array.isArray(rows))await queue(()=>txDoc(m).set({rows}));
-      for(const [m,v] of Object.entries(b.ins||{}))if(/^\d{4}-\d{2}$/.test(m)&&v&&Array.isArray(v.items))await queue(()=>insDoc(m).set(v));
-      S.noData=false;setGate(null);location.hash='overview';render();toast('Backup restored.')}catch(e){toast('Couldn\'t restore the backup.')}
+    $('#sheet2').hidden=true;applyBackup(b,'Backup restored.');
+  });
+}
+async function applyBackup(b,done){
+  try{await queue(()=>R.cfg.set(b.cfg));for(const [m,rows] of Object.entries(b.tx))if(/^\d{4}-\d{2}$/.test(m)&&Array.isArray(rows))await queue(()=>txDoc(m).set({rows}));
+    for(const [m,v] of Object.entries(b.ins||{}))if(/^\d{4}-\d{2}$/.test(m)&&v&&Array.isArray(v.items))await queue(()=>insDoc(m).set(v));
+    S.noData=false;setGate(null);const ms=Object.keys(b.tx).filter(m=>/^\d{4}-\d{2}$/.test(m)).sort();if(ms.length)S.month=ms[ms.length-1];location.hash='overview';render();toast(done)}catch(e){toast('Couldn\'t bring the data in.')}
+}
+// beta only: bring in a copy of the regular app's data (Drive file or browser storage). The regular data isn't changed.
+async function readRegularDocs(){
+  if(S.drive)return (await driveRead('homebase.json')).docs;
+  return await new Promise((ok,no)=>{let rq;try{rq=indexedDB.open('homebase',1)}catch(e){no(e);return}
+    rq.onupgradeneeded=()=>rq.result.createObjectStore('docs');rq.onerror=()=>no(rq.error);
+    rq.onsuccess=()=>{const idb=rq.result,seed={},c=idb.transaction('docs','readonly').objectStore('docs').openCursor();
+      c.onsuccess=()=>{const cur=c.result;if(cur){seed[cur.key]=cur.value;cur.continue()}else{idb.close();ok(seed)}};c.onerror=()=>no(c.error)}});
+}
+async function betaCopy(){
+  if(!BETA||S.demo)return;if(!R.cfg){toast('Still loading — try again in a moment.');return}
+  let docs;try{docs=await readRegularDocs()}catch(e){toast(e&&e.code==='auth'?'Sign in to Google again, then try once more.':'Couldn\'t read your regular Homeba$e data.');return}
+  const cfg=docs['cfg/main'],tx={},ins={};
+  for(const [k,v] of Object.entries(docs)){const m=k.slice(3);if(k.startsWith('tx/')&&v)tx[m]=[...(v.rows||[]),...(v.more||[])];if(k.startsWith('ins/')&&v)ins[m]=v}
+  if(!cfg||!Array.isArray(cfg.cats)){toast(`No data found in your regular Homeba$e ${S.drive?'on this Google account':'in this browser'}.`);return}
+  sheet2(`<h2 style="margin:0">Copy your data into the beta?</h2><p class="mute" style="margin:0">Brings in a copy of your regular Homeba$e data: ${Object.keys(tx).length} months of transactions plus your budgets, accounts, debts and bills. Your regular data isn't changed, and changes you make here stay in the beta. Anything already in the beta is replaced month by month.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Copy my data</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
+    $('#sheet2').hidden=true;applyBackup({cfg,tx,ins},'Your data is copied into the beta.');
   });
 }
 async function aiVerify(c){try{const r=c.prov==='openai'?await fetch('https://api.openai.com/v1/models',{headers:{authorization:'Bearer '+c.key}}):await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':c.key}});return r.ok?'ok':[400,401,403].includes(r.status)?'bad':'unknown'}catch(e){return 'unknown'}}
@@ -2447,20 +2470,21 @@ async function gfetch(url,opt={}){
   if(!r.ok)throw {code:'drive',message:'Google Drive answered '+r.status};
   return r;
 }
-async function driveLoad(){
-  const q=encodeURIComponent("name='homebase.json'");
+async function driveRead(name){ // {id, docs} of one data file in Homeba$e's Drive folder
+  const q=encodeURIComponent(`name='${name}'`);
   const j=await (await gfetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)&orderBy=modifiedTime%20desc&pageSize=5`)).json();
-  const f=(j.files||[])[0];if(!f){GD.file=null;return {}}
-  GD.file=f.id;const d=await (await gfetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media`)).json();
-  return (d&&d.app==='homebase'&&d.docs&&typeof d.docs==='object')?d.docs:{};
+  const f=(j.files||[])[0];if(!f)return {id:null,docs:{}};
+  const d=await (await gfetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media`)).json();
+  return {id:f.id,docs:(d&&d.app==='homebase'&&d.docs&&typeof d.docs==='object')?d.docs:{}};
 }
+async function driveLoad(){const r=await driveRead(DATA_FILE);GD.file=r.id;return r.docs}
 async function driveSave(){
   if(GD.saving){GD.again=true;return}
   GD.saving=true;GD.again=false;driveStatus();
   const body=JSON.stringify({app:'homebase',v:1,saved:new Date().toISOString(),docs:Object.fromEntries(GD.docs)});
   try{
     if(GD.file)await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(GD.file)}?uploadType=media`,{method:'PATCH',headers:{'content-type':'application/json'},body});
-    else{const b='hb'+Date.now().toString(36),mp=`--${b}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:'homebase.json',parents:['appDataFolder']})}\r\n--${b}\r\ncontent-type: application/json\r\n\r\n${body}\r\n--${b}--`;
+    else{const b='hb'+Date.now().toString(36),mp=`--${b}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:DATA_FILE,parents:['appDataFolder']})}\r\n--${b}\r\ncontent-type: application/json\r\n\r\n${body}\r\n--${b}--`;
       GD.file=(await (await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'content-type':'multipart/related; boundary='+b},body:mp})).json()).id}
     if(!GD.again)GD.dirty=false;GD.err=null;
   }catch(e){GD.err=e}
@@ -2732,7 +2756,8 @@ function showOnboard(){setGate(showOnboard);
   const where=S.drive?'Saved to a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'Saved in this browser on this computer. Nothing is uploaded.':'Saved to your Claude account. Nobody else who uses Homeba$e can see it.';
   o.innerHTML=`<h1>${S.drive||LOCAL?'Set up your budget':'Welcome to Homeba<span style="color:var(--sky)">$</span>e'}</h1>
   <p class="mute gate-sub">${where}</p>
-  <button class="choice pri wide" type="button" id="onb-go"><span class="ci">${icon('bag')}</span><span class="ct"><h3>Start my budget</h3><p>Creates spending categories and sorting rules. Next you'll import transactions, add your cards and loans${LOCAL?', and can connect Gemini for AI insights':''}.</p></span><span class="arr" aria-hidden="true">›</span></button>
+  ${BETA?`<button class="choice pri wide" type="button" id="onb-copy"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Copy my data from Homeba$e</h3><p>The beta keeps its own copy of your data, so you can try new features without touching your regular app. Bring in a fresh copy any time from Import &amp; budgets.</p></span><span class="arr" aria-hidden="true">›</span></button>`:''}
+  <button class="choice${BETA?'':' pri'} wide" type="button" id="onb-go"${BETA?' style="margin-top:12px"':''}><span class="ci">${icon('bag')}</span><span class="ct"><h3>${BETA?'Start fresh instead':'Start my budget'}</h3><p>Creates spending categories and sorting rules. Next you'll import transactions, add your cards and loans${LOCAL?', and can connect Gemini for AI insights':''}.</p></span><span class="arr" aria-hidden="true">›</span></button>
   <p class="gate-or">Not ready yet?</p>
   <div class="choices three">
     <button class="choice" type="button" id="onb-tour"><span class="ci">${icon('check')}</span><span class="ct"><h3>Take a quick tour</h3><p>A one-minute walkthrough on sample data.</p></span></button>
@@ -2741,6 +2766,7 @@ function showOnboard(){setGate(showOnboard);
   </div>`;
   $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='data';render();toast('Budget created. Import your transactions next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
   $('#onb-demo').onclick=()=>startDemo(true);
+  if($('#onb-copy'))$('#onb-copy').onclick=betaCopy;
   $('#onb-tour').onclick=()=>{startDemo(false);location.hash='overview';setTimeout(startTour,700)};
   $('#onb-restore').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
   $('#onb-restore').parentElement.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#onb-restore').click()}};
@@ -2753,6 +2779,7 @@ function rFootLinks(){
 }
 $('#ai-save').onclick=saveLocalSettings;$('#ai-prov').onchange=()=>{$('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];$('#ai-model').value=''};
 $('#restore-f').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
+$('#beta-copy').onclick=betaCopy;
 $('#tour-btn').onclick=()=>{closePops();startTour()};
 $('#gout').onclick=()=>{closePops();gSignOut()};
 $('#demo-btn').onclick=()=>{closePops();S.demo?exitDemo():startDemo(true)};
