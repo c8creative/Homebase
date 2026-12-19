@@ -53,7 +53,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
     <div class="grp">Start here</div>
     <a href="#ways">Ways to use it</a><a href="#start">Getting started</a><a href="#around">Getting around</a><a href="#tour">The tour &amp; demo</a>
     <div class="grp">Using the app</div>
-    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#categories">Managing categories</a><a href="#accounts">Accounts &amp; debts</a><a href="#banksync">Bank sync (SimpleFIN)</a><a href="#plan">Payoff plan</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
+    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#categories">Managing categories</a><a href="#notcounted">Not-spending money</a><a href="#rules">Sorting rules</a><a href="#accounts">Accounts &amp; debts</a><a href="#banksync">Bank sync (SimpleFIN)</a><a href="#plan">Payoff plan</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
     <div class="grp">Policies</div>
     <a href="#privacy">Privacy policy</a><a href="#faq">Troubleshooting</a>
   </nav>
@@ -138,6 +138,13 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <li><b>Balance owed, credit limit, monthly payment and APR</b>: for cards and loans. These put the account on the <b>Debts</b> page and in the card-use meter.</li>
 </ul>
 <p>On <b>Debts</b>, tap an account to see its terms and notes, and use <b>Update balance</b> whenever you have a fresh number. Card use (utilization) shows your balances against your limits, with a mark at 30%. <b>What you owe</b> breaks your total down by account in one bar, with loans and cards totaled separately.</p>
+
+<h3 id="notcounted">Money that isn't spending</h3>
+<p>Some money leaves your account without being spent: money you lend a friend, a bill you front for someone, or money you pass along. Open <b>Spending → Manage categories</b>, edit a group (or add a new one, such as "Money for others" with categories like <i>Lent to friends</i> and <i>Paid back to me</i>) and turn off <b>Count as spending</b>. That group stays out of spending, budgets and money in, and shows on its own under <b>Not counted as spending</b>, next to Toward debt. Turn on <b>Track what's owed back to me</b> to see a running total of what's still owed: everything that went out minus everything that came back, across all months. A month never turns red because of money in these groups. Money you give with no plan to get it back (gifts) is still spending.</p>
+<p>For a dinner you split, there's an easier way: put the money your friend sends back in the same category as the dinner, and the two net out.</p>
+<h3 id="rules">Sorting rules</h3>
+<p>New imports and bank syncs are sorted by rules: if a description contains certain words, it goes to a category. When you change a transaction's category, Homeba$e offers to <b>sort future transactions like this automatically</b> and suggests the words to match. For Zelle and Cash App lines it suggests the person's name, and only for the same direction (money out to them, or money in from them), so payments to a friend can go to <i>Lent to friends</i> and their payments back to <i>Paid back to me</i>. Venmo lines from most banks don't say who the money went to, so a rule would catch every Venmo payment; sort those by hand.</p>
+<p>See and change every rule under <b>Transactions → Sorting rules</b> (also in Manage categories). Rules are checked top to bottom, and the first match wins. You can edit the words, category and direction, move a rule up, delete it, add your own, sort past transactions by a rule, or sort uncategorized transactions that now match. Each rule shows whether it's a starter rule, one you added, or one learned from your edits.</p>
 
 <h2 id="banksync">Bank sync (SimpleFIN)</h2>
 <p>Instead of exporting CSVs, you can link your banks through <a href="https://beta-bridge.simplefin.org/" rel="noopener">SimpleFIN Bridge</a>, an independent service that shares read-only transaction data with apps you choose. It costs about $15 a year, paid to SimpleFIN. It can't move money, and Homeba$e never sees your bank passwords.</p>

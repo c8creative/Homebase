@@ -303,6 +303,17 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .cm-r.ed input,.cm-r.ed select{font:inherit;font-size:15px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
 .cm-r.ed .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cm-r.ed .acts .del{margin-left:auto;color:var(--pink);border-color:rgba(255,92,138,.4)}
+.efr{margin-top:-6px}.efr input,.efr select{font-family:inherit}
+.rl-l{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rl-l>li:first-child{border-top:0}
+.rl-r b.pat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;font-weight:600;word-break:break-word}
+.rl-r .to{color:var(--mute)}.rl-r .to b{color:var(--ink);font-weight:600}
+.rl-b{display:inline-block;font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 7px;margin-right:6px;background:rgba(var(--inkrgb),.06);color:var(--mute)}.rl-b.auto{background:rgba(var(--skyrgb),.14);color:var(--sky)}
+.rl-r.ed .f3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr);gap:8px}
+@media(max-width:560px){.rl-r.ed .f3{grid-template-columns:1fr}}
+.cm-nso{display:grid;gap:6px}.cm-nso .chk{font-size:15px}.cm-r.ed .cm-nso input[type=checkbox]{padding:0;width:18px;height:18px}.cm-nso small{color:var(--mute);font-size:13px}
+.cm-ns{font-size:12px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-right:auto}
+.cm-gh .cm-ns+.ct{margin-right:0}
 .cm-del{display:grid;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,92,138,.08);font-size:14px}
 .cm-del .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cm-hl{animation:cmhl 1.6s ease}
@@ -744,7 +755,7 @@ a.util:hover{border-color:var(--sky)}
 </style>
 <section class="view wrap" id="v-transactions">
   <div class="hero"><h1 id="tx-h">Transactions</h1><p id="tx-p"></p></div>
-  <div class="line" style="margin:12px 0 4px"><button class="btn pri" type="button" id="tx-add">Add a transaction</button><a class="btn" href="#import" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Import a file</a></div>
+  <div class="line" style="margin:12px 0 4px"><button class="btn pri" type="button" id="tx-add">Add a transaction</button><a class="btn" href="#import" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Import a file</a><button class="btn" type="button" id="tx-rules">Sorting rules</button></div>
   <div class="tiles ptiles" id="tx-tiles" style="margin-bottom:18px"></div>
   <div class="filters">
     <input id="tx-q" type="search" placeholder="Search merchant, description or note" aria-label="Search transactions">
@@ -1050,8 +1061,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <label>Merchant name<input id="ef-m" autocomplete="off"></label>
     <label>Note<input id="ef-n" autocomplete="off"></label>
     <label class="chk"><input type="checkbox" id="ef-all"> <span id="ef-all-l">Also recategorize every transaction from this merchant</span></label>
-    <label class="chk"><input type="checkbox" id="ef-rule"> Use this category for future imports containing</label>
-    <input id="ef-pat" aria-label="Text to match in future imports">
+    <label class="chk"><input type="checkbox" id="ef-rule"> Sort future transactions like this automatically</label>
+    <div class="fgrid2 efr"><label>When the description contains<input id="ef-pat" aria-label="Text to match in future transactions" autocomplete="off" spellcheck="false"></label><label>For<select id="ef-dir"><option value="">Money in or out</option><option value="-">Only money out</option><option value="+">Only money in</option></select></label></div>
+    <p class="hint" id="ef-rhint" style="margin:-4px 0 0"></p>
     <div class="line" style="margin:0"><button class="btn pri" type="submit">Save</button><button class="btn" type="button" id="ef-x">Cancel</button></div>
   </form>
 </div>
@@ -1062,6 +1074,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="imp" id="imp"></div>
 </div></div>
 <div class="sheet" id="sheet2" hidden><form id="f2"></form></div>
+<div class="sheet" id="rules-sheet" hidden><div class="cmbox" role="dialog" aria-modal="true" aria-labelledby="rl-t" id="rl"></div></div>
 <div class="sheet" id="cat-sheet" hidden><div class="cmbox" role="dialog" aria-modal="true" aria-labelledby="cm-t" id="cm"></div></div>
 <div class="toast" id="toast" hidden><span id="toast-t"></span><button id="toast-u" hidden>Undo</button></div>
 
@@ -1091,7 +1104,10 @@ const cardSet=rows=>new Set(rows.filter(r=>r.k&&r.k.startsWith('card:')).map(r=>
 const eff=(r,cs)=>r.c==='cards'&&r.p&&cs.has(r.p)?'xfer':(r.c||'other');
 const gBudget=g=>S.cfg.cats.filter(c=>c.g===g).reduce((s,c)=>s+(+c.b||0),0);
 const DEBT='debt'; // the "Debt payments" group: progress on what you owe, not spending
-const spendGroups=()=>S.cfg.groups.filter(g=>g.id!=='in'&&g.id!=='xfer'&&g.id!==DEBT);
+const NS_OFF=new Set(['in','xfer',DEBT]); // groups whose role is fixed
+const isNS=gid=>!NS_OFF.has(gid)&&!!(G(gid)||{}).ns; // a group switched to "not counted as spending" (money lent, fronted, passed along)
+const nsGroups=()=>S.cfg.groups.filter(g=>!NS_OFF.has(g.id)&&g.ns);
+const spendGroups=()=>S.cfg.groups.filter(g=>!NS_OFF.has(g.id)&&!g.ns);
 const hasDebtGrp=()=>S.cfg.groups.some(g=>g.id===DEBT);
 const minPays=()=>(S.cfg.debts||[]).filter(d=>!d.closed&&d.bal>0).reduce((a,d)=>a+(+d.pay||0),0);
 const debtPlan=()=>gBudget(DEBT)||minPays(); // what you plan to pay toward debt each month
@@ -1109,18 +1125,22 @@ function merch(r){
 
 /* ---------- summaries ---------- */
 function sum(m){
-  const rows=S.tx[m]||[],cs=cardSet(rows),cat={};let inc=0,spent=0,debt=0,low=null;
+  const rows=S.tx[m]||[],cs=cardSet(rows),cat={},NS=new Set(nsGroups().map(g=>g.id));let inc=0,spent=0,debt=0,aside=0,low=null;
   for(const r of rows){
     if((r.k||'chk')==='chk'&&r.bal!=null&&(!low||r.bal<low.v))low={v:r.bal,d:r.d};
     const c=eff(r,cs),g=C(c).g;
     if(g==='xfer')continue;
     if(g==='in'){inc+=r.a;cat[c]=(cat[c]||0)+r.a;continue}
-    cat[c]=(cat[c]||0)-r.a;if(g===DEBT)debt-=r.a;else spent-=r.a;
+    cat[c]=(cat[c]||0)-r.a;if(g===DEBT)debt-=r.a;else if(NS.has(g))aside-=r.a;else spent-=r.a;
   }
   const grp={};for(const [c,v] of Object.entries(cat)){const g=C(c).g;if(g!=='in')grp[g]=(grp[g]||0)+v}
   // debt payments aren't spending. Paying more than planned is progress, so only spending plus the planned payments can put a month "in the red"
   const plan=debtPlan(),extra=plan>0?Math.max(0,debt-plan):0;
-  return {inc,spent,debt,plan,extra,kept:inc-spent-debt,base:inc-spent-(debt-extra),cat,grp,low,pay:cat.pay||0};
+  // "aside" is the net of not-counted groups (money out minus money back): it leaves Kept but never makes a month red
+  return {inc,spent,debt,plan,extra,aside,kept:inc-spent-debt-aside,base:inc-spent-(debt-extra),cat,grp,low,pay:cat.pay||0};
+}
+function owedBack(gid){ // all-time net for a not-counted group: what went out minus what came back
+  let v=0;for(const m of months()){const rows=S.tx[m]||[],cs=cardSet(rows);for(const r of rows)if(C(eff(r,cs)).g===gid)v-=r.a}return v;
 }
 function series(){
   const byDay=new Map();
@@ -1143,14 +1163,17 @@ function barRows(items,max){
 // a payoff row: going past the planned amount is extra progress, shown in blue, never "over budget"
 function goodRow(it,max){
   const v=it.v,b=it.b||0,ex=b>0&&v>b+0.5,w=Math.max(0,v)/max*100,t=b?Math.min(100,b/max*100):null;
-  const sub=ex?`${money(v-b)} extra · plan ${money(b)}`:b?'of '+money(b)+' planned':'';
+  const sub=v<-0.5?'net money back':ex?`${money(v-b)} extra · plan ${money(b)}`:b?'of '+money(b)+' planned':'';
   return `<button class="row good" data-go="${esc(it.go)}"><span class="rl">${it.sw?`<i class="sw" style="background:${it.sw}"></i>`:''}${esc(it.label)}${it.note?`<small>${esc(it.note)}</small>`:''}</span><span class="rv${ex?' extra':''}">${money(Math.abs(v))}<small>${esc(sub)}</small></span><span class="track"><i style="width:${w}%"></i>${t!=null?`<b style="left:calc(${t}% - 1px)"></b>`:''}</span></button>`;
 }
 // the "Toward debt" block under spending: the Debt payments group, kept apart from the spending totals
+function owedNote(g){if(!g.owe)return 'Not counted as spending';const o=owedBack(g.id);return o>0.5?`${money(o)} still owed back to you`:o<-0.5?`${money(-o)} more came back than went out`:'All paid back'}
 function debtBlock(s,max){
-  if(!hasDebtGrp()||(s.debt<0.5&&s.plan<0.5))return '';
-  const mx=Math.max(max,s.debt,s.plan,1);
-  return `<p class="debth">${icon('bank','s')}Not counted as spending</p>`+goodRow({go:'g:'+DEBT,label:'Toward debt',note:s.extra>0.5?'Extra payoff this month':'Loan and card payments',v:s.debt,b:s.plan,sw:'var(--sky)'},mx);
+  const d=hasDebtGrp()&&(s.debt>=0.5||s.plan>=0.5),ns=nsGroups().filter(g=>Math.abs(s.grp[g.id]||0)>0.5||(g.owe&&Math.abs(owedBack(g.id))>0.5));
+  if(!d&&!ns.length)return '';
+  const mx=Math.max(max,s.debt,s.plan,...ns.map(g=>Math.abs(s.grp[g.id]||0)),1);
+  return `<p class="debth">${icon('bank','s')}Not counted as spending</p>`+(d?goodRow({go:'g:'+DEBT,label:'Toward debt',note:s.extra>0.5?'Extra payoff this month':'Loan and card payments',v:s.debt,b:s.plan,sw:'var(--sky)'},mx):'')
+    +ns.map(g=>goodRow({go:'g:'+g.id,label:g.n,note:owedNote(g),v:s.grp[g.id]||0,b:0,sw:'var(--mute)'},mx)).join('');
 }
 /* ---------- donut ---------- */
 // colors checked for color-blind separation around the ring (incl. wrap-around) on the #0a2540 ground; no pinks, which mean 'over budget' here
@@ -1213,16 +1236,18 @@ function rOverview(){
   $('#ov-h').textContent=`${MF[+m.slice(5,7)-1]} at a glance`;
   const latest=(S.tx[m]||[]).reduce((a,r)=>r.d>a?r.d:a,'');
   {const b0=spendGroups().reduce((a,g)=>a+gBudget(g.id),0),mn=MF[+m.slice(5,7)-1];
-   let st;const td=s.debt>0.5?` and put ${esc(money(s.debt))} toward debt`:'',ex=s.extra>0.5?` That includes <b class="ok">${esc(money(s.extra))} extra</b> paid off.`:'';
+   const nsn=nsGroups().filter(g=>Math.abs(s.grp[g.id]||0)>0.5);
+   let st;const td=s.debt>0.5?` and put ${esc(money(s.debt))} toward debt`:'',ex=(s.extra>0.5?` That includes <b class="ok">${esc(money(s.extra))} extra</b> paid off.`:'')+(nsn.length?' '+nsn.map(g=>{const v=s.grp[g.id];return v>0?`${esc(money(v))} went to ${esc(g.n)}`:`${esc(money(-v))} came back from ${esc(g.n)}`}).join('; ')+' (not counted as spending).':'');
    if(s.inc>0.5&&s.kept>=-0.5)st=`<span class="ovs">${icon('check')}You kept ${esc(money(Math.max(0,s.kept)))}</span> (${Math.max(0,rate)}% of the ${esc(money(s.inc))} that came in)${td}.${ex}`;
-   else if(s.inc>0.5&&s.base>=-0.5)st=`<span class="ovs">${icon('check')}You put ${esc(money(s.debt))} toward debt</span>, <b class="ok">${esc(money(s.extra))} more</b> than your ${esc(money(s.plan))} plan. The extra ${esc(money(-s.kept))} came from money you already had.`;
+   else if(s.inc>0.5&&s.base>=-0.5&&s.extra>0.5)st=`<span class="ovs">${icon('check')}You put ${esc(money(s.debt))} toward debt</span>, <b class="ok">${esc(money(s.extra))} more</b> than your ${esc(money(s.plan))} plan. The extra ${esc(money(-s.kept))} came from money you already had.${nsn.length?ex.replace(/^.*?paid off\./,''):''}`;
+   else if(s.inc>0.5&&s.base>=-0.5)st=`<span class="ovs">${icon('check')}You spent ${esc(money(s.spent))}</span>, within the ${esc(money(s.inc))} that came in${s.debt>0.5?`, and put ${esc(money(s.debt))} toward debt`:''}.${ex} The other ${esc(money(-s.kept))} came from money you already had.`;
    else if(s.inc>0.5&&s.spent>s.inc)st=`<span class="ovs bad">${icon('warn')}You spent ${esc(money(s.spent-s.inc))} more than came in</span> (${esc(money(s.inc))} in, ${esc(money(s.spent))} spent${s.debt>0.5?`, plus ${esc(money(s.debt))} toward debt`:''}).`;
    else if(s.inc>0.5)st=`<span class="ovs bad">${icon('warn')}${esc(money(-s.base))} more went out than came in</span> once your regular debt payments are counted (${esc(money(s.inc))} in, ${esc(money(s.spent))} spent, ${esc(money(s.debt))} toward debt).`;
    else st=`<span class="ovs neu">${icon('bag')}${esc(money(s.spent))} spent</span>${td} and no money in recorded yet.`;
    const bud=b0>0?(s.spent>b0+0.5?` Spending ran <b class="bad">${esc(money(s.spent-b0))} over</b> your ${esc(money(b0))} budget.`:` Spending stayed <b class="ok">${esc(money(b0-s.spent))} under</b> your ${esc(money(b0))} budget.`):'';
    $('#ov-p').innerHTML=!latest?`<span class="ovs neu">${icon('cal')}No transactions yet.</span> Import a file from your bank or card, or add transactions by hand, to fill in ${esc(mn)}.`:
      st+bud+` <span class="dthru">Data through ${esc(dLabel(latest))}.</span>`+(m===ms[ms.length-1]&&latest<TODAY?' Import newer exports to bring it up to date.':'');}
-  {const kept=s.kept>=-0.5?[money(Math.max(0,s.kept)),'Kept (not spent)','in']:s.base>=-0.5?[money(-s.kept),'Drawn from savings to pay extra','neu']:[money(s.kept),'Overspent (more out than in)','bad'];
+  {const kept=s.kept>=-0.5?[money(Math.max(0,s.kept)),'Kept (not spent)','in']:s.base>=-0.5?[money(-s.kept),s.extra>0.5&&s.aside<=0.5?'Drawn from savings to pay extra':'Drawn from savings','neu']:[money(s.kept),'Overspent (more out than in)','bad'];
    const fs=[[money(s.pay),'Take-home pay','in'],[money(s.spent),'Spent','out']];
    if(s.debt>0.5||hasDebtGrp())fs.push([money(s.debt),s.extra>0.5?`Toward debt · ${money(s.extra)} extra`:s.plan>0.5?`Toward debt · ${money(s.plan)} planned`:'Toward debt','debt']);
    fs.push(kept,[s.low?money(s.low.v):'—',s.low?'Lowest balance, '+dLabel(s.low.d):'Lowest balance','low']);
@@ -1238,7 +1263,7 @@ function rOverview(){
   const dIn=d=>{const n=Math.round((d-T0)/864e5);return n<=0?'today':n===1?'tomorrow':`in ${n} days`};
   const toD=x=>new Date(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10));
   const over=[];
-  for(const c of S.cfg.cats){if(['in','xfer',DEBT].includes(c.g))continue;const v=s.cat[c.id]||0; // paying extra toward debt is never "over budget"
+  for(const c of S.cfg.cats){if(['in','xfer',DEBT].includes(c.g)||isNS(c.g))continue;const v=s.cat[c.id]||0; // paying extra toward debt is never "over budget"
     if(c.cap&&v>c.cap)over.push({w:v-c.cap+1e6,ic:'warn',tone:'bad',t:c.n,d:`Over your ${money(c.cap)} cap${c.b?` · budget ${money(c.b)}`:''}`,v:money(v),vs:money(v-c.cap)+' over cap',vsc:'bad',go:'c:'+c.id});
     else if(c.b>0&&v>c.b*1.1&&v-c.b>25)over.push({w:v-c.b,ic:'warn',tone:'bad',t:c.n,d:`Budget ${money(c.b)} a month`,v:money(v),vs:money(v-c.b)+' over',vsc:'bad',go:'c:'+c.id});
   }
@@ -1321,18 +1346,21 @@ function rSpending(){
     const rows=barRows(gs.map(x=>({go:'g:'+x.g.id,label:x.g.n,v:x.v,b:x.b,sw:gr.col('g:'+x.g.id),trend:trendFor(su=>su.grp[x.g.id]||0)})),mx);
     const dc=S.cfg.cats.filter(c=>c.g===DEBT).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0).sort((a,b)=>b.v-a.v),dmx=Math.max(1,...dc.map(x=>Math.max(x.v,x.c.b||0)));
     const dp=dc.length?panel('sp-debt','Toward debt',`${money(s.debt)}${s.extra>0.5?` · ${money(s.extra)} extra`:''}`,`<p class="hint">Loan and card payments aren't counted as spending. Paying more than planned shows as extra payoff, not over budget. <a class="go" href="#plan">Open your payoff plan ›</a></p>`+barRows(dc.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1})),dmx)):'';
-    body.innerHTML=panel('sp-groups','By group',`${gs.length} groups`,ring?`<div class="pie half${gs.length>4?' long':''}">${ring}<div>${rows}</div></div>`:rows,'where')+dp;
+    const np=nsGroups().map(g=>{const cs=S.cfg.cats.filter(c=>c.g===g.id).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5).sort((a,b)=>b.v-a.v),v=s.grp[g.id]||0,o=g.owe?owedBack(g.id):0;
+      if(!cs.length&&!(g.owe&&Math.abs(o)>0.5))return '';const mx=Math.max(1,...cs.map(x=>Math.abs(x.v)));
+      return panel('sp-ns-'+g.id,g.n,`${v<-0.5?'+'+money(-v)+' back':money(v)} this month${g.owe&&o>0.5?` · ${money(o)} owed back`:''}`,`<p class="hint">Not counted as spending. ${g.owe?esc(owedNote(g))+' across all months. ':''}<button class="linkbtn" type="button" data-go="g:${esc(g.id)}">See its transactions ›</button></p>`+(cs.length?barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:0,good:1})),mx):'<p class="mute">Nothing this month.</p>'))}).join('');
+    body.innerHTML=panel('sp-groups','By group',`${gs.length} groups`,ring?`<div class="pie half${gs.length>4?' long':''}">${ring}<div>${rows}</div></div>`:rows,'where')+dp+np;
     wireRing(body);
     return;
   }
   if(lvl==='g'){
-    const v=s.grp[id]||0,b=gBudget(id),isD=id===DEBT;
-    $('#sp-h').textContent=G(id).n;$('#sp-p').textContent=isD?`${money(v)} paid toward debt in ${mLabel(m)}`+(b?`, ${v>b+0.5?money(v-b)+' more than':v<b-0.5?money(b-v)+' less than':'right on'} your ${money(b)} plan.`:'.')+' Not counted as spending.':`${money(v)} spent in ${mLabel(m)}`+(b?` against a ${money(b)} budget, ${v>b?money(v-b)+' over':money(b-v)+' left'}.`:'.');
+    const v=s.grp[id]||0,b=gBudget(id),isD=id===DEBT,isN=isNS(id);
+    $('#sp-h').textContent=G(id).n;$('#sp-p').textContent=isN?`${v<-0.5?money(-v)+' more came back than went out':money(v)+' went out, net of money back,'} in ${mLabel(m)}. Not counted as spending.${G(id).owe?' '+owedNote(G(id))+' across all months.':''}`:isD?`${money(v)} paid toward debt in ${mLabel(m)}`+(b?`, ${v>b+0.5?money(v-b)+' more than':v<b-0.5?money(b-v)+' less than':'right on'} your ${money(b)} plan.`:'.')+' Not counted as spending.':`${money(v)} spent in ${mLabel(m)}`+(b?` against a ${money(b)} budget, ${v>b?money(v-b)+' over':money(b-v)+' left'}.`:'.');
     const cs=S.cfg.cats.filter(c=>c.g===id).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0).sort((a,b)=>b.v-a.v);
     const mx=Math.max(1,...cs.map(x=>Math.max(x.v,x.c.b)));
     const gc=S.cfg.cats.filter(c=>c.g===id),cr=ringParts(gc.map(c=>({key:'c:'+c.id,label:c.n,v:s.cat[c.id]||0})),k=>CCOL[gc.findIndex(c=>'c:'+c.id===k)]||null);
     const ring=donut(cr,money(v),(isD?'paid in ':'in ')+MF[+m.slice(5,7)-1],G(id).n+' by category');
-    const rows=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,cap:x.c.cap,good:isD,sw:ring?cr.col('c:'+x.c.id):null,trend:trendFor(su=>su.cat[x.c.id]||0)})),mx);
+    const rows=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,cap:x.c.cap,good:isD||isN,sw:ring?cr.col('c:'+x.c.id):null,trend:trendFor(su=>su.cat[x.c.id]||0)})),mx);
     body.innerHTML=rows?panel('sp-cats','Categories',`${cs.length} categories`,ring?`<div class="pie half${cs.length>4?' long':''}">${ring}<div>${rows}</div></div>`:rows,'where'):'<p class="empty">Nothing here this month.</p>';
     wireRing(body);
     return;
@@ -1342,7 +1370,7 @@ function rSpending(){
   if(lvl==='c'){
     const v=s.cat[catId]||0;
     $('#sp-h').textContent=c.n;
-    $('#sp-p').textContent=(c.g===DEBT?`${money(v)} paid toward debt in ${mLabel(m)}. `+(c.b?`Plan ${money(c.b)} — ${v>c.b+0.5?money(v-c.b)+' extra paid off':money(c.b-v)+' to go'}. `:''):`${money(v)} spent in ${mLabel(m)}. `+(c.b?`Budget ${money(c.b)} — ${v>c.b?money(v-c.b)+' over':money(c.b-v)+' left'}. `:''))+(c.cap?`Your cap is ${money(c.cap)}. `:'')+`${rows.length} transaction${rows.length===1?'':'s'}.`;
+    $('#sp-p').textContent=isNS(c.g)?`${v<-0.5?money(-v)+' came back':money(v)+' went out, net of money back,'} in ${mLabel(m)}. Not counted as spending. `:(c.g===DEBT?`${money(v)} paid toward debt in ${mLabel(m)}. `+(c.b?`Plan ${money(c.b)} — ${v>c.b+0.5?money(v-c.b)+' extra paid off':money(c.b-v)+' to go'}. `:''):`${money(v)} spent in ${mLabel(m)}. `+(c.b?`Budget ${money(c.b)} — ${v>c.b?money(v-c.b)+' over':money(c.b-v)+' left'}. `:''))+(c.cap?`Your cap is ${money(c.cap)}. `:'')+`${rows.length} transaction${rows.length===1?'':'s'}.`;
     const ms=months(),vals=ms.map(mm=>sum(mm).cat[catId]||0),mx=Math.max(1,...vals.map(Math.abs),c.b||0);
     const trend=`<div class="trend">${ms.map((mm,i)=>`<div class="${mm===m?'on':''}" title="${esc(mShort(mm)+' '+money(vals[i]))}"><span>${esc(money(vals[i]))}</span><i style="height:${Math.max(2,Math.abs(vals[i])/mx*80)}%"></i><span>${esc(mShort(mm))}</span></div>`).join('')}</div>`;
     const by={};for(const r of rows){const k=merch(r);by[k]=(by[k]||{v:0,n:0});by[k].v-=r.a;by[k].n++}
@@ -1583,13 +1611,13 @@ function simPlan(src,extra,strat){
 }
 function planState(){
   const ds=planDebts(),ms=planMonths(),ss=ms.map(sum),n=ss.length||1,av=k=>ss.reduce((a,s)=>a+s[k],0)/n;
-  const mins=ds.reduce((a,x)=>a+x.min,0),inc=av('inc'),sp=av('spent'),paidAvg=av('debt'),room=inc-sp-mins;
+  const mins=ds.reduce((a,x)=>a+x.min,0),inc=av('inc'),sp=av('spent'),paidAvg=av('debt'),aside=av('aside'),room=inc-sp-mins-aside;
   const P=S.cfg.plan||{},budgetX=Math.max(0,Math.round((gBudget(DEBT)-mins)/5)*5);
   const extra=PLAN.extra??(P.extra!=null?+P.extra:budgetX),strat=P.strat||'aval';
   const res={min:simPlan(ds,0,'min'),aval:simPlan(ds,extra,'aval'),snow:simPlan(ds,extra,'snow')};
   // the smallest extra that clears every 0% promo before its deadline with the chosen plan
   let promoX=0;if(ds.some(x=>x.bk.some(b=>b.def))&&simPlan(ds,0,strat).missed.length){let lo=0,hi=Math.max(2000,room*2);if(simPlan(ds,hi,strat).missed.length)promoX=null;else{while(hi-lo>5){const mid=(lo+hi)/2;if(simPlan(ds,mid,strat).missed.length)lo=mid;else hi=mid}promoX=Math.ceil(hi/5)*5}}
-  return {ds,ms,inc,sp,paidAvg,mins,room,extra,strat,res,budgetX,promoX,owed:ds.reduce((a,x)=>a+x.bal,0)};
+  return {ds,ms,inc,sp,paidAvg,aside,mins,room,extra,strat,res,budgetX,promoX,owed:ds.reduce((a,x)=>a+x.bal,0)};
 }
 const PLAN={extra:null,t:0};
 const STRAT={min:['Minimums only','What happens if you pay only the minimum on each debt.'],aval:['Highest interest first','Extra goes to the highest rate. Costs the least interest.'],snow:['Smallest balance first','Extra goes to the smallest balance. Quicker first wins.']};
@@ -1624,7 +1652,7 @@ function rPlan(){
   $('#pl-tiles').innerHTML=o.tiles;
   const mx=Math.max(500,Math.ceil(Math.max(P.room,0)*1.5/100)*100,Math.ceil(P.extra*1.25/100)*100),ml=P.ms.length?`${mShort(P.ms[0])}${P.ms.length>1?'–'+mShort(P.ms[P.ms.length-1]):''}`:'';
   const chip=(v,l)=>v>0.5?`<button class="btn sm" type="button" data-pl-x="${Math.round(v/5)*5}">${l} · ${money(Math.round(v/5)*5)}</button>`:'';
-  const amt=`<p style="margin-top:0;max-width:75ch">${ml?`Over ${esc(ml)} you averaged ${money(P.inc)} coming in and ${money(P.sp)} in spending (debt payments not included). `:''}Your minimum payments add up to ${money(P.mins)} a month, ${P.room>=0?`which leaves about <b>${money(P.room)}</b> a month of room.`:`which is <b style="color:var(--warnink)">${money(-P.room)} more</b> than what's left after spending.`}</p>
+  const amt=`<p style="margin-top:0;max-width:75ch">${ml?`Over ${esc(ml)} you averaged ${money(P.inc)} coming in and ${money(P.sp)} in spending (debt payments not included)${Math.abs(P.aside)>0.5?`, and ${P.aside>0?money(P.aside)+' net went to':money(-P.aside)+' net came back from'} groups not counted as spending`:''}. `:''}Your minimum payments add up to ${money(P.mins)} a month, ${P.room>=0?`which leaves about <b>${money(P.room)}</b> a month of room.`:`which is <b style="color:var(--warnink)">${money(-P.room)} more</b> than what's left after spending.`}</p>
     <div class="plx"><label for="pl-x">Extra each month</label><input type="range" id="pl-x" min="0" max="${mx}" step="5" value="${Math.min(mx,P.extra)}"><span class="bin"><i>$</i><input type="number" id="pl-xn" min="0" step="5" inputmode="decimal" value="${Math.round(P.extra)}" aria-label="Extra each month, in dollars"></span></div>
     <p class="pltot" id="pl-tot">${o.tot}</p>
     <div class="line" style="margin:6px 0 0;flex-wrap:wrap">${P.promoX>0?chip(P.promoX,'Clear every promo in time'):''}${chip(P.budgetX,'Your debt budget now')}${chip(P.room/2,'Half your room')}${chip(P.room,'All your room')}${P.extra>0?'<button class="btn sm" type="button" data-pl-x="0">No extra</button>':''}</div>`;
@@ -1670,7 +1698,7 @@ function aiData(m){
   const cats=S.cfg.cats.filter(c=>!['in','xfer'].includes(c.g)).map(c=>({id:c.id,category:c.n,group:G(c.g).n,spent:+(s.cat[c.id]||0).toFixed(2),budget:c.b,cap:c.cap||undefined,earlier_months:ps.map(p=>+(p.cat[c.id]||0).toFixed(2))})).filter(x=>x.spent||x.budget||x.earlier_months.some(Boolean));
   const by={};for(const r of S.tx[m]||[]){if(r.a>=0||['in','xfer','debt','bills'].includes(C(r.c).g))continue;const k=merch(r);by[k]=by[k]||{merchant:k,total:0,count:0};by[k].total-=r.a;by[k].count++}
   const top=Object.values(by).sort((a,b)=>b.total-a.total).slice(0,15).map(x=>({...x,total:+x.total.toFixed(2)}));
-  return {month:mLabel(m),earlier_months:prev.map(mLabel),take_home:+s.pay.toFixed(2),other_money_in:+(s.inc-s.pay).toFixed(2),spent:+s.spent.toFixed(2),toward_debt:+s.debt.toFixed(2),planned_debt_payments:+s.plan.toFixed(2),kept:+s.kept.toFixed(2),lowest_checking_balance:s.low,categories:cats,top_merchants:top,
+  return {month:mLabel(m),earlier_months:prev.map(mLabel),take_home:+s.pay.toFixed(2),other_money_in:+(s.inc-s.pay).toFixed(2),spent:+s.spent.toFixed(2),toward_debt:+s.debt.toFixed(2),planned_debt_payments:+s.plan.toFixed(2),not_counted_as_spending:nsGroups().map(g=>({group:g.n,net_out:+(s.grp[g.id]||0).toFixed(2),...(g.owe?{still_owed_back:+owedBack(g.id).toFixed(2)}:{})})),kept:+s.kept.toFixed(2),lowest_checking_balance:s.low,categories:cats,top_merchants:top,
     active_subscriptions_monthly:+S.cfg.subs.filter(x=>x.act).reduce((a,x)=>a+(+x.amt||0),0).toFixed(2),
     debts:S.cfg.debts.filter(d=>d.bal>0).map(d=>({name:d.n,balance:d.bal,apr:d.apr,monthly_payment:d.pay})),
     open_items:(S.cfg.flags||[]).filter(f=>!(S.cfg.done||[]).includes(f.id)).map(f=>f.t),
@@ -1691,7 +1719,7 @@ async function analyze(){
   const btn=$('#in-go');btn.disabled=true;btn.textContent='Analyzing…';
   try{
     const data=aiData(S.month);
-    const prompt=`You are reviewing one month of a person's own spending data to help them save more. Using only the JSON below, give 4 to 6 specific findings, most valuable first. Each finding is an object with: "title" (plain text, under 70 characters), "detail" (1 to 2 sentences with the actual dollar figures and one concrete action), "monthly" (estimated dollars per month they could keep by acting; 0 if none), "kind" ("save" for a saving opportunity, "warn" for a risk or anomaly, "good" for something going well), "link" (where in the app to look: "spending:<category id>" using an id from the data, "debts", "bills", "transactions:<merchant search words>", or "spending"). Do not invent data. Do not give investment advice. "toward_debt" is loan and card payments: it is not spending, and paying more than "planned_debt_payments" is progress to call out as good, never as overspending. Return only a JSON array.\n\nDATA:\n${JSON.stringify(data)}`;
+    const prompt=`You are reviewing one month of a person's own spending data to help them save more. Using only the JSON below, give 4 to 6 specific findings, most valuable first. Each finding is an object with: "title" (plain text, under 70 characters), "detail" (1 to 2 sentences with the actual dollar figures and one concrete action), "monthly" (estimated dollars per month they could keep by acting; 0 if none), "kind" ("save" for a saving opportunity, "warn" for a risk or anomaly, "good" for something going well), "link" (where in the app to look: "spending:<category id>" using an id from the data, "debts", "bills", "transactions:<merchant search words>", or "spending"). Do not invent data. Do not give investment advice. "not_counted_as_spending" is money the person lent, fronted or passed along (net of what came back); never treat it as spending. "toward_debt" is loan and card payments: it is not spending, and paying more than "planned_debt_payments" is progress to call out as good, never as overspending. Return only a JSON array.\n\nDATA:\n${JSON.stringify(data)}`;
     const out=await S.sample.json(prompt,{modelTier:'default'});
     const items=(Array.isArray(out)?out:(out&&out.items)||[]).filter(i=>i&&i.title).slice(0,6).map(i=>({title:String(i.title),detail:String(i.detail||''),monthly:+i.monthly||0,kind:['save','warn','good'].includes(i.kind)?i.kind:'save',...(/^(spending(:[a-z0-9_:]+)?|debts|bills|transactions:[^<>]{1,40})$/i.test(i.link||'')?{link:String(i.link)}:{})}));
     if(!items.length)throw {message:'No findings came back'};
@@ -1846,7 +1874,7 @@ function rData(){
 function budTotals(){
   const tot=g=>S.cfg.cats.filter(c=>c.g===g).reduce((a,c)=>a+(+c.b||0),0);
   $$('[data-bt]').forEach(e=>{e.textContent=money(tot(e.dataset.bt))});
-  const inc=tot('in'),dt=tot(DEBT),sp=S.cfg.groups.filter(g=>!['in','xfer','other',DEBT].includes(g.id)).reduce((a,g)=>a+tot(g.id),0),left=inc-sp-dt;
+  const inc=tot('in'),dt=tot(DEBT),sp=S.cfg.groups.filter(g=>!['in','xfer','other',DEBT].includes(g.id)&&!g.ns).reduce((a,g)=>a+tot(g.id),0),left=inc-sp-dt;
   $('#bud-sum').innerHTML=`Budgeted <b>${money(sp)}</b> for spending${dt?` and <b>${money(dt)}</b> toward debt`:''} a month${inc?` of <b>${money(inc)}</b> expected income · ${left>=0?`leaves <b>${money(left)}</b>`:`<b style="color:var(--pink)">${money(-left)} over</b>`}`:''}`;
 }
 async function saveCfg(next){
@@ -1930,6 +1958,7 @@ function openCatMgr(focus){CM={...(focus||{})};rCatMgr();$('#cat-sheet').hidden=
     if(t){t.scrollIntoView({block:'center'});t.classList.add('cm-hl')}
     const f=CM.edit&&$('#cm .cm-name');(f||$('#cm [data-cm-close]')).focus()},40)}
 const cmFocus=(s='.cm-name')=>setTimeout(()=>{const i=$('#cm '+s);if(i){i.focus();i.select&&i.select()}});
+const nsOpts=g=>NS_OFF.has(g.id||'')?'':`<div class="cm-nso"><label class="chk"><input type="checkbox" class="cm-gsp"${g.ns?'':' checked'}> Count as spending</label><label class="chk"><input type="checkbox" class="cm-gowe"${g.ns?(g.owe?' checked':''):' disabled'}> Track what's owed back to me</label><small>Turn off "Count as spending" for money you lend, front for someone or pass along. It stays out of spending and budgets and shows on its own under "Not counted as spending".</small></div>`;
 function rCatMgr(){
   const n=catCounts(),t=(CM.q||'').trim().toLowerCase(),gs=S.cfg.groups.filter(g=>g.id!=='xfer');
   const gsel=cur=>gs.map(g=>`<option value="${esc(g.id)}"${g.id===cur?' selected':''}>${esc(g.n)}</option>`).join('');
@@ -1941,22 +1970,25 @@ function rCatMgr(){
       :`<div class="row"><span>Delete “${esc(c.n)}”? It has no transactions.</span><button class="btn sm" type="button" data-cm-delgo="${esc(c.id)}" style="color:var(--pink)">Delete</button></div>`}${c.b?`<span class="mute">Its ${money(c.b)} monthly budget goes with it.</span>`:''}</div>`;
     return `<li class="cm-r ed" data-cm="${esc(c.id)}"><div class="f"><input class="cm-name" value="${esc(c.n)}" aria-label="Category name" maxlength="40"><select class="cm-grp" aria-label="Group"${c.g==='xfer'?' disabled':''}>${c.g==='xfer'?`<option>${esc(G('xfer').n)}</option>`:gsel(c.g)}</select></div><div class="acts"><button class="btn sm pri" type="button" data-cm-save="${esc(c.id)}">Save</button><button class="btn sm" type="button" data-cm-x>Cancel</button>${lock?'<span class="mute" style="font-size:13px">Built in, so it can be renamed but not deleted.</span>':`<button class="btn sm del" type="button" data-cm-del="${esc(c.id)}">Delete</button>`}</div>${del}</li>`};
   const grp=g=>{let cs=S.cfg.cats.filter(c=>c.g===g.id);if(t)cs=cs.filter(c=>c.n.toLowerCase().includes(t)||g.n.toLowerCase().includes(t));if(t&&!cs.length)return '';
-    const head=CM.gedit===g.id?`<div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" value="${esc(g.n)}" aria-label="Group name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-gsave="${esc(g.id)}">Save</button><button class="btn sm" type="button" data-cm-x>Cancel</button>${!GRP_LOCK.has(g.id)&&!S.cfg.cats.some(c=>c.g===g.id)?`<button class="btn sm del" type="button" data-cm-gdel="${esc(g.id)}">Delete group</button>`:''}</div></div>`
-      :`<div class="cm-gh"><i class="cp-dot" style="background:${gDot(g.id)}"></i><b>${esc(g.n)}</b><span class="ct">${S.cfg.cats.filter(c=>c.g===g.id).length}</span><button class="ebtn" type="button" data-cm-gedit="${esc(g.id)}" aria-label="Rename ${esc(g.n)}" title="Rename group">${PENCIL}</button><button class="btn sm" type="button" data-cm-add="${esc(g.id)}">+ Add</button></div>`;
+    const head=CM.gedit===g.id?`<div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" value="${esc(g.n)}" aria-label="Group name" maxlength="40"></div>${nsOpts(g)}<div class="acts"><button class="btn sm pri" type="button" data-cm-gsave="${esc(g.id)}">Save</button><button class="btn sm" type="button" data-cm-x>Cancel</button>${!GRP_LOCK.has(g.id)&&!S.cfg.cats.some(c=>c.g===g.id)?`<button class="btn sm del" type="button" data-cm-gdel="${esc(g.id)}">Delete group</button>`:''}</div></div>`
+      :`<div class="cm-gh"><i class="cp-dot" style="background:${gDot(g.id)}"></i><b>${esc(g.n)}</b>${g.ns?'<span class="cm-ns">Not counted as spending</span>':''}<span class="ct">${S.cfg.cats.filter(c=>c.g===g.id).length}</span><button class="ebtn" type="button" data-cm-gedit="${esc(g.id)}" aria-label="Edit ${esc(g.n)}" title="Edit group">${PENCIL}</button><button class="btn sm" type="button" data-cm-add="${esc(g.id)}">+ Add</button></div>`;
     const add=CM.add===g.id?`<li class="cm-r ed"><div class="f"><input class="cm-name" placeholder="New category name" aria-label="New category name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-addgo="${esc(g.id)}">Add</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></li>`:'';
     return `<section class="cm-g" data-g="${esc(g.id)}">${head}<ul>${add}${cs.map(row).join('')||(add?'':'<li class="cm-empty">No categories yet.</li>')}</ul></section>`};
   $('#cm').innerHTML=`<div class="cm-top"><h2 id="cm-t">Categories</h2><button class="iconbtn" type="button" data-cm-close aria-label="Close">${XIC}</button></div>
-    <p class="mute" style="margin:0">Rename, regroup or remove categories, or add your own. Monthly budgets for each one are under Import &amp; budgets.</p>
-    <div class="cm-tools"><input id="cm-q" type="search" placeholder="Find a category" value="${esc(CM.q||'')}" autocomplete="off" aria-label="Find a category"><button class="btn" type="button" data-cm-newg>+ New group</button></div>
-    ${CM.newg?`<div class="cm-g"><div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" placeholder="New group name" aria-label="New group name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-gaddgo>Add group</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></div></div>`:''}
+    <p class="mute" style="margin:0">Rename, regroup or remove categories, or add your own. Edit a group to choose whether it counts as spending. Monthly budgets for each one are under Import &amp; budgets.</p>
+    <div class="cm-tools"><input id="cm-q" type="search" placeholder="Find a category" value="${esc(CM.q||'')}" autocomplete="off" aria-label="Find a category"><button class="btn" type="button" data-cm-newg>+ New group</button><button class="btn" type="button" data-cm-rules>Rules</button></div>
+    ${CM.newg?`<div class="cm-g"><div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" placeholder="New group name" aria-label="New group name" maxlength="40"></div>${nsOpts({})}<div class="acts"><button class="btn sm pri" type="button" data-cm-gaddgo>Add group</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></div></div>`:''}
     ${gs.map(grp).join('')||`<p class="cm-empty">No categories match “${esc(CM.q)}”.</p>`}`;
 }
 const cmDone=(msg,undo)=>{CM={q:CM.q};rCatMgr();render();toast(msg,undo)};
 $('#cm').addEventListener('input',e=>{if(e.target.id!=='cm-q')return;CM.q=e.target.value;rCatMgr();const i=$('#cm-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)});
+$('#cm').addEventListener('change',e=>{if(!e.target.matches('.cm-gsp'))return;const ow=e.target.closest('.cm-nso').querySelector('.cm-gowe');ow.disabled=e.target.checked;if(!e.target.checked&&!ow.dataset.touched)ow.checked=true});
+$('#cm').addEventListener('click',e=>{if(e.target.matches('.cm-gowe'))e.target.dataset.touched='1'});
 $('#cm').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.cm-name,.cm-gname')){e.preventDefault();const b=e.target.closest('.ed').querySelector('.btn.pri');b&&b.click()}});
 $('#cm').addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   const reset={edit:null,add:null,gedit:null,del:null,newg:false};
   if('cmClose' in d){$('#cat-sheet').hidden=true;return}
+  if('cmRules' in d){$('#cat-sheet').hidden=true;openRules();return}
   if('cmX' in d){CM={...CM,...reset};rCatMgr();return}
   if(d.cmEdit){CM={...CM,...reset,edit:d.cmEdit};rCatMgr();cmFocus();return}
   if(d.cmAdd){CM={...CM,...reset,add:d.cmAdd};rCatMgr();cmFocus();return}
@@ -1972,11 +2004,12 @@ $('#cm').addEventListener('click',async e=>{const t=e.target.closest('button');i
       const c=await addCategory(nm,d.cmAddgo);cmDone(`Added “${c.n}” to ${G(c.g).n}.`);
       setTimeout(()=>{const r=$(`#cm [data-cm="${CSS.escape(c.id)}"]`);if(r){r.scrollIntoView({block:'nearest'});r.classList.add('cm-hl')}},30);return}
     if(d.cmGsave){const nm=t.closest('.ed').querySelector('.cm-gname').value.trim();if(!nm){toast('Give the group a name.');return}
-      await saveCfg({...S.cfg,groups:S.cfg.groups.map(g=>g.id===d.cmGsave?{...g,n:nm}:g)});cmDone('Group renamed.');return}
+      const ed=t.closest('.ed'),sp=ed.querySelector('.cm-gsp'),ow=ed.querySelector('.cm-gowe'),ns=sp?!sp.checked:false;
+      await saveCfg({...S.cfg,groups:S.cfg.groups.map(g=>{if(g.id!==d.cmGsave)return g;const o={...g,n:nm};if(sp){if(ns){o.ns=true;o.owe=!!(ow&&ow.checked)}else{delete o.ns;delete o.owe}}return o})});cmDone(ns?`${nm} is no longer counted as spending.`:'Group saved.');return}
     if(d.cmGdel){const g=G(d.cmGdel);await saveCfg({...S.cfg,groups:S.cfg.groups.filter(x=>x.id!==g.id)});cmDone(`Removed the ${g.n} group.`);return}
     if('cmGaddgo' in d){const nm=t.closest('.ed').querySelector('.cm-gname').value.trim();if(!nm){toast('Give the group a name.');return}
       if(S.cfg.groups.some(g=>g.n.trim().toLowerCase()===nm.toLowerCase())){toast(`You already have a group called “${nm}”.`);return}
-      const g={id:newGrpId(nm),n:nm},gr=[...S.cfg.groups],at=gr.findIndex(x=>x.id==='other');gr.splice(at<0?gr.length:at,0,g);
+      const ed=t.closest('.ed'),sp=ed.querySelector('.cm-gsp'),ow=ed.querySelector('.cm-gowe'),g={id:newGrpId(nm),n:nm};if(sp&&!sp.checked){g.ns=true;g.owe=!!(ow&&ow.checked)}const gr=[...S.cfg.groups],at=gr.findIndex(x=>x.id==='other');gr.splice(at<0?gr.length:at,0,g);
       await saveCfg({...S.cfg,groups:gr});CM={q:CM.q,add:g.id};rCatMgr();render();cmFocus();toast(`Added the ${nm} group. Now add a category to it.`);return}
     if(d.cmDelgo){const c=C(d.cmDelgo);if(CAT_LOCK.has(c.id))return;const to=($('#cm-to')||{}).value||'other';
       if(!S.db||!S.fresh.tx){toast('Still syncing your data — try again in a moment.');return}
@@ -2003,8 +2036,9 @@ function openEdit(id,m){
   fillCatSelect($('#ef-c'),r.c);catPick($('#ef-c'));$('#ef-new').hidden=true;$('#ef-nn').value='';$('#ef-ng').innerHTML=S.cfg.groups.filter(g=>g.id!=='xfer').map(g=>`<option value="${esc(g.id)}">${esc(g.n)}</option>`).join('');$('#ef-ng').value=C(r.c).g||'other';$('#ef-h').dataset.k='';$('#ef-m').value=r.m||'';$('#ef-m').placeholder=merch(r);$('#ef-n').value=r.n||'';
   const same=months().reduce((a,mm)=>a+S.tx[mm].filter(x=>merch(x)===merch(r)&&x.id!==r.id).length,0);
   $('#ef-all').checked=false;$('#ef-all').parentElement.hidden=!same;$('#ef-all-l').textContent=`Also recategorize the other ${same} transaction${same===1?'':'s'} from ${merch(r)}`;
-  $('#ef-rule').checked=false;
-  const D=r.s.toUpperCase().replace(/^(DEBIT CARD PURCHASE|DIGITAL CARD PURCHASE|WITHDRAWAL FROM|DEPOSIT FROM|INSTANT TRANSFER RECEIVED FROM|ZELLE MONEY (RECEIVED FROM|SENT TO)|ATM CASH DEPOSIT|TOTAL CONTROL CHECKING CARD ADJUSTMENT SIGNATURE \(CREDIT\))\s*-?\s*/,'').replace(/^(TST|SQ|DD)\s+/,'');$('#ef-pat').value=D.split(/\s+/).filter(w=>!/\d{3,}/.test(w)).slice(0,2).join(' ');
+  const gu=ruleGuess(r);S.edit.c0=r.c;S.edit.ok=gu.ok;
+  const rb=$('#ef-rule');rb.checked=false;delete rb.dataset.touched;$('#ef-pat').value=gu.pat;$('#ef-dir').value=gu.dir;
+  $('#ef-rhint').innerHTML=`${esc(gu.note)} <button class="linkbtn" type="button" id="ef-rules">See all rules</button>`;
   $('#sheet').hidden=false;($('#ef .cp-b')||$('#ef-c')).focus();
 }
 async function saveEdit(e){
@@ -2018,14 +2052,87 @@ async function saveEdit(e){
   for(const mm of all?months():[m]){const rows=S.tx[mm].map(x=>{if(x.id===id){n++;const o={...x,c};if(mn)o.m=mn;else delete o.m;if(note)o.n=note;else delete o.n;return o}if(all&&merch(x)===mk&&x.c!==c){n++;return {...x,c}}return x});
     if(rows.some((x,i)=>x!==S.tx[mm][i])){touch(mm);next[mm]=rows}}
   const cfgBefore=S.cfg;let cfgNext=catNew?{...S.cfg,cats:[...S.cfg.cats,catNew]}:null;
-  if($('#ef-rule').checked&&$('#ef-pat').value.trim()){const rl=[$('#ef-pat').value.trim().toUpperCase(),c,'',''];const base=cfgNext||S.cfg;cfgNext={...base,rules:[rl,...base.rules.filter(x=>x[0]!==rl[0])]}}
+  let rmsg='';
+  if($('#ef-rule').checked&&$('#ef-pat').value.trim()){const dir=$('#ef-dir').value,rl=[$('#ef-pat').value.trim().toUpperCase(),c,'',dir,{by:$('#ef-rule').dataset.touched?'you':'auto',at:TODAY}];const base=cfgNext||S.cfg;cfgNext={...base,rules:[rl,...base.rules.filter(x=>!(x[0]===rl[0]&&(x[3]||'')===dir))]};
+    rmsg=` From now on, ${dir==='-'?'money out':dir==='+'?'money in':'anything'} matching “${rl[0]}” goes to ${(catNew||C(c)).n}.`}
   $('#sheet').hidden=true;
   try{if(cfgNext)await saveCfg(cfgNext);
     for(const [mm,rows] of Object.entries(next)){S.tx[mm]=rows;await queue(()=>txDoc(mm).set({rows}))}
     render();
-    toast(`Saved${n>1?` ${n} transactions`:''}.`,async()=>{for(const [mm,rows] of Object.entries(before)){S.tx[mm]=rows;await queue(()=>txDoc(mm).set({rows}))}if(cfgNext)await saveCfg(cfgBefore);render();toast('Undone.')});
+    toast(`Saved${n>1?` ${n} transactions`:''}.${rmsg}`,async()=>{for(const [mm,rows] of Object.entries(before)){S.tx[mm]=rows;await queue(()=>txDoc(mm).set({rows}))}if(cfgNext)await saveCfg(cfgBefore);render();toast('Undone.')});
   }catch(err){toast('Couldn\'t save — try again.')}
 }
+
+/* ---------- sorting rules ---------- */
+// a rule: [text to match ('A|B' = either), category, payee id, '' both ways | '-' money out only | '+' money in only, {by:'you'|'auto', at}]
+const P2P=/ZELLE|VENMO|CASH ?APP|PAYPAL|APPLE CASH|X MONEY/i;
+const tCase=s=>String(s).toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+function p2pName(s){ // the person on a Zelle / Cash App line, when the bank includes one
+  let x=String(s||'').toUpperCase();
+  x=x.replace(/ZELLE\s*(MONEY|PAYMENT)?\s*(SENT TO|RECEIVED FROM|TO|FROM)/g,' ').replace(/DEBIT CARD MONEY RECEIVED\s*-?/g,' ').replace(/DEPOSIT FROM|WITHDRAWAL FROM|INSTANT TRANSFER RECEIVED FROM|PAYMENT TO|PAYMENT FROM/g,' ')
+    .replace(/\bVIA\b.*$/,' ').replace(/ZELLE|VENMO|CASH ?APP\*?|PAYPAL|APPLE CASH|X MONEY|INSTANT TRANSFER|TRANSFER|PAYMENT|DEPOSIT|WITHDRAWAL|MONEY|CONF(IRMATION)?\s*#?\s*\w*|REF\s*#?\s*\w*|\bMM\b|\bLLC\b|\bINC\b/g,' ')
+    .replace(/[^A-Z.'\- ]/g,' ').replace(/\s+/g,' ').trim();
+  const w=x.split(' ').filter(z=>z.length>1).slice(0,3).join(' ');
+  return w.length>=4?w:'';
+}
+function ruleGuess(r){
+  const s=String(r.s||'').toUpperCase();
+  if(P2P.test(s)){const n=p2pName(s);
+    return n?{pat:n,dir:r.a<0?'-':'+',ok:true,note:`Matches ${r.a<0?'money you send to':'money you get from'} ${tCase(n)}.`}
+      :{pat:'',dir:'',ok:false,note:'This line doesn\'t say who the money went to or came from, so a rule would catch every payment like it.'}}
+  const D=s.replace(/^(DEBIT CARD PURCHASE|DIGITAL CARD PURCHASE|WITHDRAWAL FROM|DEPOSIT FROM|INSTANT TRANSFER RECEIVED FROM|ATM CASH DEPOSIT|TOTAL CONTROL CHECKING CARD ADJUSTMENT SIGNATURE \(CREDIT\))\s*-?\s*/,'').replace(/^(TST|SQ|DD)\s*\*?\s*/,'');
+  const pat=D.split(/\s+/).filter(w=>w&&!/\d{3,}/.test(w)).slice(0,2).join(' ');
+  return {pat,dir:'',ok:!!pat,note:pat?'':'Type the words to look for in the description.'};
+}
+const ruleMatch=(rl,r)=>{const sg=rl[3]||'';if(sg==='+'&&r.a<0||sg==='-'&&r.a>0)return false;const D=String(r.s||'').toUpperCase();return String(rl[0]).split('|').some(x=>x&&D.includes(x.toUpperCase()))};
+let RM={};
+function openRules(){RM={};rRules();$('#rules-sheet').hidden=false;setTimeout(()=>($('#rl-q')||$('#rl [data-rl-close]')).focus(),40)}
+function rRules(){
+  const rules=S.cfg.rules||[],q=(RM.q||'').trim().toLowerCase(),all=months().flatMap(m=>S.tx[m]||[]);
+  const opts=cur=>S.cfg.groups.map(g=>{const cs=S.cfg.cats.filter(c=>c.g===g.id);return cs.length?`<optgroup label="${esc(g.n)}">${cs.map(c=>`<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.n)}</option>`).join('')}</optgroup>`:''}).join('');
+  const dirs=cur=>[['','Money in or out'],['-','Only money out'],['+','Only money in']].map(([v,l])=>`<option value="${v}"${(cur||'')===v?' selected':''}>${l}</option>`).join('');
+  const STP=new Set(STARTER_RULES.map(x=>x[0]));
+  const who=rl=>{const m=rl[4];return m&&m.by==='auto'?'<span class="rl-b auto">Learned from your edits</span>':m&&m.by==='you'?'<span class="rl-b">Added by you</span>':STP.has(rl[0])?'<span class="rl-b">Starter</span>':'<span class="rl-b">Saved earlier</span>'};
+  const form=(i,rl)=>`<li class="cm-r ed rl-r" data-rl="${i}"><div class="f3"><input class="rl-pat" value="${esc(rl[0]||'')}" placeholder="Words in the description" aria-label="Text to match" spellcheck="false"><select class="rl-c" aria-label="Category">${opts(rl[1]||'other')}</select><select class="rl-d" aria-label="Money in or out">${dirs(rl[3])}</select></div><small class="mute">Use | between words to match any of them, like ZELLE|VENMO.</small><div class="acts"><button class="btn sm pri" type="button" data-rl-save="${i}">${i<0?'Add rule':'Save'}</button><button class="btn sm" type="button" data-rl-x>Cancel</button>${i>=0?`<button class="btn sm del" type="button" data-rl-del="${i}">Delete</button>`:''}</div></li>`;
+  const rows=rules.map((rl,i)=>({rl,i})).filter(({rl})=>!q||String(rl[0]).toLowerCase().includes(q)||C(rl[1]).n.toLowerCase().includes(q)).map(({rl,i})=>{
+    if(RM.edit===i)return form(i,rl);
+    const hits=all.filter(r=>ruleMatch(rl,r)),off=hits.filter(r=>(r.c||'other')!==rl[1]).length;
+    return `<li class="cm-r rl-r" data-rl="${i}"><div><b class="pat">${esc(rl[0])}</b> <span class="to">→ <b>${esc(C(rl[1]).n)}</b></span><small>${who(rl)}${rl[3]==='-'?'Money out only · ':rl[3]==='+'?'Money in only · ':''}${hits.length?`${hits.length} past transaction${hits.length===1?'':'s'}`:'No past transactions'}${off?` · ${off} in other categories <button class="linkbtn" type="button" data-rl-apply="${i}">Sort ${off===1?'it':'them'} this way</button>`:''}</small></div><button class="ebtn" type="button" data-rl-edit="${i}" aria-label="Edit rule" title="Edit">${PENCIL}</button>${i>0?`<button class="ebtn" type="button" data-rl-up="${i}" aria-label="Move up" title="Check this rule earlier">↑</button>`:''}</li>`}).join('');
+  const unc=all.filter(r=>(r.c||'other')==='other'&&rule(r.s,r.a,r.k)[0]!=='other').length;
+  $('#rl').innerHTML=`<div class="cm-top"><h2 id="rl-t">Sorting rules</h2><button class="iconbtn" type="button" data-rl-close aria-label="Close">${XIC}</button></div>
+    <p class="mute" style="margin:0">New imports and bank syncs are sorted by these rules, checked top to bottom: the first match wins. When you change a transaction's category, Homeba$e offers to add a rule so the next one sorts itself. Card payments are always treated as transfers.</p>
+    <div class="cm-tools"><input id="rl-q" type="search" placeholder="Find a rule or category" value="${esc(RM.q||'')}" autocomplete="off" aria-label="Find a rule"><button class="btn" type="button" data-rl-add>+ Add a rule</button></div>
+    ${unc?`<p class="plnow" style="margin:0">${icon('flag','s')}<span>${unc} uncategorized transaction${unc===1?' matches':'s match'} a rule. <button class="linkbtn" type="button" data-rl-unc>Sort ${unc===1?'it':'them'} now</button></span></p>`:''}
+    <ul class="rl-l">${RM.add?form(-1,['',RM.addc||'other','','']):''}${rows||`<li class="cm-empty">${q?`No rules match “${esc(RM.q)}”.`:'No rules yet.'}</li>`}</ul>`;
+}
+async function rlRecat(test,label){ // recategorize past transactions, with undo
+  if(!S.db||!S.fresh.tx){toast('Still syncing your data — try again in a moment.');return}
+  const before={};let n=0;
+  for(const m of months()){const rows=S.tx[m]||[];let ch=false;const nx=rows.map(r=>{const c=test(r);if(c&&c!==(r.c||'other')){n++;ch=true;return {...r,c}}return r});if(ch){before[m]=rows;S.tx[m]=nx;await queue(()=>txDoc(m).set({rows:nx}))}}
+  rRules();render();
+  toast(n?`${label}: ${n} transaction${n===1?'':'s'} sorted.`:'Nothing needed changing.',n?async()=>{for(const [m,rows] of Object.entries(before)){S.tx[m]=rows;await queue(()=>txDoc(m).set({rows}))}rRules();render();toast('Undone.')}:null);
+}
+$('#rl').addEventListener('input',e=>{if(e.target.id!=='rl-q')return;RM.q=e.target.value;rRules();const i=$('#rl-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)});
+$('#rl').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,rules=[...(S.cfg.rules||[])];
+  if('rlClose' in d){$('#rules-sheet').hidden=true;return}
+  if('rlX' in d){RM={q:RM.q};rRules();return}
+  if('rlAdd' in d){RM={q:RM.q,add:true};rRules();setTimeout(()=>$('#rl .rl-pat')&&$('#rl .rl-pat').focus());return}
+  if(d.rlEdit){RM={q:RM.q,edit:+d.rlEdit};rRules();setTimeout(()=>$('#rl .rl-pat')&&$('#rl .rl-pat').focus());return}
+  try{
+    if(d.rlSave!=null){const i=+d.rlSave,li=b.closest('.ed'),pat=li.querySelector('.rl-pat').value.trim().toUpperCase(),c=li.querySelector('.rl-c').value,dir=li.querySelector('.rl-d').value;
+      if(!pat){toast('Type the words to look for.');return}
+      const rl=i<0?[pat,c,'',dir,{by:'you',at:TODAY}]:[pat,c,rules[i][2]||'',dir,...(rules[i][4]?[rules[i][4]]:[])];
+      if(i<0)rules.unshift(rl);else rules[i]=rl;
+      await saveCfg({...S.cfg,rules});RM={q:RM.q};rRules();toast(i<0?'Rule added at the top.':'Rule saved.');return}
+    if(d.rlDel){const i=+d.rlDel,old=S.cfg;rules.splice(i,1);await saveCfg({...S.cfg,rules});RM={q:RM.q};rRules();toast('Rule deleted.',async()=>{await saveCfg({...S.cfg,rules:old.rules});rRules();toast('Undone.')});return}
+    if(d.rlUp){const i=+d.rlUp;[rules[i-1],rules[i]]=[rules[i],rules[i-1]];await saveCfg({...S.cfg,rules});rRules();return}
+    if(d.rlApply){const rl=rules[+d.rlApply];await rlRecat(r=>ruleMatch(rl,r)?rl[1]:null,`“${rl[0]}”`);return}
+    if('rlUnc' in d){await rlRecat(r=>(r.c||'other')==='other'?rule(r.s,r.a,r.k)[0]:null,'Uncategorized');return}
+  }catch(err){toast('Couldn\'t save — try again.')}
+});
+$('#rl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.rl-pat')){e.preventDefault();e.target.closest('.ed').querySelector('.btn.pri').click()}});
+$('#rules-sheet').addEventListener('click',e=>{if(e.target.id==='rules-sheet')$('#rules-sheet').hidden=true});
+$('#tx-rules').onclick=openRules;
 
 /* ---------- toast, routing, render ---------- */
 let tt;
@@ -2107,9 +2214,12 @@ $('#mprev').onclick=()=>{const ms=months(),i=ms.indexOf(S.month);if(i>0){S.month
 $('#mnext').onclick=()=>{const ms=months(),i=ms.indexOf(S.month);if(i<ms.length-1){S.month=ms[i+1];S.shown=150;render()}};
 $('#tx-q').oninput=()=>{S.shown=150;rTx()};$('#tx-c').onchange=()=>{S.shown=150;rTx()};$('#tx-s').onchange=()=>{S.shown=150;rTx()};
 $('#tx-more').onclick=()=>{S.shown+=150;rTx()};
-$('#ef').onsubmit=saveEdit;$('#ef-c').onchange=()=>{$('#ef-new').hidden=$('#ef-c').value!=='__new';if(!$('#ef-new').hidden)$('#ef-nn').focus()};$('#ef-x').onclick=()=>{$('#sheet').hidden=true};
+$('#ef').onsubmit=saveEdit;$('#ef-c').onchange=()=>{$('#ef-new').hidden=$('#ef-c').value!=='__new';if(!$('#ef-new').hidden)$('#ef-nn').focus();
+  const rb=$('#ef-rule');if(S.edit&&!rb.dataset.touched)rb.checked=!!S.edit.ok&&$('#ef-c').value!==S.edit.c0}; // changing a category offers to remember it
+$('#ef-rule').onchange=e=>{e.target.dataset.touched='1'};
+$('#ef').addEventListener('click',e=>{if(e.target.id==='ef-rules'){$('#sheet').hidden=true;openRules()}});$('#ef-x').onclick=()=>{$('#sheet').hidden=true};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true;$('#rules-sheet').hidden=true}});
 $('#in-go').onclick=analyze;$('#ask-go').onclick=()=>ask();$('#ask-new').onclick=()=>{S.chat=[];$('#ask-log').innerHTML='';$('#ask-new').hidden=true;rChatEmpty()};
 const files=async list=>{if(!S.cfg)return;const parsed=[];for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');if(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000))){parsed.push(parseOFX(t,f.name));continue}const rows=parseCSV(t);parsed.push(rows.length>1?normalize(rows,f.name):{name:f.name,fmt:'Empty',err:'No rows found.'})}catch(e){parsed.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp=prepare(parsed);rImport();openImport()};
 $('#files').onchange=e=>{files([...e.target.files]);e.target.value=''};
@@ -2323,7 +2433,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='1.3.0',APP_NEWS='New: a Payoff plan, debt payments shown as progress instead of spending, and optional bank sync with SimpleFIN.';
+const APP_VER='1.3.0',APP_NEWS='New: a Payoff plan, debt payments shown as progress, groups you can keep out of spending, smarter sorting rules, and optional bank sync with SimpleFIN.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
