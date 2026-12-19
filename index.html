@@ -94,13 +94,12 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
 .popm .mi.out{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding-top:13px}
 .popm .gin{gap:10px}.popm .gchip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;flex:none}.popm .gchip svg{width:14px;height:14px}
 
-#set-pop{max-height:calc(100vh - 90px);overflow:auto}
 .popm .grab,#pop-scrim{display:none}
 @media(max-width:600px){
 html.sheet-open,html.sheet-open body{overflow:hidden}
 html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index:200}
 #pop-scrim:not([hidden]){display:block;position:fixed;inset:0;background:rgba(2,10,24,.55);z-index:60;touch-action:none;animation:scrimIn .18s ease}
-.popm,#set-pop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:min(86dvh,calc(100dvh - 40px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+.popm{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:min(86dvh,calc(100dvh - 40px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   border-radius:22px 22px 0 0;border-bottom:0;padding:6px 18px calc(18px + env(safe-area-inset-bottom));z-index:70;animation:sheetUp .22s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
 .popm .grab{display:block;position:sticky;top:-6px;margin:0 -18px 2px;padding:10px 0 8px;background:var(--panel);z-index:1;cursor:grab;touch-action:none}
 .popm .grab::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
@@ -303,6 +302,54 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .cm-r.ed input,.cm-r.ed select{font:inherit;font-size:15px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
 .cm-r.ed .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .cm-r.ed .acts .del{margin-left:auto;color:var(--pink);border-color:rgba(255,92,138,.4)}
+.setbox{position:relative;width:min(880px,calc(100vw - 48px));height:min(600px,calc(100vh - 64px));outline:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:232px minmax(0,1fr);overflow:hidden}
+#set-sheet{align-items:center;justify-content:center}
+.st-nav{background:rgba(var(--inkrgb),.035);border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.st-nav h2{margin:0 10px 12px;font-size:20px;letter-spacing:-.01em}
+.st-nav nav{display:grid;gap:2px}
+.st-nav [data-st]{display:flex;align-items:center;gap:11px;width:100%;text-align:left;font:inherit;font-size:15px;font-weight:500;color:var(--mute);background:none;border:0;border-radius:11px;padding:9px 10px;cursor:pointer}
+.st-nav [data-st] .ic{width:19px;height:19px;flex:none}
+.st-nav [data-st]:hover{background:rgba(var(--inkrgb),.05);color:var(--ink)}
+.st-nav [data-st].on{background:rgba(var(--skyrgb),.13);color:var(--ink);font-weight:600}.st-nav [data-st].on .ic{color:var(--sky)}
+.st-ver{margin:auto 10px 0;font-size:12.5px;color:var(--mute)}
+.st-main{position:relative;overflow:auto;padding:26px 30px 30px}
+.st-x{position:absolute;top:14px;right:14px}
+.st-sec{display:none;gap:14px;align-content:start}.st-sec.on{display:grid}.st-sec[hidden]{display:none!important}
+.st-sec h3{margin:2px 48px 4px 0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.st-lead{margin:-4px 0 0;color:var(--mute);font-size:14.5px;line-height:1.5;max-width:62ch}
+.st-card{border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.st-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.st-row:first-child{border-top:0}
+.st-l b{display:block;font-size:15px;font-weight:600}.st-l small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px;line-height:1.45}.st-l a{color:var(--sky)}
+.st-c{display:flex;align-items:center;gap:8px;justify-content:flex-end}.st-c:empty{display:none}
+.st-c input,.st-c select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:260px;max-width:100%}
+.st-key{display:flex;gap:6px;align-items:center}.st-key input{width:212px}
+.st-c .seg{min-width:300px}
+.st-status{margin:0}.st-ok,.st-off{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 11px;border-radius:999px}
+.st-ok{color:var(--okink);background:color-mix(in srgb,var(--okfill,#22c55e) 13%,transparent)}.st-off{color:var(--mute);background:rgba(var(--inkrgb),.05);font-weight:500}
+.st-ok .ic{width:15px;height:15px}
+.st-note{display:flex;gap:9px;align-items:flex-start;margin:0;font-size:13.5px;color:var(--mute);line-height:1.5}.st-note .ic{flex:none;margin-top:2px}.st-note a{color:var(--sky)}
+.st-acts{display:flex;gap:8px}
+.st-vn{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st-inst:has(#install[hidden]){display:none}
+#set-sheet label.btn{display:inline-flex;align-items:center;gap:6px;font-size:inherit;color:inherit;cursor:pointer}
+html:not([data-local="1"]) .lonly{display:none!important}
+@media(max-width:760px){
+  #set-sheet{align-items:flex-end}
+  .setbox{width:100%;height:min(92dvh,100%);border-radius:22px 22px 0 0;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .st-nav{border-right:0;border-bottom:1px solid var(--line);padding:16px 14px 10px;gap:8px}
+  .st-nav h2{margin:0 52px 0 4px}
+  .st-nav nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 4px}
+  .st-nav nav::-webkit-scrollbar{display:none}
+  .st-nav [data-st]{flex:none;width:auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px}
+  .st-nav [data-st] .ic{width:16px;height:16px}
+  .st-ver{display:none}
+  .st-main{padding:18px 16px 28px;position:static}
+  .st-x{top:12px;right:12px}
+  .st-sec h3{font-size:19px;margin-right:0}
+  .st-row{gap:12px}.st-row:has(.st-c input:not([type=file]),.st-c select,.st-c .seg){grid-template-columns:1fr;gap:10px}
+  .st-c{justify-content:flex-start}.st-c input,.st-c select,.st-key{width:100%}.st-key input{flex:1;width:auto}.st-c .seg{min-width:0;width:100%}
+}
 .efr{margin-top:-6px}.efr input,.efr select{font-family:inherit}
 .rl-l{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .rl-l>li:first-child{border-top:0}
@@ -358,28 +405,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
     </div>
     <button class="aib" id="ins-btn" aria-expanded="false" aria-controls="drawer" aria-label="Insights" title="Insights"><svg class="ic aig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8cff"/><stop offset=".55" stop-color="#7b61ff"/><stop offset="1" stop-color="#e0457b"/></linearGradient></defs><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nb" id="ins-n" hidden></span></button>
     <div class="pop"><button class="iconbtn" id="set-btn" aria-label="Settings" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-      <div class="popm" id="set-pop" hidden role="dialog" aria-label="Settings"><div class="grab" aria-hidden="true"></div>
-        <h4>Appearance</h4>
-        <div class="seg" id="theme-seg"><button data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>Light</button><button data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</button><button data-theme-set="system" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>System</button></div>
-        <h4>Accounts</h4>
-        <a class="btn sm" href="#accounts" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/></svg>Connected accounts</a>
-        <div class="lset" id="local-set" hidden>
-          <h4>You</h4><label class="fl">Your name<input id="me-name" autocomplete="off" placeholder="Shown in the corner"></label>
-          <h4>AI for Insights &amp; chat</h4>
-          <label class="fl">Service<select id="ai-prov"><option value="gemini">Google Gemini</option><option value="openai">OpenAI (paid per use)</option></select></label>
-          <label class="fl">API key<input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
-          <label class="fl">Model<input id="ai-model" autocomplete="off" spellcheck="false"></label>
-          <p class="sync" style="margin:0">Get a Gemini key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--sky)">Google AI Studio</a>. For privacy, turn on billing for its project: on Gemini's free tier, Google may review what's sent (<a href="help.html#ai" target="_blank" rel="noopener" style="color:var(--sky)">why</a>). The key stays in this browser and is sent only to the service you pick.</p>
-          <button class="btn sm pri" id="ai-save" type="button">Save</button>
-        </div>
-        <h4>Help</h4>
-        <button class="btn sm" id="tour-btn" type="button">Take the tour</button>
-        <a class="btn sm" href="help.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">Help &amp; docs ↗</a>
-        <h4>App</h4>
-        <button class="btn sm" id="install" hidden>Install as desktop app</button>
-        <a class="btn sm" href="#data" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">Import &amp; budgets</a>
-        <p class="sync" id="set-last" style="margin:0"></p>
-      </div>
+      
     </div>
     <div class="pop"><button class="acct" id="acct-btn" aria-label="Account" aria-expanded="false" aria-haspopup="true"><span class="avatar" id="av"> <i class="dot" id="sync-dot"></i></span><span class="aname" id="aname"></span></button>
       <div class="popm" id="acct-pop" hidden role="dialog" aria-label="Account"><div class="grab" aria-hidden="true"></div>
@@ -1074,6 +1100,43 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="imp" id="imp"></div>
 </div></div>
 <div class="sheet" id="sheet2" hidden><form id="f2"></form></div>
+<div class="sheet" id="set-sheet" hidden><div class="setbox" role="dialog" aria-modal="true" aria-labelledby="st-t" tabindex="-1">
+  <div class="st-nav"><h2 id="st-t">Settings</h2><nav aria-label="Settings sections"><button type="button" data-st="general"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>General</span></button><button type="button" data-st="ai" class="lonly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>AI</span></button><button type="button" data-st="sync"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/></svg><span>Accounts &amp; sync</span></button><button type="button" data-st="data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg><span>Data &amp; backups</span></button><button type="button" data-st="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.6M12 16.8v.2"/></svg><span>Help &amp; about</span></button></nav><p class="st-ver" id="st-ver"></p></div>
+  <div class="st-main"><button class="iconbtn st-x" type="button" data-st-close aria-label="Close settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <section class="st-sec" data-sec="general"><h3>General</h3><div class="st-card">
+<div class="st-row lonly"><div class="st-l"><b>Your name</b><small>Used in greetings and the account menu.</small></div><div class="st-c"><input id="me-name" autocomplete="off" placeholder="Your first name" aria-label="Your name"></div></div>
+<div class="st-row"><div class="st-l"><b>Appearance</b><small>Light, dark, or match your device.</small></div><div class="st-c"><div class="seg" id="theme-seg"><button data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>Light</button><button data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</button><button data-theme-set="system" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>System</button></div></div></div>
+    </div></section>
+    <section class="st-sec" data-sec="ai" id="local-set" hidden><h3>AI for Insights &amp; chat</h3>
+      <p class="st-lead">Insights, chat and payoff suggestions use your own key with Google Gemini or OpenAI. The key stays in this browser (and in your Google Drive when you sign in) and is sent only to the service you pick.</p>
+      <p class="st-status" id="st-ai"></p><div class="st-card">
+<div class="st-row"><div class="st-l"><b>Service</b></div><div class="st-c"><select id="ai-prov" aria-label="AI service"><option value="gemini">Google Gemini</option><option value="openai">OpenAI (paid per use)</option></select></div></div>
+<div class="st-row"><div class="st-l"><b>API key</b><small>Get a Gemini key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</small></div><div class="st-c"><span class="st-key"><input id="ai-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key" aria-label="API key"><button class="btn sm" type="button" id="ai-show" aria-pressed="false">Show</button></span></div></div>
+<div class="st-row"><div class="st-l"><b>Model</b><small>Leave blank for the recommended model.</small></div><div class="st-c"><input id="ai-model" autocomplete="off" spellcheck="false" aria-label="Model"></div></div>
+      </div><p class="st-note"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span>On Gemini's free tier, Google may use and review what's sent, so turn on billing for your key's project. Personal use typically costs pennies. <a href="help.html#ai" target="_blank" rel="noopener">Why this matters</a></span></p>
+      <div class="st-acts"><button class="btn pri" id="ai-save" type="button">Save and check key</button></div></section>
+    <section class="st-sec" data-sec="sync"><h3>Accounts &amp; sync</h3><div class="st-card">
+<div class="st-row"><div class="st-l"><b>Where your data is saved</b><small><span id="st-store"></span></small></div><div class="st-c"><span id="st-store-a"></span></div></div>
+<div class="st-row"><div class="st-l"><b>Connected accounts</b><small>Banks, cards and loans, and how each one's data arrives.</small></div><div class="st-c"><a class="btn sm" href="#accounts" data-st-go>Open</a></div></div>
+<div class="st-row lonly"><div class="st-l"><b>Bank sync</b><small><span id="st-sf"></span></small></div><div class="st-c"><a class="btn sm" href="#accounts" data-st-go>Manage</a></div></div>
+<div class="st-row"><div class="st-l"><b>Latest transactions</b><small><span id="set-last"></span></small></div><div class="st-c"></div></div>
+    </div></section>
+    <section class="st-sec" data-sec="data"><h3>Data &amp; backups</h3><div class="st-card">
+<div class="st-row"><div class="st-l"><b>Import &amp; budgets</b><small>Bring in bank and card exports, and set monthly budgets.</small></div><div class="st-c"><a class="btn sm" href="#data" data-st-go>Open</a></div></div>
+<div class="st-row"><div class="st-l"><b>Download a backup</b><small>Everything in one file you can restore later.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-json">Download</button></div></div>
+<div class="st-row"><div class="st-l"><b>Restore a backup</b><small>Replaces your settings and the months in the file.</small></div><div class="st-c"><label class="btn sm" tabindex="0">Choose file<input type="file" accept=".json,application/json" id="st-restore" hidden></label></div></div>
+<div class="st-row"><div class="st-l"><b>Export transactions</b><small>A CSV file for Excel or Google Sheets.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-csv">Export CSV</button></div></div>
+<div class="st-row betaonly"><div class="st-l"><b>Copy data from Homeba$e</b><small>Replace the beta's copy with your regular app's latest data.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-copy">Copy</button></div></div>
+    </div></section>
+    <section class="st-sec" data-sec="about"><h3>Help &amp; about</h3><div class="st-card">
+<div class="st-row"><div class="st-l"><b>Take the tour</b><small>A one-minute walk through the app.</small></div><div class="st-c"><button class="btn sm" id="tour-btn" type="button">Start</button></div></div>
+<div class="st-row"><div class="st-l"><b>Help &amp; docs</b><small>Guides, privacy and troubleshooting.</small></div><div class="st-c"><a class="btn sm" href="help.html" target="_blank" rel="noopener">Open ↗</a></div></div>
+<div class="st-row st-inst"><div class="st-l"><b>Install as an app</b><small>Open Homeba$e in its own window, with its own icon.</small></div><div class="st-c"><button class="btn sm" id="install" type="button" hidden>Install</button></div></div>
+<div class="st-row"><div class="st-l"><b>Version</b><small><span id="st-news"></span></small></div><div class="st-c"><span class="st-vn" id="st-vn"></span></div></div>
+<div class="st-row betaonly"><div class="st-l"><b>You’re using the beta</b><small>New features before everyone else, with its own copy of your data.</small></div><div class="st-c"><a class="btn sm" href="../" target="_blank" rel="noopener">Open the regular app ↗</a></div></div>
+    </div></section>
+  </div>
+</div></div>
 <div class="sheet" id="rules-sheet" hidden><div class="cmbox" role="dialog" aria-modal="true" aria-labelledby="rl-t" id="rl"></div></div>
 <div class="sheet" id="cat-sheet" hidden><div class="cmbox" role="dialog" aria-modal="true" aria-labelledby="cm-t" id="cm"></div></div>
 <div class="toast" id="toast" hidden><span id="toast-t"></span><button id="toast-u" hidden>Undo</button></div>
@@ -2063,6 +2126,52 @@ async function saveEdit(e){
   }catch(err){toast('Couldn\'t save — try again.')}
 }
 
+/* ---------- settings: a dialog with sections (a bottom sheet with tabs on phones) ---------- */
+const ST_SECS=['general','ai','sync','data','about'];
+function stShow(sec){
+  if(!LOCAL&&sec==='ai')sec='general';
+  $$('#set-sheet [data-st]').forEach(b=>{const on=b.dataset.st===sec;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $$('#set-sheet .st-sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));
+  try{localStorage.setItem('mt.setsec',sec)}catch(e){}
+  const m=$('#set-sheet .st-main');if(m)m.scrollTop=0;
+}
+function rSettings(){
+  const c=aiCfg(),nm=c.prov==='openai'?'OpenAI':'Google Gemini';
+  $('#st-ai').innerHTML=c.key?`<span class="st-ok">${icon('check','s')}AI is on, using ${esc(nm)}.</span>`:`<span class="st-off">AI is off. Add a key to turn on Insights, chat and payoff suggestions.</span>`;
+  const who=S.gname||(S.me&&S.me.name)||'';
+  $('#st-store').textContent=S.demo?'The demo uses made-up data. Nothing you change is saved.':S.drive?`A private Homeba$e folder in your Google Drive${who?` (${who})`:''}. Your other devices open the same data when you sign in.`:LOCAL?'This browser on this computer. Nothing is uploaded, so download a backup now and then.':'Your Claude account.';
+  $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button>':'';
+  const cf=(S.cfg&&S.cfg.sf)||{};
+  $('#st-sf').textContent=sfURL()?`Linked to SimpleFIN${cf.at?`, last synced ${dLabel(cf.at.slice(0,10))}`:''}.`:'Not linked. Optional: brings in transactions and balances once a day.';
+  $('#st-vn').textContent=APP_VER+(BETA?' beta':'');$('#st-news').textContent=APP_NEWS;$('#st-ver').textContent=`${APP_NAME} ${APP_VER}`;
+  const k=$('#ai-key');k.type='password';$('#ai-show').textContent='Show';$('#ai-show').setAttribute('aria-pressed','false');
+}
+function openSettings(sec){
+  rSettings();let s=sec;if(!s){try{s=localStorage.getItem('mt.setsec')}catch(e){}}
+  stShow(ST_SECS.includes(s)?s:'general');$('#set-sheet').hidden=false;$('#set-btn').setAttribute('aria-expanded','true');
+  document.documentElement.classList.add('set-open');
+  setTimeout(()=>$('#set-sheet .setbox').focus(),30); // Tab then moves through the sections and controls
+}
+function closeSettings(){$('#set-sheet').hidden=true;$('#set-btn').setAttribute('aria-expanded','false');document.documentElement.classList.remove('set-open');$('#set-btn').focus({preventScroll:true})}
+$('#set-sheet').addEventListener('click',e=>{
+  if(e.target.id==='set-sheet'||e.target.closest('[data-st-close]')){closeSettings();return}
+  const n=e.target.closest('[data-st]');if(n){stShow(n.dataset.st);return}
+  if(e.target.closest('[data-st-go]')){closeSettings();return} // links to a page close the dialog
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='ai-show'){const k=$('#ai-key'),on=k.type==='password';k.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-pressed',String(on));return}
+  if(b.id==='st-json'){exportJSON();return}
+  if(b.id==='st-csv'){exportCSV();return}
+  if(b.id==='st-copy'){closeSettings();betaCopy();return}
+  if(b.id==='st-out'){closeSettings();gSignOut();return}
+  if(b.id==='st-in'){closeSettings();const g=$('#gin-btn');if(g)g.click();return}
+});
+$('#set-sheet').addEventListener('keydown',e=>{ // arrow keys move between sections
+  const n=e.target.closest('[data-st]');if(!n||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
+  const bs=$$('#set-sheet [data-st]').filter(b=>b.offsetParent),i=bs.indexOf(n),j=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;stShow(bs[j].dataset.st);bs[j].focus()});
+$('#st-restore').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f){closeSettings();restoreBackup(f)}};
+$('#st-restore').parentElement.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#st-restore').click()}};
+$('#me-name').addEventListener('change',()=>{const v=$('#me-name').value.trim();LS.set('mt.name',v);S.me={...(S.me||{}),name:v||S.gname||''};savePrefs();rChrome();if(S.cfg)render();toast(v?'Name saved.':'Name cleared.')});
+
 /* ---------- sorting rules ---------- */
 // a rule: [text to match ('A|B' = either), category, payee id, '' both ways | '-' money out only | '+' money in only, {by:'you'|'auto', at}]
 const P2P=/ZELLE|VENMO|CASH ?APP|PAYPAL|APPLE CASH|X MONEY/i;
@@ -2219,7 +2328,7 @@ $('#ef').onsubmit=saveEdit;$('#ef-c').onchange=()=>{$('#ef-new').hidden=$('#ef-c
 $('#ef-rule').onchange=e=>{e.target.dataset.touched='1'};
 $('#ef').addEventListener('click',e=>{if(e.target.id==='ef-rules'){$('#sheet').hidden=true;openRules()}});$('#ef-x').onclick=()=>{$('#sheet').hidden=true};
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true;$('#rules-sheet').hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true;$('#rules-sheet').hidden=true;if(!$('#set-sheet').hidden)closeSettings()}});
 $('#in-go').onclick=analyze;$('#ask-go').onclick=()=>ask();$('#ask-new').onclick=()=>{S.chat=[];$('#ask-log').innerHTML='';$('#ask-new').hidden=true;rChatEmpty()};
 const files=async list=>{if(!S.cfg)return;const parsed=[];for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');if(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000))){parsed.push(parseOFX(t,f.name));continue}const rows=parseCSV(t);parsed.push(rows.length>1?normalize(rows,f.name):{name:f.name,fmt:'Empty',err:'No rows found.'})}catch(e){parsed.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp=prepare(parsed);rImport();openImport()};
 $('#files').onchange=e=>{files([...e.target.files]);e.target.value=''};
@@ -2389,7 +2498,7 @@ const TOUR=[
   {v:'accounts',sel:'#ac-add',t:'Add your accounts',x:'Add each checking account, card and loan. For a card or loan, enter the balance, limit, payment and APR to see it under Debts.'},
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
   {v:'plan',sel:'#pl-body',t:'Plan your payoff',x:'See the room you have after spending and minimums, compare payoff plans, and find your debt-free date. Debt payments count as progress, not spending.'},
-  {sel:'#set-btn',ph:'#menu',t:'Settings',x:()=>'Light or dark theme'+(LOCAL?', your name and your AI key':'')+', the tour and Help & docs.'},
+  {sel:'#set-btn',ph:'#menu',t:'Settings',x:()=>'Your name and light or dark'+(LOCAL?', your AI key':'')+', where your data is saved, backups, the tour and Help, all in one place.'},
   {sel:'#acct-btn',t:'Account & backups',x:'Download a backup, open your connected accounts or explore the demo with made-up data.'},
   {t:'You\'re all set',x:'Help & docs (in Settings) covers every feature in more detail, including how your data is kept private.',end:true}];
 let TI=-1;
@@ -2497,7 +2606,7 @@ function localChrome(){
     const dk=matchMedia('(prefers-color-scheme: dark)'),setIcons=()=>{const b=BETA?'-beta':'';for(const [r,h,hd] of [['manifest',`manifest${b}.json`,`manifest${b}-dark.json`],['apple-touch-icon',`icon${b}-180.png`,`icon${b}-dark-180.png`],['icon',`icon${b}-192.png`,`icon${b}-dark-192.png`]]){let l=document.head.querySelector(`link[rel="${r}"][data-hb]`);if(!l){l=document.createElement('link');l.rel=r;l.dataset.hb='1';document.head.append(l)}l.href=dk.matches?hd:h}};
     setIcons();try{dk.addEventListener('change',setIcons)}catch(e){}}
   if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-  addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=$('#install');b.textContent='Install as an app';b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=$('#install');b.textContent='Install';b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}});
   const VK=BETA?'mt.verb':'mt.ver',seen=LS.get(VK);if(seen&&seen!==APP_VER)setTimeout(()=>toast('Updated to '+APP_VER+'. '+APP_NEWS),1500);LS.set(VK,APP_VER); // the beta keeps its own "what's new" so switching apps doesn't repeat it
 }
 function saveLocalSettings(){
@@ -2890,7 +2999,7 @@ function rFootLinks(){
 $('#ai-save').onclick=saveLocalSettings;$('#ai-prov').onchange=()=>{$('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];$('#ai-model').value=''};
 $('#restore-f').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
 $('#beta-copy').onclick=betaCopy;
-$('#tour-btn').onclick=()=>{closePops();startTour()};
+$('#tour-btn').onclick=()=>{closePops();$('#set-sheet').hidden=true;startTour()};
 $('#gout').onclick=()=>{closePops();gSignOut()};
 $('#demo-btn').onclick=()=>{closePops();S.demo?exitDemo():startDemo(true)};
 
@@ -3199,7 +3308,7 @@ function setTheme(t){LS.set('mt.theme',t);const eff=t==='system'?(matchMedia('(p
 matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if((LS.get('mt.theme')||'light')==='system')setTheme('system')});
 function setSide(c){document.documentElement.dataset.side=c?'c':'';LS.set('mt.side',c?'c':'');$('#collapse .lbl').textContent=c?'Expand menu':'Collapse menu';setTimeout(setNav,250)}
 function closeNav(){$('#shell').classList.remove('navopen');$('#scrim').hidden=true}
-function closePops(except){for(const [b,p] of [['#set-btn','#set-pop'],['#acct-btn','#acct-pop']]){if(p===except)continue;$(p).hidden=true;$(b).setAttribute('aria-expanded','false')}}
+function closePops(except){for(const [b,p] of [['#acct-btn','#acct-pop']]){if(p===except)continue;$(p).hidden=true;$(b).setAttribute('aria-expanded','false')}}
 function togglePop(b,p){const open=$(p).hidden;closePops(p);$(p).hidden=!open;$(b).setAttribute('aria-expanded',String(open))}
 function openDrawer(tab){S.drawer=true;const d=$('#drawer');d.classList.add('open');d.inert=false;$('#ins-btn').setAttribute('aria-expanded','true');if(tab)drawerTab(tab);if(S.cfg)rInsights();rChatEmpty();setTimeout(()=>{(tab==='chat'?$('#ask-q'):$('#drawer-x')).focus()},260)}
 function closeDrawer(){S.drawer=false;const d=$('#drawer');d.classList.remove('open');d.inert=true;$('#ins-btn').setAttribute('aria-expanded','false')}
@@ -3224,10 +3333,10 @@ $('#collapse').onclick=()=>setSide(document.documentElement.dataset.side!=='c');
 
 /* ---------- phone menus as bottom sheets ---------- */
 const PHONE=matchMedia('(max-width:600px)');
-function syncSheet(){const mo=!!$('#more-pop')&&!$('#more-pop').hidden,mp=!!$('#mon-pop')&&!$('#mon-pop').hidden,open=mp||!$('#set-pop').hidden||!$('#acct-pop').hidden||mo;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('more-open',mo);document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
+function syncSheet(){const mo=!!$('#more-pop')&&!$('#more-pop').hidden,mp=!!$('#mon-pop')&&!$('#mon-pop').hidden,open=mp||!$('#acct-pop').hidden||mo;$('#pop-scrim').hidden=!open;document.documentElement.classList.toggle('more-open',mo);document.documentElement.classList.toggle('sheet-open',open&&PHONE.matches)}
 {const c=closePops,t=togglePop;closePops=function(x){c(x);syncSheet()};togglePop=function(b,p){t(b,p);syncSheet()}}
 $('#pop-scrim').addEventListener('click',e=>{e.stopPropagation();closePops()});
-for(const id of ['#set-pop','#acct-pop','#mon-pop']){const el=$(id);let y0=null,dy=0;
+for(const id of ['#acct-pop','#mon-pop']){const el=$(id);let y0=null,dy=0;
   el.addEventListener('touchstart',e=>{if(!PHONE.matches)return;const onGrab=e.target.closest('.grab');if(!onGrab&&el.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
   el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else{el.style.transform=''}},{passive:false});
   el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>90)closePops();dy=0});
@@ -3243,7 +3352,7 @@ new MutationObserver(()=>{const o=$('#shell').classList.contains('navopen');docu
 $('#nav-close').onclick=()=>closeNav();
 
 $$('.side-x a[href^="#"], #tabs a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=900)closeNav()}));
-$('#nav-set').onclick=e=>{e.stopPropagation();closeNav();togglePop('#set-btn','#set-pop')};
+$('#nav-set').onclick=e=>{e.stopPropagation();closeNav();openSettings()};
 $('#nav-tour').onclick=()=>{closeNav();$('#tour-btn').click()};
 {const sd=$('#side');let x0=null,dx=0;
   sd.addEventListener('touchstart',e=>{if(innerWidth>900||!$('#shell').classList.contains('navopen'))return;x0=e.touches[0].clientX;dx=0},{passive:true});
@@ -3260,7 +3369,7 @@ $('#mon-btn').onclick=e=>{e.stopPropagation();rMonPick();togglePop('#mon-btn','#
 $('#mp-body').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b||b.disabled)return;S.month=b.dataset.mp;S.shown=150;closePops();render()});
 new MutationObserver(()=>{$('#mon-btn-l').textContent=$('#mlabel').textContent}).observe($('#mlabel'),{childList:true,characterData:true,subtree:true});
 $('#mon-btn-l').textContent=$('#mlabel').textContent;
-$('#set-btn').onclick=e=>{e.stopPropagation();togglePop('#set-btn','#set-pop')};
+$('#set-btn').onclick=e=>{e.stopPropagation();closePops();openSettings()};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
 $('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
 $('#acct-csv').onclick=()=>{closePops();exportCSV()};$('#acct-json').onclick=()=>{closePops();exportJSON()};
