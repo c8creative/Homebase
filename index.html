@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homeba$e</title>
-<script>try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>if(/\/beta(\/|$)/i.test(location.pathname))document.documentElement.classList.add('beta');try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="claude:search" content="A personal finance tracker and budget dashboard. Shows money in, spending and what was kept each month, a checking-balance chart, and spending by group that drills down to categories, merchants and single transactions. Includes bills, subscriptions, debt balances, AI budget insights, CSV import from bank exports and CSV export. Similar to Mint, Copilot or YNAB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -38,6 +38,7 @@ input,select,textarea{font-size:16px;background:var(--input);border:1px solid va
 .logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:var(--ink)}
 .mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--sky),#7b61ff);color:#fff;font-weight:700;font-size:20px;flex:none;box-shadow:0 6px 16px rgba(var(--skyrgb),.25)}
 .lname{font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}.lname b{color:var(--sky);font-weight:700}
+html.beta .lname::after,html.beta .hb-brand>span:not(.mark)::after{content:'Beta';display:inline-block;margin-left:7px;padding:2px 7px;border-radius:999px;background:#ffb020;color:#0a2540;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:3px}
 #tabs{display:grid;gap:4px}
 #tabs a,.sidebtn{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:500;white-space:nowrap;min-height:44px;border:0;background:none;width:100%;text-align:left}
 #tabs a:hover,.sidebtn:hover{background:rgba(var(--skyrgb),.08);color:var(--ink)}
@@ -316,6 +317,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
     <a href="#transactions" data-v="transactions" title="Transactions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="lbl">Transactions</span></a>
     <a href="#bills" data-v="bills" title="Bills &amp; subscriptions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="lbl">Bills &amp; subscriptions</span><span class="slbl">Bills</span></a>
     <a href="#debts" data-v="debts" title="Debts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span class="lbl">Debts</span></a>
+    <a href="#plan" data-v="plan" title="Payoff plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><span class="lbl">Payoff plan</span></a>
     <a href="#data" data-v="data" title="Import &amp; budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Import &amp; budgets</span><span class="slbl">Import</span></a>
   </nav>
   <button class="sidebtn" data-open-ins title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="lbl">Insights &amp; chat</span><span class="slbl">Insights</span></button>
@@ -823,6 +825,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="view wrap" id="v-plan">
+  <div class="hero"><h1 id="pl-h">Payoff plan</h1><p id="pl-p"></p></div>
+  <div class="tiles ptiles" id="pl-tiles"></div>
+  <div id="pl-body"></div>
+</section>
+
 <section class="view wrap" id="v-data">
   <div class="hero"><h1>Import &amp; budgets</h1><p id="dt-p">Bring in transactions from your bank, card or Rocket Money, set a monthly budget for each category, and keep a backup of everything.</p></div>
   <div class="dacts">
@@ -868,6 +876,45 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .figs .f-out{--fc:var(--orfill);--fi:var(--orink)}
 .figs .f-bad{--fc:var(--pink);--fi:var(--warnink)}
 .figs .f-low{--fc:var(--ylfill);--fi:var(--ylink)}
+.figs .f-debt{--fc:var(--sky);--fi:var(--sky)}
+.figs .f-neu{--fc:var(--sky);--fi:var(--ink)}
+.figs.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1250px){.figs.n5{grid-template-columns:repeat(6,minmax(0,1fr))}.figs.n5 .fig{grid-column:span 2}.figs.n5 .fig:nth-child(n+4){grid-column:span 3}}
+@media(max-width:700px){.figs.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.figs.n5 .fig,.figs.n5 .fig:nth-child(n+4){grid-column:auto}.figs.n5 .fig:last-child{grid-column:1/-1}}
+.w.s .figs.n5,.w.m .figs.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.w.s .figs.n5 .fig,.w.m .figs.n5 .fig{grid-column:auto}.w.s .figs.n5 .fig:last-child,.w.m .figs.n5 .fig:last-child{grid-column:1/-1}
+.row.good .rv.extra small{color:var(--okink);font-weight:600}
+.debth{display:flex;align-items:center;gap:6px;margin:16px 0 0;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mute)}
+.debth .ic{width:15px;height:15px}
+.plx{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 4px}
+.plx label{font-weight:600}
+.plx input[type=range]{flex:1;min-width:180px;accent-color:var(--sky);height:28px}
+.plx .bin{width:130px}
+.pltot{margin:6px 0 0}
+.plcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.plcs{grid-template-columns:1fr}}
+.plc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.plc.on{border-color:var(--sky);box-shadow:0 0 0 1px var(--sky) inset;background:color-mix(in srgb,var(--sky) 6%,var(--bg))}
+.plc h3{margin:0;font-size:17px}.plc p{margin:0;font-size:14px}.plc .bdgs:empty{display:none}
+.plc .pld{font-size:28px;font-weight:300;line-height:1.15;margin-top:6px}
+.plc .plm{font-size:14px;color:var(--mute)}
+.plc .plg,.plc .plw{display:flex;gap:6px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--okink)}.plc .plw{color:var(--amberink)}
+.plc .plg .ic,.plc .plw .ic{width:16px;height:16px;flex:none;margin-top:2px}
+.plc .btn{margin-top:auto}
+.plnow{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--sky) 9%,var(--bg))}
+.plnow .ic{width:18px;height:18px;flex:none;margin-top:2px;color:var(--sky)}
+.plst{list-style:none;margin:0;padding:0}
+.plst li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.plst li small{display:block;color:var(--mute);font-size:13.5px;margin:2px 0 6px}
+.plst .track{height:6px}.plst .track i{background:var(--okfill,var(--sky))}
+.plpo{text-align:right;font-size:13px;color:var(--mute)}.plpo b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+.plhow{margin:0;padding-left:20px;color:var(--mute);font-size:14px;line-height:1.55}
+.sfsteps{margin:0 0 12px;padding-left:20px;line-height:1.7}.sfsteps a{color:var(--sky)}
+.sfl input{flex:1;min-width:220px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+.sfm{display:grid;gap:10px;margin:4px 0}
+.sfm label{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,240px);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sfm label small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:560px){.sfm label{grid-template-columns:1fr}}
+.sferr{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ylfill) 14%,var(--bg));font-size:14px}.sferr ul{margin:6px 0;padding-left:18px}.sferr small{color:var(--mute)}
 /* ===== 1.2: status folded into the Overview summary ===== */
 #ov-p{font-size:17px;line-height:1.55}
 #ov-p .ovs{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--okink);vertical-align:-1px}
@@ -1018,6 +1065,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <script>
 {
+const BETA=document.documentElement.classList.contains('beta'),APP_NAME=BETA?'Homeba$e Beta':'Homeba$e'; // the beta copy lives in /beta/ and shares your data
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -1039,7 +1087,11 @@ const months=()=>Object.keys(S.tx).filter(k=>S.tx[k]&&S.tx[k].length).sort();
 const cardSet=rows=>new Set(rows.filter(r=>r.k&&r.k.startsWith('card:')).map(r=>r.k.slice(5)));
 const eff=(r,cs)=>r.c==='cards'&&r.p&&cs.has(r.p)?'xfer':(r.c||'other');
 const gBudget=g=>S.cfg.cats.filter(c=>c.g===g).reduce((s,c)=>s+(+c.b||0),0);
-const spendGroups=()=>S.cfg.groups.filter(g=>g.id!=='in'&&g.id!=='xfer');
+const DEBT='debt'; // the "Debt payments" group: progress on what you owe, not spending
+const spendGroups=()=>S.cfg.groups.filter(g=>g.id!=='in'&&g.id!=='xfer'&&g.id!==DEBT);
+const hasDebtGrp=()=>S.cfg.groups.some(g=>g.id===DEBT);
+const minPays=()=>(S.cfg.debts||[]).filter(d=>!d.closed&&d.bal>0).reduce((a,d)=>a+(+d.pay||0),0);
+const debtPlan=()=>gBudget(DEBT)||minPays(); // what you plan to pay toward debt each month
 
 const NAMES=[['DOORDASH','DoorDash'],['WHOLEFDS','Whole Foods'],['AMAZON PRIME','Amazon Prime'],['PRIME VIDEO','Prime Video'],['AMAZON','Amazon'],['AMZN','Amazon'],['APPLE.COM/BILL','Apple'],['APPLE COM BILL','Apple'],['VENMO','Venmo'],['ZELLE','Zelle'],['CASH APP','Cash App'],['NETFLIX','Netflix'],['SPOTIFY','Spotify'],['YOUTUBE','YouTube'],['EBAY','eBay'],['TARGET','Target'],['CASH DEPOSIT','Cash deposit'],['PAYPAL','PayPal purchase']];
 function merch(r){
@@ -1054,16 +1106,18 @@ function merch(r){
 
 /* ---------- summaries ---------- */
 function sum(m){
-  const rows=S.tx[m]||[],cs=cardSet(rows),cat={};let inc=0,spent=0,low=null;
+  const rows=S.tx[m]||[],cs=cardSet(rows),cat={};let inc=0,spent=0,debt=0,low=null;
   for(const r of rows){
     if((r.k||'chk')==='chk'&&r.bal!=null&&(!low||r.bal<low.v))low={v:r.bal,d:r.d};
     const c=eff(r,cs),g=C(c).g;
     if(g==='xfer')continue;
     if(g==='in'){inc+=r.a;cat[c]=(cat[c]||0)+r.a;continue}
-    cat[c]=(cat[c]||0)-r.a;spent-=r.a;
+    cat[c]=(cat[c]||0)-r.a;if(g===DEBT)debt-=r.a;else spent-=r.a;
   }
   const grp={};for(const [c,v] of Object.entries(cat)){const g=C(c).g;if(g!=='in')grp[g]=(grp[g]||0)+v}
-  return {inc,spent,kept:inc-spent,cat,grp,low,pay:cat.pay||0};
+  // debt payments aren't spending. Paying more than planned is progress, so only spending plus the planned payments can put a month "in the red"
+  const plan=debtPlan(),extra=plan>0?Math.max(0,debt-plan):0;
+  return {inc,spent,debt,plan,extra,kept:inc-spent-debt,base:inc-spent-(debt-extra),cat,grp,low,pay:cat.pay||0};
 }
 function series(){
   const byDay=new Map();
@@ -1075,12 +1129,25 @@ function lastMonths(n){const ms=months(),i=ms.indexOf(S.month);return ms.slice(M
 /* ---------- small renderers ---------- */
 function barRows(items,max){
   return items.map(it=>{
+    if(it.good)return goodRow(it,max);
     const v=it.v,b=it.b||0,over=b>0&&v>b+0.5,cap=it.cap&&v>it.cap;
     const w=Math.max(0,v)/max*100,t=b?Math.min(100,b/max*100):null;
     const sub=b?(over?'over by '+money(v-b):'of '+money(b)):(v<0?'net money in':'');
     const spark=it.trend?`<span class="spark">${it.trend.map(x=>`<span class="sk${x.on?' on':''}" title="${esc(x.l)}"><span class="skb"><i style="height:${x.h}%"></i></span><em aria-hidden="true">${esc(x.ml)}</em></span>`).join('')}</span>`:'';
     return `<button class="row" data-go="${esc(it.go)}"><span class="rl">${it.sw?`<i class="sw" style="background:${it.sw}"></i>`:''}${esc(it.label)}${it.note?`<small>${esc(it.note)}</small>`:''}</span><span class="rv ${over||cap?'over':''}">${money(Math.abs(v))}<small>${esc(sub)}${cap?' · cap '+money(it.cap):''}</small></span><span class="track"><i class="${over?'over':''}" style="width:${w}%"></i>${t!=null?`<b style="left:calc(${t}% - 1px)"></b>`:''}</span>${spark}</button>`;
   }).join('');
+}
+// a payoff row: going past the planned amount is extra progress, shown in blue, never "over budget"
+function goodRow(it,max){
+  const v=it.v,b=it.b||0,ex=b>0&&v>b+0.5,w=Math.max(0,v)/max*100,t=b?Math.min(100,b/max*100):null;
+  const sub=ex?`${money(v-b)} extra · plan ${money(b)}`:b?'of '+money(b)+' planned':'';
+  return `<button class="row good" data-go="${esc(it.go)}"><span class="rl">${it.sw?`<i class="sw" style="background:${it.sw}"></i>`:''}${esc(it.label)}${it.note?`<small>${esc(it.note)}</small>`:''}</span><span class="rv${ex?' extra':''}">${money(Math.abs(v))}<small>${esc(sub)}</small></span><span class="track"><i style="width:${w}%"></i>${t!=null?`<b style="left:calc(${t}% - 1px)"></b>`:''}</span></button>`;
+}
+// the "Toward debt" block under spending: the Debt payments group, kept apart from the spending totals
+function debtBlock(s,max){
+  if(!hasDebtGrp()||(s.debt<0.5&&s.plan<0.5))return '';
+  const mx=Math.max(max,s.debt,s.plan,1);
+  return `<p class="debth">${icon('bank','s')}Not counted as spending</p>`+goodRow({go:'g:'+DEBT,label:'Toward debt',note:s.extra>0.5?'Extra payoff this month':'Loan and card payments',v:s.debt,b:s.plan,sw:'var(--sky)'},mx);
 }
 /* ---------- donut ---------- */
 // colors checked for color-blind separation around the ring (incl. wrap-around) on the #0a2540 ground; no pinks, which mean 'over budget' here
@@ -1143,27 +1210,32 @@ function rOverview(){
   $('#ov-h').textContent=`${MF[+m.slice(5,7)-1]} at a glance`;
   const latest=(S.tx[m]||[]).reduce((a,r)=>r.d>a?r.d:a,'');
   {const b0=spendGroups().reduce((a,g)=>a+gBudget(g.id),0),mn=MF[+m.slice(5,7)-1];
-   let st;
-   if(s.inc>0.5&&s.kept>=0)st=`<span class="ovs">${icon('check')}You kept ${esc(money(s.kept))}</span> — ${rate}% of the ${esc(money(s.inc))} that came in.`;
-   else if(s.inc>0.5)st=`<span class="ovs bad">${icon('warn')}You spent ${esc(money(-s.kept))} more than came in</span> (${esc(money(s.inc))} in, ${esc(money(s.spent))} out).`;
-   else st=`<span class="ovs neu">${icon('bag')}${esc(money(s.spent))} spent</span> and no money in recorded yet.`;
+   let st;const td=s.debt>0.5?` and put ${esc(money(s.debt))} toward debt`:'',ex=s.extra>0.5?` That includes <b class="ok">${esc(money(s.extra))} extra</b> paid off.`:'';
+   if(s.inc>0.5&&s.kept>=-0.5)st=`<span class="ovs">${icon('check')}You kept ${esc(money(Math.max(0,s.kept)))}</span> (${Math.max(0,rate)}% of the ${esc(money(s.inc))} that came in)${td}.${ex}`;
+   else if(s.inc>0.5&&s.base>=-0.5)st=`<span class="ovs">${icon('check')}You put ${esc(money(s.debt))} toward debt</span>, <b class="ok">${esc(money(s.extra))} more</b> than your ${esc(money(s.plan))} plan. The extra ${esc(money(-s.kept))} came from money you already had.`;
+   else if(s.inc>0.5&&s.spent>s.inc)st=`<span class="ovs bad">${icon('warn')}You spent ${esc(money(s.spent-s.inc))} more than came in</span> (${esc(money(s.inc))} in, ${esc(money(s.spent))} spent${s.debt>0.5?`, plus ${esc(money(s.debt))} toward debt`:''}).`;
+   else if(s.inc>0.5)st=`<span class="ovs bad">${icon('warn')}${esc(money(-s.base))} more went out than came in</span> once your regular debt payments are counted (${esc(money(s.inc))} in, ${esc(money(s.spent))} spent, ${esc(money(s.debt))} toward debt).`;
+   else st=`<span class="ovs neu">${icon('bag')}${esc(money(s.spent))} spent</span>${td} and no money in recorded yet.`;
    const bud=b0>0?(s.spent>b0+0.5?` Spending ran <b class="bad">${esc(money(s.spent-b0))} over</b> your ${esc(money(b0))} budget.`:` Spending stayed <b class="ok">${esc(money(b0-s.spent))} under</b> your ${esc(money(b0))} budget.`):'';
    $('#ov-p').innerHTML=!latest?`<span class="ovs neu">${icon('cal')}No transactions yet.</span> Import a file from your bank or card, or add transactions by hand, to fill in ${esc(mn)}.`:
      st+bud+` <span class="dthru">Data through ${esc(dLabel(latest))}.</span>`+(m===ms[ms.length-1]&&latest<TODAY?' Import newer exports to bring it up to date.':'');}
-  {const kc=s.kept<-0.5?'bad':'in';
-   $('#ov-figs').innerHTML=[[money(s.pay),'Take-home pay','in'],[money(s.spent),'Spent','out'],[money(s.kept),s.kept<-0.5?'Overspent (more out than in)':'Kept (not spent)',kc],[s.low?money(s.low.v):'—',s.low?'Lowest balance, '+dLabel(s.low.d):'Lowest balance','low']].map(([b,l,k])=>`<div class="fig f-${k}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');}
+  {const kept=s.kept>=-0.5?[money(Math.max(0,s.kept)),'Kept (not spent)','in']:s.base>=-0.5?[money(-s.kept),'Drawn from savings to pay extra','neu']:[money(s.kept),'Overspent (more out than in)','bad'];
+   const fs=[[money(s.pay),'Take-home pay','in'],[money(s.spent),'Spent','out']];
+   if(s.debt>0.5||hasDebtGrp())fs.push([money(s.debt),s.extra>0.5?`Toward debt · ${money(s.extra)} extra`:s.plan>0.5?`Toward debt · ${money(s.plan)} planned`:'Toward debt','debt']);
+   fs.push(kept,[s.low?money(s.low.v):'—',s.low?'Lowest balance, '+dLabel(s.low.d):'Lowest balance','low']);
+   const f=$('#ov-figs');f.classList.toggle('n5',fs.length===5);f.innerHTML=fs.map(([b,l,k])=>`<div class="fig f-${k}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');}
   const gs=spendGroups().map(g=>({g,v:s.grp[g.id]||0,b:gBudget(g.id)})).filter(x=>Math.abs(x.v)>0.5||x.b>0).sort((a,b)=>b.v-a.v);
   const mx=Math.max(1,...gs.map(x=>Math.max(x.v,x.b)));
   const gr=ringParts(spendGroups().map(g=>({key:'g:'+g.id,label:g.n,v:s.grp[g.id]||0})),k=>GCOL[k.slice(2)]);
   const ring=donut(gr,money(s.spent),'spent in '+MF[+m.slice(5,7)-1],'Spending by group');
-  const rows=barRows(gs.map(x=>({go:'g:'+x.g.id,label:x.g.n,v:x.v,b:x.b,sw:gr.col('g:'+x.g.id)})),mx);
-  $('#ov-groups').innerHTML=rows?(ring?`<div class="pie half${gs.length>9?' long':''}">${ring}<div>${rows}</div></div>`:rows):'<p class="empty">No spending this month.</p>';
+  const rows=barRows(gs.map(x=>({go:'g:'+x.g.id,label:x.g.n,v:x.v,b:x.b,sw:gr.col('g:'+x.g.id)})),mx),db=debtBlock(s,mx);
+  $('#ov-groups').innerHTML=rows||db?(ring?`<div class="pie half${gs.length>9?' long':''}">${ring}<div>${rows}${db}</div></div>`:rows+db):'<p class="empty">No spending this month.</p>';
   wireRing($('#ov-groups'));
   // needs attention: grouped by kind, each row with an icon, the key number on the right, and one clear action
   const dIn=d=>{const n=Math.round((d-T0)/864e5);return n<=0?'today':n===1?'tomorrow':`in ${n} days`};
   const toD=x=>new Date(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10));
   const over=[];
-  for(const c of S.cfg.cats){if(['in','xfer'].includes(c.g))continue;const v=s.cat[c.id]||0;
+  for(const c of S.cfg.cats){if(['in','xfer',DEBT].includes(c.g))continue;const v=s.cat[c.id]||0; // paying extra toward debt is never "over budget"
     if(c.cap&&v>c.cap)over.push({w:v-c.cap+1e6,ic:'warn',tone:'bad',t:c.n,d:`Over your ${money(c.cap)} cap${c.b?` · budget ${money(c.b)}`:''}`,v:money(v),vs:money(v-c.cap)+' over cap',vsc:'bad',go:'c:'+c.id});
     else if(c.b>0&&v>c.b*1.1&&v-c.b>25)over.push({w:v-c.b,ic:'warn',tone:'bad',t:c.n,d:`Budget ${money(c.b)} a month`,v:money(v),vs:money(v-c.b)+' over',vsc:'bad',go:'c:'+c.id});
   }
@@ -1244,18 +1316,20 @@ function rSpending(){
     const gr=ringParts(spendGroups().map(g=>({key:'g:'+g.id,label:g.n,v:s.grp[g.id]||0})),k=>GCOL[k.slice(2)]);
     const ring=donut(gr,money(s.spent),'spent in '+MF[+m.slice(5,7)-1],'Spending by group');
     const rows=barRows(gs.map(x=>({go:'g:'+x.g.id,label:x.g.n,v:x.v,b:x.b,sw:gr.col('g:'+x.g.id),trend:trendFor(su=>su.grp[x.g.id]||0)})),mx);
-    body.innerHTML=panel('sp-groups','By group',`${gs.length} groups`,ring?`<div class="pie half${gs.length>4?' long':''}">${ring}<div>${rows}</div></div>`:rows,'where');
+    const dc=S.cfg.cats.filter(c=>c.g===DEBT).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0).sort((a,b)=>b.v-a.v),dmx=Math.max(1,...dc.map(x=>Math.max(x.v,x.c.b||0)));
+    const dp=dc.length?panel('sp-debt','Toward debt',`${money(s.debt)}${s.extra>0.5?` · ${money(s.extra)} extra`:''}`,`<p class="hint">Loan and card payments aren't counted as spending. Paying more than planned shows as extra payoff, not over budget. <a class="go" href="#plan">Open your payoff plan ›</a></p>`+barRows(dc.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1})),dmx)):'';
+    body.innerHTML=panel('sp-groups','By group',`${gs.length} groups`,ring?`<div class="pie half${gs.length>4?' long':''}">${ring}<div>${rows}</div></div>`:rows,'where')+dp;
     wireRing(body);
     return;
   }
   if(lvl==='g'){
-    const v=s.grp[id]||0,b=gBudget(id);
-    $('#sp-h').textContent=G(id).n;$('#sp-p').textContent=`${money(v)} spent in ${mLabel(m)}`+(b?` against a ${money(b)} budget, ${v>b?money(v-b)+' over':money(b-v)+' left'}.`:'.');
+    const v=s.grp[id]||0,b=gBudget(id),isD=id===DEBT;
+    $('#sp-h').textContent=G(id).n;$('#sp-p').textContent=isD?`${money(v)} paid toward debt in ${mLabel(m)}`+(b?`, ${v>b+0.5?money(v-b)+' more than':v<b-0.5?money(b-v)+' less than':'right on'} your ${money(b)} plan.`:'.')+' Not counted as spending.':`${money(v)} spent in ${mLabel(m)}`+(b?` against a ${money(b)} budget, ${v>b?money(v-b)+' over':money(b-v)+' left'}.`:'.');
     const cs=S.cfg.cats.filter(c=>c.g===id).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0).sort((a,b)=>b.v-a.v);
     const mx=Math.max(1,...cs.map(x=>Math.max(x.v,x.c.b)));
     const gc=S.cfg.cats.filter(c=>c.g===id),cr=ringParts(gc.map(c=>({key:'c:'+c.id,label:c.n,v:s.cat[c.id]||0})),k=>CCOL[gc.findIndex(c=>'c:'+c.id===k)]||null);
-    const ring=donut(cr,money(v),'in '+MF[+m.slice(5,7)-1],G(id).n+' by category');
-    const rows=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,cap:x.c.cap,sw:ring?cr.col('c:'+x.c.id):null,trend:trendFor(su=>su.cat[x.c.id]||0)})),mx);
+    const ring=donut(cr,money(v),(isD?'paid in ':'in ')+MF[+m.slice(5,7)-1],G(id).n+' by category');
+    const rows=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,cap:x.c.cap,good:isD,sw:ring?cr.col('c:'+x.c.id):null,trend:trendFor(su=>su.cat[x.c.id]||0)})),mx);
     body.innerHTML=rows?panel('sp-cats','Categories',`${cs.length} categories`,ring?`<div class="pie half${cs.length>4?' long':''}">${ring}<div>${rows}</div></div>`:rows,'where'):'<p class="empty">Nothing here this month.</p>';
     wireRing(body);
     return;
@@ -1265,7 +1339,7 @@ function rSpending(){
   if(lvl==='c'){
     const v=s.cat[catId]||0;
     $('#sp-h').textContent=c.n;
-    $('#sp-p').textContent=`${money(v)} spent in ${mLabel(m)}. `+(c.b?`Budget ${money(c.b)} — ${v>c.b?money(v-c.b)+' over':money(c.b-v)+' left'}. `:'')+(c.cap?`Your cap is ${money(c.cap)}. `:'')+`${rows.length} transaction${rows.length===1?'':'s'}.`;
+    $('#sp-p').textContent=(c.g===DEBT?`${money(v)} paid toward debt in ${mLabel(m)}. `+(c.b?`Plan ${money(c.b)} — ${v>c.b+0.5?money(v-c.b)+' extra paid off':money(c.b-v)+' to go'}. `:''):`${money(v)} spent in ${mLabel(m)}. `+(c.b?`Budget ${money(c.b)} — ${v>c.b?money(v-c.b)+' over':money(c.b-v)+' left'}. `:''))+(c.cap?`Your cap is ${money(c.cap)}. `:'')+`${rows.length} transaction${rows.length===1?'':'s'}.`;
     const ms=months(),vals=ms.map(mm=>sum(mm).cat[catId]||0),mx=Math.max(1,...vals.map(Math.abs),c.b||0);
     const trend=`<div class="trend">${ms.map((mm,i)=>`<div class="${mm===m?'on':''}" title="${esc(mShort(mm)+' '+money(vals[i]))}"><span>${esc(money(vals[i]))}</span><i style="height:${Math.max(2,Math.abs(vals[i])/mx*80)}%"></i><span>${esc(mShort(mm))}</span></div>`).join('')}</div>`;
     const by={};for(const r of rows){const k=merch(r);by[k]=(by[k]||{v:0,n:0});by[k].v-=r.a;by[k].n++}
@@ -1461,13 +1535,139 @@ function rDebts(){
   <div class="scroll"><table class="stack"><thead><tr><th>On your credit report</th><th>Tracked here as</th><th class="n">Report balance</th><th>Reported</th><th class="n">Balance here</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Report">${esc(r.n)}<small style="display:block;color:var(--mute)">${esc(r.b)}</small></td><td data-l="Here">${r.here?esc(r.here):`<span class="tag ${r.bal>0?'':'dim'}">${r.bal>0?'Missing':'Not tracked'}</span>${esc(r.st||'')}`}</td><td class="n" data-l="Report bal.">${money(r.bal)}</td><td data-l="Reported">${esc(dLabel(r.d))}</td><td class="n" data-l="Here">${r.here?money(r.app):'—'}</td></tr>`).join('')}</tbody></table></div>`,'',false);
 }
 
+/* ---------- payoff plan ---------- */
+const CARD_APR_GUESS=0.24;
+const ymN=s=>(+s.slice(0,4))*12+(+s.slice(5,7))-1,NOWM=NOW.getFullYear()*12+NOW.getMonth();
+const ymLabel=n=>`${MN[((n%12)+12)%12]} ${Math.floor(n/12)}`;
+function planMonths(){const cur=TODAY.slice(0,7),ms=months().filter(m=>m<cur);return (ms.length?ms:months()).slice(-3)}
+function planDebts(){ // open balances, with rates and 0% promo pieces, ready to simulate
+  return (S.cfg.debts||[]).map(d=>({d,bal:+(debtCalc(d).est||0)})).filter(x=>x.bal>0.5).map(({d,bal})=>{
+    let rate=d.kind==='card'?(d.apr??d.rate):(d.rate??d.apr),guess=false;
+    if(rate==null){rate=d.kind==='card'?CARD_APR_GUESS:0;guess=d.kind==='card'}
+    const min=d.pay>0?+d.pay:Math.max(25,bal*0.02),minGuess=!(d.pay>0);
+    const ps=(d.promos||[]).filter(p=>p.ends&&p.ends>=TODAY&&(p.bal==null||p.bal>0.5)).map(p=>({n:p.n,bal:p.bal!=null?+p.bal:bal,r0:p.kind==='intro'?(+p.apr||0):0,end:ymN(p.ends),ends:p.ends,def:p.kind==='deferred',amt:+(p.amt||p.bal||0),start:p.d?ymN(p.d):NOWM}));
+    const pb=ps.reduce((a,p)=>a+p.bal,0),k=pb>bal?bal/pb:1;ps.forEach(p=>p.bal*=k);
+    const bk=[...ps];if(bal-pb*k>0.5)bk.push({n:'',bal:bal-pb*k,r0:null});
+    return {id:d.id,n:d.n,d,bal,rate,guess,min,minGuess,bk};
+  });
+}
+// month-by-month payoff. strat: 'min' (minimums only, no rollover), 'aval' (highest rate first), 'snow' (smallest balance first).
+// Every strategy except 'min' first sets aside enough to clear deferred-interest promos before their deadlines.
+function simPlan(src,extra,strat){
+  const ds=src.map(x=>({...x,bk:x.bk.map(b=>({...b}))})),B=ds.reduce((a,x)=>a+x.min,0)+(strat==='min'?0:extra);
+  const tot=x=>x.bk.reduce((a,b)=>a+b.bal,0);
+  let interest=0,missed=[],first={},t=0;const paid={};
+  const rNow=(x,b,m)=>b.r0!=null&&m<=b.end?b.r0:x.rate;
+  for(;t<480;t++){
+    const m=NOWM+t;if(ds.every(x=>tot(x)<0.01))break;
+    for(const x of ds)for(const b of x.bk){if(b.bal<0.01)continue;
+      if(b.def&&!b.hit&&m>b.end){b.hit=true;const c=b.amt*x.rate*Math.max(1,b.end-b.start+1)/12;b.bal+=c;interest+=c;missed.push({n:x.n,p:b.n,c})}
+      const i=b.bal*rNow(x,b,m)/12;b.bal+=i;interest+=i}
+    let av=B;const give=(x,b,amt)=>{const g=Math.min(amt,b.bal,av);b.bal-=g;av-=g;if(t===0)first[x.id]=(first[x.id]||0)+g;return g};
+    const order=(x)=>[...x.bk].sort((a,b)=>(a.def&&a.end>=m?0:1)-(b.def&&b.end>=m?0:1)||(a.end||9e9)-(b.end||9e9)||rNow(x,b,m)-rNow(x,a,m));
+    for(const x of ds){let need=Math.min(x.min,tot(x));if(strat==='min')need=Math.min(need,av);for(const b of order(x)){if(need<0.005)break;need-=give(x,b,need)}}
+    if(strat!=='min'){
+      for(const x of ds)for(const b of x.bk)if(b.def&&b.end>=m&&b.bal>0.01)give(x,b,b.bal/(b.end-m+1));
+      const live=ds.filter(x=>tot(x)>0.01),q=[];
+      if(strat==='snow')live.sort((a,b)=>tot(a)-tot(b)).forEach(x=>order(x).forEach(b=>q.push([x,b])));
+      else live.flatMap(x=>x.bk.map(b=>[x,b])).sort((p,r)=>rNow(r[0],r[1],m)-rNow(p[0],p[1],m)||tot(p[0])-tot(r[0])).forEach(p=>q.push(p));
+      for(const [x,b] of q){if(av<0.005)break;give(x,b,b.bal)}
+    }
+    for(const x of ds)if(paid[x.id]==null&&tot(x)<0.01)paid[x.id]=t;
+  }
+  const never=ds.some(x=>tot(x)>=0.01);
+  return {months:never?null:t,end:never?null:NOWM+Math.max(0,t-1),interest,missed,first,paid,never,budget:B};
+}
+function planState(){
+  const ds=planDebts(),ms=planMonths(),ss=ms.map(sum),n=ss.length||1,av=k=>ss.reduce((a,s)=>a+s[k],0)/n;
+  const mins=ds.reduce((a,x)=>a+x.min,0),inc=av('inc'),sp=av('spent'),paidAvg=av('debt'),room=inc-sp-mins;
+  const P=S.cfg.plan||{},budgetX=Math.max(0,Math.round((gBudget(DEBT)-mins)/5)*5);
+  const extra=PLAN.extra??(P.extra!=null?+P.extra:budgetX),strat=P.strat||'aval';
+  const res={min:simPlan(ds,0,'min'),aval:simPlan(ds,extra,'aval'),snow:simPlan(ds,extra,'snow')};
+  // the smallest extra that clears every 0% promo before its deadline with the chosen plan
+  let promoX=0;if(ds.some(x=>x.bk.some(b=>b.def))&&simPlan(ds,0,strat).missed.length){let lo=0,hi=Math.max(2000,room*2);if(simPlan(ds,hi,strat).missed.length)promoX=null;else{while(hi-lo>5){const mid=(lo+hi)/2;if(simPlan(ds,mid,strat).missed.length)lo=mid;else hi=mid}promoX=Math.ceil(hi/5)*5}}
+  return {ds,ms,inc,sp,paidAvg,mins,room,extra,strat,res,budgetX,promoX,owed:ds.reduce((a,x)=>a+x.bal,0)};
+}
+const PLAN={extra:null,t:0};
+const STRAT={min:['Minimums only','What happens if you pay only the minimum on each debt.'],aval:['Highest interest first','Extra goes to the highest rate. Costs the least interest.'],snow:['Smallest balance first','Extra goes to the smallest balance. Quicker first wins.']};
+function rateLabel(x){const pr=x.bk.find(b=>b.r0!=null&&!b.def&&b.bal>0.5);return pr?`${pctR(pr.r0)} until ${fullDate(pr.ends)}, then ${x.guess?'~':''}${pctR(x.rate)}`:`${x.guess?'~':''}${pctR(x.rate)}${x.guess?' (assumed)':''}`}
+function planHTML(P){
+  const {ds,res}=P,sel=res[P.strat]||res.aval,o={};
+  const dfree=r=>r.never?'Not paid off':ymLabel(r.end);o.dfree=dfree(sel);
+  o.tiles=tileH('card',money(P.owed),'owed now')+tileH('repeat',money(P.mins),'minimum payments a month')+tileH(P.room>=0?'pct':'warn',money(Math.abs(P.room)),P.room>=0?'room a month after minimums':'short each month after minimums',P.room>=0?'':'warn')+tileH('flag',esc(o.dfree),'debt-free with your plan');
+  o.tot=`Minimums ${money(P.mins)} + extra <b>${money(P.extra)}</b> = <b>${money(P.mins+P.extra)}</b> a month toward debt.${P.extra>P.room+0.5&&P.room>=0?` <span style="color:var(--amberink)">That's more than your average room, so part of it would come from savings.</span>`:''}`;
+  const best=['aval','snow'].reduce((a,k)=>res[k].interest<res[a].interest-0.5?k:a,'aval');
+  const firstWin=k=>{const v=Object.values(res[k].paid);return v.length?Math.min(...v):null};
+  const card=k=>{const r=res[k],on=P.strat===k,b=res.min,sv=b.never?null:b.interest-r.interest,mo=b.never||r.never?null:b.months-r.months;
+    return `<div class="plc${on?' on':''}"><h3>${esc(STRAT[k][0])}</h3><div class="bdgs">${k===best&&P.extra>0.5?bdg('Least interest','ok','check'):''}${k==='snow'&&P.extra>0.5&&firstWin('snow')!=null&&firstWin('snow')<firstWin('aval')?bdg('First payoff sooner','','flag'):''}</div><p class="mute">${esc(STRAT[k][1])}</p>
+      <b class="pld">${esc(dfree(r))}</b><span class="plm">${r.never?'Payments don\'t keep up with interest':`${r.months} month${r.months===1?'':'s'} · ${money(r.interest)} interest`}</span>
+      ${k==='min'?(r.missed.length?`<span class="plw">${icon('warn','s')}Misses ${r.missed.length} no-interest promo deadline${r.missed.length>1?'s':''}: about ${money(r.missed.reduce((a,x)=>a+x.c,0))} in deferred interest</span>`:''):`${sv!=null&&sv>0.5?`<span class="plg">${icon('check','s')}Saves ${money(sv)} interest${mo>0?` and ${mo} month${mo===1?'':'s'}`:''} vs minimums</span>`:P.extra>0.5?'':'<span class="plm">Add an extra amount to see the difference</span>'}${r.missed.length?`<span class="plw">${icon('warn','s')}Doesn't clear ${r.missed.length===1?'a promo':r.missed.length+' promos'} in time: about ${money(r.missed.reduce((a,x)=>a+x.c,0))} deferred interest</span>`:''}`}
+      ${k==='min'?'':`<button class="btn sm${on?' pri':''}" type="button" data-pl-s="${k}"${on?' aria-pressed="true"':''}>${on?'Chosen':'Use this plan'}</button>`}</div>`};
+  o.cmp=['aval','snow','min'].map(card).join('');
+  const order=[...ds].sort((a,b)=>(sel.paid[a.id]??1e9)-(sel.paid[b.id]??1e9)),span=Math.max(1,sel.months||1);
+  const xtra=ds.map(x=>({x,e:(sel.first[x.id]||0)-Math.min(x.min,x.bal)})).filter(q=>q.e>0.5).sort((a,b)=>b.e-a.e);
+  o.steps=`<p class="plnow">${icon('flag','s')}<span><b>This month:</b> pay the minimum on everything${P.extra>0.5&&xtra.length?`, plus ${xtra.map(q=>`<b>${money(q.e)}</b> extra to ${esc(q.x.n)}`).join(' and ')}`:P.extra>0.5?'':'. Add an extra amount above to speed things up'}.</span></p><ol class="plst">${order.map(x=>{const t=sel.paid[x.id],w=t==null?100:Math.max(3,(t+1)/span*100);return `<li><span class="ibox">${icon(debtIcon(x.d))}</span><div><b>${esc(x.n)}</b><small>${money(x.bal)} · ${esc(rateLabel(x))} · ${money(x.min)}/mo minimum${x.minGuess?' (assumed)':''}</small><span class="track"><i style="width:${w}%"></i></span></div><span class="plpo">${t==null?'Not paid off':'Paid off<b>'+esc(ymLabel(NOWM+t))+'</b>'}</span></li>`}).join('')}</ol>
+    ${sel.missed.length?`<p class="plnow" style="background:color-mix(in srgb,var(--ylfill) 14%,var(--bg))">${icon('warn','s')}<span>At this amount, ${sel.missed.map(m=>`${esc(m.p||'the promo')} on ${esc(m.n)}`).join(' and ')} ${sel.missed.length>1?'aren\'t':'isn\'t'} paid off before ${sel.missed.length>1?'their deadlines':'its deadline'}, adding about ${money(sel.missed.reduce((a,x)=>a+x.c,0))} in deferred interest.${P.promoX!=null&&P.promoX>P.extra?` An extra <b>${money(P.promoX)}</b> a month would clear ${sel.missed.length>1?'them':'it'} in time.`:''}</span></p>`:''}<p class="hint">As each debt is paid off, its payment rolls into the next one${ds.some(x=>x.bk.some(b=>b.def))?'. Each plan also sets money aside each month toward 0% promo balances so they\'re cleared before their deadlines whenever the amount allows':''}.</p>`;
+  o.stepsTitle=`Your plan: ${STRAT[P.strat][0].toLowerCase()}`;
+  return o;
+}
+function rPlan(){
+  if($('#pl-x')&&[$('#pl-x'),$('#pl-xn')].includes(document.activeElement)){planLive();return} // keep the slider under the finger
+  const P=planState(),{ds}=P;
+  $('#pl-h').textContent='Payoff plan';
+  if(!ds.length){$('#pl-tiles').innerHTML='';$('#pl-p').textContent='Nothing owed is tracked yet.';$('#pl-body').innerHTML=emptyArt('flag','No debts to plan for','Add your cards and loans with their balances, payments and rates on Connected accounts, and a payoff plan appears here.','<a class="btn pri" href="#accounts">Add a card or loan</a>');return}
+  const o=planHTML(P);
+  $('#pl-p').textContent=`A plan for the ${money(P.owed)} you owe across ${ds.length} debt${ds.length===1?'':'s'}, built from your money in, spending and minimum payments. Slide the extra amount to see how much sooner you could be debt-free.`;
+  $('#pl-tiles').innerHTML=o.tiles;
+  const mx=Math.max(500,Math.ceil(Math.max(P.room,0)*1.5/100)*100,Math.ceil(P.extra*1.25/100)*100),ml=P.ms.length?`${mShort(P.ms[0])}${P.ms.length>1?'–'+mShort(P.ms[P.ms.length-1]):''}`:'';
+  const chip=(v,l)=>v>0.5?`<button class="btn sm" type="button" data-pl-x="${Math.round(v/5)*5}">${l} · ${money(Math.round(v/5)*5)}</button>`:'';
+  const amt=`<p style="margin-top:0;max-width:75ch">${ml?`Over ${esc(ml)} you averaged ${money(P.inc)} coming in and ${money(P.sp)} in spending (debt payments not included). `:''}Your minimum payments add up to ${money(P.mins)} a month, ${P.room>=0?`which leaves about <b>${money(P.room)}</b> a month of room.`:`which is <b style="color:var(--warnink)">${money(-P.room)} more</b> than what's left after spending.`}</p>
+    <div class="plx"><label for="pl-x">Extra each month</label><input type="range" id="pl-x" min="0" max="${mx}" step="5" value="${Math.min(mx,P.extra)}"><span class="bin"><i>$</i><input type="number" id="pl-xn" min="0" step="5" inputmode="decimal" value="${Math.round(P.extra)}" aria-label="Extra each month, in dollars"></span></div>
+    <p class="pltot" id="pl-tot">${o.tot}</p>
+    <div class="line" style="margin:6px 0 0;flex-wrap:wrap">${P.promoX>0?chip(P.promoX,'Clear every promo in time'):''}${chip(P.budgetX,'Your debt budget now')}${chip(P.room/2,'Half your room')}${chip(P.room,'All your room')}${P.extra>0?'<button class="btn sm" type="button" data-pl-x="0">No extra</button>':''}</div>`;
+  const A=(S.cfg.plan||{}).ai;
+  const aiBody=S.sample?`${A&&A.items&&A.items.length?`<div class="mini">${A.items.map(i=>`<div class="mrow"><span>${i.kind==='warn'?bdg('Watch','warn','warn'):i.kind==='good'?bdg('Going well','ok','check'):''} <b style="font-weight:600">${esc(i.title)}</b></span><span class="rv" style="color:var(--sky)">${+i.monthly>0?money(+i.monthly)+'/mo':''}</span><small>${esc(i.detail)}</small></div>`).join('')}</div><p class="hint">From ${esc(dLabel(A.at))}. Suggestions to weigh, not financial advice.</p>`:'<p class="mute" style="margin-top:0">Get suggestions for where extra money could come from in your budget, which deadlines to watch, and how the plans compare for you.</p>'}<div class="line" style="margin:8px 0 0"><button class="btn sm pri" type="button" id="pl-ai">${A?'Refresh suggestions':'Suggest ways to pay it off faster'}</button></div>`:(LOCAL?aiConnectHtml():'<p class="mute">AI suggestions need an AI service.</p>');
+  const how=`<ul class="plhow"><li>Money in and spending are averages of ${ml?esc(ml):'your recent months'}. Debt payments aren't counted as spending.</li><li>Balances are today's estimates from Debts. Minimum payments stay the same until a debt is paid off; real card minimums shrink as the balance does.</li><li>Interest is worked out monthly.${ds.some(x=>x.guess)?` Cards without a known APR assume ${pctR(CARD_APR_GUESS)} after any 0% period. Add the real APR on Connected accounts for a sharper plan.`:''}</li><li>New card purchases aren't included. Not financial advice.</li></ul>`;
+  $('#pl-body').innerHTML=panel('pl-amt','How much can go to debt',money(P.mins+P.extra)+'/mo',amt)+panel('pl-cmp','Compare plans','',`<div class="plcs" id="pl-cmpx">${o.cmp}</div>`)+panel('pl-steps',o.stepsTitle,o.dfree,`<div id="pl-stx">${o.steps}</div>`)+panel('pl-ai','AI suggestions','',aiBody)+panel('pl-how','How this works','',how,'',false);
+}
+let plT;
+function planSet(v){PLAN.extra=Math.max(0,+v||0);clearTimeout(plT);
+  plT=setTimeout(()=>saveCfg({...S.cfg,plan:{...(S.cfg.plan||{}),extra:PLAN.extra}}).catch(()=>{}),700)}
+function planLive(){ // update the numbers around the slider without rebuilding the slider itself
+  if(!$('#pl-cmpx')){rPlan();return}
+  const P=planState(),o=planHTML(P);
+  $('#pl-tiles').innerHTML=o.tiles;$('#pl-tot').innerHTML=o.tot;$('#pl-cmpx').innerHTML=o.cmp;$('#pl-stx').innerHTML=o.steps;
+  const sm=$('[data-pid="pl-steps"] .meta'),am=$('[data-pid="pl-amt"] .meta'),sh=$('[data-pid="pl-steps"] h2');if(sm)sm.textContent=o.dfree;if(am)am.textContent=money(P.mins+P.extra)+'/mo';if(sh)sh.textContent=o.stepsTitle;
+}
+document.addEventListener('input',e=>{if(S.view!=='plan')return;const x=e.target;if(x.id==='pl-x'){$('#pl-xn').value=x.value;planSet(x.value);planLive()}else if(x.id==='pl-xn'){const r=$('#pl-x');if(r)r.value=x.value;planSet(x.value);planLive()}});
+document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-pl-x]');if(x){planSet(x.dataset.plX);const v=PLAN.extra;if($('#pl-x'))$('#pl-x').value=v;if($('#pl-xn'))$('#pl-xn').value=Math.round(v);planLive();return}
+  const s=e.target.closest('[data-pl-s]');if(s){saveCfg({...S.cfg,plan:{...(S.cfg.plan||{}),strat:s.dataset.plS,extra:PLAN.extra??(S.cfg.plan||{}).extra}}).then(()=>{rPlan();toast('Plan saved: '+STRAT[s.dataset.plS][0].toLowerCase()+'.')}).catch(()=>{});return}
+  if(e.target.closest('#pl-ai'))planAI();
+});
+async function planAI(){
+  if(!S.sample)return;const b=$('#pl-ai');b.disabled=true;b.textContent='Thinking…';
+  const P=planState(),ms=P.ms,ss=ms.map(sum),n=ss.length||1;
+  const cats=S.cfg.cats.filter(c=>!['in','xfer',DEBT].includes(c.g)).map(c=>({category:c.n,group:G(c.g).n,budget:c.b||0,avg_spent:+(ss.reduce((a,s)=>a+(s.cat[c.id]||0),0)/n).toFixed(2)})).filter(x=>x.avg_spent>1||x.budget>0).sort((a,b)=>b.avg_spent-a.avg_spent).slice(0,25);
+  const R=k=>{const r=P.res[k];return {debt_free:r.never?'never at this payment':ymLabel(r.end),months:r.months,total_interest:+r.interest.toFixed(0),missed_promo_deadlines:r.missed.map(x=>x.n+(x.p?' – '+x.p:''))}};
+  const data={months_averaged:ms.map(mLabel),avg_money_in:+P.inc.toFixed(0),avg_spending:+P.sp.toFixed(0),avg_paid_toward_debt:+P.paidAvg.toFixed(0),minimum_payments:+P.mins.toFixed(2),room_after_minimums:+P.room.toFixed(0),extra_chosen:P.extra,plan_chosen:STRAT[P.strat][0],
+    debts:P.ds.map(x=>({name:x.n,balance:+x.bal.toFixed(2),interest_rate:+(x.rate*100).toFixed(2),rate_assumed:x.guess,min_payment:x.min,promos:x.bk.filter(b=>b.r0!=null).map(b=>({name:b.n,balance:+b.bal.toFixed(2),ends:b.ends,deferred_interest:!!b.def}))})),
+    categories:cats,plans:{minimums_only:R('min'),highest_interest_first:R('aval'),smallest_balance_first:R('snow')}};
+  const prompt=`You are helping a person plan how to pay off their own debts faster. Using only the JSON below, give 3 to 5 specific suggestions, most valuable first. Each suggestion is an object with: "title" (plain text, under 70 characters), "detail" (1 to 2 sentences with the actual dollar figures and one concrete action), "monthly" (dollars per month it could free up for debt payments; 0 if none), "kind" ("save" for a way to free up money, "warn" for a risk such as a promo deadline or a payment that barely covers interest, "good" for something going well). Look for spending categories running above their budget or that could fund extra payments, promo deadlines at risk, and how the plans compare for this person, stated as trade-offs rather than orders. Do not suggest new loans, balance transfers, consolidation, investing or anything not in the data. Do not invent data. Return only a JSON array.\n\nDATA:\n${JSON.stringify(data)}`;
+  try{const out=await S.sample.json(prompt,{modelTier:'quick'});
+    const items=(Array.isArray(out)?out:(out&&out.items)||[]).filter(i=>i&&i.title).slice(0,5).map(i=>({title:String(i.title),detail:String(i.detail||''),monthly:+i.monthly||0,kind:['save','warn','good'].includes(i.kind)?i.kind:'save'}));
+    if(!items.length)throw {code:'empty'};
+    await saveCfg({...S.cfg,plan:{...(S.cfg.plan||{}),ai:{at:TODAY,items}}});rPlan();
+  }catch(e){toast(e&&e.code==='bad_key'?'Your AI key didn\'t work. Check it in Settings.':e&&e.code==='rate_limited'?'The AI service is busy. Try again in a minute.':'Couldn\'t get suggestions right now.');b.disabled=false;b.textContent='Try again'}
+}
+
 /* ---------- insights ---------- */
 function aiData(m){
   const ms=months(),i=ms.indexOf(m),prev=ms.slice(Math.max(0,i-2),i),s=sum(m),ps=prev.map(sum);
   const cats=S.cfg.cats.filter(c=>!['in','xfer'].includes(c.g)).map(c=>({id:c.id,category:c.n,group:G(c.g).n,spent:+(s.cat[c.id]||0).toFixed(2),budget:c.b,cap:c.cap||undefined,earlier_months:ps.map(p=>+(p.cat[c.id]||0).toFixed(2))})).filter(x=>x.spent||x.budget||x.earlier_months.some(Boolean));
   const by={};for(const r of S.tx[m]||[]){if(r.a>=0||['in','xfer','debt','bills'].includes(C(r.c).g))continue;const k=merch(r);by[k]=by[k]||{merchant:k,total:0,count:0};by[k].total-=r.a;by[k].count++}
   const top=Object.values(by).sort((a,b)=>b.total-a.total).slice(0,15).map(x=>({...x,total:+x.total.toFixed(2)}));
-  return {month:mLabel(m),earlier_months:prev.map(mLabel),take_home:+s.pay.toFixed(2),other_money_in:+(s.inc-s.pay).toFixed(2),spent:+s.spent.toFixed(2),kept:+s.kept.toFixed(2),lowest_checking_balance:s.low,categories:cats,top_merchants:top,
+  return {month:mLabel(m),earlier_months:prev.map(mLabel),take_home:+s.pay.toFixed(2),other_money_in:+(s.inc-s.pay).toFixed(2),spent:+s.spent.toFixed(2),toward_debt:+s.debt.toFixed(2),planned_debt_payments:+s.plan.toFixed(2),kept:+s.kept.toFixed(2),lowest_checking_balance:s.low,categories:cats,top_merchants:top,
     active_subscriptions_monthly:+S.cfg.subs.filter(x=>x.act).reduce((a,x)=>a+(+x.amt||0),0).toFixed(2),
     debts:S.cfg.debts.filter(d=>d.bal>0).map(d=>({name:d.n,balance:d.bal,apr:d.apr,monthly_payment:d.pay})),
     open_items:(S.cfg.flags||[]).filter(f=>!(S.cfg.done||[]).includes(f.id)).map(f=>f.t),
@@ -1488,7 +1688,7 @@ async function analyze(){
   const btn=$('#in-go');btn.disabled=true;btn.textContent='Analyzing…';
   try{
     const data=aiData(S.month);
-    const prompt=`You are reviewing one month of a person's own spending data to help them save more. Using only the JSON below, give 4 to 6 specific findings, most valuable first. Each finding is an object with: "title" (plain text, under 70 characters), "detail" (1 to 2 sentences with the actual dollar figures and one concrete action), "monthly" (estimated dollars per month they could keep by acting; 0 if none), "kind" ("save" for a saving opportunity, "warn" for a risk or anomaly, "good" for something going well), "link" (where in the app to look: "spending:<category id>" using an id from the data, "debts", "bills", "transactions:<merchant search words>", or "spending"). Do not invent data. Do not give investment advice. Return only a JSON array.\n\nDATA:\n${JSON.stringify(data)}`;
+    const prompt=`You are reviewing one month of a person's own spending data to help them save more. Using only the JSON below, give 4 to 6 specific findings, most valuable first. Each finding is an object with: "title" (plain text, under 70 characters), "detail" (1 to 2 sentences with the actual dollar figures and one concrete action), "monthly" (estimated dollars per month they could keep by acting; 0 if none), "kind" ("save" for a saving opportunity, "warn" for a risk or anomaly, "good" for something going well), "link" (where in the app to look: "spending:<category id>" using an id from the data, "debts", "bills", "transactions:<merchant search words>", or "spending"). Do not invent data. Do not give investment advice. "toward_debt" is loan and card payments: it is not spending, and paying more than "planned_debt_payments" is progress to call out as good, never as overspending. Return only a JSON array.\n\nDATA:\n${JSON.stringify(data)}`;
     const out=await S.sample.json(prompt,{modelTier:'default'});
     const items=(Array.isArray(out)?out:(out&&out.items)||[]).filter(i=>i&&i.title).slice(0,6).map(i=>({title:String(i.title),detail:String(i.detail||''),monthly:+i.monthly||0,kind:['save','warn','good'].includes(i.kind)?i.kind:'save',...(/^(spending(:[a-z0-9_:]+)?|debts|bills|transactions:[^<>]{1,40})$/i.test(i.link||'')?{link:String(i.link)}:{})}));
     if(!items.length)throw {message:'No findings came back'};
@@ -1519,7 +1719,7 @@ async function ask(qq){
   S.chat.push({role:'user',content:intro+q});$('#ask-q').value='';
   bubble('me',q);const out=bubble('ai wait','Thinking…');$('#ask-new').hidden=false;
   const tools=[
-    {name:'month_summary',description:'Totals for one month (YYYY-MM): money in, spent, kept, lowest balance, and spending by category with budgets.',inputSchema:{type:'object',properties:{month:{type:'string'}},required:['month']},execute:({month})=>{if(!S.tx[month])return {error:'No data for '+month};const s=sum(month);return {month,take_home:s.pay,money_in:+s.inc.toFixed(2),spent:+s.spent.toFixed(2),kept:+s.kept.toFixed(2),lowest_balance:s.low,by_category:Object.entries(s.cat).map(([c,v])=>({category:C(c).n,amount:+v.toFixed(2),budget:C(c).b}))}}},
+    {name:'month_summary',description:'Totals for one month (YYYY-MM): money in, spent, paid toward debt (not counted as spending), kept, lowest balance, and amounts by category with budgets.',inputSchema:{type:'object',properties:{month:{type:'string'}},required:['month']},execute:({month})=>{if(!S.tx[month])return {error:'No data for '+month};const s=sum(month);return {month,take_home:s.pay,money_in:+s.inc.toFixed(2),spent:+s.spent.toFixed(2),toward_debt:+s.debt.toFixed(2),kept:+s.kept.toFixed(2),lowest_balance:s.low,by_category:Object.entries(s.cat).map(([c,v])=>({category:C(c).n,amount:+v.toFixed(2),budget:C(c).b}))}}},
     {name:'find_transactions',description:'Search transactions. Optional: text (merchant/description), category (id or name), month (YYYY-MM). Returns count, net total and up to 60 rows.',inputSchema:{type:'object',properties:{text:{type:'string'},category:{type:'string'},month:{type:'string'}}},execute:searchTx},
     {name:'debts',description:'Debts with balances, limits, APRs, promos and payoff terms.',inputSchema:{type:'object',properties:{}},execute:()=>S.cfg.debts.filter(d=>d.bal>0).map(d=>({name:d.n,balance:debtCalc(d).est,limit:d.lim,apr:d.apr,interest_rate:d.rate,payment:d.pay,promos:d.promos,last_payment:d.end,notes:d.aprNote}))},
     {name:'bills_and_subscriptions',description:'Monthly bills (with due day and autopay) and active subscriptions.',inputSchema:{type:'object',properties:{}},execute:()=>({bills:S.cfg.bills.filter(b=>b.b>0).map(b=>({name:b.n,monthly:b.b,due_day:b.due,autopay:b.auto})),subscriptions:S.cfg.subs.filter(x=>x.act).map(x=>({name:x.n,monthly:x.amt,billed_via:x.via,status:x.st}))})}
@@ -1583,11 +1783,11 @@ function prepare(files){
   for(const f of files){if(!f.rows)continue;
     f.add=0;f.dup=0;
     f.rows.forEach((r,i)=>{
-      const hit=pool.find(e=>!used.has(e)&&(e.k||'chk')===r.k&&Math.abs(e.a-r.a)<0.005&&near(e.d,r.d));
+      const hit=(r.x&&pool.find(e=>e.x===r.x))||pool.find(e=>!used.has(e)&&(e.k||'chk')===r.k&&Math.abs(e.a-r.a)<0.005&&near(e.d,r.d));
       if(hit){used.add(hit);dup++;f.dup++;return}
-      let [c,p]=rule(r.s,r.a,r.k),m;
+      let [c,p]=rule(r.cs||r.s,r.a,r.k),m;
       if(c==='pp'&&r.a<0){const sb=S.cfg.subs.find(s=>s.act&&/paypal/i.test(s.via)&&Math.abs(s.amt+r.a)<0.005);if(sb){c='subs';m=sb.n}}
-      const o={id:hid(r.d+r.s+r.a+r.k+i+f.name),d:r.d,s:r.s,a:+r.a.toFixed(2),c,k:r.k};if(p)o.p=p;if(m)o.m=m;if(r.bal!=null)o.bal=r.bal;
+      const o={id:hid(r.d+r.s+r.a+r.k+i+f.name+(r.x||'')),d:r.d,s:r.s,a:+r.a.toFixed(2),c,k:r.k};if(p)o.p=p;if(m)o.m=m;if(r.bal!=null)o.bal=r.bal;if(r.x)o.x=r.x;
       add.push(o);pool.push(o);used.add(o);f.add++;
     })}
   const pps=files.filter(f=>f.pp).flatMap(f=>f.pp);
@@ -1643,8 +1843,8 @@ function rData(){
 function budTotals(){
   const tot=g=>S.cfg.cats.filter(c=>c.g===g).reduce((a,c)=>a+(+c.b||0),0);
   $$('[data-bt]').forEach(e=>{e.textContent=money(tot(e.dataset.bt))});
-  const inc=tot('in'),sp=S.cfg.groups.filter(g=>!['in','xfer','other'].includes(g.id)).reduce((a,g)=>a+tot(g.id),0),left=inc-sp;
-  $('#bud-sum').innerHTML=`Budgeted <b>${money(sp)}</b> a month${inc?` of <b>${money(inc)}</b> expected income · ${left>=0?`leaves <b>${money(left)}</b>`:`<b style="color:var(--pink)">${money(-left)} over</b>`}`:''}`;
+  const inc=tot('in'),dt=tot(DEBT),sp=S.cfg.groups.filter(g=>!['in','xfer','other',DEBT].includes(g.id)).reduce((a,g)=>a+tot(g.id),0),left=inc-sp-dt;
+  $('#bud-sum').innerHTML=`Budgeted <b>${money(sp)}</b> for spending${dt?` and <b>${money(dt)}</b> toward debt`:''} a month${inc?` of <b>${money(inc)}</b> expected income · ${left>=0?`leaves <b>${money(left)}</b>`:`<b style="color:var(--pink)">${money(-left)} over</b>`}`:''}`;
 }
 async function saveCfg(next){
   if(!S.db||!S.fresh.cfg){toast('Still syncing your data — try again in a moment.');throw {code:'not_ready'}}
@@ -1827,21 +2027,22 @@ async function saveEdit(e){
 /* ---------- toast, routing, render ---------- */
 let tt;
 function toast(msg,undo){const t=$('#toast');$('#toast-t').textContent=msg;const u=$('#toast-u');u.hidden=!undo;u.onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?7000:3500)}
-const VIEWS=['overview','spending','transactions','bills','debts','data','accounts'],VNAME={accounts:'Connected accounts',overview:'Overview',spending:'Spending',transactions:'Transactions',bills:'Bills & subscriptions',debts:'Debts',data:'Import & budgets'};
-function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();document.title='Homeba$e'}}
+const VIEWS=['overview','spending','transactions','bills','debts','plan','data','accounts'],VNAME={accounts:'Connected accounts',overview:'Overview',spending:'Spending',transactions:'Transactions',bills:'Bills & subscriptions',debts:'Debts',plan:'Payoff plan',data:'Import & budgets'};
+function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();document.title=APP_NAME}}
 function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history.replaceState(null,'',location.pathname+location.search);S.gate();return}if(h==='import'){history.replaceState(null,'','#data');S.view='data';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}S.view=VIEWS.includes(h)?h:'overview';closeNav();render()}
 function render(){
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
   $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+S.view));
-  rHead();document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+'Homeba$e';
+  rHead();document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+APP_NAME;
   if(!S.cfg||(!months().length&&!S.fresh.tx)){showEmpty();return}
   clearEmpty();
+  if(!SF.tried&&!S.demo&&sfURL()&&S.fresh.cfg&&S.fresh.tx&&((S.cfg.sf||{}).accts||[]).some(s=>s.map&&s.map!=='skip')){SF.tried=true;const at=Date.parse((S.cfg.sf||{}).at||'')||0;if(Date.now()-at>8*36e5)setTimeout(()=>sfSync({auto:true}),1500)} // once a day is all SimpleFIN updates
   const ms=months();
   if(!S.month||(!S.tx[S.month]&&ms.length))S.month=ms[ms.length-1]||TODAY.slice(0,7);
   const i=ms.indexOf(S.month);
   $('#mlabel').textContent=monLabel();$('#mprev').disabled=i<=0;$('#mnext').disabled=i<0||i>=ms.length-1;
   if($('#tx-c').options.length<2)fillCatSelect($('#tx-c'),'',true);
-  ({overview:rOverview,spending:rSpending,transactions:rTx,bills:rBills,debts:rDebts,data:rData,accounts:rAccounts})[S.view]();
+  ({overview:rOverview,spending:rSpending,transactions:rTx,bills:rBills,debts:rDebts,plan:rPlan,data:rData,accounts:rAccounts})[S.view]();
   if(S.drawer)rInsights();rChrome();
 }
 function showEmpty(){
@@ -1928,7 +2129,7 @@ async function gUpgrade(){
   try{const c=await R.cfg.get();if(c.exists)local['cfg/main']=c.data();
     for(const d of (await R.txc.get()).docs)local['tx/'+d.id]=d.data();
     for(const d of (await R.insc.get()).docs)local['ins/'+d.id]=d.data();}catch(e){}
-  const ai=aiCfg();if(ai.key||LS.get('mt.name'))local['prefs/main']={ai,name:LS.get('mt.name')||''};
+  const ai=aiCfg();if(ai.key||LS.get('mt.name')||LS.get('mt.sf'))local['prefs/main']={ai,name:LS.get('mt.name')||'',...(LS.get('mt.sf')?{sf:LS.get('mt.sf')}:{})};
   const go=async useLocal=>{
     if(useLocal){GD.docs=new Map(Object.entries(local));await driveSave();if(GD.err){toast('Couldn\'t save to Google Drive. Your data is still in this browser.');return}}
     LS.set('mt.mode','drive');resetState();await driveOpen();
@@ -1950,7 +2151,7 @@ function rHead(){
   const n=S.demo?'Alex':((S.me&&S.me.name)||(S.cfg&&S.cfg.owner)||''),first=n.trim().split(/\s+/)[0]||'';
   const mk=($('.side .logo .mark')||{}).outerHTML||'';
   el.innerHTML=`<span class="hb-brand">${mk}<span>Homeba<b>$</b>e</span></span><span class="hb-greet">${esc(g)}${first?', '+esc(first):''}</span>`;
-  document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+'Homeba$e';
+  document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+APP_NAME;
 }
 
 /* ---------- shared UI bits ---------- */
@@ -1966,7 +2167,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.aic-go');if(!b)
 
 /* ---------- page heading icons, empty states, import window ---------- */
 function emptyArt(ic,t,x,btn){return `<div class="eart"><span class="eico">${icon(ic)}</span><h3>${t}</h3><p>${x}</p>${btn||''}</div>`}
-const HICO={overview:['#4f8cff','#7b61ff'],spending:['#ff8a4c','#f0447a'],transactions:['#14b8a6','#3b82f6'],bills:['#f59e0b','#f97316'],debts:['#f43f5e','#a855f7'],data:['#22c55e','#0ea5e9'],accounts:['#6366f1','#0ea5e9']};
+const HICO={overview:['#4f8cff','#7b61ff'],spending:['#ff8a4c','#f0447a'],transactions:['#14b8a6','#3b82f6'],bills:['#f59e0b','#f97316'],debts:['#f43f5e','#a855f7'],plan:['#22c55e','#3b82f6'],data:['#22c55e','#0ea5e9'],accounts:['#6366f1','#0ea5e9']};
 for(const [v,[a,b]] of Object.entries(HICO)){const sec=$('#v-'+v),h1=sec&&sec.querySelector('.hero h1');if(!h1||h1.parentElement.classList.contains('hh'))continue;
   const src=$(`#tabs a[data-v="${v}"] svg`),wrap=document.createElement('div');wrap.className='hh';
   const ico=document.createElement('span');ico.className='hico';ico.setAttribute('aria-hidden','true');ico.style.setProperty('--hc',a);
@@ -2074,6 +2275,7 @@ const TOUR=[
   {v:'data',sel:'#bud',t:'Set your budgets',x:'Type a monthly amount for each category. Totals update as you go, changes save as you type, and the dashboard flags anything over budget.'},
   {v:'accounts',sel:'#ac-add',t:'Add your accounts',x:'Add each checking account, card and loan. For a card or loan, enter the balance, limit, payment and APR to see it under Debts.'},
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
+  {v:'plan',sel:'#pl-body',t:'Plan your payoff',x:'See the room you have after spending and minimums, compare payoff plans, and find your debt-free date. Debt payments count as progress, not spending.'},
   {sel:'#set-btn',ph:'#menu',t:'Settings',x:()=>'Light or dark theme'+(LOCAL?', your name and your AI key':'')+', the tour and Help & docs.'},
   {sel:'#acct-btn',t:'Account & backups',x:'Download a backup, open your connected accounts or explore the demo with made-up data.'},
   {t:'You\'re all set',x:'Help & docs (in Settings) covers every feature in more detail, including how your data is kept private.',end:true}];
@@ -2118,7 +2320,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='1.2.2',APP_NEWS='New: a next-month bills projection, a breakdown of what you owe, Bills tiles you can tap into, and a clearer Overview.';
+const APP_VER='1.3.0',APP_NEWS='New: a Payoff plan, debt payments shown as progress instead of spending, and optional bank sync with SimpleFIN.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -2179,17 +2381,17 @@ function localChrome(){
   $('#dt-priv').textContent='Saved in this browser on this computer. Nothing is uploaded. Download a backup now and then, and before clearing your browser data.';
   $('#foot-priv').textContent='Private by design · no ads or tracking';
   if(!document.querySelector('link[rel=manifest]')){ // light icons normally; dark ones while the device is in dark mode (iPhone and Chrome keep whichever is showing when you add or install the app)
-    const dk=matchMedia('(prefers-color-scheme: dark)'),setIcons=()=>{for(const [r,h,hd] of [['manifest','manifest.json','manifest-dark.json'],['apple-touch-icon','icon-180.png','icon-dark-180.png'],['icon','icon-192.png','icon-dark-192.png']]){let l=document.head.querySelector(`link[rel="${r}"][data-hb]`);if(!l){l=document.createElement('link');l.rel=r;l.dataset.hb='1';document.head.append(l)}l.href=dk.matches?hd:h}};
+    const dk=matchMedia('(prefers-color-scheme: dark)'),setIcons=()=>{const b=BETA?'-beta':'';for(const [r,h,hd] of [['manifest',`manifest${b}.json`,`manifest${b}-dark.json`],['apple-touch-icon',`icon${b}-180.png`,`icon${b}-dark-180.png`],['icon',`icon${b}-192.png`,`icon${b}-dark-192.png`]]){let l=document.head.querySelector(`link[rel="${r}"][data-hb]`);if(!l){l=document.createElement('link');l.rel=r;l.dataset.hb='1';document.head.append(l)}l.href=dk.matches?hd:h}};
     setIcons();try{dk.addEventListener('change',setIcons)}catch(e){}}
   if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=$('#install');b.textContent='Install as an app';b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}});
-  const seen=LS.get('mt.ver');if(seen&&seen!==APP_VER)setTimeout(()=>toast('Updated to '+APP_VER+'. '+APP_NEWS),1500);LS.set('mt.ver',APP_VER);
+  const VK=BETA?'mt.verb':'mt.ver',seen=LS.get(VK);if(seen&&seen!==APP_VER)setTimeout(()=>toast('Updated to '+APP_VER+'. '+APP_NEWS),1500);LS.set(VK,APP_VER); // the beta keeps its own "what's new" so switching apps doesn't repeat it
 }
 function saveLocalSettings(){
   const prov=$('#ai-prov').value,key=$('#ai-key').value.trim(),model=$('#ai-model').value.trim();
   LS.set('mt.ai',JSON.stringify({prov,key,model}));LS.set('mt.name',$('#me-name').value.trim());
   S.me={...(S.me||{}),name:$('#me-name').value.trim()||S.gname||''};S.sample=aiAdapter({prov,key,model});
-  if(S.drive&&S.db)S.db.doc('prefs/main').set({ai:{prov,key,model},name:$('#me-name').value.trim()}).catch(()=>{});
+  savePrefs();
   rChrome();if(S.cfg)render();rChatEmpty();
   if(!key){toast('Saved. AI is off until you add a key.');return}
   const nm=prov==='openai'?'OpenAI':'Gemini';toast('Saved. Checking your key with '+nm+'…');
@@ -2308,6 +2510,7 @@ async function driveOpen(){driveGateHTML.cur=driveSignin;
   const pr=seed['prefs/main'];
   if(pr&&pr.ai&&pr.ai.key&&!aiCfg().key){LS.set('mt.ai',JSON.stringify(pr.ai));S.sample=aiAdapter(pr.ai);localChrome()}
   if(pr&&pr.name&&!LS.get('mt.name')){LS.set('mt.name',pr.name);S.me={...(S.me||{}),name:pr.name}}
+  if(pr&&pr.sf&&!LS.get('mt.sf'))LS.set('mt.sf',pr.sf);
   try{const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();if(u&&u.given_name)LS.set('mt.gname',u.given_name);if(u&&u.name)S.gname=u.name;if(!LS.get('mt.name')&&u&&u.name)S.me={...(S.me||{}),name:u.name}}catch(e){}
   setGate(null);$('#onb').hidden=true;S.drive=true;
   $('#dt-priv').textContent='Saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it. A downloaded backup is still a good idea now and then.';$('#foot-priv').textContent='Saved to your own Google Drive';
@@ -2322,7 +2525,7 @@ async function driveGate(){ // true when Drive mode handled startup
   driveChooser(has);return true;
 }
 function gSignOut(){driveGateHTML.cur=null;
-  const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','');location.reload()};
+  const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','');try{localStorage.removeItem('mt.sf')}catch(e){}location.reload()}; // the bank-sync link comes back from Drive at the next sign-in
   if(GD.dirty){sheet2(`<h2 style="margin:0">Sign out with unsaved changes?</h2><p class="mute" style="margin:0">Your latest changes haven't reached Google Drive yet.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Sign out anyway</button><button class="btn" type="button" data-x>Cancel</button></div>`,()=>{$('#sheet2').hidden=true;go()});return}
   go();
 }
@@ -2602,9 +2805,10 @@ function rWidgets(){
     const pr=S.cfg.debts.flatMap(d=>(d.promos||[]).map(p=>({...p,dn:d.n}))).sort((a,b)=>a.ends<b.ends?-1:1)[0];
     $('#wd-meta').textContent=`${money(tot)} · ${money(pay)}/mo`;
     $('#wd-body').innerHTML=`${sbar(sbParts(ds.map(x=>({label:x.d.n,v:x.est})),'accounts'),'Debt by account')}${pr?`<p style="margin:12px 0 0">${bdg(`Next promo deadline: ${fullDate(pr.ends)} · ${pr.dn.split(' (')[0]}`,'amber','clock')}</p>`:''}<p style="margin:12px 0 0"><a class="go" href="#debts">Open Debts ›</a></p>`;wireSbar($('#wd-body'))}
-  if(on.has('trend')){const ms=months().slice(-6),vs=ms.map(mm=>sum(mm)),mx=Math.max(1,...vs.flatMap(v=>[v.inc,v.spent]));
+  if(on.has('trend')){const ms=months().slice(-6),vs=ms.map(mm=>sum(mm)),mx=Math.max(1,...vs.flatMap(v=>[v.inc,v.spent,v.debt])),hd=vs.some(v=>v.debt>0.5);
+    const kc=v=>v.kept>=-0.5?'var(--okink)':v.base>=-0.5?'var(--sky)':'var(--warnink)';
     $('#wt-meta').textContent=`Last ${ms.length} months`;
-    $('#wt-body').innerHTML=`<div class="mbars" role="img" aria-label="Money in and spent by month">${ms.map((mm,i)=>`<div class="mb${mm===m?' on':''}" title="${esc(`${mShort(mm)}: in ${money(vs[i].inc)}, spent ${money(vs[i].spent)}, kept ${money(vs[i].kept)}`)}"><span style="color:${vs[i].kept<0?'var(--warnink)':'var(--okink)'}">${vs[i].kept<0?'−':'+'}${money(Math.abs(vs[i].kept)).replace('−','')}</span><span class="pair"><i style="height:${vs[i].inc/mx*100}%;background:var(--grfill)"></i><i style="height:${Math.max(0,vs[i].spent)/mx*100}%;background:var(--orfill)"></i></span><span>${mShort(mm)}</span></div>`).join('')}</div><div class="lg"><span><i style="background:var(--grfill)"></i>Money in</span><span><i style="background:var(--orfill)"></i>Spent</span><span>± kept</span></div>`}
+    $('#wt-body').innerHTML=`<div class="mbars" role="img" aria-label="Money in, spent and paid toward debt by month">${ms.map((mm,i)=>`<div class="mb${mm===m?' on':''}" title="${esc(`${mShort(mm)}: in ${money(vs[i].inc)}, spent ${money(vs[i].spent)}${hd?`, toward debt ${money(vs[i].debt)}`:''}, kept ${money(vs[i].kept)}`)}"><span style="color:${kc(vs[i])}">${vs[i].kept<0?'−':'+'}${money(Math.abs(vs[i].kept)).replace('−','')}</span><span class="pair"><i style="height:${vs[i].inc/mx*100}%;background:var(--grfill)"></i><i style="height:${Math.max(0,vs[i].spent)/mx*100}%;background:var(--orfill)"></i>${hd?`<i style="height:${Math.max(0,vs[i].debt)/mx*100}%;background:var(--sky)"></i>`:''}</span><span>${mShort(mm)}</span></div>`).join('')}</div><div class="lg"><span><i style="background:var(--grfill)"></i>Money in</span><span><i style="background:var(--orfill)"></i>Spent</span>${hd?'<span><i style="background:var(--sky)"></i>Toward debt</span>':''}<span>± kept${hd?' (blue: extra payoff from savings)':''}</span></div>`}
   if(on.has('subs')){const act=S.cfg.subs.filter(x=>x.act).sort((a,b)=>b.amt-a.amt),tot=act.reduce((a,x)=>a+(+x.amt||0),0);
     $('#ws-meta').textContent=`${act.length} · ${cents(tot)}/mo`;
     $('#ws-body').innerHTML=`<div class="mini">${act.slice(0,6).map(x=>`<div class="mrow"><span>${esc(x.n)}</span><span class="rv">${x.amt?cents(x.amt):'—'}</span></div>`).join('')}</div><p style="margin:12px 0 0"><a class="go" href="#bills">See all ${act.length} ›</a></p>`}
@@ -2614,7 +2818,7 @@ function rWidgets(){
 /* ---------- connected accounts ---------- */
 const ACC_DEFAULT=[];
 const accounts=()=>(S.cfg&&S.cfg.accounts)||ACC_DEFAULT;
-const SRC={csv:'CSV export you import',enrich:'Export used to name PayPal lines in checking',read:'Balance read from the lender\'s site',check:'Cross-check only',manual:'Entered by hand'};
+const SRC={sfin:'SimpleFIN bank sync, daily',csv:'CSV export you import',enrich:'Export used to name PayPal lines in checking',read:'Balance read from the lender\'s site',check:'Cross-check only',manual:'Entered by hand'};
 const daysAgo=d=>d?Math.floor((T0-new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)))/864e5):null;
 function accRows(a){const out=[];if(!a.k)return out;for(const m of months())for(const r of S.tx[m])if((r.k||'chk')===a.k)out.push(r);return out}
 function accState(a){
@@ -2622,6 +2826,7 @@ function accState(a){
   if(a.src==='csv'){last=rows.reduce((x,r)=>r.d>x?r.d:x,'')||null;if(d&&d.asof>(last||''))last=d.asof;info=rows.length?`${rows.length} transactions, ${fullDate(rows.reduce((x,r)=>r.d<x?r.d:x,'9'))} to ${fullDate(last)}`:'No transactions imported yet'}
   else if(a.src==='enrich'){const pr=Object.values(S.tx).flat().filter(r=>/paypal/i.test(r.s)&&r.m);last=S.cfg.lastImport||null;info=`${pr.length} PayPal lines in checking named with the real merchant`}
   else if(a.src==='read'){last=d?d.asof:null;info=d?`Balance ${money(d.bal)}${d.lim?` of ${money(d.lim)}`:''}`:'Not linked to a debt'}
+  else if(a.src==='sfin'){const sa=sfFor(a);last=[rows.reduce((x,r)=>r.d>x?r.d:x,''),d&&d.asof,a.at].filter(Boolean).sort().pop()||null;info=[rows.length?`${rows.length} transactions`:'',d?`balance ${money(d.bal)}`:a.bal!=null?`balance ${money(a.bal)}`:'',sa?`from SimpleFIN's "${sa.n}"`:''].filter(Boolean).join(' · ')}
   else if(a.id==='ck'){last=S.cfg.report&&S.cfg.report.at;info=S.cfg.report?S.cfg.report.summary:''}
   else {last=a.at||null;info=a.note||''}
   if(d&&a.src==='csv')info+=` · balance ${money(d.bal)} read ${dLabel(d.asof)}`;
@@ -2634,8 +2839,9 @@ function rAccounts(){
   const by={};for(const a of list)(by[a.grp||'other']=by[a.grp||'other']||[]).push(a);
   const stale=list.filter(a=>{const x=accState(a);return x.st[1]!=='ok'}).length;
   $('#ac-p').textContent=`${list.length} accounts feed Homeba$e. ${stale?`${stale} could use a refresh.`:'Everything is up to date.'} Sign-in links open the lender's site in a new tab.`;
-  $('#ac-tiles').innerHTML=list.length?tileH('bank',String(list.length),'accounts')+tileH('check',String(list.length-stale),'up to date')+tileH('clock',String(stale),stale===1?'needs an update':'need an update',stale?'warn':'')+tileH('card',String(list.filter(a=>a.debt).length),'cards & loans'):'';
-  $('#ac-list').innerHTML=Object.entries(by).map(([g,arr])=>panel('ac-'+g,G2[g]||g,`${arr.length}`,arr.map(a=>{const x=accState(a);return `<details class="dcard" data-aid="${esc(a.id)}"><summary class="acc"><span class="alogo" style="background:${avColor(a.inst||a.n)}">${esc((a.inst||a.n).charAt(0))}</span><div><h3 style="font-size:17px;font-weight:600;margin:0">${esc(a.n)}</h3><div class="bdgs">${bdg(x.st[0],x.st[1],x.st[2])}${bdg(a.type||'','dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3" style="font-size:18px">${x.d?money(x.d.bal):x.rows.length?x.rows.length+'<small>transactions</small>':''}</div><i class="chev"></i></summary>
+  const nsf=list.filter(a=>a.src==='sfin').length;
+  $('#ac-tiles').innerHTML=list.length?tileH('bank',String(list.length),'accounts')+tileH('check',String(list.length-stale),'up to date')+tileH('clock',String(stale),stale===1?'needs an update':'need an update',stale?'warn':'')+(sfURL()||nsf?tileH('repeat',String(nsf),'synced by SimpleFIN'):tileH('card',String(list.filter(a=>a.debt).length),'cards & loans')):'';
+  $('#ac-list').innerHTML=sfPanel()+covPanel()+Object.entries(by).map(([g,arr])=>panel('ac-'+g,G2[g]||g,`${arr.length}`,arr.map(a=>{const x=accState(a);return `<details class="dcard" data-aid="${esc(a.id)}"><summary class="acc"><span class="alogo" style="background:${avColor(a.inst||a.n)}">${esc((a.inst||a.n).charAt(0))}</span><div><h3 style="font-size:17px;font-weight:600;margin:0">${esc(a.n)}</h3><div class="bdgs">${bdg(x.st[0],x.st[1],x.st[2])}${bdg(a.type||'','dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3" style="font-size:18px">${x.d?money(x.d.bal):x.rows.length?x.rows.length+'<small>transactions</small>':''}</div><i class="chev"></i></summary>
     <div class="accb"><div class="kv" style="margin:0"><span>How data arrives</span><span>${esc(SRC[a.src]||a.src)}</span><span>Imported data</span><span>${esc(x.info)}</span>${x.d?`<span>Shown under</span><span>Debts · ${esc(x.d.n)}</span>`:''}${a.note?`<span>Note</span><span>${esc(a.note)}</span>`:''}</div>
     <div class="acts">${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}${a.src==='csv'||a.src==='enrich'?'<a class="btn sm" href="#import">Import CSV</a>':''}<button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">Edit</button><button class="btn sm danger" type="button" data-acc-rm="${esc(a.id)}">Remove</button></div></div></details>`}).join(''))).join('')||emptyArt('bank','No accounts yet','Add your checking account, cards and loans. Cards and loans with a balance show up under Debts.','');
 }
@@ -2683,13 +2889,162 @@ function accRemove(id){
       }catch(e){toast('Couldn\'t remove — try again.')}
     });
 }
+/* ---------- SimpleFIN bank sync (optional, web version): read-only transactions and balances, once a day ---------- */
+const SF_START='https://bridge.simplefin.org/simplefin/create',SF_FIND='https://beta-bridge.simplefin.org/search-institutions?query=';
+const SF={busy:false,err:null,tried:false,res:null};
+const sfURL=()=>LOCAL?(LS.get('mt.sf')||''):'';
+const sfFor=a=>((S.cfg&&S.cfg.sf&&S.cfg.sf.accts)||[]).find(x=>x.map===a.id);
+function savePrefs(){if(S.drive&&S.db)S.db.doc('prefs/main').set({ai:aiCfg(),name:LS.get('mt.name')||'',...(sfURL()?{sf:sfURL()}:{})}).catch(()=>{})}
+function sfDate(ts){if(!ts)return null;const d=new Date(ts*1000);if(isNaN(d))return null;return ts%86400===0?d.toISOString().slice(0,10):`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`} // date-only stamps sit at midnight UTC
+function sfKind(n,org,bal){const t=(n+' '+org).toLowerCase();
+  if(/saving|money market|\bmma\b|\bcd\b/.test(t))return 'savings';
+  if(/loan|auto|mortgage|student|lending|installment/.test(t))return 'loan';
+  if(/card|visa|mastercard|\bamex\b|american express|discover|credit|savor|venture|quicksilver/.test(t))return 'card';
+  if(/checking|\bchk\b|spending|360/.test(t))return 'checking';
+  return bal<0?'card':'checking'}
+async function sfClaim(token){
+  let url='';try{url=atob(token.replace(/\s+/g,''))}catch(e){}
+  if(!/^https:\/\/\S+$/i.test(url))throw {message:'That doesn\'t look like a SimpleFIN setup token. Copy the whole token from SimpleFIN Bridge.'};
+  let r;try{r=await fetch(url,{method:'POST'})}catch(e){throw {message:'Couldn\'t reach SimpleFIN. Check your connection and try again.'}}
+  if(r.status===403)throw {message:'That setup token was already used or has expired. Create a new one in SimpleFIN Bridge.'};
+  if(!r.ok)throw {message:'SimpleFIN answered '+r.status+'. Try again in a moment.'};
+  const acc=(await r.text()).trim();if(!/^https:\/\/[^\s:@\/]+:[^\s@]+@\S+$/i.test(acc))throw {message:'SimpleFIN didn\'t send back an access link. Try a new setup token.'};
+  return acc;
+}
+async function sfFetch(days,balancesOnly){
+  const u=new URL(sfURL()),h='Basic '+btoa(decodeURIComponent(u.username)+':'+decodeURIComponent(u.password));u.username='';u.password='';
+  const st=Math.floor(Date.now()/1000)-Math.round(days*86400);
+  let r;try{r=await fetch(`${u.href.replace(/\/$/,'')}/accounts?version=2&start-date=${st}${balancesOnly?'&balances-only=1':''}`,{headers:{Authorization:h}})}catch(e){throw {message:'Couldn\'t reach SimpleFIN. Check your connection and try again.'}}
+  if(r.status===403)throw {code:'revoked',message:'SimpleFIN turned this link down. It may have been switched off in SimpleFIN Bridge. Unlink, then link again with a new setup token.'};
+  if(r.status===402)throw {code:'pay',message:'SimpleFIN Bridge says your subscription needs attention.'};
+  if(!r.ok)throw {message:'SimpleFIN answered '+r.status+'. Try again later.'};
+  const j=await r.json(),conns=Object.fromEntries((j.connections||[]).map(c=>[c.conn_id,c]));
+  const errs=[...(j.errlist||[]).map(e=>e&&(e.msg||e.message||e.code)),...(j.errors||[])].filter(Boolean).map(String);
+  const accts=(j.accounts||[]).map(a=>{const c=conns[a.conn_id]||{};return {...a,org:c.org_name||c.name||(a.org&&(a.org.name||a.org.domain))||''}});
+  return {accts,errs,conns:Object.values(conns).map(c=>c.org_name||c.name).filter(Boolean)};
+}
+function sfSuggest(s,taken){
+  const org=(s.org||'').toLowerCase(),nm=(s.n||'').toLowerCase();let best=null,bs=0;
+  for(const a of accounts()){if(a.grp==='check'||taken.has(a.id))continue;
+    const inst=(a.inst||'').toLowerCase().split(/[ (]/)[0],ty=(a.type||'').toLowerCase();let sc=0;
+    if(inst.length>2&&(org.includes(inst)||nm.includes(inst)))sc+=3;
+    if((s.kind==='checking'&&/checking/.test(ty))||(s.kind==='savings'&&/saving/.test(ty))||(s.kind==='card'&&/card/.test(ty))||(s.kind==='loan'&&/loan|pay later/.test(ty)))sc+=2;
+    for(const w of (a.n||'').toLowerCase().split(/[^a-z0-9]+/))if(w.length>3&&nm.includes(w))sc+=1;
+    if(sc>bs){bs=sc;best=a}}
+  return bs>=4?best:null;
+}
+function sfMatch(list){ // pair each SimpleFIN account with a Homeba$e account, a new one, or none
+  const taken=new Set(list.filter(s=>s.map&&s.map!=='skip'&&s.map!=='new').map(s=>s.map)),opts=accounts().filter(a=>a.grp!=='check');
+  const pick=list.map(s=>{if(s.map)return s.map;const g=sfSuggest(s,taken);if(g){taken.add(g.id);return g.id}return 'new'});
+  const KN={checking:'checking',savings:'savings',card:'card',loan:'loan'};
+  sheet2(`<h2 style="margin:0">Match your SimpleFIN accounts</h2><p class="mute" style="margin:0">Pick the Homeba$e account each one feeds. Checking and cards you import bring in transactions and balances; loans and other cards bring in balances.</p>
+    <div class="sfm">${list.map((s,i)=>`<label><span><b>${esc(s.n)}</b><small>${esc(s.org||'')}${s.org?' · ':''}${money(s.bal)} · looks like a ${KN[s.kind]||'account'}</small></span><select name="m${i}"><option value="skip"${pick[i]==='skip'?' selected':''}>Don't use</option><option value="new"${pick[i]==='new'?' selected':''}>Add as a new account</option>${opts.map(a=>`<option value="${esc(a.id)}"${pick[i]===a.id?' selected':''}>${esc(a.n)}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="line" style="margin:0"><button class="btn pri" type="submit">Save and sync</button><button class="btn" type="button" data-x>Cancel</button></div>`,async fd=>{
+      const maps=list.map((s,i)=>fd.get('m'+i)),used=maps.filter(m=>m&&m!=='skip'&&m!=='new');
+      if(new Set(used).size!==used.length){toast('Two SimpleFIN accounts point at the same Homeba$e account. Pick one for each.');return}
+      let accs=accounts().map(a=>({...a})),debts=[...(S.cfg.debts||[])];
+      for(const a of accs)if(a.src==='sfin'&&!used.includes(a.id)){a.src=a.src0||(a.k?'csv':'read');delete a.src0} // no longer synced: back to how it was
+      const out=list.map((s,i)=>{let m=maps[i];
+        if(m==='new'){const id='sf-'+(s.n||'acct').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)+'-'+Date.now().toString(36).slice(-3)+i;
+          const ty={checking:'Checking',savings:'Savings',card:'Credit card',loan:'Personal loan'}[s.kind]||'Other',o={id,n:s.n,inst:s.org||'',type:ty,src:'sfin',grp:s.kind==='loan'?'loan':'bank'};
+          if(s.kind==='checking')o.k=accs.some(a=>a.k==='chk')?'acct:'+id:'chk';
+          if(s.kind==='card'){o.k='card:'+id}
+          if(s.kind==='card'||s.kind==='loan'){o.debt=id;debts.push({id,n:s.n,t:ty,kind:s.kind==='card'?'card':'loan',bal:+Math.abs(s.bal).toFixed(2),asof:s.at||TODAY,pay:0,apr:null,rate:null,closed:0})}
+          accs.push(o);m=id}
+        else if(m&&m!=='skip'){const a=accs.find(x=>x.id===m);if(a&&a.src!=='sfin'){a.src0=a.src;a.src='sfin'}}
+        return {...s,map:m||'skip'}});
+      $('#sheet2').hidden=true;
+      try{await saveCfg({...S.cfg,accounts:accs,debts,sf:{...(S.cfg.sf||{}),accts:out}});render();sfSync({manual:true})}catch(e){}
+  });
+}
+async function sfLink(){
+  const tok=($('#sf-tok').value||'').trim();if(!tok){toast('Paste your SimpleFIN setup token first.');return}
+  if(S.demo){toast('Bank sync isn\'t available in the demo.');return}
+  const b=$('#sf-link');b.disabled=true;b.textContent='Linking…';SF.tried=true;
+  try{const acc=await sfClaim(tok);LS.set('mt.sf',acc);savePrefs();SF.err=null;
+    const {accts,errs}=await sfFetch(1,true);
+    const list=accts.map(a=>({id:a.id,n:a.name,org:a.org,kind:sfKind(a.name,a.org,+a.balance),bal:+a.balance,at:sfDate(a['balance-date'])}));
+    await saveCfg({...S.cfg,sf:{linked:TODAY,accts:list,errs}});render();
+    if(list.length)sfMatch(list);else toast('Linked. SimpleFIN has no accounts yet: connect your banks in SimpleFIN Bridge, then tap Sync now.');
+  }catch(e){toast(e.message||'Couldn\'t link SimpleFIN.');b.disabled=false;b.textContent='Link'}
+}
+async function sfSync(o={}){
+  if(!sfURL()||SF.busy||S.demo)return;
+  if(!S.db||!S.fresh.cfg||!S.fresh.tx){if(o.manual)toast('Still loading your data — try again in a moment.');return}
+  SF.busy=true;SF.tried=true;if(S.view==='accounts')rAccounts();
+  try{
+    const cf=S.cfg.sf||{},last=cf.at?Date.parse(cf.at):0,days=Math.min(45,last?Math.ceil((Date.now()-last)/864e5)+5:45);
+    const {accts,errs}=await sfFetch(days);
+    const old=Object.fromEntries((cf.accts||[]).map(a=>[a.id,a]));
+    const list=accts.map(a=>({id:a.id,n:a.name,org:a.org,kind:(old[a.id]||{}).kind||sfKind(a.name,a.org,+a.balance),bal:+a.balance,at:sfDate(a['balance-date']),...(old[a.id]&&old[a.id].map?{map:old[a.id].map}:{})}));
+    let accs=accounts().map(a=>({...a})),debts=[...(S.cfg.debts||[])],nb=0;const files=[];
+    for(const s of accts){const m=(old[s.id]||{}).map,a=m&&accs.find(x=>x.id===m);if(!a)continue;
+      const bd=sfDate(s['balance-date'])||TODAY,bal=+s.balance;
+      if(a.debt){debts=debts.map(d=>d.id===a.debt?{...d,bal:+Math.abs(bal).toFixed(2),asof:bd}:d);nb++}else{a.bal=bal;a.at=bd;nb++}
+      if(a.k){const tx=(s.transactions||[]).filter(x=>!x.pending&&x.posted&&+x.amount).sort((x,y)=>x.posted-y.posted);
+        if(a.k==='chk'){let run=bal;for(let i=tx.length-1;i>=0;i--){tx[i]._b=+run.toFixed(2);run-=+tx[i].amount}} // running checking balance, counted back from today's
+        files.push({name:'SimpleFIN '+a.n,rows:tx.map(x=>({d:sfDate(x.posted),s:String(x.description||x.payee||x.memo||'').trim(),cs:[x.description,x.payee,x.memo].filter(Boolean).join(' '),a:+(+x.amount).toFixed(2),k:a.k,x:'sf:'+s.id+':'+x.id,...(x._b!=null?{bal:x._b}:{})})).filter(r=>r.d)})}}
+    const I=prepare(files),changed={};
+    for(const r of I.add){const m=r.d.slice(0,7);changed[m]=changed[m]||(S.tx[m]||[]).map(x=>({...x}));changed[m].push(r)}
+    for(const [m,rows] of Object.entries(changed)){rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);await queue(()=>txDoc(m).set({rows}));S.tx[m]=rows}
+    const lastD=I.add.reduce((a,r)=>r.d>a?r.d:a,S.cfg.asof||'');
+    await saveCfg({...S.cfg,accounts:accs,debts,asof:lastD,sf:{...cf,at:new Date().toISOString(),accts:list,errs,got:I.add.length}});
+    SF.err=null;SF.res={add:I.add.length,dup:I.dup,bal:nb};
+    const unmatched=list.filter(s=>!s.map).length;
+    if(o.manual||I.add.length)toast(`SimpleFIN: ${I.add.length} new transaction${I.add.length===1?'':'s'}${nb?`, ${nb} balance${nb===1?'':'s'} updated`:''}.${unmatched?` ${unmatched} new account${unmatched===1?' needs':'s need'} matching on Connected accounts.`:''}`);
+    if(I.add.length){const ms=months();if(!S.month||S.month<ms[ms.length-1])S.month=ms[ms.length-1]}
+  }catch(e){SF.err=e.message||'Couldn\'t sync with SimpleFIN.';if(o.manual)toast(SF.err)}
+  SF.busy=false;render();
+}
+function sfUnlink(){
+  sheet2(`<h2 style="margin:0">Unlink SimpleFIN?</h2><p class="mute" style="margin:0">Homeba$e stops syncing and forgets its access link. Everything already brought in stays. To fully revoke access, also delete the Homeba$e connection in SimpleFIN Bridge.</p><div class="line" style="margin:0"><button class="btn danger" type="submit">Unlink</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
+    $('#sheet2').hidden=true;try{localStorage.removeItem('mt.sf')}catch(e){}savePrefs();
+    const accs=accounts().map(a=>{if(a.src!=='sfin')return a;const b={...a,src:a.src0||(a.k?'csv':'read')};delete b.src0;return b});
+    try{await saveCfg({...S.cfg,accounts:accs,sf:{unlinked:TODAY}});render();toast('SimpleFIN unlinked.')}catch(e){}
+  });
+}
+function sfPanel(){
+  if(!LOCAL)return '';
+  const cf=S.cfg.sf||{},on=!!sfURL();
+  if(!on)return panel('ac-sf','Automatic bank sync','Optional',`<p style="margin-top:0;max-width:75ch">Link your banks through <b>SimpleFIN Bridge</b> and Homeba$e brings in new transactions and balances once a day, so you don't have to export CSVs for the accounts it supports. SimpleFIN is read-only (it can't move money), you never give Homeba$e your bank passwords, and it costs about $15 a year, paid to SimpleFIN.</p>
+    <ol class="sfsteps"><li><a href="${SF_START}" target="_blank" rel="noopener noreferrer">Sign up at SimpleFIN Bridge ↗</a> and connect your banks there.</li><li>Create a setup token for a new app and copy it.</li><li>Paste it here and tap Link.</li></ol>
+    ${S.demo?'<p class="hint">Bank sync isn\'t available in the demo.</p>':`<div class="line sfl"><input id="sf-tok" placeholder="Paste your SimpleFIN setup token" autocomplete="off" spellcheck="false" aria-label="SimpleFIN setup token"><button class="btn pri" type="button" id="sf-link">Link</button></div>`}
+    <p class="hint">The access link SimpleFIN gives Homeba$e stays in this browser${S.drive?' and your own Google Drive':''}, like your AI key, and isn't in downloaded backups. <a href="help.html#banksync" target="_blank" rel="noopener">How bank sync works</a></p>`,'',!accounts().some(a=>a.src==='sfin'));
+  const list=cf.accts||[],used=list.filter(s=>s.map&&s.map!=='skip').length,un=list.filter(s=>!s.map).length,ago=cf.at?Math.round((Date.now()-Date.parse(cf.at))/36e5):null;
+  const when=cf.at?(ago<1?'less than an hour ago':ago<24?`${ago} hour${ago===1?'':'s'} ago`:dLabel(cf.at.slice(0,10))):'not yet';
+  return panel('ac-sf','Automatic bank sync',SF.busy?'Syncing…':`Last sync ${when}`,`<p style="margin-top:0">${icon('check','s')} Linked to SimpleFIN Bridge. ${list.length} account${list.length===1?'':'s'} there, ${used} feeding Homeba$e. It syncs once a day when you open Homeba$e${cf.got!=null&&cf.at?`; the last sync brought in ${cf.got} new transaction${cf.got===1?'':'s'}`:''}.</p>
+    ${un?`<p class="plnow">${icon('flag','s')}<span>${un} account${un===1?' is':'s are'} new in SimpleFIN. <button class="linkbtn" type="button" id="sf-match">Match ${un===1?'it':'them'}</button></span></p>`:''}
+    ${SF.err?`<p class="plnow" style="background:color-mix(in srgb,var(--pink) 10%,var(--bg))">${icon('warn','s')}<span>${esc(SF.err)}</span></p>`:''}
+    ${(cf.errs||[]).length?`<div class="sferr"><b>Messages from SimpleFIN</b><ul>${cf.errs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><small>These usually mean a bank needs you to sign in again in SimpleFIN Bridge.</small></div>`:''}
+    <div class="line" style="margin:10px 0 0;flex-wrap:wrap"><button class="btn sm pri" type="button" id="sf-sync"${SF.busy?' disabled':''}>${SF.busy?'Syncing…':'Sync now'}</button><button class="btn sm" type="button" id="sf-remap">Match accounts</button><a class="btn sm" href="https://beta-bridge.simplefin.org/" target="_blank" rel="noopener noreferrer">Open SimpleFIN Bridge ↗</a><button class="btn sm danger" type="button" id="sf-unlink">Unlink</button></div>`);
+}
+// where each account's data comes from, and which ones SimpleFIN can't cover
+function covPanel(){
+  const list=accounts().filter(a=>a.grp!=='check');if(!list.length)return '';
+  const cf=S.cfg.sf||{},on=!!sfURL(),orgs=(cf.accts||[]).map(s=>(s.org||'').toLowerCase()).filter(Boolean);
+  const how=a=>a.src==='sfin'?['SimpleFIN, daily','ok','repeat']:a.src==='csv'?['CSV you import','amber','clock']:a.src==='enrich'?['CSV you import (store names)','amber','clock']:a.src==='read'?['Balance you update','amber','clock']:a.src==='manual'?['Entered by hand','amber','clock']:[SRC[a.src]||a.src||'—','dim',''];
+  const rows=list.map(a=>{const h=how(a),inst=(a.inst||'').toLowerCase().split(/[ (]/)[0];
+    const st=a.src==='sfin'?bdg('Synced','ok','check'):on&&inst&&orgs.some(o=>o.includes(inst))?bdg('In SimpleFIN, not matched','amber','flag'):on?bdg('Not in your SimpleFIN','dim',''):bdg('Not linked yet','dim','');
+    const chk=a.src!=='sfin'&&(a.inst||a.n)?` <a class="go" href="${SF_FIND+encodeURIComponent((a.inst||a.n).split(/[ (]/)[0])}" target="_blank" rel="noopener noreferrer">Check support ↗</a>`:'';
+    return `<tr><td data-l="Account">${esc(a.n)}<small style="display:block;color:var(--mute)">${esc(a.inst||'')}</small></td><td data-l="Data">${bdg(h[0],h[1],h[2])}</td><td data-l="SimpleFIN">${st}${chk}</td></tr>`}).join('');
+  const n=k=>list.filter(k).length,ns=n(a=>a.src==='sfin'),nc=n(a=>a.src==='csv'||a.src==='enrich'),nh=list.length-ns-nc;
+  const skip=(cf.accts||[]).filter(s=>s.map==='skip');
+  return panel('ac-cov','Where your data comes from',`${ns} synced · ${nc} imported · ${nh} by hand`,`<p style="margin-top:0;max-width:75ch">${ns?`${ns} account${ns===1?' updates':'s update'} by itself through SimpleFIN. `:''}${nc+nh?`${nc+nh} still need${nc+nh===1?'s':''} a CSV import or a balance update from you${on?'':', and some may be covered once you link SimpleFIN'}.`:'Everything updates by itself.'} "Check support" searches SimpleFIN's list of banks.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Account</th><th>How data arrives</th><th>SimpleFIN</th></tr></thead><tbody>${rows}</tbody></table></div>${skip.length?`<p class="hint">In SimpleFIN but not used: ${esc(skip.map(s=>s.n).join(', '))}.</p>`:''}`);
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#sf-link')){sfLink();return}
+  if(e.target.closest('#sf-sync')){sfSync({manual:true});return}
+  if(e.target.closest('#sf-match')||e.target.closest('#sf-remap')){const l=(S.cfg.sf||{}).accts||[];if(l.length)sfMatch(l);else toast('Nothing from SimpleFIN yet. Tap Sync now.');return}
+  if(e.target.closest('#sf-unlink'))sfUnlink();
+});
 /* ---------- insight links ---------- */
 function insLink(i){
   if(i.link)return i.link;const t=(i.title+' '+i.detail).toLowerCase();
   for(const c of S.cfg.cats){if(['in','xfer','other'].includes(c.g))continue;const words=c.n.toLowerCase().replace(/\(.*?\)/g,'').split(/[^a-z]+/).filter(w=>w.length>3);if(words.length&&words.every(w=>t.includes(w)))return 'spending:'+c.id}
   if(/promo|apr|debt|loan|credit card|utiliz/.test(t)||S.cfg.debts.some(d=>{const w=(d.n||'').toLowerCase().split(/[ (]/)[0];return w.length>3&&t.includes(w)}))return 'debts';
   if(/subscription|bill|autopay|renew/.test(t))return 'bills';
-  for(const g of spendGroups())if(t.includes(g.n.toLowerCase()))return 'spending:g:'+g.id;
+  for(const g of S.cfg.groups.filter(g=>g.id!=='in'&&g.id!=='xfer'))if(t.includes(g.n.toLowerCase()))return 'spending:g:'+g.id;
   return 'spending';
 }
 function goLink(l){
