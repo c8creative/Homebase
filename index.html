@@ -332,6 +332,8 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .st-acts{display:flex;gap:8px}
 .st-vn{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .st-inst:has(#install[hidden]){display:none}
+#sync-btn.spin .ic{animation:hbspin .9s linear infinite}@keyframes hbspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#sync-btn.spin .ic{animation:none;opacity:.5}}
 #set-sheet label.btn{display:inline-flex;align-items:center;gap:6px;font-size:inherit;color:inherit;cursor:pointer}
 html:not([data-local="1"]) .lonly{display:none!important}
 @media(max-width:760px){
@@ -403,6 +405,7 @@ html:not([data-local="1"]) .lonly{display:none!important}
         <div class="mp-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><b>Choose a month</b></div><div id="mp-body"></div>
       </div>
     </div>
+    <button class="iconbtn" id="sync-btn" type="button" aria-label="Refresh data" title="Refresh data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg></button>
     <button class="aib" id="ins-btn" aria-expanded="false" aria-controls="drawer" aria-label="Insights" title="Insights"><svg class="ic aig" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8cff"/><stop offset=".55" stop-color="#7b61ff"/><stop offset="1" stop-color="#e0457b"/></linearGradient></defs><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="nb" id="ins-n" hidden></span></button>
     <div class="pop"><button class="iconbtn" id="set-btn" aria-label="Settings" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       
@@ -1119,7 +1122,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Where your data is saved</b><small><span id="st-store"></span></small></div><div class="st-c"><span id="st-store-a"></span></div></div>
 <div class="st-row"><div class="st-l"><b>Connected accounts</b><small>Banks, cards and loans, and how each one's data arrives.</small></div><div class="st-c"><a class="btn sm" href="#accounts" data-st-go>Open</a></div></div>
 <div class="st-row lonly"><div class="st-l"><b>Bank sync</b><small><span id="st-sf"></span></small></div><div class="st-c"><a class="btn sm" href="#accounts" data-st-go>Manage</a></div></div>
-<div class="st-row"><div class="st-l"><b>Latest transactions</b><small><span id="set-last"></span></small></div><div class="st-c"></div></div>
+<div class="st-row"><div class="st-l"><b>Latest transactions</b><small><span id="set-last"></span></small></div><div class="st-c"><button class="btn sm" type="button" id="st-refresh">Refresh now</button></div></div>
     </div></section>
     <section class="st-sec" data-sec="data"><h3>Data &amp; backups</h3><div class="st-card">
 <div class="st-row"><div class="st-l"><b>Import &amp; budgets</b><small>Bring in bank and card exports, and set monthly budgets.</small></div><div class="st-c"><a class="btn sm" href="#data" data-st-go>Open</a></div></div>
@@ -2126,6 +2129,32 @@ async function saveEdit(e){
   }catch(err){toast('Couldn\'t save — try again.')}
 }
 
+/* ---------- refresh: pull the latest saved data (another device, a fresh import) and check bank sync ---------- */
+let REFRESHING=false;
+async function refreshData(){
+  if(REFRESHING)return;if(S.demo){toast('The demo has no live data to refresh.');return}
+  const b=$('#sync-btn');REFRESHING=true;b.classList.add('spin');b.setAttribute('aria-busy','true');
+  const before=months().reduce((a,m)=>a+(S.tx[m]||[]).length,0);let note='';
+  try{
+    if(S.drive){
+      if(GD.dirty||GD.saving){clearTimeout(GD.timer);await driveSave()} // never drop changes that haven't reached Drive yet
+      if(GD.err)throw GD.err;
+      const seed=await driveLoad();GD.docs=new Map(Object.entries(seed));
+      UNSUB.splice(0).forEach(f=>{try{typeof f==='function'&&f()}catch(e){}});
+      bindStore(memDB(seed,driveWrite),'');listen();
+      await new Promise(r=>setTimeout(r,250));
+    }
+    if(sfURL()&&((S.cfg&&S.cfg.sf&&S.cfg.sf.accts)||[]).some(s=>s.map&&s.map!=='skip')){
+      const at=Date.parse((S.cfg.sf||{}).at||'')||0,mins=Math.round((Date.now()-at)/6e4);
+      if(mins>=60){await sfSync({});if(SF.err)note=' Bank sync: '+SF.err}else note=` Bank sync ran ${mins<1?'just now':mins+' min ago'}; SimpleFIN updates about once a day.`;
+    }
+    const after=months().reduce((a,m)=>a+(S.tx[m]||[]).length,0),n=after-before,lt=S.cfg&&S.cfg.asof;
+    render();toast((n>0?`${n} new transaction${n===1?'':'s'}.`:'Up to date.')+(lt?` Data through ${fullDate(lt)}.`:'')+note);
+  }catch(e){toast(e&&e.code==='auth'?'Your Google sign-in ended. Sign in again, then refresh.':'Couldn\'t refresh right now. Check your connection and try again.')}
+  REFRESHING=false;b.classList.remove('spin');b.removeAttribute('aria-busy');
+}
+$('#sync-btn').onclick=e=>{e.stopPropagation();closePops();refreshData()};
+
 /* ---------- settings: a dialog with sections (a bottom sheet with tabs on phones) ---------- */
 const ST_SECS=['general','ai','sync','data','about'];
 function stShow(sec){
@@ -2162,6 +2191,7 @@ $('#set-sheet').addEventListener('click',e=>{
   if(b.id==='st-json'){exportJSON();return}
   if(b.id==='st-csv'){exportCSV();return}
   if(b.id==='st-copy'){closeSettings();betaCopy();return}
+  if(b.id==='st-refresh'){closeSettings();refreshData();return}
   if(b.id==='st-out'){closeSettings();gSignOut();return}
   if(b.id==='st-in'){closeSettings();const g=$('#gin-btn');if(g)g.click();return}
 });
@@ -2757,9 +2787,10 @@ async function driveOpen(){driveGateHTML.cur=driveSignin;
   try{const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();if(u&&u.given_name)LS.set('mt.gname',u.given_name);if(u&&u.name)S.gname=u.name;if(!LS.get('mt.name')&&u&&u.name)S.me={...(S.me||{}),name:u.name}}catch(e){}
   setGate(null);$('#onb').hidden=true;S.drive=true;
   $('#dt-priv').textContent='Saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it. A downloaded backup is still a good idea now and then.';$('#foot-priv').textContent='Saved to your own Google Drive';
-  bindStore(memDB(seed,(p,v)=>{v==null?GD.docs.delete(p):GD.docs.set(p,v);GD.dirty=true;clearTimeout(GD.timer);GD.timer=setTimeout(driveSave,1200);driveStatus()}),'');
+  bindStore(memDB(seed,driveWrite),'');
   listen();rChrome();
 }
+function driveWrite(p,v){v==null?GD.docs.delete(p):GD.docs.set(p,v);GD.dirty=true;clearTimeout(GD.timer);GD.timer=setTimeout(driveSave,1200);driveStatus()}
 async function driveGate(){ // true when Drive mode handled startup
   const mode=LS.get('mt.mode');
   if(mode==='drive'){if(gLive())await driveOpen();else driveSignin();return true}
