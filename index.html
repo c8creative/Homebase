@@ -1304,7 +1304,7 @@ function rOverview(){
    else st=`<span class="ovs neu">${icon('bag')}${esc(money(s.spent))} spent</span>${td} and no money in recorded yet.`;
    const bud=b0>0?(s.spent>b0+0.5?` Spending ran <b class="bad">${esc(money(s.spent-b0))} over</b> your ${esc(money(b0))} budget.`:` Spending stayed <b class="ok">${esc(money(b0-s.spent))} under</b> your ${esc(money(b0))} budget.`):'';
    $('#ov-p').innerHTML=!latest?`<span class="ovs neu">${icon('cal')}No transactions yet.</span> Import a file from your bank or card, or add transactions by hand, to fill in ${esc(mn)}.`:
-     st+bud+` <span class="dthru">Data through ${esc(dLabel(latest))}.</span>`+(m===ms[ms.length-1]&&latest<TODAY?' Import newer exports to bring it up to date.':'');}
+     st+bud+` <span class="dthru">Data through ${esc(dLabel(latest))}.</span>`+(m===ms[ms.length-1]?sfNote(latest):'');}
   {const kept=s.kept>=-0.5?[money(Math.max(0,s.kept)),'Kept (not spent)','in']:s.base>=-0.5?[money(-s.kept),s.extra>0.5&&s.aside<=0.5?'Drawn from savings to pay extra':'Drawn from savings','neu']:[money(s.kept),'Overspent (more out than in)','bad'];
    const fs=[[money(s.pay),'Take-home pay','in'],[money(s.spent),'Spent','out']];
    if(s.debt>0.5||hasDebtGrp())fs.push([money(s.debt),s.extra>0.5?`Toward debt · ${money(s.extra)} extra`:s.plan>0.5?`Toward debt · ${money(s.plan)} planned`:'Toward debt','debt']);
@@ -2143,6 +2143,7 @@ async function refreshData(){
   }catch(e){toast(e&&e.code==='auth'?'Your Google sign-in ended. Sign in again, then refresh.':'Couldn\'t refresh right now. Check your connection and try again.')}
   REFRESHING=false;b.classList.remove('spin');b.removeAttribute('aria-busy');
 }
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sfsync]');if(b){e.preventDefault();sfSync({manual:true})}});
 $('#sync-btn').onclick=e=>{e.stopPropagation();closePops();refreshData()};
 
 /* ---------- settings: a dialog with sections (a bottom sheet with tabs on phones) ---------- */
@@ -3164,6 +3165,16 @@ const SF={busy:false,err:null,tried:false,res:null};
 const sfURL=()=>LOCAL?(LS.get('mt.sf')||''):'';
 const sfFor=a=>((S.cfg&&S.cfg.sf&&S.cfg.sf.accts)||[]).find(x=>x.map===a.id);
 function savePrefs(){if(S.drive&&S.db)S.db.doc('prefs/main').set({ai:aiCfg(),name:LS.get('mt.name')||'',...(sfURL()?{sf:sfURL()}:{})}).catch(()=>{})}
+function sfNote(latest){ // how fresh the data is, for the Overview's opening line
+  const cf=(S.cfg&&S.cfg.sf)||{},on=sfURL()&&(cf.accts||[]).some(s=>s.map&&s.map!=='skip');
+  if(!on)return latest<TODAY?' Import newer exports to bring it up to date.':'';
+  if(SF.busy)return ' Checking your banks now…';
+  if(SF.err)return ` <a href="#accounts">Bank sync hit a problem</a>; your bank's newest transactions may be missing.`;
+  const at=cf.at?new Date(cf.at):null;if(!at||isNaN(at))return ' <button class="linkbtn" type="button" data-sfsync>Sync with your banks</button>';
+  const day=at.toISOString&&`${at.getFullYear()}-${pad(at.getMonth()+1)}-${pad(at.getDate())}`,tm=at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const when=day===TODAY?`at ${tm} today`:`${dLabel(day)} at ${tm}`;
+  return ` Bank sync last checked ${when}; new transactions appear once your bank posts them. <button class="linkbtn" type="button" data-sfsync>Check now</button>`;
+}
 function sfDate(ts){if(!ts)return null;const d=new Date(ts*1000);if(isNaN(d))return null;return ts%86400===0?d.toISOString().slice(0,10):`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`} // date-only stamps sit at midnight UTC
 function sfKind(n,org,bal){const t=(n+' '+org).toLowerCase();
   if(/saving|money market|\bmma\b|\bcd\b/.test(t))return 'savings';
