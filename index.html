@@ -379,7 +379,7 @@ html:not([data-local="1"]) .lonly{display:none!important}
     <a href="#bills" data-v="bills" title="Bills &amp; subscriptions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="lbl">Bills &amp; subscriptions</span><span class="slbl">Bills</span></a>
     <a href="#debts" data-v="debts" title="Debts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span class="lbl">Debts</span></a>
     <a href="#plan" data-v="plan" title="Payoff plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><span class="lbl">Payoff plan</span></a>
-    <a href="#data" data-v="data" title="Import &amp; budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Import &amp; budgets</span><span class="slbl">Import</span></a>
+    <a href="#data" data-v="data" title="Budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Budgets</span><span class="slbl">Budgets</span></a>
   </nav>
   <button class="sidebtn" data-open-ins title="Insights"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span class="lbl">Insights &amp; chat</span><span class="slbl">Insights</span></button>
   <div class="side-x">
@@ -784,7 +784,7 @@ a.util:hover{border-color:var(--sky)}
 </style>
 <section class="view wrap" id="v-transactions">
   <div class="hero"><h1 id="tx-h">Transactions</h1><p id="tx-p"></p></div>
-  <div class="line" style="margin:12px 0 4px"><button class="btn pri" type="button" id="tx-add">Add a transaction</button><a class="btn" href="#import" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Import a file</a><button class="btn" type="button" id="tx-rules">Sorting rules</button></div>
+  <div class="line" style="margin:12px 0 4px"><button class="btn pri" type="button" id="tx-add">Add a transaction</button><button class="btn" type="button" id="tx-imp">Import transactions</button><button class="btn" type="button" id="tx-rules">Sorting rules</button></div>
   <div class="tiles ptiles" id="tx-tiles" style="margin-bottom:18px"></div>
   <div class="filters">
     <input id="tx-q" type="search" placeholder="Search merchant, description or note" aria-label="Search transactions">
@@ -873,17 +873,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </section>
 
 <section class="view wrap" id="v-data">
-  <div class="hero"><h1>Import &amp; budgets</h1><p id="dt-p">Bring in transactions from your bank, card or Rocket Money, set a monthly budget for each category, and keep a backup of everything.</p></div>
-  <div class="dacts">
-    <button class="btn pri" type="button" id="imp-open"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>Import transactions</button>
-    <button class="btn" type="button" id="ex-csv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dl">Export transactions (CSV)</span><span class="ds">Export CSV</span></button>
-    <button class="btn" type="button" id="ex-json"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dl">Download backup</span><span class="ds">Backup</span></button>
-    <label class="btn" style="cursor:pointer"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4.5v4h4"/></svg><span class="dl">Restore backup</span><span class="ds">Restore</span><input type="file" accept=".json,application/json" id="restore-f" hidden></label>
-    <button class="btn betaonly" type="button" id="beta-copy"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4.5v4h4"/></svg><span class="dl">Copy data from Homeba$e</span><span class="ds">Copy data</span></button>
-  </div>
+  <div class="hero"><h1>Budgets</h1><p id="dt-p">Set a monthly amount for each category. The Overview and Spending pages track each one, and anything over budget shows up in Needs attention.</p></div>
   <div class="tiles" id="dt-tiles"></div>
-  <p class="dpriv"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span id="dt-priv">Saved privately to your Claude account. Only you can read or change it, on any device where you're signed in to Claude.</span></p>
-  <div class="bhead"><div><h2 style="margin:0">Monthly budgets</h2><p class="mute" style="margin:4px 0 0">Type an amount for each category. Changes save as you type. <button class="linkbtn" type="button" data-cat-manage>Add or rename categories</button></p></div><div class="bsum" id="bud-sum"></div></div>
+  <div class="bhead"><div><h2 style="margin:0">Monthly budgets</h2><p class="mute" style="margin:4px 0 0">Type an amount for each category. Changes save as you type. <button class="linkbtn" type="button" data-cat-manage>Add or rename categories</button></p></div></div>
   <div class="bgrid" id="bud"></div>
 </section>
 <div class="wrap onb" id="onb" hidden></div>
@@ -1125,7 +1117,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Latest transactions</b><small><span id="set-last"></span></small></div><div class="st-c"><button class="btn sm" type="button" id="st-refresh">Refresh now</button></div></div>
     </div></section>
     <section class="st-sec" data-sec="data"><h3>Data &amp; backups</h3><div class="st-card">
-<div class="st-row"><div class="st-l"><b>Import &amp; budgets</b><small>Bring in bank and card exports, and set monthly budgets.</small></div><div class="st-c"><a class="btn sm" href="#data" data-st-go>Open</a></div></div>
+<div class="st-row"><div class="st-l"><b>Import transactions</b><small>CSV or Quicken files from your bank, card, PayPal or Rocket Money. <span id="st-imp"></span></small></div><div class="st-c"><button class="btn sm pri" type="button" id="imp-open">Import…</button></div></div>
 <div class="st-row"><div class="st-l"><b>Download a backup</b><small>Everything in one file you can restore later.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-json">Download</button></div></div>
 <div class="st-row"><div class="st-l"><b>Restore a backup</b><small>Replaces your settings and the months in the file.</small></div><div class="st-c"><label class="btn sm" tabindex="0">Choose file<input type="file" accept=".json,application/json" id="st-restore" hidden></label></div></div>
 <div class="st-row"><div class="st-l"><b>Export transactions</b><small>A CSV file for Excel or Google Sheets.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-csv">Export CSV</button></div></div>
@@ -1492,7 +1484,7 @@ function rBills(){
   const tot=bills.reduce((a,x)=>a+x.b.b,0),act=S.cfg.subs.filter(s=>s.act),st=act.reduce((a,s)=>a+(+s.amt||0),0);
   const soon=bills.filter(x=>x.d&&(x.d-T0)/864e5<=7),manual=bills.filter(x=>/^no|min/i.test(x.b.auto||''));
   $('#bl-h').textContent='Bills & subscriptions';
-  $('#bl-p').textContent=bills.length||act.length?`${money(tot+st)} a month in bills and subscriptions. Add, edit or remove them here; category budgets live under Import & budgets.`:`Nothing here yet. Add your regular bills (rent, utilities, phone, insurance, loan payments) and subscriptions to see what's due and when.`;
+  $('#bl-p').textContent=bills.length||act.length?`${money(tot+st)} a month in bills and subscriptions. Add, edit or remove them here; category budgets live under Budgets.`:`Nothing here yet. Add your regular bills (rent, utilities, phone, insurance, loan payments) and subscriptions to see what's due and when.`;
   const tb=(attr,ic,cls,v,l)=>`<button class="tile tbtn" type="button" ${attr}><span class="ibox ${cls}">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div><span class="tch" aria-hidden="true">${icon('chev')}</span></button>`;
   $('#bl-tiles').innerHTML=tb('data-blf="all"','home','',money(tot),`${bills.length} bills a month`)+tb('data-jump="sb-sec"','repeat','',money(st),`${act.length} subscriptions`)+tb(`data-blf="soon" aria-pressed="${S.blf==='soon'}"`,'cal','',String(soon.length),`due in 7 days${soon.length?' · '+money(soon.reduce((a,x)=>a+x.b.b,0)):''}`)+tb(`data-blf="manual" aria-pressed="${S.blf==='manual'}"`,'warn',manual.length?'warn':'',String(manual.length),'not fully on autopay');
   // next month, projected: storage-style bars for bills (by category) and subscriptions (by service)
@@ -1932,16 +1924,14 @@ function rData(){
     return `<div class="bcard"><h3><i class="sw" style="background:${g.id==='in'?'var(--okink)':GCOL[g.id]||OCOL}"></i>${esc(g.n)}<span class="bt" data-bt="${esc(g.id)}"></span></h3>${cs.map(c=>`<label class="brow"><span>${esc(c.n)}${c.cap?`<small>cap ${money(c.cap)}</small>`:''}</span><span class="bin"><i>$</i><input type="number" step="1" min="0" inputmode="decimal" id="b-${esc(c.id)}" data-b="${esc(c.id)}" aria-label="Budget for ${esc(c.n)}"></span></label>`).join('')}</div>`}).join('');box.dataset.built=key}
   for(const c of S.cfg.cats){const i=$('#b-'+CSS.escape(c.id));if(i&&document.activeElement!==i)i.value=c.b?Math.round(c.b*100)/100:''}
   budTotals();
-  const ms=months(),n=ms.reduce((a,m)=>a+S.tx[m].length,0),tl=(ic,v,l)=>`<div class="tile"><span class="ibox">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div></div>`;
-  $('#dt-tiles').innerHTML=tl('bag',n.toLocaleString('en-US'),'transactions')+tl('cal',String(ms.length),ms.length===1?'month of data':'months of data')+tl('check',S.cfg.asof?esc(dLabel(S.cfg.asof)):'—','data through')+tl('clock',S.cfg.lastImport?esc(dLabel(S.cfg.lastImport)):'Never','last import');
-  $('#ex-csv').hidden=$('#ex-json').hidden=!S.dl;
   rImport();
 }
 function budTotals(){
   const tot=g=>S.cfg.cats.filter(c=>c.g===g).reduce((a,c)=>a+(+c.b||0),0);
   $$('[data-bt]').forEach(e=>{e.textContent=money(tot(e.dataset.bt))});
   const inc=tot('in'),dt=tot(DEBT),sp=S.cfg.groups.filter(g=>!['in','xfer','other',DEBT].includes(g.id)&&!g.ns).reduce((a,g)=>a+tot(g.id),0),left=inc-sp-dt;
-  $('#bud-sum').innerHTML=`Budgeted <b>${money(sp)}</b> for spending${dt?` and <b>${money(dt)}</b> toward debt`:''} a month${inc?` of <b>${money(inc)}</b> expected income · ${left>=0?`leaves <b>${money(left)}</b>`:`<b style="color:var(--pink)">${money(-left)} over</b>`}`:''}`;
+  const tl=(ic,v,l,w)=>`<div class="tile${w?' '+w:''}"><span class="ibox">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div></div>`;
+  $('#dt-tiles').innerHTML=tl('pct',money(inc),'expected income a month')+tl('bag',money(sp),'budgeted for spending')+(dt?tl('bank',money(dt),'planned toward debt'):'')+tl(left>=0?'check':'warn',money(Math.abs(left)),inc?(left>=0?'left over each month':'more than expected income'):'add expected income under Money in',left<0?'warn':'');
 }
 async function saveCfg(next){
   if(!S.db||!S.fresh.cfg){toast('Still syncing your data — try again in a moment.');throw {code:'not_ready'}}
@@ -2041,7 +2031,7 @@ function rCatMgr(){
     const add=CM.add===g.id?`<li class="cm-r ed"><div class="f"><input class="cm-name" placeholder="New category name" aria-label="New category name" maxlength="40"></div><div class="acts"><button class="btn sm pri" type="button" data-cm-addgo="${esc(g.id)}">Add</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></li>`:'';
     return `<section class="cm-g" data-g="${esc(g.id)}">${head}<ul>${add}${cs.map(row).join('')||(add?'':'<li class="cm-empty">No categories yet.</li>')}</ul></section>`};
   $('#cm').innerHTML=`<div class="cm-top"><h2 id="cm-t">Categories</h2><button class="iconbtn" type="button" data-cm-close aria-label="Close">${XIC}</button></div>
-    <p class="mute" style="margin:0">Rename, regroup or remove categories, or add your own. Edit a group to choose whether it counts as spending. Monthly budgets for each one are under Import &amp; budgets.</p>
+    <p class="mute" style="margin:0">Rename, regroup or remove categories, or add your own. Edit a group to choose whether it counts as spending. Monthly budgets for each one are on the Budgets page.</p>
     <div class="cm-tools"><input id="cm-q" type="search" placeholder="Find a category" value="${esc(CM.q||'')}" autocomplete="off" aria-label="Find a category"><button class="btn" type="button" data-cm-newg>+ New group</button><button class="btn" type="button" data-cm-rules>Rules</button></div>
     ${CM.newg?`<div class="cm-g"><div class="cm-r ed" style="border-top:0"><div class="f"><input class="cm-gname" placeholder="New group name" aria-label="New group name" maxlength="40"></div>${nsOpts({})}<div class="acts"><button class="btn sm pri" type="button" data-cm-gaddgo>Add group</button><button class="btn sm" type="button" data-cm-x>Cancel</button></div></div></div>`:''}
     ${gs.map(grp).join('')||`<p class="cm-empty">No categories match “${esc(CM.q)}”.</p>`}`;
@@ -2172,6 +2162,8 @@ function rSettings(){
   $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button>':'';
   const cf=(S.cfg&&S.cfg.sf)||{};
   $('#st-sf').textContent=sfURL()?`Linked to SimpleFIN${cf.at?`, last synced ${dLabel(cf.at.slice(0,10))}`:''}.`:'Not linked. Optional: brings in transactions and balances once a day.';
+  {const ms=months(),n=ms.reduce((a,m)=>a+(S.tx[m]||[]).length,0);$('#st-imp').textContent=S.cfg&&n?`${n.toLocaleString('en-US')} transactions over ${ms.length} month${ms.length===1?'':'s'}, through ${fullDate(S.cfg.asof||ms[ms.length-1]+'-28')}.${S.cfg.lastImport?` Last import ${dLabel(S.cfg.lastImport)}.`:''}`:'Nothing imported yet.'}
+  $('#st-json').hidden=$('#st-csv').hidden=!S.dl;
   $('#st-vn').textContent=APP_VER+(BETA?' beta':'');$('#st-news').textContent=APP_NEWS;$('#st-ver').textContent=`${APP_NAME} ${APP_VER}`;
   const k=$('#ai-key');k.type='password';$('#ai-show').textContent='Show';$('#ai-show').setAttribute('aria-pressed','false');
 }
@@ -2188,6 +2180,7 @@ $('#set-sheet').addEventListener('click',e=>{
   if(e.target.closest('[data-st-go]')){closeSettings();return} // links to a page close the dialog
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='ai-show'){const k=$('#ai-key'),on=k.type==='password';k.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-pressed',String(on));return}
+  if(b.id==='imp-open'){closeSettings();openImport();return}
   if(b.id==='st-json'){exportJSON();return}
   if(b.id==='st-csv'){exportCSV();return}
   if(b.id==='st-copy'){closeSettings();betaCopy();return}
@@ -2276,9 +2269,9 @@ $('#tx-rules').onclick=openRules;
 /* ---------- toast, routing, render ---------- */
 let tt;
 function toast(msg,undo){const t=$('#toast');$('#toast-t').textContent=msg;const u=$('#toast-u');u.hidden=!undo;u.onclick=()=>{t.hidden=true;undo&&undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?7000:3500)}
-const VIEWS=['overview','spending','transactions','bills','debts','plan','data','accounts'],VNAME={accounts:'Connected accounts',overview:'Overview',spending:'Spending',transactions:'Transactions',bills:'Bills & subscriptions',debts:'Debts',plan:'Payoff plan',data:'Import & budgets'};
+const VIEWS=['overview','spending','transactions','bills','debts','plan','data','accounts'],VNAME={accounts:'Connected accounts',overview:'Overview',spending:'Spending',transactions:'Transactions',bills:'Bills & subscriptions',debts:'Debts',plan:'Payoff plan',data:'Budgets'};
 function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();document.title=APP_NAME}}
-function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history.replaceState(null,'',location.pathname+location.search);S.gate();return}if(h==='import'){history.replaceState(null,'','#data');S.view='data';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}S.view=VIEWS.includes(h)?h:'overview';closeNav();render()}
+function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history.replaceState(null,'',location.pathname+location.search);S.gate();return}if(h==='import'){history.replaceState(null,'','#transactions');S.view='transactions';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}S.view=VIEWS.includes(h)?h:'overview';closeNav();render()}
 function render(){
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
   $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+S.view));
@@ -2366,7 +2359,7 @@ const drop=$('#drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add(
 $('#imp').addEventListener('click',e=>{if(e.target.id==='imp-save')saveImport();else if(e.target.id==='imp-x'){S.imp=null;rImport()}else if(e.target.id==='imp-ai')aiCategorize()});
 $('#imp').addEventListener('change',e=>{const i=e.target.dataset.ic;if(i!=null)S.imp.add[+i].c=e.target.value});
 $('#bud').addEventListener('input',e=>{const id=e.target.dataset.b;if(id)budgetEdit(id,e.target.value)});
-$('#ex-csv').onclick=exportCSV;$('#ex-json').onclick=exportJSON;
+
 window.addEventListener('hashchange',route);
 const balObs=new ResizeObserver(()=>{if(S.cfg&&S.view==='overview')drawBal()});balObs.observe($('#balwrap'));
 
@@ -2426,7 +2419,7 @@ for(const [v,[a,b]] of Object.entries(HICO)){const sec=$('#v-'+v),h1=sec&&sec.qu
   ico.innerHTML=src?src.outerHTML:icon('bank');h1.before(wrap);wrap.append(ico,h1)}
 function openImport(){const s=$('#imp-sheet');if(!s.hidden)return;s.hidden=false;setTimeout(()=>$('#drop').focus&&$('#imp-close').focus(),30)}
 function closeImport(){$('#imp-sheet').hidden=true}
-$('#imp-open').onclick=openImport;$('#imp-close').onclick=closeImport;
+$('#tx-imp').onclick=openImport;$('#imp-close').onclick=closeImport;
 $('#imp-sheet').onclick=e=>{if(e.target.id==='imp-sheet')closeImport()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#imp-sheet').hidden&&TI<0)closeImport()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-bill-new]'))billForm(null);else if(e.target.closest('[data-sub-new]'))subForm(null)});
@@ -2518,12 +2511,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bill-edit]
 const HELP_URL='help.html';
 const TOUR=[
   {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
-  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts and Import & budgets live here. On a phone, tap the logo at the top left to open them.'},
+  {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts, Payoff plan and Budgets live here. On a phone, tap the logo at the top left to open them.'},
   {sel:'.mon',ph:'#mon-btn',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
   {sel:'#ins-btn',t:'Insights & chat',x:()=>LOCAL?'Connect your Gemini key here to get a monthly review against your budgets and to chat about your money.':'Claude reviews each month against your budgets and answers questions about your money. The badge counts this month\'s findings.'},
-  {v:'data',sel:'#imp-open',t:'Import your transactions',x:'Opens a window where you drop CSV or Quicken files from your bank, card or Rocket Money. Each line is sorted into a category and duplicates are skipped, and you check everything before it\'s saved.'},
+  {v:'transactions',sel:'#tx-imp',t:'Import your transactions',x:'Opens a window where you drop CSV or Quicken files from your bank, card or Rocket Money. Each line is sorted into a category and duplicates are skipped, and you check everything before it\'s saved.'},
   {v:'data',sel:'#bud',t:'Set your budgets',x:'Type a monthly amount for each category. Totals update as you go, changes save as you type, and the dashboard flags anything over budget.'},
   {v:'accounts',sel:'#ac-add',t:'Add your accounts',x:'Add each checking account, card and loan. For a card or loan, enter the balance, limit, payment and APR to see it under Debts.'},
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
@@ -2630,7 +2623,7 @@ function localChrome(){
   $('#local-set').hidden=false;
   const c=aiCfg();$('#ai-prov').value=c.prov||'gemini';$('#ai-key').value=c.key||'';$('#ai-model').value=c.model||'';$('#me-name').value=LS.get('mt.name')||'';
   $('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];
-  $('#dt-priv').textContent='Saved in this browser on this computer. Nothing is uploaded. Download a backup now and then, and before clearing your browser data.';
+
   $('#foot-priv').textContent='Private by design · no ads or tracking';
   if(!document.querySelector('link[rel=manifest]')){ // light icons normally; dark ones while the device is in dark mode (iPhone and Chrome keep whichever is showing when you add or install the app)
     const dk=matchMedia('(prefers-color-scheme: dark)'),setIcons=()=>{const b=BETA?'-beta':'';for(const [r,h,hd] of [['manifest',`manifest${b}.json`,`manifest${b}-dark.json`],['apple-touch-icon',`icon${b}-180.png`,`icon${b}-dark-180.png`],['icon',`icon${b}-192.png`,`icon${b}-dark-192.png`]]){let l=document.head.querySelector(`link[rel="${r}"][data-hb]`);if(!l){l=document.createElement('link');l.rel=r;l.dataset.hb='1';document.head.append(l)}l.href=dk.matches?hd:h}};
@@ -2786,7 +2779,7 @@ async function driveOpen(){driveGateHTML.cur=driveSignin;
   if(pr&&pr.sf&&!LS.get('mt.sf'))LS.set('mt.sf',pr.sf);
   try{const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();if(u&&u.given_name)LS.set('mt.gname',u.given_name);if(u&&u.name)S.gname=u.name;if(!LS.get('mt.name')&&u&&u.name)S.me={...(S.me||{}),name:u.name}}catch(e){}
   setGate(null);$('#onb').hidden=true;S.drive=true;
-  $('#dt-priv').textContent='Saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it. A downloaded backup is still a good idea now and then.';$('#foot-priv').textContent='Saved to your own Google Drive';
+  $('#foot-priv').textContent='Saved to your own Google Drive';
   bindStore(memDB(seed,driveWrite),'');
   listen();rChrome();
 }
@@ -3006,7 +2999,7 @@ function showOnboard(){setGate(showOnboard);
   const where=S.drive?'Saved to a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'Saved in this browser on this computer. Nothing is uploaded.':'Saved to your Claude account. Nobody else who uses Homeba$e can see it.';
   o.innerHTML=`<h1>${S.drive||LOCAL?'Set up your budget':'Welcome to Homeba<span style="color:var(--sky)">$</span>e'}</h1>
   <p class="mute gate-sub">${where}</p>
-  ${BETA?`<button class="choice pri wide" type="button" id="onb-copy"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Copy my data from Homeba$e</h3><p>The beta keeps its own copy of your data, so you can try new features without touching your regular app. Bring in a fresh copy any time from Import &amp; budgets.</p></span><span class="arr" aria-hidden="true">›</span></button>`:''}
+  ${BETA?`<button class="choice pri wide" type="button" id="onb-copy"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Copy my data from Homeba$e</h3><p>The beta keeps its own copy of your data, so you can try new features without touching your regular app. Bring in a fresh copy any time from Settings → Data &amp; backups.</p></span><span class="arr" aria-hidden="true">›</span></button>`:''}
   <button class="choice${BETA?'':' pri'} wide" type="button" id="onb-go"${BETA?' style="margin-top:12px"':''}><span class="ci">${icon('bag')}</span><span class="ct"><h3>${BETA?'Start fresh instead':'Start my budget'}</h3><p>Creates spending categories and sorting rules. Next you'll import transactions, add your cards and loans${LOCAL?', and can connect Gemini for AI insights':''}.</p></span><span class="arr" aria-hidden="true">›</span></button>
   <p class="gate-or">Not ready yet?</p>
   <div class="choices three">
@@ -3014,7 +3007,7 @@ function showOnboard(){setGate(showOnboard);
     <button class="choice" type="button" id="onb-demo"><span class="ci">${icon('pct')}</span><span class="ct"><h3>Explore the demo</h3><p>Try every feature with made-up numbers.</p></span></button>
     <label class="choice" tabindex="0"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Restore a backup</h3><p>Bring in a backup file from another copy.</p></span><input type="file" accept=".json,application/json" id="onb-restore" hidden></label>
   </div>`;
-  $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='data';render();toast('Budget created. Import your transactions next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
+  $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='transactions';render();openImport();toast('Budget created. Import your transactions next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
   $('#onb-demo').onclick=()=>startDemo(true);
   if($('#onb-copy'))$('#onb-copy').onclick=betaCopy;
   $('#onb-tour').onclick=()=>{startDemo(false);location.hash='overview';setTimeout(startTour,700)};
@@ -3028,8 +3021,7 @@ function rFootLinks(){
   el.innerHTML=['bank','loan','check'].map(g=>`<div>${by[g]?`<h4>${G2[g]}</h4>`+[...by[g]].map(([u,arr])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(arr.length>1?(arr[0].inst||arr[0].n):arr[0].n)}</a>`).join(''):''}${g==='check'?'<p style="margin:10px 0 0">Balances come from your lenders; checking and card activity from your exports. Not financial advice.</p>':''}</div>`).join('');
 }
 $('#ai-save').onclick=saveLocalSettings;$('#ai-prov').onchange=()=>{$('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];$('#ai-model').value=''};
-$('#restore-f').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreBackup(f)};
-$('#beta-copy').onclick=betaCopy;
+
 $('#tour-btn').onclick=()=>{closePops();$('#set-sheet').hidden=true;startTour()};
 $('#gout').onclick=()=>{closePops();gSignOut()};
 $('#demo-btn').onclick=()=>{closePops();S.demo?exitDemo():startDemo(true)};
@@ -3351,7 +3343,7 @@ function rChrome(){
   const syncTxt=$('#sync').textContent,ok=!syncTxt&&S.fresh.cfg;
   $('#sync-dot').classList.toggle('off',!ok&&!S.demo);$('#sync-state').textContent=S.demo?'Demo mode: sample data, changes aren\'t saved':S.drive?(GD.err?'Not saved yet — see the note below':GD.dirty||GD.saving?'Saving…':'All changes saved'):LOCAL?'':ok?'Synced and saved to your account':'Syncing…';
   $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Not signed in':'Signed in with your Claude account';
-  $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Import & budgets.'):'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
+  $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Settings → Data & backups.'):'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
   $('#demo-btn .ml').textContent=S.demo?'Exit demo':'Explore demo';
   rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
