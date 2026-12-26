@@ -876,6 +876,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <style>
 .drop{display:grid;place-items:center;gap:10px;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:32px 16px;background:var(--panel)}
+.drop[hidden],#imp-intro[hidden]{display:none}
 .drop.on{border-color:var(--sky)}
 .drop input{display:none}
 .imp{margin-top:18px}
@@ -1139,7 +1140,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 <div class="sheet" id="imp-sheet" hidden><div class="impbox" role="dialog" aria-modal="true" aria-labelledby="imp-t">
   <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0;flex:1">Import transactions</h2><button class="btn sm" type="button" id="imp-close">Close</button></div>
-  <p class="mute" style="margin:0">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</p>
+  <p class="mute" id="imp-intro" style="margin:0">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</p>
   <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose files</span><input type="file" id="files" accept=".csv,text/csv,.ofx,.qfx" multiple></label>
   <div class="imp" id="imp"></div>
 </div></div>
@@ -2353,17 +2354,31 @@ function rImportAsk(ask){
       <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
   }
 }
+function importChrome(asking){
+  const intro=$('#imp-intro'),drop=$('#drop');
+  if(intro)intro.hidden=!!asking;
+  if(drop)drop.hidden=!!asking;
+}
+function fileMoney(rows){
+  const inn=(rows||[]).filter(r=>r.a>0).reduce((s,r)=>s+r.a,0);
+  const out=(rows||[]).filter(r=>r.a<0).reduce((s,r)=>s-r.a,0);
+  return {inn,out};
+}
 function rImport(){
-  const el=$('#imp'),I=S.imp;if(!I){el.innerHTML='';return}
-  if(I.ask){rImportAsk(I.ask);el.scrollIntoView({block:'nearest'});return}
+  const el=$('#imp'),I=S.imp;if(!I){el.innerHTML='';importChrome(false);return}
+  if(I.ask){importChrome(true);rImportAsk(I.ask);el.scrollIntoView({block:'nearest'});return}
+  importChrome(false);
   const fl=I.files.map(f=>{
+    const acct=[...new Set((f.rows||[]).map(r=>acctName(r.k)).filter(Boolean))].join(', ');
+    const m=fileMoney(f.rows);
     const unread=(f.unread||[]).length;
-    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}</li>`;
+    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${acct?` · ${esc(acct)}`:''}${f.rows?` · in ${cents(m.inn)}, out ${cents(m.out)}`:''}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}</li>`;
   }).join('');
   const unk=I.add.filter(r=>r.c==='other').length;
+  const tot=fileMoney(I.add);
   const unread=I.files.flatMap(f=>f.unread||[]);
-  const canRedo=(I.drafts||[]).some(d=>d.layout||d.ofx);
-  el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Check the categories, then save.</p>
+  const canRedo=(I.drafts||[]).some(d=>d.layout||d.ofx||d.knownFmt);
+  el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Money in ${cents(tot.inn)}, money out ${cents(tot.out)}. Check the categories, then save.</p>
   ${unread.length?`<details class="impunread"><summary>${unread.length} line${unread.length===1?'':'s'} could not be read</summary><ul>${unread.map(u=>`<li>${esc(u.d||'')} ${esc(u.s||'')} — ${esc(u.why||'Could not read')}</li>`).join('')}</ul></details>`:''}
   <div class="line"><button class="btn pri" id="imp-save" ${I.files.some(f=>f.exp)?'':'disabled'}>${I.add.length||I.enrich.length?`Save ${I.add.length+I.enrich.length} changes`:'Mark as up to date'}</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
   ${canRedo?`<p style="margin:0"><button class="btn quiet" type="button" id="imp-redo">Change how this file was read</button></p>`:''}
