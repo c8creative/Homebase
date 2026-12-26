@@ -290,7 +290,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .cp-gs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-size:14px;cursor:pointer}
 .cp-gs button:hover{border-color:var(--sky)}
 /* ---------- category manager ---------- */
-.hbtn{margin-top:14px}.hbtn .btn{display:inline-flex;align-items:center;gap:8px}
+
 .cmbox{width:min(640px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;display:grid;gap:14px;max-height:92vh;overflow:auto;overscroll-behavior:contain;align-content:start}
 @media(min-width:700px){.cmbox{border-radius:20px}}
 .cm-top{display:flex;align-items:center;gap:10px}.cm-top h2{margin:0;flex:1;font-size:22px}
@@ -709,9 +709,11 @@ body.touring .demobar{z-index:1}
 .btn.danger{color:var(--warnink);border-color:rgba(255,92,138,.4)}
 .fgrid2{display:grid;gap:12px}
 .fgrid2 label{display:grid;gap:4px;font-size:15px;color:var(--mute)}
-.ovtop{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-.ovtop .hero{flex:1;min-width:0}
-.dtools{display:flex;gap:8px;align-items:center;flex:none}
+/* page header with a tool: the icon sits level with the title at the right edge, and the text below keeps the full width */
+.ptop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.ptop .hero{display:contents}
+.ptop .hero>p{grid-column:1/-1;grid-row:2}
+.dtools{grid-column:2;grid-row:1;display:flex;gap:8px;align-items:center}
 .panel.tip-h{position:relative}
 .panel.tip-h>.htip{position:absolute;top:15px;right:46px;z-index:3}
 .editbar{position:sticky;top:calc(var(--navh,64px) + 8px);z-index:20;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:16px;padding:12px 14px;border-radius:16px;background:var(--panel2);border:1px solid rgba(var(--skyrgb),.4);box-shadow:var(--shadow);font-size:15px}
@@ -770,7 +772,7 @@ a.util:hover{border-color:var(--sky)}
 </style>
 <main>
 <section class="view wrap" id="v-overview">
-  <div class="ovtop"><div class="hero"><h1 id="ov-h"></h1><p id="ov-p"></p></div>
+  <div class="ptop"><div class="hero"><h1 id="ov-h"></h1><p id="ov-p"></p></div>
     <div class="dtools"><button class="iconbtn" type="button" id="dash-edit" aria-label="Customize" title="Customize"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button></div></div>
   <div class="editbar" id="editbar" hidden><span><b>Customizing your dashboard.</b> Drag cards by the handle, pick a size, or remove them.</span><span class="eb"><button class="btn sm" id="dash-add">+ Add widget</button><button class="btn sm" id="dash-reset">Reset</button><button class="btn sm pri" id="dash-done">Done</button></span></div>
   <div class="dash" id="dash">
@@ -800,7 +802,8 @@ a.util:hover{border-color:var(--sky)}
 </style>
 <section class="view wrap" id="v-spending">
   <div class="crumbs" id="sp-crumbs"></div>
-  <div class="hero"><h1 id="sp-h"></h1><p id="sp-p"></p><div class="line hbtn"><button class="iconbtn" type="button" id="cat-manage" aria-label="Manage categories" title="Manage categories"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg></button></div></div>
+  <div class="ptop"><div class="hero"><h1 id="sp-h"></h1><p id="sp-p"></p></div>
+    <div class="dtools"><button class="iconbtn" type="button" id="cat-manage" aria-label="Manage categories" title="Manage categories"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/></svg></button></div></div>
   <div class="tiles ptiles" id="sp-tiles"></div>
   <div id="sp-body" class="where"></div>
 </section>
@@ -3241,7 +3244,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.1.0',APP_NEWS='Import files from any bank or card: Homeba$e asks when something is unclear and never guesses the account. Spending is easier to read, and every page fits tablets and phones better.';
+const APP_VER='2.1.1',APP_NEWS='The Categories icon now sits beside the Spending title, so more fits on your screen. New in 2.1: import files from any bank or card, and pages that fit tablets and phones better.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
