@@ -897,6 +897,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 }
 .impbox:has(#imp:not(:empty)) .drop{padding:14px 12px}
 .impbox:has(#imp:not(:empty)) .drop .dico{width:36px;height:36px}
+.impunread{margin:0 0 8px}
+.impunread summary{min-height:44px}
+.impunread ul{margin:6px 0 0;padding-left:18px}
 .impq{display:grid;gap:12px}
 .impq h2{margin:0;font-size:22px}
 .impq .qline{margin:0;font-size:17px;line-height:1.4}
@@ -2030,7 +2033,7 @@ function detectLayout(table,delim){
   const noHeader=hi<0,header=noHeader?null:table[hi].map(c=>String(c).trim());
   let start=noHeader?0:hi+1;
   while(start<table.length&&!looksData(table[start]))start++;
-  const body=table.slice(start).filter(looksData);
+  const body=table.slice(start).filter(r=>looksData(r)||r.some(c=>readDate(c,'mdy')||readDate(c,'dmy')||readDate(c,'ymd')));
   if(!body.length)return {err:'Couldn\'t find transactions in this file.'};
   const n=Math.max(...body.map(r=>r.length),header?header.length:0);
   const style=amtStyleOf(body.flatMap(r=>r),delim);
@@ -2047,7 +2050,7 @@ function detectLayout(table,delim){
     cols.push({c,filled,date,amt,typ,text,plain,decimal,avg:text?len/text:0,name,id});
   }
   let date=cols.filter(c=>c.date>=Math.max(1,c.filled*0.6)||/date/.test(c.name)).sort((a,b)=>(/date/.test(b.name)-/date/.test(a.name))||b.date-a.date)[0];
-  let typ=cols.filter(c=>!c.id&&(c.typ>=Math.max(1,c.filled*0.5)||/type|dr\/cr|debit\/credit/.test(c.name))).sort((a,b)=>b.typ-a.typ)[0];
+  let typ=cols.filter(c=>!c.id&&c.typ>0&&(/^(transaction )?type$|dr\/cr|debit\/credit/.test(c.name)||((noHeader||!c.name)&&c.typ>=Math.max(1,c.filled*0.7)))).sort((a,b)=>b.typ-a.typ)[0];
   const amtCols=cols.filter(c=>c!==date&&!c.id&&c.amt>=Math.max(1,Math.min(c.filled,1)*0.5)&&(!c.name||amtColName(c.name)||c.decimal>0||noHeader));
   let debit=cols.find(c=>!c.id&&/debit|withdraw|paid out|money out/.test(c.name));
   let credit=cols.find(c=>c!==debit&&!c.id&&/credit|deposit|paid in|money in/.test(c.name));
@@ -2064,9 +2067,10 @@ function detectLayout(table,delim){
   if(!date||!desc||(!amount&&!debit&&!credit&&!pairAsk))return {err:'Couldn\'t find date, description and amount columns.'};
   const dates=body.map(r=>r[date.c]);
   const dord=dateOrderOf(dates);
+  const typeAll=typ?body.every(r=>typeDir(r[typ.c])):false;
   const sig=(delim||',')+'::'+(noHeader?'nohdr:'+n:header.map(x=>x.toLowerCase()).join('|'));
   return {fmt:noHeader?'Bank file':'Bank CSV',delim,noHeader,header,bodyStart:start,style,sig,
-    date:date.c,desc:desc.c,amount:amount?amount.c:-1,debit:debit?debit.c:-1,credit:credit?credit.c:-1,type:typ?typ.c:-1,bal:bal?bal.c:-1,
+    date:date.c,desc:desc.c,amount:amount?amount.c:-1,debit:debit?debit.c:-1,credit:credit?credit.c:-1,type:typ&&typeAll?typ.c:-1,typePartial:!!(typ&&!typeAll),bal:bal?bal.c:-1,
     pairAsk,pairCols,dateOrder:dord.order,dateAsk:!!dord.ask,dateExample:dord.example||'',dateConflict:!!dord.conflict,body};
 }
 function typeDir(t){
@@ -2080,19 +2084,28 @@ function sampleSpend(rows){
   return rows.find(r=>r.s&&!skip.test(r.s))||rows[0];
 }
 function rawGeneric(table,layout,order){
-  const rows=[],style=layout.style;
+  const rows=[],unread=[],style=layout.style;
   for(const r of table.slice(layout.bodyStart)){
-    if(!looksData(r)&&!readDate(r[layout.date],order||'mdy'))continue;
-    const d=readDate(r[layout.date],order||layout.dateOrder||'mdy');
-    const s=String(r[layout.desc]||'').trim();
+    const rawDate=String(r[layout.date]||'').trim(),rawDesc=String(r[layout.desc]||'').trim();
+    if(!rawDate&&!rawDesc&&!r.some(c=>String(c||'').trim()))continue;
+    if(!looksData(r)&&!readDate(rawDate,order||'mdy')&&layout.debit<0&&layout.credit<0){unread.push({d:rawDate,s:rawDesc||r.map(c=>String(c||'').trim()).filter(Boolean).join(' '),why:'Could not read this line'});continue}
+    const d=readDate(rawDate,order||layout.dateOrder||'mdy');
+    const s=rawDesc;
     let a=null,dir=0;
-    if(layout.debit>=0||layout.credit>=0){const de=layout.debit>=0?readAmt(r[layout.debit],style):null,cr=layout.credit>=0?readAmt(r[layout.credit],style):null;if(de==null&&cr==null)continue;a=Math.abs(cr||0)-Math.abs(de||0);dir=1}
-    else{a=readAmt(r[layout.amount],style);if(a==null)continue;
-      if(layout.type>=0){dir=typeDir(r[layout.type]);if(dir)a=dir*Math.abs(a)}}
-    if(!d||!s||!a)continue;
+    if(layout.debit>=0||layout.credit>=0){
+      const de=layout.debit>=0?readAmt(r[layout.debit],style):null,cr=layout.credit>=0?readAmt(r[layout.credit],style):null;
+      if(de==null&&cr==null){if(d||s)unread.push({d:rawDate,s:s||rawDate,why:'No amount'});continue}
+      a=Math.abs(cr||0)-Math.abs(de||0);dir=1;
+    }else{
+      a=readAmt(r[layout.amount],style);
+      if(a==null){if(d||s)unread.push({d:rawDate,s:s||rawDate,why:'No amount'});continue}
+      if(layout.type>=0){dir=typeDir(r[layout.type]);if(dir)a=dir*Math.abs(a)}
+    }
+    if(!d||!s||!a){unread.push({d:rawDate,s:s||rawDate||'Line',why:!d?'Date could not be read':!s?'No description':'No amount'});continue}
     const o={d,s,a:+a.toFixed(2),raw:a,dirKnown:!!dir||layout.debit>=0||layout.credit>=0};if(layout.bal>=0){const b=readAmt(r[layout.bal],style);if(b!=null)o.bal=b}
     rows.push(o);
   }
+  rows.unread=unread;
   return rows;
 }
 function applyFlip(rows,flip){return rows.map(r=>{const a=flip?-r.raw:r.raw;const o={d:r.d,s:r.s,a:+a.toFixed(2)};if(r.bal!=null)o.bal=r.bal;if(r.k)o.k=r.k;return o})}
@@ -2164,10 +2177,10 @@ function finishDrafts(drafts){
     if(d.err){files.push({name:d.name,fmt:d.fmt||'Unrecognized',err:d.err,exp:d.exp});continue}
     if(d.skip){files.push({name:d.name,fmt:d.fmt,err:'Not saved. The amounts did not match the running balance.',exp:d.exp});continue}
     if(d.pp){files.push({name:d.name,fmt:d.fmt,pp:d.pp,exp:d.exp});continue}
-    if(d.known){files.push({name:d.name,fmt:d.fmt,rows:d.rows,exp:d.exp});continue}
+    if(d.known){files.push({name:d.name,fmt:d.fmt,rows:d.rows,exp:d.exp,unread:d.unread||[]});continue}
     let rows=applyFlip(d.rows,!!d.answers.flip).map(r=>({...r,k:d.answers.acct}));
     if(rows.length>1&&rows[0].d>rows[rows.length-1].d)rows.reverse();
-    files.push({name:d.name,fmt:d.fmt,rows,exp:d.exp,layout:d.layout,answers:d.answers,pending:d.pending||[]});
+    files.push({name:d.name,fmt:d.fmt,rows,exp:d.exp,layout:d.layout,answers:d.answers,pending:d.pending||[],unread:d.unread||(d.rows&&d.rows.unread)||[]});
   }
   const I=prepare(files);I.drafts=drafts;I.pending=drafts.flatMap(d=>d.pending||[]);
   I.layouts=drafts.filter(d=>d.layout&&d.answers&&d.answers.acct).map(d=>({sig:d.layout.sig,dateOrder:d.answers.dateOrder||d.layout.dateOrder||'mdy',flip:!!d.answers.flip,acct:d.answers.acct,name:d.name}));
@@ -2195,19 +2208,19 @@ function readImportFile(text,name){
   if(layout.err)return {name,fmt:'Unrecognized',err:layout.err};
   const saved=savedLayout(layout.sig);
   const order=(saved&&saved.dateOrder)||layout.dateOrder||'mdy';
-  const raw=layout.pairAsk?[]:rawGeneric(rows,layout,order);
-  if(!raw.length&&!layout.pairAsk)return {name,fmt:layout.fmt,err:'No transactions found in this file.'};
-  return {name,fmt:layout.fmt,layout,table:rows,rows:raw,needAcct:true,answers:saved&&saved.dateOrder?{dateOrder:saved.dateOrder}:{},suggest:suggestAccount(name,'')};
+  const raw=layout.pairAsk?Object.assign([],{unread:[]}):rawGeneric(rows,layout,order);
+  if(!raw.length&&!layout.pairAsk)return {name,fmt:layout.fmt,err:'No transactions found in this file.',unread:raw.unread||[]};
+  return {name,fmt:layout.fmt,layout,table:rows,rows:raw,unread:raw.unread||[],needAcct:true,answers:saved&&saved.dateOrder?{dateOrder:saved.dateOrder}:{},suggest:suggestAccount(name,'')};
 }
 function answerImport(btn){
   const I=S.imp;if(!I||!I.ask)return;
   const d=I.ask.draft,q=I.ask.q,v=btn.dataset.v,kind=btn.dataset.iq;
-  if(kind==='date'){d.answers.dateOrder=v;if(d.table&&d.layout)d.rows=rawGeneric(d.table,d.layout,v)}
+  if(kind==='date'){d.answers.dateOrder=v;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,v);d.unread=d.rows.unread||[]}}
   else if(kind==='pair'){
     if(v==='pair'&&d.layout&&d.layout.pairCols){d.layout.debit=d.layout.pairCols[0];d.layout.credit=d.layout.pairCols[1];d.layout.amount=-1;d.layout.pairAsk=false}
     else if(d.layout){d.layout.pairAsk=false;d.layout.amount=d.layout.pairCols?d.layout.pairCols[0]:d.layout.amount}
     d.answers.pairDone=true;
-    if(d.table&&d.layout)d.rows=rawGeneric(d.table,d.layout,d.answers.dateOrder||d.layout.dateOrder||'mdy');
+    if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.answers.dateOrder||d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}
   }
   else if(kind==='dir'){const spent=v==='spent';d.answers.flip=spent?q.raw>0:q.raw<0;d.answers.dirDone=true}
   else if(kind==='acct-other')d.answers.pickAcct=true;
@@ -2225,7 +2238,7 @@ function answerImport(btn){
 }
 function redoImport(){
   const I=S.imp;if(!I||!I.drafts)return;
-  for(const d of I.drafts)if(d.layout||d.ofx){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;if(d.table&&d.layout)d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy')}
+  for(const d of I.drafts)if(d.layout||d.ofx){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
   S.imp={drafts:I.drafts};showImportState();
 }
 function rule(desc,a,k){
@@ -2305,10 +2318,15 @@ function rImportAsk(ask){
 function rImport(){
   const el=$('#imp'),I=S.imp;if(!I){el.innerHTML='';return}
   if(I.ask){rImportAsk(I.ask);el.scrollIntoView({block:'nearest'});return}
-  const fl=I.files.map(f=>`<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}</li>`).join('');
+  const fl=I.files.map(f=>{
+    const unread=(f.unread||[]).length;
+    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}</li>`;
+  }).join('');
   const unk=I.add.filter(r=>r.c==='other').length;
+  const unread=I.files.flatMap(f=>f.unread||[]);
   const canRedo=(I.drafts||[]).some(d=>d.layout||d.ofx);
   el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Check the categories, then save.</p>
+  ${unread.length?`<details class="impunread"><summary>${unread.length} line${unread.length===1?'':'s'} could not be read</summary><ul>${unread.map(u=>`<li>${esc(u.d||'')} ${esc(u.s||'')} — ${esc(u.why||'Could not read')}</li>`).join('')}</ul></details>`:''}
   <div class="line"><button class="btn pri" id="imp-save" ${I.files.some(f=>f.exp)?'':'disabled'}>${I.add.length||I.enrich.length?`Save ${I.add.length+I.enrich.length} changes`:'Mark as up to date'}</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
   ${canRedo?`<p style="margin:0"><button class="btn quiet" type="button" id="imp-redo">Change how this file was read</button></p>`:''}
   ${I.add.length?`<div class="implist">${I.add.slice(0,300).map((r,i)=>`<div class="improw"><span class="dt">${esc(dLabel(r.d))}</span><span class="nm">${esc(r.s)}</span><span class="am${r.a>0?' in':''}">${cents(r.a)}</span><select data-ic="${i}" aria-label="Category for ${esc(r.s)}">${S.cfg.cats.map(c=>`<option value="${esc(c.id)}"${c.id===r.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></div>`).join('')}</div>`:''}`;
