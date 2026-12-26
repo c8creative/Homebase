@@ -1468,7 +1468,8 @@ function bullets(...texts){
   const out=[];for(const t of texts){if(!t)continue;for(const p of String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9$(])|;\s+|\s+—\s+(?=[A-Z])/))if(p.trim())out.push(p.trim().replace(/[.;]$/,''))}
   return out;
 }
-function panel(id,title,meta,body,cls='',def=true){const v=LSget('mt.p.'+id),open=v?v!=='0':def;return `<details class="panel ${cls}" data-pid="${esc(id)}"${open?' open':''}><summary><h2>${esc(title)}</h2><span class="meta">${esc(meta||'')}</span><i class="chev"></i></summary><div class="pbody">${body}</div></details>`}
+function panelSaved(k){const v=LSget(k);return v==='0'?false:v==='2'?true:null}
+function panel(id,title,meta,body,cls='',def=true){const s=panelSaved('mt.p.'+id),open=s==null?def:s;return `<details class="panel ${cls}" data-pid="${esc(id)}"${open?' open':''}><summary><h2>${esc(title)}</h2><span class="meta">${esc(meta||'')}</span><i class="chev"></i></summary><div class="pbody">${body}</div></details>`}
 function LSget(k){try{return localStorage.getItem(k)}catch(e){return null}}
 const notesBox=(items,label='Notes')=>items.length?`<details class="nt"><summary>${esc(label)} · ${items.length}</summary><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:'';
 function autoBadge(a){a=a||'';if(/^no/i.test(a))return bdg('Pay manually','warn','warn');if(/min/i.test(a))return bdg('Autopay, minimum only','amber','repeat');if(/yes/i.test(a))return bdg('Autopay','ok','check');if(/done/i.test(a))return bdg('Finished','dim','check');return a&&a!=='—'?bdg(a,'dim'):''}
@@ -1486,7 +1487,7 @@ function rBills(){
   $('#bl-h').textContent='Bills & subscriptions';
   $('#bl-p').textContent=bills.length||act.length?`${money(tot+st)} a month in bills and subscriptions. Add, edit or remove them here; category budgets live under Budgets.`:`Nothing here yet. Add your regular bills (rent, utilities, phone, insurance, loan payments) and subscriptions to see what's due and when.`;
   const tb=(attr,ic,cls,v,l)=>`<button class="tile tbtn" type="button" ${attr}><span class="ibox ${cls}">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div><span class="tch" aria-hidden="true">${icon('chev')}</span></button>`;
-  $('#bl-tiles').innerHTML=tb('data-blf="all"','home','',money(tot),`${bills.length} bills a month`)+tb('data-jump="sb-sec"','repeat','',money(st),`${act.length} subscriptions`)+tb(`data-blf="soon" aria-pressed="${S.blf==='soon'}"`,'cal','',String(soon.length),`due soon${soon.length?' · '+money(soon.reduce((a,x)=>a+x.b.b,0)):''}`)+tb(`data-blf="manual" aria-pressed="${S.blf==='manual'}"`,'warn',payMan.length?'warn':'',String(payMan.length),`to pay manually${payMan.length?' · '+money(payMan.reduce((a,x)=>a+x.b.b,0)):''}`);
+  $('#bl-tiles').innerHTML=tb('data-blf="all"','home','',money(tot),`${bills.length} bills a month`)+tb('data-jump="sb-sec"','repeat','',money(st),`${act.length} subscriptions`)+tb(`data-blf="soon" aria-pressed="${S.blf==='soon'}"`,'cal','',String(soon.length),`due in 10 days${soon.length?' · '+money(soon.reduce((a,x)=>a+x.b.b,0)):''}`)+tb(`data-blf="manual" aria-pressed="${S.blf==='manual'}"`,'warn',payMan.length?'warn':'',String(payMan.length),`to pay manually${payMan.length?' · '+money(payMan.reduce((a,x)=>a+x.b.b,0)):''}`);
   // next month, projected: storage-style bars for bills (by category) and subscriptions (by service)
   {const nm=new Date(T0.getFullYear(),T0.getMonth()+1,1),mname=MF[nm.getMonth()],el=$('#bl-proj');
    if(!bills.length&&!act.length)el.innerHTML='';
@@ -1505,7 +1506,7 @@ function rBills(){
   const FL={soon:['due soon',x=>x.d&&(x.d-T0)/864e5<=10,'Due soon']};
   let html='';
   if(S.blf==='soon'){const [lab,f,ttl]=FL.soon,rows=bills.filter(f);
-    html=`<div class="fbar" role="status">${icon('filter')}<span>Showing ${rows.length} bill${rows.length===1?'':'s'} ${lab}.</span><button class="btn sm" type="button" data-blf="all">Show all bills</button></div>`+(rows.length?panel('bl-f-soon',ttl,`${rows.length} · ${money(rows.reduce((a,x)=>a+x.b.b,0))}`,rows.map(bRow).join('')):'<p class="empty" style="padding:16px 0">None right now.</p>');
+    html=`<div class="fbar" role="status">${icon('filter')}<span>Showing ${rows.length} bill${rows.length===1?'':'s'} due in the next 10 days.</span><button class="btn sm" type="button" data-blf="all">Show all bills</button></div>`+(rows.length?panel('bl-f-soon',ttl,`${rows.length} · ${money(rows.reduce((a,x)=>a+x.b.b,0))}`,rows.map(bRow).join('')):'<p class="empty" style="padding:16px 0">None right now.</p>');
   }else if(S.blf==='manual'){
     const manRows=payMan,minRows=minOnly,n=manRows.length+minRows.length;
     html=`<div class="fbar" role="status">${icon('filter')}<span>Showing bills to pay manually, and bills on Autopay, minimum only.</span><button class="btn sm" type="button" data-blf="all">Show all bills</button></div>`+(n?(manRows.length?panel('bl-f-manual','Pay manually',`${manRows.length} · ${money(manRows.reduce((a,x)=>a+x.b.b,0))}`,manRows.map(bRow).join('')):'')+(minRows.length?panel('bl-f-min','Autopay, minimum only',`${minRows.length} · ${money(minRows.reduce((a,x)=>a+x.b.b,0))}`,minRows.map(bRow).join('')):''):'<p class="empty" style="padding:16px 0">None right now.</p>');
@@ -1615,7 +1616,7 @@ function rDebts(){
    const split=[[lt,'Loans'],[ct,'Cards']].filter(x=>x[0]>0.5);
    $('#db-bars').innerHTML=panel('db-bars','What you owe',`${ds.length} account${ds.length===1?'':'s'} · ${money(tot)}`,`${split.length>1?`<div class="pj-split db-split">${split.map(([v,l])=>`<span>${l} <b>${money(v)}</b> · ${pct(v,tot)}</span>`).join('')}</div>`:''}${sbar(parts,'Balances by account')}`);
    wireSbar($('#db-bars'));}
-  $('#db-cards').innerHTML=`<h2 style="margin:28px 0 4px">Accounts</h2><p class="hint">Tap an account for its terms, promos and notes.</p>`+ds.map(x=>{const d=x.d,w=debtWarn(d,x),open=LSget('mt.d.'+d.id)==='1';return `<details class="dcard${w?' warn':''}" data-did="${esc(d.id)}"${open?' open':''}><summary><span class="ibox${w?' warn':''}">${icon(debtIcon(d))}</span><div><h3>${esc(d.n)}</h3><div class="bdgs">${debtBadges(d,x)}</div></div><div class="amt3">${money(x.est)}<small>${esc(d.t)}</small></div><i class="chev"></i></summary>
+  $('#db-cards').innerHTML=`<h2 style="margin:28px 0 4px">Accounts</h2><p class="hint">Tap an account for its terms, promos and notes.</p>`+ds.map(x=>{const d=x.d,w=debtWarn(d,x),open=panelSaved('mt.d.'+d.id)===true;return `<details class="dcard${w?' warn':''}" data-did="${esc(d.id)}"${open?' open':''}><summary><span class="ibox${w?' warn':''}">${icon(debtIcon(d))}</span><div><h3>${esc(d.n)}</h3><div class="bdgs">${debtBadges(d,x)}</div></div><div class="amt3">${money(x.est)}<small>${esc(d.t)}</small></div><i class="chev"></i></summary>
     <div class="dbody2"><div>${debtProg(d,x)}<div class="kv">${termRows(d,x)}</div><p style="font-size:13.5px;color:var(--mute)">${esc(x.how)}</p></div>
     <div>${promoHtml(d)}${notesBox(bullets(d.aprNote,d.note))}<div class="line"><input type="number" step="0.01" inputmode="decimal" id="bal-${esc(d.id)}" placeholder="New balance" aria-label="New balance for ${esc(d.n)}"><button class="btn sm" data-bal="${esc(d.id)}">Update balance</button></div></div></div></details>`}).join('');
   // credit report cross-check (Credit Karma)
@@ -3410,10 +3411,14 @@ $('#set-btn').onclick=e=>{e.stopPropagation();closePops();openSettings()};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
 $('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
 $('#acct-csv').onclick=()=>{closePops();exportCSV()};$('#acct-json').onclick=()=>{closePops();exportJSON()};
-document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement))return;if(d.dataset.pid){try{localStorage.setItem('mt.p.'+d.dataset.pid,d.open?'1':'0')}catch(x){}if(d.dataset.pid==='ov-bal'&&d.open)setTimeout(drawBal,0)}if(d.dataset.did){try{localStorage.setItem('mt.d.'+d.dataset.did,d.open?'1':'0')}catch(x){}}},true);
+let panelUser=0;
+function markPanelUser(e){const sum=e.target.closest&&e.target.closest('summary');if(!sum)return;const d=sum.parentElement;if(!(d instanceof HTMLDetailsElement)||!(d.dataset.pid||d.dataset.did))return;if(e.target.closest('button,a,input,select,textarea'))return;panelUser=1}
+document.addEventListener('pointerdown',markPanelUser,true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')markPanelUser(e)},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement))return;if(d.dataset.pid){if(panelUser){try{localStorage.setItem('mt.p.'+d.dataset.pid,d.open?'2':'0')}catch(x){}}if(d.dataset.pid==='ov-bal'&&d.open)setTimeout(drawBal,0)}if(d.dataset.did&&panelUser){try{localStorage.setItem('mt.d.'+d.dataset.did,d.open?'2':'0')}catch(x){}}panelUser=0},true);
 $('#bal-seg').onclick=e=>{const b=e.target.closest('[data-rng]');if(!b)return;e.preventDefault();S.balRng=b.dataset.rng;LS.set('mt.rng',S.balRng);drawBal()};
 S.balRng=LS.get('mt.rng')||'month';
-$$('#v-overview details[data-pid]').forEach(d=>{if(LS.get('mt.p.'+d.dataset.pid)==='0')d.open=false});
+$$('#v-overview details[data-pid]').forEach(d=>{if(panelSaved('mt.p.'+d.dataset.pid)===false)d.open=false});
 $('#ac-add').onclick=()=>accForm();
 $('#dash-edit').onclick=startEdit;$('#dash-done').onclick=()=>endEdit(true);$('#dash-add').onclick=addWidgetSheet;$('#dash-reset').onclick=()=>setDraft(()=>DASH_DEFAULT.map(x=>({...x})));
 $('#sheet2').onclick=e=>{if(e.target.id==='sheet2')$('#sheet2').hidden=true};
