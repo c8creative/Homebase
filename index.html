@@ -547,9 +547,11 @@ a.btn,label.btn{color:inherit}a.btn.pri,label.btn.pri{color:var(--onacc)}
 @media(max-width:600px){.bin{width:108px}.bsum{text-align:left}}
 .impbox{width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;display:grid;gap:14px;align-content:start}
 @media(min-width:700px){.impbox{border-radius:20px}}
-.imph{display:flex;align-items:center;gap:6px}
-.imph h2{flex:1;min-width:0;font-size:22px;white-space:nowrap}
-.imph .htip{flex:none}
+.imph{display:flex;align-items:center;gap:10px}
+.imph h2{flex:none;display:flex;align-items:center;gap:2px;font-size:22px}
+.imph h2 .htip{flex:none}
+.imph #imp-close{margin-left:auto;padding:0;width:44px;flex:none}
+.cm-top .iconbtn{padding:0;width:44px;flex:none}
 .impbox:has(.htip.open){overflow:visible}
 .drop .dico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--skyrgb),.14);color:var(--sky)}
 .drop .dico svg{width:26px;height:26px}
@@ -790,6 +792,8 @@ a.util:hover{border-color:var(--sky)}
 </section>
 
 <style>
+.txacts{flex-wrap:nowrap}
+.txacts .iconbtn{padding:0;width:44px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .filters input{flex:1 1 220px}
 .tx{list-style:none;margin:0;padding:0}
@@ -805,7 +809,7 @@ a.util:hover{border-color:var(--sky)}
 </style>
 <section class="view wrap" id="v-transactions">
   <div class="hero"><h1 id="tx-h">Transactions</h1><p id="tx-p"></p></div>
-  <div class="line" style="margin:12px 0 4px"><button class="btn pri" type="button" id="tx-add">Add a transaction</button><button class="btn" type="button" id="tx-imp">Import transactions</button><button class="btn" type="button" id="tx-rules">Sorting rules</button></div>
+  <div class="line txacts" style="margin:12px 0 4px"><button class="btn pri" type="button" id="tx-add">Add a transaction</button><button class="iconbtn" type="button" id="tx-imp" aria-label="Import transactions" title="Import transactions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></button><button class="iconbtn" type="button" id="tx-rules" aria-label="Sorting rules" title="Sorting rules"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h8"/><path d="M16 15.5 18.5 18 22 13.5"/></svg></button></div>
   <div class="tiles ptiles" id="tx-tiles" style="margin-bottom:18px"></div>
   <div class="filters">
     <input id="tx-q" type="search" placeholder="Search merchant, description or note" aria-label="Search transactions">
@@ -1148,7 +1152,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </form>
 </div>
 <div class="sheet" id="imp-sheet" hidden><div class="impbox" role="dialog" aria-modal="true" aria-labelledby="imp-t">
-  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0;flex:1">Import transactions</h2><span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span><button class="btn sm" type="button" id="imp-close">Close</button></div>
+  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0">Import transactions<span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2><button class="iconbtn" type="button" id="imp-close" aria-label="Close" title="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose files</span><input type="file" id="files" accept=".csv,text/csv,.ofx,.qfx" multiple></label>
   <div class="imp" id="imp"></div>
 </div></div>
@@ -3297,11 +3301,10 @@ async function findNewer(){
   found.sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:b.n-a.n);
   $('#toast').hidden=true;
   const line=i=>`${i.n.toLocaleString('en-US')} transaction${i.n===1?'':'s'}${i.last?`, through ${esc(fullDate(i.last))}`:''}`;
-  sheet2(`<h2 style="margin:0">Your copies of Homeba$e data</h2>
+  sheet2(`<div class="cm-top"><h2 style="margin:0">Your copies of Homeba$e data</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
     <p class="mute" style="margin:0"><b style="color:var(--ink);font-weight:600">This app now:</b> ${line(here)}.</p>
     ${found.length?`<div class="choices" style="margin:4px 0 0">${found.map((f,i)=>`<button class="choice" type="button" data-copy="${i}"><span class="ct"><h3>${esc(f.name)}${f.last>here.last?' <span class="tag sky">Newer</span>':''}</h3><p>${line(f)}</p></span><span class="arr" aria-hidden="true">›</span></button>`).join('')}</div>`:'<p style="margin:0">No other copies found here. If you used Homeba$e on another device without signing in, open it there and download a backup.</p>'}
-    ${missed?'<p class="hint" style="margin:0">One copy couldn\'t be read. Sign in to Google again and try once more.</p>':''}
-    <div class="line" style="margin:0"><button class="btn" type="button" data-x>Close</button></div>`,()=>{});
+    ${missed?'<p class="hint" style="margin:0">One copy couldn\'t be read. Sign in to Google again and try once more.</p>':''}`,()=>{});
   $$('#sheet2 [data-copy]').forEach(b=>b.onclick=()=>useCopy(found[+b.dataset.copy],here,line));
 }
 function useCopy(f,here,line){
@@ -3340,10 +3343,10 @@ const IOS_APP=(()=>{try{return (navigator.standalone===true||matchMedia('(displa
 let G_FORCE=false;
 const APP_URL='https://c8creative.github.io/Homebase/';
 function iosHelp(){
-  sheet2(`<h2 style="margin:0">Sign in from Safari on iPhone and iPad</h2>
+  sheet2(`<div class="cm-top"><h2 style="margin:0">Sign in from Safari on iPhone and iPad</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
   <p class="mute" style="margin:0">Google doesn't allow sign-in inside apps added to the Home Screen on iPhone and iPad, so Homeba$e can't open your Drive from here. Your data is safe in your Drive.</p>
   <ol class="ios-steps"><li>Open <b>Safari</b>, go to <b>c8creative.github.io/Homebase</b> and sign in there.</li><li>To keep an icon, delete this one. Then in Safari tap <b>Share → Add to Home Screen</b>, turn off <b>Open as Web App</b> and tap <b>Add</b>. The new icon opens Homeba$e in Safari, where sign-in works.</li></ol>
-  <div class="line" style="margin:0"><button class="btn pri" type="button" id="ios-copy">Copy link</button><button class="btn" type="button" data-x>Close</button><button class="linkbtn" type="button" id="ios-try" style="margin-left:auto">Try signing in anyway</button></div>`,()=>{});
+  <div class="line" style="margin:0"><button class="btn pri" type="button" id="ios-copy">Copy link</button><button class="linkbtn" type="button" id="ios-try" style="margin-left:auto">Try signing in anyway</button></div>`,()=>{});
   $('#ios-copy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(APP_URL):Promise.reject()).then(()=>toast('Link copied. Paste it into Safari.'),()=>toast('Open Safari and go to c8creative.github.io/Homebase'))};
   $('#ios-try').onclick=()=>{G_FORCE=true;$('#sheet2').hidden=true;toast('OK. Tap the Google button again.')};
 }
@@ -3706,7 +3709,7 @@ async function endEdit(save=true){const d=S.dashDraft;document.body.classList.re
   layoutDash();render()}
 function addWidgetSheet(){
   const on=new Set(dashLayout().map(x=>x.id)),avail=Object.entries(WIDGETS).filter(([k])=>!on.has(k));
-  sheet2(`<h2 style="margin:0">Add a widget</h2>${avail.length?`<div class="wlist">${avail.map(([k,w])=>`<div class="wopt"><span class="ibox">${icon(w.ic)}</span><div><b>${esc(w.n)}</b><span class="d">${esc(w.d)}</span></div><button class="btn sm" type="button" data-wadd="${k}">Add</button></div>`).join('')}</div>`:'<p class="mute">Every widget is already on your dashboard.</p>'}<div class="line" style="margin:0"><button class="btn" type="button" data-x>Close</button></div>`,()=>{});
+  sheet2(`<div class="cm-top"><h2 style="margin:0">Add a widget</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>${avail.length?`<div class="wlist">${avail.map(([k,w])=>`<div class="wopt"><span class="ibox">${icon(w.ic)}</span><div><b>${esc(w.n)}</b><span class="d">${esc(w.d)}</span></div><button class="btn sm" type="button" data-wadd="${k}">Add</button></div>`).join('')}</div>`:'<p class="mute">Every widget is already on your dashboard.</p>'}`,()=>{});
 }
 // drag to reorder
 let dragEl=null;
@@ -3795,7 +3798,7 @@ function rAccounts(){
     <div class="acts">${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}${a.src==='csv'||a.src==='enrich'?'<a class="btn sm" href="#import">Import CSV</a>':''}${x.u&&x.u.due<=TODAY?`<button class="btn sm" type="button" data-acc-ok="${esc(a.id)}">Nothing changed</button>`:''}<button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">${(a.src==='read'||a.src==='manual')&&x.d?'Update or edit':'Edit'}</button><button class="btn sm danger" type="button" data-acc-rm="${esc(a.id)}">Remove</button></div></div></details>`}).join(''))).join('')||emptyArt('bank','No accounts yet','Add your checking account, cards and loans. Cards and loans with a balance show up under Debts.',''))+sfPanel()+covPanel();
   {const cf=S.cfg.sf||{},sf=$('#ac-list details[data-pid="ac-sf"]');if(sf&&(SF.err||(cf.errs||[]).length||(cf.accts||[]).some(s=>!s.map)))sf.open=true}
 }
-function sheet2(html,onsubmit){const f=$('#f2');f.innerHTML=html;f.onsubmit=e=>{e.preventDefault();onsubmit(new FormData(f))};$('#sheet2').hidden=false;f.querySelector('input,select,button')?.focus();f.querySelector('[data-x]')?.addEventListener('click',()=>$('#sheet2').hidden=true)}
+function sheet2(html,onsubmit){const f=$('#f2');f.innerHTML=html;f.onsubmit=e=>{e.preventDefault();onsubmit(new FormData(f))};$('#sheet2').hidden=false;(f.querySelector('input,select,button:not([data-x])')||f.querySelector('[data-x]'))?.focus();f.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>$('#sheet2').hidden=true))}
 function accForm(a){
   a=a||{};const dl=a.debt&&S.cfg.debts.find(x=>x.id===a.debt);const types=['Checking','Savings','Credit card','Store card','Auto loan','Personal loan','Student loan','Buy now, pay later','Payments','Credit report','Aggregator','Other'];
   sheet2(`<h2 style="margin:0">${a.id?'Edit account':'Add an account'}</h2><div class="fgrid2">
