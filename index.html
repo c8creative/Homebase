@@ -879,7 +879,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .drop.on{border-color:var(--sky)}
 .drop input{display:none}
 .imp{margin-top:18px}
-.imp table select{min-height:36px;padding:4px 8px;font-size:15px;max-width:14em}
+.imp h2{margin:0 0 8px}
+.imp ul{margin:0 0 8px;padding-left:18px}
+.imp p{margin:0 0 8px}
+.imp .line{margin-top:8px}
+.implist{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 12px;margin-top:12px}
+.improw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.improw:last-child{border-bottom:0}
+.improw .dt{color:var(--mute);font-size:14px;width:3.6em}
+.improw .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.improw .am{text-align:right;font-variant-numeric:tabular-nums}
+.improw .am.in{color:var(--okink)}
+.improw select{grid-column:2/-1;width:100%;max-width:100%;min-height:40px;padding:4px 8px;font-size:15px}
+@media(min-width:700px){
+.improw{grid-template-columns:4.6em minmax(0,1fr) 6.2em minmax(11em,14em);gap:8px 12px}
+.improw select{grid-column:auto;min-height:36px}
+}
 .impbox:has(#imp:not(:empty)) .drop{padding:14px 12px}
 .impbox:has(#imp:not(:empty)) .drop .dico{width:36px;height:36px}
 .impq{display:grid;gap:12px}
@@ -2280,7 +2295,7 @@ function rImport(){
   el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Check the categories, then save.</p>
   <div class="line"><button class="btn pri" id="imp-save" ${I.files.some(f=>f.exp)?'':'disabled'}>${I.add.length||I.enrich.length?`Save ${I.add.length+I.enrich.length} changes`:'Mark as up to date'}</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
   ${canRedo?`<p style="margin:0"><button class="btn quiet" type="button" id="imp-redo">Change how this file was read</button></p>`:''}
-  ${I.add.length?`<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Date</th><th>Description</th><th class="n">Amount</th><th>Category</th></tr></thead><tbody>${I.add.slice(0,300).map((r,i)=>`<tr><td>${esc(dLabel(r.d))}</td><td>${esc(r.s)}</td><td class="n">${cents(r.a)}</td><td><select data-ic="${i}" aria-label="Category">${S.cfg.cats.map(c=>`<option value="${esc(c.id)}"${c.id===r.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}`;
+  ${I.add.length?`<div class="implist">${I.add.slice(0,300).map((r,i)=>`<div class="improw"><span class="dt">${esc(dLabel(r.d))}</span><span class="nm">${esc(r.s)}</span><span class="am${r.a>0?' in':''}">${cents(r.a)}</span><select data-ic="${i}" aria-label="Category for ${esc(r.s)}">${S.cfg.cats.map(c=>`<option value="${esc(c.id)}"${c.id===r.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></div>`).join('')}</div>`:''}`;
 }
 async function aiCategorize(){
   const I=S.imp,unk=I.add.map((r,i)=>({i,r})).filter(x=>x.r.c==='other').slice(0,150);if(!unk.length)return;
