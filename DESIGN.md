@@ -87,7 +87,6 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 ## Known gaps
 Remove a line when it's fixed.
 - `panel()` has no icon, so 20 cards on five pages lack one.
-- Transactions shows money in as blue.
 - Accounts show a letter on Connected accounts and a type icon on Debts and Payoff plan.
 - The percent icon has several meanings.
 - Connected accounts says "Import a CSV".
