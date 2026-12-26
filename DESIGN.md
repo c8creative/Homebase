@@ -43,7 +43,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 
 **Shape.** Cards 18, tiles and rows 16, icon boxes 8-11, buttons fully rounded. Use an existing value, not a new one.
 
-**Size.** Touch targets are at least 44 x 44 on phones. Check 390, 820 and 1440 px. Where a bigger button would look heavy, enlarge the tap area and keep the visible control smaller.
+**Size.** Touch targets are at least 44 x 44 on phones. Check 320, 360, 390, 600, 601, 768, 820, 860, 861, 1024 and 1440 px, because layouts break between the usual sizes. No text may cross its card's edge, overlap anything, break mid-number or be cut off. Where a bigger button would look heavy, enlarge the tap area and keep the visible control smaller.
 
 ## Patterns
 | Pattern | Rule | Shared part |
@@ -51,11 +51,15 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Page header | Icon, title, one short line of status, then actions | `.hh`, `.hico` |
 | Card | Icon, title, quiet detail, arrow at the right edge. **Every card made with `panel()` has an icon.** Section headings, budget groups (color dot) and insights don't need one. Stores and subscriptions keep letter tiles | `panel()`, `.panel`, `.hic` |
 | Card footer | Full-width row with a thin divider, a label and an arrow, at least 44 px tall, for every "show all", "see all", "open" and "more" link in a card | `.cfoot` |
-| Tiles | Icon, figure, label. An arrow appears only if it opens something. Two columns until four fit | `.tiles`, `.tile` |
+| Tiles | Icon, figure, label. An arrow appears only if it opens something. Two columns until four fit. **Tiles always describe what's open:** inside a group, category or store they show that part only, for the chosen month | `.tiles`, `.tile` |
+| Card heading | Title and quiet detail share one block (`.pt`). The detail drops under the title when there isn't room; the title never shrinks to make space | `panel()`, `.pt` |
+| Items inside a card | **Plain icon, no box, no background.** Gray, or red or amber when it means something. Only page titles, card headings, tiles and dialog titles get a boxed icon | `.atic`, `.ibox` in rows |
 | Account row | Same type icon, name and order of details on every page | `.dcard`, `.ibox` |
 | Transaction row | Letter tile, store, category, amount. Money in is green with a + | `txList()`, `.tx` |
 | Labels on rows | Short status only. Green good, amber soon, red act now, gray neutral | badges |
-| Switch between views | Two or three choices in one control | `.seg2` |
+| Switch between views Two or three choices in one control. In a card heading on phones it takes its own row, split evenly | `.seg2` |
+| Meter row | One line to read: **name, amount, "of" budget, then a tag only if it needs attention** ("$18.50 over"). The meter goes under it. Never stack figures on the right. Used for spending, debt and card use on every page | `rowHead()`, `barRows()`, `goodRow()`, `.rh` |
+| Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
 | Empty state | What goes here, why it helps, and one action | `emptyArt()` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
 
@@ -76,6 +80,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Icon | One meaning |
 |---|---|
 | `info` | Extra explanation |
+| `list` | Transactions |
 | `flag` | Payoff plan, notes, a group of fun spending |
 | `chev` | Opens or goes onward |
 | `filter` | A list is filtered |
@@ -115,6 +120,8 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - Whole dollars in summaries, cents in lists.
 - APR is fine. Write **Pay later**, not BNPL.
 
+**Menu.** Every main page and Insights & chat has the same size, weight and icon style. Settings, help and similar links are smaller and sit apart.
+
 ## Accessibility
 - Text meets 4.5:1 contrast in both themes. Focus is always visible.
 - Everything works by keyboard. Icon-only buttons have a name.
@@ -134,5 +141,10 @@ Remove a line when it's fixed.
 | 12/26/2026 | Import is icon-only at 600 px and under, icon plus "Import" above that, always named Import transactions |
 | 12/26/2026 | X is for dialogs you view; forms use Cancel and have no X |
 | 12/26/2026 | Bank is only for bank accounts and balances |
+| 12/26/2026 | Boxed icons are for the parent card; items inside use plain icons |
+| 12/26/2026 | Past-month bars sit beside the meter on Spending |
+| 12/26/2026 | Amounts sit in line with the name, not stacked on the right |
+| 12/26/2026 | Tiles inside a group, category or store cover only that part, for the chosen month |
+| 12/26/2026 | Insights & chat is a full menu item, the same size and weight as the others |
 | 12/26/2026 | Toward debt is blue on bars and its main total |
 | 12/26/2026 | Red means over budget or needs action |
