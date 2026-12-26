@@ -1341,7 +1341,10 @@ function rOverview(){
   const sec=(h,arr)=>arr.length?`<li class="ath">${esc(h)}</li>`+arr.map(row).join(''):'';
   const cnt=due.length+Math.min(5,over.length)+dl.length+notes.length;
   const more=notes.length?`<li class="atmore"><details><summary>${notes.length} more note${notes.length>1?'s':''}</summary><ul class="att">${notes.map(row).join('')}</ul></details></li>`:'';
-  $('#ov-att').innerHTML=(sec('Due soon',due)+sec('Over budget',over.slice(0,5))+sec('Deadlines',dl)+more)||`<li class="atempty"><span class="atic">${icon('check')}</span>Nothing needs you right now.</li>`;
+  const full=(sec('Due soon',due)+sec('Over budget',over.slice(0,5))+sec('Deadlines',dl)+more)||`<li class="atempty"><span class="atic">${icon('check')}</span>Nothing needs you right now.</li>`;
+  const urgent=[...due,...over.slice(0,5),...dl,...notes];
+  const phone=innerWidth<=600&&!S.attAll&&urgent.length>3;
+  $('#ov-att').innerHTML=phone?urgent.slice(0,3).map(row).join('')+`<li class="atmore"><button class="btn sm" type="button" id="att-all">Show all</button></li>`:full;
   $('#ov-att-meta').textContent=`${cnt} item${cnt===1?'':'s'}`;$('#ov-where-meta').textContent=`${money(s.spent)} in ${MF[+m.slice(5,7)-1]}`;
   rUtilOverview();
   if(!S.dashLaid||S.dashDraft){layoutDash();S.dashLaid=true}
@@ -1722,7 +1725,7 @@ function rPlan(){
   const A=(S.cfg.plan||{}).ai;
   const aiBody=S.sample?`${A&&A.items&&A.items.length?`<div class="mini">${A.items.map(i=>`<div class="mrow"><span>${i.kind==='warn'?bdg('Watch','warn','warn'):i.kind==='good'?bdg('Going well','ok','check'):''} <b style="font-weight:600">${esc(i.title)}</b></span><span class="rv" style="color:var(--sky)">${+i.monthly>0?money(+i.monthly)+'/mo':''}</span><small>${esc(i.detail)}</small></div>`).join('')}</div><p class="hint">From ${esc(dLabel(A.at))}. Suggestions to weigh, not financial advice.</p>`:'<p class="mute" style="margin-top:0">Get suggestions for where extra money could come from in your budget, which deadlines to watch, and how the plans compare for you.</p>'}<div class="line" style="margin:8px 0 0"><button class="btn sm pri" type="button" id="pl-ai">${A?'Refresh suggestions':'Suggest ways to pay it off faster'}</button></div>`:(LOCAL?aiConnectHtml():'<p class="mute">AI suggestions need an AI service.</p>');
   const how=`<ul class="plhow"><li>Money in and spending are averages of ${ml?esc(ml):'your recent months'}. Debt payments aren't counted as spending.</li><li>Balances are today's estimates from Debts. Minimum payments stay the same until a debt is paid off; real card minimums shrink as the balance does.</li><li>Interest is worked out monthly.${ds.some(x=>x.guess)?` Cards without a known APR assume ${pctR(CARD_APR_GUESS)} after any 0% period. Add the real APR on Connected accounts for a sharper plan.`:''}</li><li>New card purchases aren't included. Not financial advice.</li></ul>`;
-  $('#pl-body').innerHTML=panel('pl-amt','How much can go to debt',money(P.mins+P.extra)+'/mo',amt)+panel('pl-cmp','Compare plans','',`<div class="plcs" id="pl-cmpx">${o.cmp}</div>`)+panel('pl-steps',o.stepsTitle,o.dfree,`<div id="pl-stx">${o.steps}</div>`)+panel('pl-ai','AI suggestions','',aiBody)+panel('pl-how','How this works','',how,'',false);
+  {const amtP=panel('pl-amt','How much can go to debt',money(P.mins+P.extra)+'/mo',amt),cmpP=panel('pl-cmp','Compare plans','',`<div class="plcs" id="pl-cmpx">${o.cmp}</div>`),stepsP=panel('pl-steps',o.stepsTitle,o.dfree,`<div id="pl-stx">${o.steps}</div>`),aiP=panel('pl-ai','AI suggestions','',aiBody),howP=panel('pl-how','How this works','',how,'',false);$('#pl-body').innerHTML=innerWidth<=600?amtP+stepsP+cmpP+aiP+howP:amtP+cmpP+stepsP+aiP+howP}
 }
 let plT;
 function planSet(v){PLAN.extra=Math.max(0,+v||0);clearTimeout(plT);
@@ -2345,6 +2348,7 @@ document.addEventListener('click',e=>{
     if(location.hash!=='#spending')location.hash='spending';else render();window.scrollTo({top:0});return}
   const cr=e.target.closest('[data-crumb]');if(cr){S.drill=S.drill.slice(0,+cr.dataset.crumb);render();return}
   const tx=e.target.closest('[data-tx]');if(tx){openEdit(tx.dataset.tx,tx.dataset.m);return}
+  if(e.target.closest('#att-all')){S.attAll=1;rOverview();return}
   const dn=e.target.closest('[data-done]');if(dn){const id=dn.dataset.done,prev=S.cfg;saveCfg({...S.cfg,done:[...(S.cfg.done||[]),id]}).then(()=>{render();toast('Marked done.',()=>saveCfg(prev).then(render))}).catch(()=>{});return}
   const sb=e.target.closest('[data-sub]');if(sb){const n=sb.dataset.sub,prev=S.cfg;saveCfg({...S.cfg,subs:S.cfg.subs.map(s=>s.n===n?{...s,act:s.act?0:1,st:s.act?'Canceled '+MN[NOW.getMonth()]+' '+NOW.getFullYear():'Active'}:s)}).then(()=>{render();toast('Updated.',()=>saveCfg(prev).then(render))}).catch(()=>{});return}
   const bl=e.target.closest('[data-bal]');if(bl){const id=bl.dataset.bal,v=parseFloat($('#bal-'+CSS.escape(id)).value);if(isNaN(v)){toast('Enter the new balance first.');return}
@@ -3042,7 +3046,8 @@ const setNav=()=>document.documentElement.style.setProperty('--navh',((document.
 const WIDGETS={bal:{n:'Checking balance',d:'Daily balance with Month and Year views',z:'l',ic:'pct'},figs:{n:'Month at a glance',d:'Take-home, spent, kept and lowest balance',z:'l',ic:'cal'},util:{n:'Credit card use',d:'Total utilization across your cards',z:'l',ic:'card'},where:{n:'Where it went',d:'Spending by group, donut and budget bars',z:'l',ic:'bag'},att:{n:'Needs attention',d:'Due dates, overspending and open items',z:'l',ic:'warn'},
   bills:{n:'Upcoming bills',d:'What\'s due soon',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'bank'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'pct'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
 const DASH_DEFAULT=[{id:'bal',z:'l'},{id:'figs',z:'l'},{id:'util',z:'l'},{id:'where',z:'l'},{id:'att',z:'l'}];
-const dashLayout=()=>(S.dashDraft||S.cfg.dash||DASH_DEFAULT).filter(x=>WIDGETS[x.id]);
+const dashStored=()=>(S.cfg.dash||DASH_DEFAULT).filter(x=>WIDGETS[x.id]);
+const dashLayout=()=>{let L=(S.dashDraft||dashStored()).filter(x=>WIDGETS[x.id]);if(!S.dashDraft&&!S.cfg.dash&&innerWidth<=600){const i=L.findIndex(x=>x.id==='att');if(i>0){const [a]=L.splice(i,1);L=[a,...L]}}return L};
 function layoutDash(){
   const L=dashLayout(),dash=$('#dash'),on=new Set(L.map(x=>x.id));
   for(const x of L){const el=dash.querySelector(`[data-w="${x.id}"]`);if(!el)continue;dash.append(el);el.hidden=false;el.classList.remove('s','m','l');el.classList.add(x.z||'l')}
@@ -3052,7 +3057,7 @@ function layoutDash(){
     bar.innerHTML=`<button class="grip" data-grip aria-label="Drag ${esc(WIDGETS[id].n)}" title="Drag to move"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg></button><span class="wt">${esc(WIDGETS[id].n)}</span><button data-wmove="-1" aria-label="Move earlier" title="Move earlier">‹</button><button data-wmove="1" aria-label="Move later" title="Move later">›</button>${['s','m','l'].map(k=>`<button data-wsize="${k}" aria-pressed="${z===k}" title="${{s:'Small',m:'Medium',l:'Full width'}[k]}">${k.toUpperCase()}</button>`).join('')}<button class="rm" data-wrm aria-label="Remove ${esc(WIDGETS[id].n)}" title="Remove">✕</button>`}
 }
 function setDraft(fn){S.dashDraft=fn(dashLayout().map(x=>({...x})));layoutDash();if(S.view==='overview')rOverview()}
-function startEdit(){S.dashDraft=dashLayout().map(x=>({...x}));document.body.classList.add('editing');$('#editbar').hidden=false;$('#dash-edit').hidden=true;layoutDash()}
+function startEdit(){S.dashDraft=dashStored().map(x=>({...x}));document.body.classList.add('editing');$('#editbar').hidden=false;$('#dash-edit').hidden=true;layoutDash()}
 async function endEdit(save=true){const d=S.dashDraft;document.body.classList.remove('editing');$('#editbar').hidden=true;$('#dash-edit').hidden=false;S.dashDraft=null;
   if(save&&d&&JSON.stringify(d)!==JSON.stringify(S.cfg.dash||DASH_DEFAULT)){const prev=S.cfg;try{await saveCfg({...S.cfg,dash:d});toast('Dashboard saved.',()=>saveCfg(prev).then(render))}catch(e){toast('Couldn\'t save the layout.')}}
   layoutDash();render()}
@@ -3118,9 +3123,9 @@ function rAccounts(){
   $('#ac-p').textContent=`${list.length} accounts feed Homeba$e. ${stale?`${stale} could use a refresh.`:'Everything is up to date.'} Sign-in links open the lender's site in a new tab.`;
   const nsf=list.filter(a=>a.src==='sfin').length;
   $('#ac-tiles').innerHTML=list.length?tileH('bank',String(list.length),'accounts')+tileH('check',String(list.length-stale),'up to date')+tileH('clock',String(stale),stale===1?'needs an update':'need an update',stale?'warn':'')+(sfURL()||nsf?tileH('repeat',String(nsf),'synced by SimpleFIN'):tileH('card',String(list.filter(a=>a.debt).length),'cards & loans')):'';
-  $('#ac-list').innerHTML=sfPanel()+covPanel()+Object.entries(by).map(([g,arr])=>panel('ac-'+g,G2[g]||g,`${arr.length}`,arr.map(a=>{const x=accState(a);return `<details class="dcard" data-aid="${esc(a.id)}"><summary class="acc"><span class="alogo" style="background:${avColor(a.inst||a.n)}">${esc((a.inst||a.n).charAt(0))}</span><div><h3 style="font-size:17px;font-weight:600;margin:0">${esc(a.n)}</h3><div class="bdgs">${bdg(x.st[0],x.st[1],x.st[2])}${bdg(a.type||'','dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3" style="font-size:18px">${x.d?money(x.d.bal):x.rows.length?x.rows.length+'<small>transactions</small>':''}</div><i class="chev"></i></summary>
+  $('#ac-list').innerHTML=(Object.entries(by).map(([g,arr])=>panel('ac-'+g,G2[g]||g,`${arr.length}`,arr.map(a=>{const x=accState(a);return `<details class="dcard" data-aid="${esc(a.id)}"><summary class="acc"><span class="alogo" style="background:${avColor(a.inst||a.n)}">${esc((a.inst||a.n).charAt(0))}</span><div><h3 style="font-size:17px;font-weight:600;margin:0">${esc(a.n)}</h3><div class="bdgs">${bdg(x.st[0],x.st[1],x.st[2])}${bdg(a.type||'','dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3" style="font-size:18px">${x.d?money(x.d.bal):x.rows.length?x.rows.length+'<small>transactions</small>':''}</div><i class="chev"></i></summary>
     <div class="accb"><div class="kv" style="margin:0"><span>How data arrives</span><span>${esc(SRC[a.src]||a.src)}</span><span>Imported data</span><span>${esc(x.info)}</span>${x.d?`<span>Shown under</span><span>Debts · ${esc(x.d.n)}</span>`:''}${a.note?`<span>Note</span><span>${esc(a.note)}</span>`:''}</div>
-    <div class="acts">${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}${a.src==='csv'||a.src==='enrich'?'<a class="btn sm" href="#import">Import CSV</a>':''}<button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">Edit</button><button class="btn sm danger" type="button" data-acc-rm="${esc(a.id)}">Remove</button></div></div></details>`}).join(''))).join('')||emptyArt('bank','No accounts yet','Add your checking account, cards and loans. Cards and loans with a balance show up under Debts.','');
+    <div class="acts">${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}${a.src==='csv'||a.src==='enrich'?'<a class="btn sm" href="#import">Import CSV</a>':''}<button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">Edit</button><button class="btn sm danger" type="button" data-acc-rm="${esc(a.id)}">Remove</button></div></div></details>`}).join(''))).join('')||emptyArt('bank','No accounts yet','Add your checking account, cards and loans. Cards and loans with a balance show up under Debts.',''))+sfPanel()+covPanel();
 }
 function sheet2(html,onsubmit){const f=$('#f2');f.innerHTML=html;f.onsubmit=e=>{e.preventDefault();onsubmit(new FormData(f))};$('#sheet2').hidden=false;f.querySelector('input,select,button')?.focus();f.querySelector('[data-x]')?.addEventListener('click',()=>$('#sheet2').hidden=true)}
 function accForm(a){
@@ -3382,7 +3387,7 @@ for(const id of ['#acct-pop','#mon-pop']){const el=$(id);let y0=null,dy=0;
   el.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else{el.style.transform=''}},{passive:false});
   el.addEventListener('touchend',()=>{if(y0==null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>90)closePops();dy=0});
 }
-PHONE.addEventListener('change',syncSheet);
+PHONE.addEventListener('change',()=>{syncSheet();if(!S.cfg)return;layoutDash();if(S.view==='overview')rOverview();else if(S.view==='plan')rPlan();else if(S.view==='bills')rBills()});
 
 /* ---------- phone tab bar ---------- */
 {const c0=closePops;closePops=function(x){c0(x);for(const [b,q] of [['#mon-btn','#mon-pop']]){const m=$(q);if(m&&x!==q){m.hidden=true;$(b).setAttribute('aria-expanded','false')}}syncSheet()}}
