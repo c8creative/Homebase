@@ -34,8 +34,10 @@ Homeba$e is a personal finance web app that real people use with real money data
 - Use the existing CSS variables (`--ink`, `--panel`, `--sky` and so on), never new hard-coded colors. Light is the default theme; dark must work too. The font is Hanken Grotesk.
 - Month figures: kept is green, spent is orange, lowest balance is yellow, toward debt is blue. Red only means more went out than came in.
 - Wording is plain and short, with no finance jargon.
+- Buttons: primary is filled, one per page at most. Secondary is outlined, for other real actions. Quiet is text only, for occasional actions. A card footer is a full-width row with a thin divider, a label and an arrow, at least 44 px tall. Use it for every "show all", "see all", "open" and "more" link in a card.
 
 ## Before opening a pull request
+When you fix something on one page, check every other page for the same issue. Fix it there too, or list it in the pull request.
 1. Serve the folder locally (`python3 -m http.server 8000`), open http://localhost:8000/?local (the `?local` matters: it turns on the web version outside github.io) and choose **Explore the demo**.
 2. Check every view you touched at about 390, 820 and 1440 px wide, in light and dark, with no console errors.
 3. If a calculation changed, work one month out by hand and compare it.
