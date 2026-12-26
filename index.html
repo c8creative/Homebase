@@ -2012,7 +2012,7 @@ function normalize(rows,name){
 /* ---------- import: find columns by name and contents ---------- */
 function looksHeader(row){
   const cells=row.map(c=>String(c).trim().toLowerCase());
-  const hits=cells.filter(c=>c&&/date|desc|amount|debit|credit|balance|payee|merchant|memo|type|withdraw|deposit|narrat|particular/.test(c)).length;
+  const hits=cells.filter(c=>c&&/date|desc|amount|debit|credit|balance|payee|merchant|memo|type|withdraw|deposit|narrat|particular|check|reference|card/.test(c)).length;
   const data=cells.filter(c=>readDate(c,'mdy')||readDate(c,'dmy')||looksAmt(c,'us')).length;
   return hits>=2&&data===0;
 }
@@ -2023,6 +2023,8 @@ function looksData(row){
   return dates>=1&&amts>=1;
 }
 function headerName(h,i){return String((h&&h[i])||'').trim().toLowerCase()}
+function idColName(n){return /^(check( number| no\.?| #)?|cheque|reference|ref(erence)?( number| no\.?| #)?|card( no\.?| number)?|account( number| no\.?| id)?|acct( id| no\.?)?|confirmation|transaction id|id)$/i.test(String(n||'').trim())}
+function amtColName(n){return /amount|amt|debit|credit|withdraw|deposit|paid out|paid in|money out|money in|balance/.test(String(n||''))}
 function detectLayout(table,delim){
   let hi=-1;for(let i=0;i<Math.min(table.length,30);i++)if(looksHeader(table[i])){hi=i;break}
   const noHeader=hi<0,header=noHeader?null:table[hi].map(c=>String(c).trim());
@@ -2034,37 +2036,38 @@ function detectLayout(table,delim){
   const style=amtStyleOf(body.flatMap(r=>r),delim);
   const cols=[];
   for(let c=0;c<n;c++){
-    let date=0,amt=0,typ=0,text=0,filled=0,len=0,debitish=0,creditish=0;
+    let date=0,amt=0,typ=0,text=0,filled=0,len=0,plain=0,decimal=0;
     for(const r of body){const v=String(r[c]||'').trim();if(!v)continue;filled++;
       if(readDate(v,'mdy')||readDate(v,'dmy')||readDate(v,'ymd'))date++;
       else if(/^(debit|credit|dr|cr|d|c|withdrawal|deposit|sale|purchase|payment)$/i.test(v))typ++;
-      else if(looksAmt(v,style)){amt++;if(/debit|withdraw/i.test(headerName(header,c)))debitish++;if(/credit|deposit/i.test(headerName(header,c)))creditish++}
+      else if(looksAmt(v,style)){amt++;if(/^\d{3,}$/.test(v))plain++;if(/[.,]\d{1,2}\b/.test(v)||/[-−()]/.test(v)||/\s*(CR|DR)$/i.test(v))decimal++}
       else{text++;len+=v.length}}
-    cols.push({c,filled,date,amt,typ,text,avg:text?len/text:0,name:headerName(header,c)});
+    const name=headerName(header,c);
+    const id=idColName(name)||(noHeader&&plain>=Math.max(1,filled*0.8)&&decimal===0);
+    cols.push({c,filled,date,amt,typ,text,plain,decimal,avg:text?len/text:0,name,id});
   }
-  const by=(fn,min)=>cols.filter(fn).sort((a,b)=>b.filled-a.filled||b.date-a.date)[0];
   let date=cols.filter(c=>c.date>=Math.max(1,c.filled*0.6)||/date/.test(c.name)).sort((a,b)=>(/date/.test(b.name)-/date/.test(a.name))||b.date-a.date)[0];
-  let typ=cols.filter(c=>c.typ>=Math.max(1,c.filled*0.5)||/type|dr\/cr|debit\/credit/.test(c.name)).sort((a,b)=>b.typ-a.typ)[0];
-  const amtCols=cols.filter(c=>c!==date&&c.amt>=Math.max(1,c.filled*0.5));
-  let debit=amtCols.find(c=>/debit|withdraw|paid out|money out/.test(c.name));
-  let credit=amtCols.find(c=>c!==debit&&/credit|deposit|paid in|money in/.test(c.name));
-  if(!debit&&!credit&&amtCols.length>=2){
-    const pair=amtCols.filter(c=>!/balance/.test(c.name));
+  let typ=cols.filter(c=>!c.id&&(c.typ>=Math.max(1,c.filled*0.5)||/type|dr\/cr|debit\/credit/.test(c.name))).sort((a,b)=>b.typ-a.typ)[0];
+  const amtCols=cols.filter(c=>c!==date&&!c.id&&c.amt>=Math.max(1,Math.min(c.filled,1)*0.5)&&(!c.name||amtColName(c.name)||c.decimal>0||noHeader));
+  let debit=cols.find(c=>!c.id&&/debit|withdraw|paid out|money out/.test(c.name));
+  let credit=cols.find(c=>c!==debit&&!c.id&&/credit|deposit|paid in|money in/.test(c.name));
+  let pairAsk=false,pairCols=null;
+  if(!debit&&!credit&&noHeader){
+    const pair=amtCols.filter(c=>c.amt>0);
     if(pair.length>=2){const both=body.filter(r=>looksAmt(r[pair[0].c],style)&&looksAmt(r[pair[1].c],style)).length;
-      if(both<=body.length*0.2){debit=pair[0];credit=pair[1]}}
+      if(both<=body.length*0.2){pairAsk=true;pairCols=[pair[0].c,pair[1].c]}}
   }
-  let bal=cols.find(c=>/balance/.test(c.name))||null;
+  let bal=cols.find(c=>!c.id&&/balance/.test(c.name))||null;
   let amount=null;
-  if(!debit){amount=amtCols.filter(c=>c!==bal&&c!==credit).sort((a,b)=>(/amount|amt/.test(b.name)-/amount|amt/.test(a.name))||b.amt-a.amt)[0]||null}
-  if(!bal){const rest=amtCols.filter(c=>c!==amount&&c!==debit&&c!==credit);if(rest.length===1&&rest[0].filled>=body.length*0.8)bal=rest[0]}
-  let desc=cols.filter(c=>c!==date&&c!==amount&&c!==debit&&c!==credit&&c!==typ&&c!==bal&&(c.text>=Math.max(1,c.filled*0.4)||/desc|name|payee|merchant|memo|narrat|particular|detail/.test(c.name))).sort((a,b)=>(/desc|payee|merchant|name/.test(b.name)-/desc|payee|merchant|name/.test(a.name))||b.avg-a.avg)[0];
-  if(!date||!desc||(!amount&&!debit))return {err:'Couldn\'t find date, description and amount columns.'};
+  if(!debit&&!credit&&!pairAsk){amount=amtCols.filter(c=>c!==bal).sort((a,b)=>(/amount|amt/.test(b.name)-/amount|amt/.test(a.name))||b.decimal-a.decimal||b.amt-a.amt)[0]||null}
+  let desc=cols.filter(c=>c!==date&&c!==amount&&c!==debit&&c!==credit&&c!==typ&&c!==bal&&!c.id&&(c.text>=Math.max(1,c.filled*0.4)||/desc|name|payee|merchant|memo|narrat|particular|detail/.test(c.name))).sort((a,b)=>(/desc|payee|merchant|name/.test(b.name)-/desc|payee|merchant|name/.test(a.name))||b.avg-a.avg)[0];
+  if(!date||!desc||(!amount&&!debit&&!credit&&!pairAsk))return {err:'Couldn\'t find date, description and amount columns.'};
   const dates=body.map(r=>r[date.c]);
   const dord=dateOrderOf(dates);
   const sig=(delim||',')+'::'+(noHeader?'nohdr:'+n:header.map(x=>x.toLowerCase()).join('|'));
   return {fmt:noHeader?'Bank file':'Bank CSV',delim,noHeader,header,bodyStart:start,style,sig,
     date:date.c,desc:desc.c,amount:amount?amount.c:-1,debit:debit?debit.c:-1,credit:credit?credit.c:-1,type:typ?typ.c:-1,bal:bal?bal.c:-1,
-    dateOrder:dord.order,dateAsk:!!dord.ask,dateExample:dord.example||'',dateConflict:!!dord.conflict,body};
+    pairAsk,pairCols,dateOrder:dord.order,dateAsk:!!dord.ask,dateExample:dord.example||'',dateConflict:!!dord.conflict,body};
 }
 function typeDir(t){
   t=String(t||'').trim();
@@ -2083,11 +2086,11 @@ function rawGeneric(table,layout,order){
     const d=readDate(r[layout.date],order||layout.dateOrder||'mdy');
     const s=String(r[layout.desc]||'').trim();
     let a=null,dir=0;
-    if(layout.debit>=0){const de=readAmt(r[layout.debit],style),cr=layout.credit>=0?readAmt(r[layout.credit],style):null;if(de==null&&cr==null)continue;a=Math.abs(cr||0)-Math.abs(de||0);dir=1}
+    if(layout.debit>=0||layout.credit>=0){const de=layout.debit>=0?readAmt(r[layout.debit],style):null,cr=layout.credit>=0?readAmt(r[layout.credit],style):null;if(de==null&&cr==null)continue;a=Math.abs(cr||0)-Math.abs(de||0);dir=1}
     else{a=readAmt(r[layout.amount],style);if(a==null)continue;
       if(layout.type>=0){dir=typeDir(r[layout.type]);if(dir)a=dir*Math.abs(a)}}
     if(!d||!s||!a)continue;
-    const o={d,s,a:+a.toFixed(2),raw:a,dirKnown:!!dir||layout.debit>=0};if(layout.bal>=0){const b=readAmt(r[layout.bal],style);if(b!=null)o.bal=b}
+    const o={d,s,a:+a.toFixed(2),raw:a,dirKnown:!!dir||layout.debit>=0||layout.credit>=0};if(layout.bal>=0){const b=readAmt(r[layout.bal],style);if(b!=null)o.bal=b}
     rows.push(o);
   }
   return rows;
@@ -2132,6 +2135,7 @@ function draftQuestions(d){
     if(saved.acct&&!acctChoices().some(a=>a.k===saved.acct)&&!(d.pending||[]).some(a=>a.k===saved.acct))d.answers.acct=null;
   }
   if(d.layout&&d.layout.dateAsk&&!d.answers.dateOrder)q.push({kind:'date',file:d.name,example:d.layout.dateExample});
+  if(d.layout&&d.layout.pairAsk&&!d.answers.pairDone)q.push({kind:'pair',file:d.name,cols:d.layout.pairCols});
   if(d.rows&&d.rows.length&&!d.answers.dirDone){
     const known=d.rows.every(r=>r.dirKnown);
     if(known){d.answers.dirDone=true;d.answers.flip=false}
@@ -2191,14 +2195,20 @@ function readImportFile(text,name){
   if(layout.err)return {name,fmt:'Unrecognized',err:layout.err};
   const saved=savedLayout(layout.sig);
   const order=(saved&&saved.dateOrder)||layout.dateOrder||'mdy';
-  const raw=rawGeneric(rows,layout,order);
-  if(!raw.length)return {name,fmt:layout.fmt,err:'No transactions found in this file.'};
+  const raw=layout.pairAsk?[]:rawGeneric(rows,layout,order);
+  if(!raw.length&&!layout.pairAsk)return {name,fmt:layout.fmt,err:'No transactions found in this file.'};
   return {name,fmt:layout.fmt,layout,table:rows,rows:raw,needAcct:true,answers:saved&&saved.dateOrder?{dateOrder:saved.dateOrder}:{},suggest:suggestAccount(name,'')};
 }
 function answerImport(btn){
   const I=S.imp;if(!I||!I.ask)return;
   const d=I.ask.draft,q=I.ask.q,v=btn.dataset.v,kind=btn.dataset.iq;
   if(kind==='date'){d.answers.dateOrder=v;if(d.table&&d.layout)d.rows=rawGeneric(d.table,d.layout,v)}
+  else if(kind==='pair'){
+    if(v==='pair'&&d.layout&&d.layout.pairCols){d.layout.debit=d.layout.pairCols[0];d.layout.credit=d.layout.pairCols[1];d.layout.amount=-1;d.layout.pairAsk=false}
+    else if(d.layout){d.layout.pairAsk=false;d.layout.amount=d.layout.pairCols?d.layout.pairCols[0]:d.layout.amount}
+    d.answers.pairDone=true;
+    if(d.table&&d.layout)d.rows=rawGeneric(d.table,d.layout,d.answers.dateOrder||d.layout.dateOrder||'mdy');
+  }
   else if(kind==='dir'){const spent=v==='spent';d.answers.flip=spent?q.raw>0:q.raw<0;d.answers.dirDone=true}
   else if(kind==='acct-other')d.answers.pickAcct=true;
   else if(kind==='acct')d.answers.acct=v;
@@ -2255,6 +2265,12 @@ function rImportAsk(ask){
     const left=MN[a-1]+' '+b, right=MN[b-1]+' '+a;
     el.innerHTML=`<div class="impq"><h2>Which date is this?</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">The file has <b>${esc(ex)}</b>. Is that ${esc(left)} or ${esc(right)}?</p>
       <div class="qacts two"><button class="btn pri" type="button" data-iq="date" data-v="mdy">${esc(left)}, ${y}</button><button class="btn" type="button" data-iq="date" data-v="dmy">${esc(right)}, ${y}</button></div>
+      <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
+    return;
+  }
+  if(q.kind==='pair'){
+    el.innerHTML=`<div class="impq"><h2>Two amount columns</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">This file has no headings and two amount columns. Are they money out and money in?</p>
+      <div class="qacts two"><button class="btn pri" type="button" data-iq="pair" data-v="pair">Yes, out and in</button><button class="btn" type="button" data-iq="pair" data-v="one">No, one amount column</button></div>
       <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
     return;
   }
