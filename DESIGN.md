@@ -86,7 +86,6 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 
 ## Known gaps
 Remove a line when it's fixed.
-- `panel()` has no icon, so 20 cards on five pages lack one.
 
 ## Decisions
 | Date | Decision |
