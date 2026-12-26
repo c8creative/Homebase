@@ -1162,6 +1162,7 @@ const cardSet=rows=>new Set(rows.filter(r=>r.k&&r.k.startsWith('card:')).map(r=>
 const eff=(r,cs)=>r.c==='cards'&&r.p&&cs.has(r.p)?'xfer':(r.c||'other');
 const gBudget=g=>S.cfg.cats.filter(c=>c.g===g).reduce((s,c)=>s+(+c.b||0),0);
 const DEBT='debt'; // the "Debt payments" group: progress on what you owe, not spending
+const CARD_NOTE="Card payments aren't included here because those purchases already count as spending.";
 const NS_OFF=new Set(['in','xfer',DEBT]); // groups whose role is fixed
 const isNS=gid=>!NS_OFF.has(gid)&&!!(G(gid)||{}).ns; // a group switched to "not counted as spending" (money lent, fronted, passed along)
 const nsGroups=()=>S.cfg.groups.filter(g=>!NS_OFF.has(g.id)&&g.ns);
@@ -1230,7 +1231,7 @@ function debtBlock(s,max){
   const d=hasDebtGrp()&&(s.debt>=0.5||s.plan>=0.5),ns=nsGroups().filter(g=>Math.abs(s.grp[g.id]||0)>0.5||(g.owe&&Math.abs(owedBack(g.id))>0.5));
   if(!d&&!ns.length)return '';
   const mx=Math.max(max,s.debt,s.plan,...ns.map(g=>Math.abs(s.grp[g.id]||0)),1);
-  return `<p class="debth">${icon('bank','s')}Not counted as spending</p>`+(d?goodRow({go:'g:'+DEBT,label:'Toward debt',note:s.extra>0.5?'Extra payoff this month':'Loan and card payments',v:s.debt,b:s.plan,sw:'var(--sky)'},mx):'')
+  return `<p class="debth">${icon('bank','s')}Not counted as spending</p>`+(d?goodRow({go:'g:'+DEBT,label:'Toward debt',note:s.extra>0.5?'Extra payoff this month':'Loan and card payments',v:s.debt,b:s.plan,sw:'var(--sky)'},mx)+`<p class="hint">${esc(CARD_NOTE)}</p>`:'')
     +ns.map(g=>goodRow({go:'g:'+g.id,label:g.n,note:owedNote(g),v:s.grp[g.id]||0,b:0,sw:'var(--mute)'},mx)).join('');
 }
 /* ---------- donut ---------- */
@@ -1304,7 +1305,7 @@ function rOverview(){
    else st=`<span class="ovs neu">${icon('bag')}${esc(money(s.spent))} spent</span>${td} and no money in recorded yet.`;
    const bud=b0>0?(s.spent>b0+0.5?` Spending ran <b class="bad">${esc(money(s.spent-b0))} over</b> your ${esc(money(b0))} budget.`:` Spending stayed <b class="ok">${esc(money(b0-s.spent))} under</b> your ${esc(money(b0))} budget.`):'';
    $('#ov-p').innerHTML=!latest?`<span class="ovs neu">${icon('cal')}No transactions yet.</span> Import a file from your bank or card, or add transactions by hand, to fill in ${esc(mn)}.`:
-     st+bud+` <span class="dthru">Data through ${esc(dLabel(latest))}.</span>`+(m===ms[ms.length-1]?sfNote(latest):'');}
+     st+bud+(s.debt>0.5?` ${esc(CARD_NOTE)}`:'')+` <span class="dthru">Data through ${esc(dLabel(latest))}.</span>`+(m===ms[ms.length-1]?sfNote(latest):'');}
   {const kept=s.kept>=-0.5?[money(Math.max(0,s.kept)),'Kept (not spent)','in']:s.base>=-0.5?[money(-s.kept),s.extra>0.5&&s.aside<=0.5?'Drawn from savings to pay extra':'Drawn from savings','neu']:[money(s.kept),'Overspent (more out than in)','bad'];
    const fs=[[money(s.pay),'Take-home pay','in'],[money(s.spent),'Spent','out']];
    if(s.debt>0.5||hasDebtGrp())fs.push([money(s.debt),s.extra>0.5?`Toward debt · ${money(s.extra)} extra`:s.plan>0.5?`Toward debt · ${money(s.plan)} planned`:'Toward debt','debt']);
@@ -1403,7 +1404,7 @@ function rSpending(){
     const ring=donut(gr,money(s.spent),'spent in '+MF[+m.slice(5,7)-1],'Spending by group');
     const rows=barRows(gs.map(x=>({go:'g:'+x.g.id,label:x.g.n,v:x.v,b:x.b,sw:gr.col('g:'+x.g.id),trend:trendFor(su=>su.grp[x.g.id]||0)})),mx);
     const dc=S.cfg.cats.filter(c=>c.g===DEBT).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0).sort((a,b)=>b.v-a.v),dmx=Math.max(1,...dc.map(x=>Math.max(x.v,x.c.b||0)));
-    const dp=dc.length?panel('sp-debt','Toward debt',`${money(s.debt)}${s.extra>0.5?` · ${money(s.extra)} extra`:''}`,`<p class="hint">Loan and card payments aren't counted as spending. Paying more than planned shows as extra payoff, not over budget. <a class="go" href="#plan">Open your payoff plan ›</a></p>`+barRows(dc.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1})),dmx)):'';
+    const dp=dc.length?panel('sp-debt','Toward debt',`${money(s.debt)}${s.extra>0.5?` · ${money(s.extra)} extra`:''}`,`<p class="hint">Loan and card payments aren't counted as spending. Paying more than planned shows as extra payoff, not over budget. ${esc(CARD_NOTE)} <a class="go" href="#plan">Open your payoff plan ›</a></p>`+barRows(dc.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1})),dmx)):'';
     const np=nsGroups().map(g=>{const cs=S.cfg.cats.filter(c=>c.g===g.id).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5).sort((a,b)=>b.v-a.v),v=s.grp[g.id]||0,o=g.owe?owedBack(g.id):0;
       if(!cs.length&&!(g.owe&&Math.abs(o)>0.5))return '';const mx=Math.max(1,...cs.map(x=>Math.abs(x.v)));
       return panel('sp-ns-'+g.id,g.n,`${v<-0.5?'+'+money(-v)+' back':money(v)} this month${g.owe&&o>0.5?` · ${money(o)} owed back`:''}`,`<p class="hint">Not counted as spending. ${g.owe?esc(owedNote(g))+' across all months. ':''}<button class="linkbtn" type="button" data-go="g:${esc(g.id)}">See its transactions ›</button></p>`+(cs.length?barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:0,good:1})),mx):'<p class="mute">Nothing this month.</p>'))}).join('');
@@ -1413,7 +1414,7 @@ function rSpending(){
   }
   if(lvl==='g'){
     const v=s.grp[id]||0,b=gBudget(id),isD=id===DEBT,isN=isNS(id);
-    $('#sp-h').textContent=G(id).n;$('#sp-p').textContent=isN?`${v<-0.5?money(-v)+' more came back than went out':money(v)+' went out, net of money back,'} in ${mLabel(m)}. Not counted as spending.${G(id).owe?' '+owedNote(G(id))+' across all months.':''}`:isD?`${money(v)} paid toward debt in ${mLabel(m)}`+(b?`, ${v>b+0.5?money(v-b)+' more than':v<b-0.5?money(b-v)+' less than':'right on'} your ${money(b)} plan.`:'.')+' Not counted as spending.':`${money(v)} spent in ${mLabel(m)}`+(b?` against a ${money(b)} budget, ${v>b?money(v-b)+' over':money(b-v)+' left'}.`:'.');
+    $('#sp-h').textContent=G(id).n;$('#sp-p').textContent=isN?`${v<-0.5?money(-v)+' more came back than went out':money(v)+' went out, net of money back,'} in ${mLabel(m)}. Not counted as spending.${G(id).owe?' '+owedNote(G(id))+' across all months.':''}`:isD?`${money(v)} paid toward debt in ${mLabel(m)}`+(b?`, ${v>b+0.5?money(v-b)+' more than':v<b-0.5?money(b-v)+' less than':'right on'} your ${money(b)} plan.`:'.')+` Not counted as spending. ${CARD_NOTE}`:`${money(v)} spent in ${mLabel(m)}`+(b?` against a ${money(b)} budget, ${v>b?money(v-b)+' over':money(b-v)+' left'}.`:'.');
     const cs=S.cfg.cats.filter(c=>c.g===id).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0).sort((a,b)=>b.v-a.v);
     const mx=Math.max(1,...cs.map(x=>Math.max(x.v,x.c.b)));
     const gc=S.cfg.cats.filter(c=>c.g===id),cr=ringParts(gc.map(c=>({key:'c:'+c.id,label:c.n,v:s.cat[c.id]||0})),k=>CCOL[gc.findIndex(c=>'c:'+c.id===k)]||null);
@@ -1606,9 +1607,9 @@ function rDebts(){
   const tot=ds.reduce((a,x)=>a+(x.est||0),0),pay=ds.reduce((a,x)=>a+(+x.d.pay||0),0);
   $('#db-h').textContent='Debts';
   if(!ds.length){$('#db-tiles').innerHTML='';$('#db-p').textContent='No cards or loans with a balance are tracked yet.';['#db-util','#db-bars','#db-ck'].forEach(s=>$(s).innerHTML='');$('#db-cards').innerHTML=emptyArt('card','Nothing owed is tracked yet','Add a card or loan with its balance, limit and payment to see what you owe, card use and payoff details.','<a class="btn pri" href="#accounts">Add a card or loan</a>');return}
-  $('#db-p').textContent=`${money(tot)} owed across ${ds.length} account${ds.length===1?'':'s'}, with ${money(pay)} a month in payments. Balances last read from your accounts on ${dLabel(ds.map(x=>x.d.asof).sort()[0])}; loan balances since then are estimated from your payments. Tap "Update balance" when you have a fresh number${LOCAL?'':', or ask me to read them from your accounts'}.`;
+  $('#db-p').textContent=`${money(tot)} owed across ${ds.length} account${ds.length===1?'':'s'}, with ${money(pay)} scheduled payments a month. Balances last read from your accounts on ${dLabel(ds.map(x=>x.d.asof).sort()[0])}; loan balances since then are estimated from your payments. Tap "Update balance" when you have a fresh number${LOCAL?'':', or ask me to read them from your accounts'}.`;
   {const cards=ds.filter(x=>x.d.kind==='card'&&x.d.lim),lim=cards.reduce((a,x)=>a+x.d.lim,0),cb=cards.reduce((a,x)=>a+(x.est||x.d.bal||0),0),pe=ds.flatMap(x=>(x.d.promos||[]).filter(q=>q.ends&&(q.bal==null||q.bal>0)).map(q=>q.ends)).sort()[0];
-   $('#db-tiles').innerHTML=tileH('card',money(tot),'owed')+tileH('cal',money(pay),'a month in payments')+tileH('pct',lim?Math.round(cb/lim*100)+'%':'—','card use',lim&&cb/lim>0.3?'warn':'')+tileH('clock',pe?esc(dLabel(pe)):'None','next promo deadline',pe?'warn':'')}
+   $('#db-tiles').innerHTML=tileH('card',money(tot),'owed')+tileH('cal',money(pay),'scheduled payments a month')+tileH('pct',lim?Math.round(cb/lim*100)+'%':'—','card use',lim&&cb/lim>0.3?'warn':'')+tileH('clock',pe?esc(dLabel(pe)):'None','next promo deadline',pe?'warn':'')}
   const h=utilHtml(true);
   $('#db-util').innerHTML=h?panel('db-util','Credit card use',`${pct1(h.c.u)} of ${money(h.c.lim)}`,`<div class="util" style="margin-top:0">${h.head}<small>${h.c.rows.some(r=>r.d.closed||/closed/i.test(r.d.t||''))?'Includes closed cards that still carry a balance. ':''}The tick marks 30%, a common rule of thumb to stay under.</small></div><div class="ulist">${h.c.rows.map(r=>`<div class="u"><span>${esc(r.d.n)}${r.d.closed||/closed/i.test(r.d.t||'')?' <span class="tag dim">closed</span>':''}</span><span class="rv">${money(r.bal)} of ${money(r.lim)} · <b style="font-weight:600">${pct1(r.u)}</b></span>${meter(r.u,`${r.d.n} ${pct1(r.u)} used`)}</div>`).join('')}</div>`):'';
   {const srt=[...ds].sort((a,b)=>b.est-a.est),parts=sbParts(srt.map(x=>({label:x.d.n,v:x.est})),'accounts');
@@ -1687,8 +1688,8 @@ function rateLabel(x){const pr=x.bk.find(b=>b.r0!=null&&!b.def&&b.bal>0.5);retur
 function planHTML(P){
   const {ds,res}=P,sel=res[P.strat]||res.aval,o={};
   const dfree=r=>r.never?'Not paid off':ymLabel(r.end);o.dfree=dfree(sel);
-  o.tiles=tileH('card',money(P.owed),'owed now')+tileH('repeat',money(P.mins),'minimum payments a month')+tileH(P.room>=0?'pct':'warn',money(Math.abs(P.room)),P.room>=0?'room a month after minimums':'short each month after minimums',P.room>=0?'':'warn')+tileH('flag',esc(o.dfree),'debt-free with your plan');
-  o.tot=`Minimums ${money(P.mins)} + extra <b>${money(P.extra)}</b> = <b>${money(P.mins+P.extra)}</b> a month toward debt.${P.extra>P.room+0.5&&P.room>=0?` <span style="color:var(--amberink)">That's more than your average room, so part of it would come from savings.</span>`:''}`;
+  o.tiles=tileH('card',money(P.owed),'owed now')+tileH('repeat',money(P.mins),'scheduled payments a month')+tileH(P.room>=0?'pct':'warn',money(Math.abs(P.room)),P.room>=0?'room a month after minimums':'short each month after minimums',P.room>=0?'':'warn')+tileH('flag',esc(o.dfree),'debt-free with your plan');
+  o.tot=`Scheduled payments ${money(P.mins)} + extra <b>${money(P.extra)}</b> = <b>${money(P.mins+P.extra)}</b> a month.${P.extra>P.room+0.5&&P.room>=0?` <span style="color:var(--amberink)">That's more than your average room, so part of it would come from savings.</span>`:''}`;
   const best=['aval','snow'].reduce((a,k)=>res[k].interest<res[a].interest-0.5?k:a,'aval');
   const firstWin=k=>{const v=Object.values(res[k].paid);return v.length?Math.min(...v):null};
   const card=k=>{const r=res[k],on=P.strat===k,b=res.min,sv=b.never?null:b.interest-r.interest,mo=b.never||r.never?null:b.months-r.months;
@@ -1714,7 +1715,7 @@ function rPlan(){
   $('#pl-tiles').innerHTML=o.tiles;
   const mx=Math.max(500,Math.ceil(Math.max(P.room,0)*1.5/100)*100,Math.ceil(P.extra*1.25/100)*100),ml=P.ms.length?`${mShort(P.ms[0])}${P.ms.length>1?'–'+mShort(P.ms[P.ms.length-1]):''}`:'';
   const chip=(v,l)=>v>0.5?`<button class="btn sm" type="button" data-pl-x="${Math.round(v/5)*5}">${l} · ${money(Math.round(v/5)*5)}</button>`:'';
-  const amt=`<p style="margin-top:0;max-width:75ch">${ml?`Over ${esc(ml)} you averaged ${money(P.inc)} coming in and ${money(P.sp)} in spending (debt payments not included)${Math.abs(P.aside)>0.5?`, and ${P.aside>0?money(P.aside)+' net went to':money(-P.aside)+' net came back from'} groups not counted as spending`:''}. `:''}Your minimum payments add up to ${money(P.mins)} a month, ${P.room>=0?`which leaves about <b>${money(P.room)}</b> a month of room.`:`which is <b style="color:var(--warnink)">${money(-P.room)} more</b> than what's left after spending.`}</p>
+  const amt=`<p style="margin-top:0;max-width:75ch">${ml?`Over ${esc(ml)} you averaged ${money(P.inc)} coming in and ${money(P.sp)} in spending (debt payments not included)${Math.abs(P.aside)>0.5?`, and ${P.aside>0?money(P.aside)+' net went to':money(-P.aside)+' net came back from'} groups not counted as spending`:''}. `:''}Your scheduled payments add up to ${money(P.mins)} a month, ${P.room>=0?`which leaves about <b>${money(P.room)}</b> a month of room.`:`which is <b style="color:var(--warnink)">${money(-P.room)} more</b> than what's left after spending.`}</p>
     <div class="plx"><label for="pl-x">Extra each month</label><input type="range" id="pl-x" min="0" max="${mx}" step="5" value="${Math.min(mx,P.extra)}"><span class="bin"><i>$</i><input type="number" id="pl-xn" min="0" step="5" inputmode="decimal" value="${Math.round(P.extra)}" aria-label="Extra each month, in dollars"></span></div>
     <p class="pltot" id="pl-tot">${o.tot}</p>
     <div class="line" style="margin:6px 0 0;flex-wrap:wrap">${P.promoX>0?chip(P.promoX,'Clear every promo in time'):''}${chip(P.budgetX,'Your debt budget now')}${chip(P.room/2,'Half your room')}${chip(P.room,'All your room')}${P.extra>0?'<button class="btn sm" type="button" data-pl-x="0">No extra</button>':''}</div>`;
@@ -1936,6 +1937,8 @@ function budTotals(){
   const inc=tot('in'),dt=tot(DEBT),sp=S.cfg.groups.filter(g=>!['in','xfer','other',DEBT].includes(g.id)&&!g.ns).reduce((a,g)=>a+tot(g.id),0),left=inc-sp-dt;
   const tl=(ic,v,l,w)=>`<div class="tile${w?' '+w:''}"><span class="ibox">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div></div>`;
   $('#dt-tiles').innerHTML=tl('pct',money(inc),'expected income a month')+tl('bag',money(sp),'budgeted for spending')+(dt?tl('bank',money(dt),'planned toward debt'):'')+tl(left>=0?'check':'warn',money(Math.abs(left)),inc?(left>=0?'left over each month':'more than expected income'):'add expected income under Money in',left<0?'warn':'');
+  let note=$('#dt-cardnote');if(!note){note=document.createElement('p');note.id='dt-cardnote';note.className='hint';$('#dt-tiles').after(note)}
+  note.hidden=!dt;note.textContent=dt?CARD_NOTE:'';
 }
 async function saveCfg(next){
   if(!S.db||!S.fresh.cfg){toast('Still syncing your data — try again in a moment.');throw {code:'not_ready'}}
