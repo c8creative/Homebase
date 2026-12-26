@@ -1482,11 +1482,11 @@ function subTile(s,act){
 function rBills(){
   const bills=S.cfg.bills.map((b,i)=>({b,i,d:nextDue(b.due)})).filter(x=>x.b.b>0).sort((a,b)=>(a.d||9e15)-(b.d||9e15));
   const tot=bills.reduce((a,x)=>a+x.b.b,0),act=S.cfg.subs.filter(s=>s.act),st=act.reduce((a,s)=>a+(+s.amt||0),0);
-  const soon=bills.filter(x=>x.d&&(x.d-T0)/864e5<=7),manual=bills.filter(x=>/^no|min/i.test(x.b.auto||''));
+  const soon=bills.filter(x=>x.d&&(x.d-T0)/864e5<=10),manual=bills.filter(x=>/^no|min/i.test(x.b.auto||''));
   $('#bl-h').textContent='Bills & subscriptions';
   $('#bl-p').textContent=bills.length||act.length?`${money(tot+st)} a month in bills and subscriptions. Add, edit or remove them here; category budgets live under Budgets.`:`Nothing here yet. Add your regular bills (rent, utilities, phone, insurance, loan payments) and subscriptions to see what's due and when.`;
   const tb=(attr,ic,cls,v,l)=>`<button class="tile tbtn" type="button" ${attr}><span class="ibox ${cls}">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div><span class="tch" aria-hidden="true">${icon('chev')}</span></button>`;
-  $('#bl-tiles').innerHTML=tb('data-blf="all"','home','',money(tot),`${bills.length} bills a month`)+tb('data-jump="sb-sec"','repeat','',money(st),`${act.length} subscriptions`)+tb(`data-blf="soon" aria-pressed="${S.blf==='soon'}"`,'cal','',String(soon.length),`due in 7 days${soon.length?' · '+money(soon.reduce((a,x)=>a+x.b.b,0)):''}`)+tb(`data-blf="manual" aria-pressed="${S.blf==='manual'}"`,'warn',manual.length?'warn':'',String(manual.length),'not fully on autopay');
+  $('#bl-tiles').innerHTML=tb('data-blf="all"','home','',money(tot),`${bills.length} bills a month`)+tb('data-jump="sb-sec"','repeat','',money(st),`${act.length} subscriptions`)+tb(`data-blf="soon" aria-pressed="${S.blf==='soon'}"`,'cal','',String(soon.length),`due soon${soon.length?' · '+money(soon.reduce((a,x)=>a+x.b.b,0)):''}`)+tb(`data-blf="manual" aria-pressed="${S.blf==='manual'}"`,'warn',manual.length?'warn':'',String(manual.length),'not fully on autopay');
   // next month, projected: storage-style bars for bills (by category) and subscriptions (by service)
   {const nm=new Date(T0.getFullYear(),T0.getMonth()+1,1),mname=MF[nm.getMonth()],el=$('#bl-proj');
    if(!bills.length&&!act.length)el.innerHTML='';
@@ -1500,14 +1500,14 @@ function rBills(){
     const head=`<div class="pj-head"><div><b class="pj-big">${money(tot+st)}</b><span class="pj-cap">in bills and subscriptions${esc(rng)}</span></div><div class="pj-split"><span><b>${bills.length}</b> bill${bills.length===1?'':'s'}</span><span><b>${act.length}</b> subscription${act.length===1?'':'s'}</span></div></div>`;
     const brow=bills.length?`<div class="pj-row"><div class="pj-l"><b>Bills</b><span>${money(tot)} a month</span></div>${sbar(bp,'Bills by category')}${split.length>1||by.man+by.min>0?`<p class="pj-note">${split.map(([v,l,c])=>`<span style="white-space:nowrap"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c};margin-right:6px"></i>${money(v)} ${l}</span>`).join(' · ')}${by.man+by.min>0?` <button class="linkbtn" type="button" data-blf="manual">See which</button>`:''}</p>`:''}</div>`:'';
     const srow=act.length?`<div class="pj-row"><div class="pj-l"><b>Subscriptions</b><span>${cents(st)} a month</span></div>${sbar(sp,'Subscriptions by service')}</div>`:'';
-    el.innerHTML=panel('bl-proj',`Next month · ${mname}`,`${money(tot+st)} projected`,head+brow+srow);wireSbar(el)}}
+    el.innerHTML=panel('bl-proj',`Next month · ${mname}`,`${money(tot+st)} projected`,head+brow+srow,'',innerWidth>600);wireSbar(el)}}
   const bRow=({b,i,d})=>{const man=/^no/i.test(b.auto||'');return `<div class="bill${man?' warn':''}"><div class="dbadge">${d?`<b>${d.getDate()}</b><span>${MN[d.getMonth()]}</span>`:'<b>—</b>'}</div><span class="ibox${man?' warn':''}">${icon(billIcon(b))}</span><div><div class="t">${esc(b.n)}</div><div class="bdgs">${autoBadge(b.auto)}${b.cat?bdg(b.cat,'dim'):''}</div></div><div class="amt2">${cents(b.b)}<small>a month</small></div><div class="bact"><button class="ebtn" type="button" data-bill-edit="${i}" aria-label="Edit ${esc(b.n)}" title="Edit">${PENCIL}</button></div>${notesBox(bullets(b.note))}</div>`};
-  const FL={soon:['due in the next 7 days',x=>x.d&&(x.d-T0)/864e5<=7,'Due in the next 7 days'],manual:['not fully on autopay',x=>/^no|min/i.test(x.b.auto||''),'Not fully on autopay']};
+  const FL={soon:['due soon',x=>x.d&&(x.d-T0)/864e5<=10,'Due soon'],manual:['not fully on autopay',x=>/^no|min/i.test(x.b.auto||''),'Not fully on autopay']};
   let html='';
   if(S.blf&&FL[S.blf]){const [lab,f,ttl]=FL[S.blf],rows=bills.filter(f);
     html=`<div class="fbar" role="status">${icon('filter')}<span>Showing ${rows.length} bill${rows.length===1?'':'s'} ${lab}.</span><button class="btn sm" type="button" data-blf="all">Show all bills</button></div>`+(rows.length?panel('bl-f-'+S.blf,ttl,`${rows.length} · ${money(rows.reduce((a,x)=>a+x.b.b,0))}`,rows.map(bRow).join('')):'<p class="empty" style="padding:16px 0">None right now.</p>');
   }else{
-  const groups=[['This week',x=>x.d&&(x.d-T0)/864e5<=7],['Later this month',x=>x.d&&x.d.getMonth()===T0.getMonth()],['Next month',x=>x.d],['No set date',()=>true]];
+  const groups=[['Due soon',x=>x.d&&(x.d-T0)/864e5<=10],['Later this month',x=>x.d&&x.d.getMonth()===T0.getMonth()],['Next month',x=>x.d],['No set date',()=>true]];
   const used=new Set();
   for(const [g,f] of groups){const rows=bills.filter(x=>!used.has(x)&&f(x));rows.forEach(x=>used.add(x));if(!rows.length)continue;
     html+=panel('bl-'+g.replace(/\W/g,''),g,`${rows.length} · ${money(rows.reduce((a,x)=>a+x.b.b,0))}`,rows.map(bRow).join(''))}
@@ -3033,7 +3033,7 @@ boot();
 const setNav=()=>document.documentElement.style.setProperty('--navh',((document.querySelector('header')||{}).offsetHeight||0)+'px');addEventListener('resize',setNav);setTimeout(setNav,50);
 /* ---------- dashboard widgets ---------- */
 const WIDGETS={bal:{n:'Checking balance',d:'Daily balance with Month and Year views',z:'l',ic:'pct'},figs:{n:'Month at a glance',d:'Take-home, spent, kept and lowest balance',z:'l',ic:'cal'},util:{n:'Credit card use',d:'Total utilization across your cards',z:'l',ic:'card'},where:{n:'Where it went',d:'Spending by group, donut and budget bars',z:'l',ic:'bag'},att:{n:'Needs attention',d:'Due dates, overspending and open items',z:'l',ic:'warn'},
-  bills:{n:'Upcoming bills',d:'What\'s due in the next two weeks',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'bank'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'pct'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
+  bills:{n:'Upcoming bills',d:'What\'s due soon',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'bank'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'pct'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
 const DASH_DEFAULT=[{id:'bal',z:'l'},{id:'figs',z:'l'},{id:'util',z:'l'},{id:'where',z:'l'},{id:'att',z:'l'}];
 const dashLayout=()=>(S.dashDraft||S.cfg.dash||DASH_DEFAULT).filter(x=>WIDGETS[x.id]);
 function layoutDash(){
@@ -3068,9 +3068,9 @@ document.addEventListener('click',e=>{
 });
 function rWidgets(){
   const on=new Set(dashLayout().map(x=>x.id)),m=S.month;
-  if(on.has('bills')){const bl=S.cfg.bills.filter(b=>b.due&&b.b>0).map(b=>({b,d:nextDue(b.due)})).filter(x=>x.d&&(x.d-T0)/864e5<=14).sort((a,b)=>a.d-b.d);
-    $('#wb-meta').textContent=`${bl.length} · ${money(bl.reduce((a,x)=>a+x.b.b,0))} in 14 days`;
-    $('#wb-body').innerHTML=bl.length?`<div class="mini">${bl.slice(0,8).map(({b,d})=>`<div class="mrow"><span><b style="font-weight:600">${d.getDate()} ${MN[d.getMonth()]}</b> · ${esc(b.n)}</span><span class="rv">${cents(b.b)}</span><small>${autoBadge(b.auto)}</small></div>`).join('')}</div><p style="margin:12px 0 0"><a class="go" href="#bills">Open Bills ›</a></p>`:'<p class="mute">Nothing due in the next two weeks.</p>'}
+  if(on.has('bills')){const bl=S.cfg.bills.filter(b=>b.due&&b.b>0).map(b=>({b,d:nextDue(b.due)})).filter(x=>x.d&&(x.d-T0)/864e5<=10).sort((a,b)=>a.d-b.d);
+    $('#wb-meta').textContent=`${bl.length} · ${money(bl.reduce((a,x)=>a+x.b.b,0))} due soon`;
+    $('#wb-body').innerHTML=bl.length?`<div class="mini">${bl.slice(0,8).map(({b,d})=>`<div class="mrow"><span><b style="font-weight:600">${d.getDate()} ${MN[d.getMonth()]}</b> · ${esc(b.n)}</span><span class="rv">${cents(b.b)}</span><small>${autoBadge(b.auto)}</small></div>`).join('')}</div><p style="margin:12px 0 0"><a class="go" href="#bills">Open Bills ›</a></p>`:'<p class="mute">Nothing due soon.</p>'}
   if(on.has('debt')){const ds=S.cfg.debts.filter(d=>d.bal>0).map(d=>({d,est:debtCalc(d).est})).sort((a,b)=>b.est-a.est),tot=ds.reduce((a,x)=>a+x.est,0),pay=ds.reduce((a,x)=>a+(+x.d.pay||0),0),mx=Math.max(1,...ds.map(x=>x.est));
     const pr=S.cfg.debts.flatMap(d=>(d.promos||[]).map(p=>({...p,dn:d.n}))).sort((a,b)=>a.ends<b.ends?-1:1)[0];
     $('#wd-meta').textContent=`${money(tot)} · ${money(pay)}/mo`;
