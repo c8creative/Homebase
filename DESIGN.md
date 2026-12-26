@@ -48,7 +48,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 ## Patterns
 | Pattern | Rule | Shared part |
 |---|---|---|
-| Page header | Icon, title, one short line of status, then actions | `.hh`, `.hico` |
+| Page header | Icon, title, one short line of status, then actions. **An icon-only tool sits level with the title at the right edge**, never on a row of its own; the text below keeps the full width. Only labeled buttons ("Add a bill") get a row | `.ptop`, `.dtools`, `.hh`, `.hico` |
 | Card | Icon, title, quiet detail, arrow at the right edge. **Every card made with `panel()` has an icon.** Section headings, budget groups (color dot) and insights don't need one. Stores and subscriptions keep letter tiles | `panel()`, `.panel`, `.hic` |
 | Card footer | Full-width row with a thin divider, a label and an arrow, at least 44 px tall, for every "show all", "see all", "open" and "more" link in a card | `.cfoot` |
 | Tiles | Icon, figure, label. An arrow appears only if it opens something. Two columns until four fit. **Tiles always describe what's open:** inside a group, category or store they show that part only, for the chosen month | `.tiles`, `.tile` |
@@ -146,5 +146,6 @@ Remove a line when it's fixed.
 | 12/26/2026 | Amounts sit in line with the name, not stacked on the right |
 | 12/26/2026 | Tiles inside a group, category or store cover only that part, for the chosen month |
 | 12/26/2026 | Insights & chat is a full menu item, the same size and weight as the others |
+| 12/26/2026 | Icon-only page tools (Categories, Customize) sit beside the title, not under the text |
 | 12/26/2026 | Toward debt is blue on bars and its main total |
 | 12/26/2026 | Red means over budget or needs action |
