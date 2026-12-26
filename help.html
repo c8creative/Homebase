@@ -53,7 +53,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
     <div class="grp">Start here</div>
     <a href="#ways">Ways to use it</a><a href="#start">Getting started</a><a href="#around">Getting around</a><a href="#tour">The tour &amp; demo</a>
     <div class="grp">Using the app</div>
-    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#categories">Managing categories</a><a href="#accounts">Accounts &amp; debts</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
+    <a href="#import">Importing transactions</a><a href="#budgets">Budgets &amp; categories</a><a href="#categories">Managing categories</a><a href="#notcounted">Not-spending money</a><a href="#rules">Sorting rules</a><a href="#accounts">Accounts &amp; debts</a><a href="#banksync">Bank sync (SimpleFIN)</a><a href="#plan">Payoff plan</a><a href="#bills">Bills &amp; subscriptions</a><a href="#dashboard">The dashboard</a><a href="#ai">Insights &amp; chat (AI)</a><a href="#backup">Backup &amp; restore</a><a href="#install">Install, offline &amp; updates</a>
     <div class="grp">Policies</div>
     <a href="#privacy">Privacy policy</a><a href="#faq">Troubleshooting</a>
   </nav>
@@ -63,17 +63,16 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p class="lead">A personal finance dashboard: spending, bills, debts and trends in one place. This guide covers setup, everyday use, and exactly where your data goes.</p>
 
 <h2 id="ways">Ways to use it</h2>
-<p>Homeba$e is one app that runs in different places. What you can do is the same; what differs is where your data is saved and which AI it uses.</p>
+<p>Homeba$e runs in your web browser. What you can do is the same either way; what differs is where your data is saved.</p>
 <div class="cards">
   <div class="card"><h3>Sign in with Google</h3><p>The recommended way. Your data is saved in a private, hidden Homeba$e folder in your own Google Drive and follows you to any device. AI uses your own Gemini key.</p></div>
   <div class="card"><h3>Without an account</h3><p>Your data stays in that browser on that computer, and nothing is uploaded. AI is optional, with your own key.</p></div>
-  <div class="card"><h3>Inside Claude</h3><p>For people who already use Claude: open it as a Claude artifact, your data saves to your Claude account, and Claude powers the AI.</p></div>
 </div>
 
 <h2 id="start">Getting started</h2>
 <ol class="steps">
   <li><b>Start your budget.</b> On the welcome screen, choose <b>Start my budget</b>. It sets up spending categories and common rules for sorting transactions. Set monthly amounts any time, and add new categories when you need them.</li>
-  <li><b>Import your transactions.</b> Export a file from your bank, card or Rocket Money, then on <b>Import &amp; budgets</b> choose <b>Import transactions</b> and drop it in. See <a href="#import">Importing transactions</a>.</li>
+  <li><b>Import your transactions.</b> Export a file from your bank, card or Rocket Money, then choose <b>Import transactions</b> on the Transactions page (or <b>Settings → Data &amp; backups → Import</b>) and drop it in. See <a href="#import">Importing transactions</a>.</li>
   <li><b>Add your accounts.</b> In <b>Connected accounts</b>, add your checking account, cards and loans. Enter a card's or loan's balance to see it under Debts. See <a href="#accounts">Accounts &amp; debts</a>.</li>
   <li><b>Add your bills and subscriptions</b> on the Bills page so due dates show up in Needs attention.</li>
   <li><b>Make a backup.</b> Once things look right, download a backup. See <a href="#backup">Backup &amp; restore</a>.</li>
@@ -90,11 +89,13 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <tr><td>Tablet</td><td>A slim rail of icons on the left (landscape tablets get the full sidebar)</td><td>The ‹ month › switcher at the top</td><td>The gear, top right</td></tr>
   <tr><td>Phone</td><td>Tap the <b>logo</b> (with ☰) at the top left to open the menu: every section, plus Connected accounts, Settings, the tour and Help. Tap a section, the dimmed page or ✕, or swipe the menu left, to close it.</td><td>Tap the month button at the top to pick from a grid of months</td><td><b>Menu → Settings</b></td></tr>
 </table>
+<p>The <b>refresh</b> button (two curved arrows, at the top) pulls in the latest data: anything saved from your other devices, and new transactions from bank sync if it hasn't run in the last hour. Use it after importing on another device or syncing your accounts. It's also under Settings → Accounts &amp; sync.</p>
 <p>The sparkle button at the top opens <b>Insights &amp; chat</b>. Your initial at the top right opens the account menu: sign-in status, downloads, the demo and <b>Sign out</b>. On a phone, Settings, the account menu and the month picker slide up from the bottom; tap the dimmed page or swipe down to close them.</p>
-<p><b>Light or dark:</b> the app starts in light mode. Choose Light, Dark or System under Settings → Appearance.</p>
+<p><b>Settings</b> (the gear) opens in its own window with sections down the side: <b>General</b> (your name, light or dark), <b>AI</b> (your key), <b>Accounts &amp; sync</b> (where your data is saved, connected accounts, bank sync), <b>Data &amp; backups</b> (import, backup, restore, export) and <b>Help &amp; about</b> (the tour, help, install, version). On a phone the sections are tabs across the top.</p>
+<p><b>Light or dark:</b> the app starts in light mode. Choose Light, Dark or System under Settings → General.</p>
 
 <h2 id="tour">The tour &amp; demo</h2>
-<p><b>The tour</b> points out each part of the app with short callouts: sections, the month picker, the dashboard, Insights, importing, budgets, accounts, debts, settings and backups. Start it from the welcome screen or any time from <b>Settings (the gear) → Take the tour</b>, or on a phone from the menu (tap the logo) → <b>Take the tour</b>. Use the arrow keys or the buttons; <kbd>Esc</kbd> ends it.</p>
+<p><b>The tour</b> points out each part of the app with short callouts: sections, the month picker, the dashboard, Insights, importing, budgets, accounts, debts, settings and backups. Start it from the welcome screen or any time from <b>Settings (the gear) → Help &amp; about → Take the tour</b>, or on a phone from the menu (tap the logo) → <b>Take the tour</b>. Use the arrow keys or the buttons; <kbd>Esc</kbd> ends it.</p>
 <p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (your initial, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
 
 <h2 id="import">Importing transactions</h2>
@@ -117,7 +118,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <div class="note"><p>Payments from checking to a card are counted as transfers when that card's own purchases are imported, so nothing is counted twice.</p></div>
 
 <h2 id="budgets">Budgets &amp; categories</h2>
-<p>On <b>Import &amp; budgets</b>, budgets are grouped into cards (Bills, Food, Shopping and so on), each with its total. Type a monthly amount for each category; changes save as you type, and the line above the cards shows how much you've budgeted against your expected income. The dashboard and Spending page show how each category and group is tracking, and anything over budget is flagged in Needs attention. Use <b>Add or rename categories</b> above the cards to change the list.</p>
+<p>On <b>Budgets</b>, budgets are grouped into cards (Bills, Food, Shopping and so on), each with its total. Type a monthly amount for each category; changes save as you type, and the line above the cards shows how much you've budgeted against your expected income. The dashboard and Spending page show how each category and group is tracking, and anything over budget is flagged in Needs attention. Use <b>Add or rename categories</b> above the cards to change the list.</p>
 
 <h2 id="categories">Managing categories</h2>
 <p>On <b>Spending</b>, choose <b>Manage categories</b>. (Inside a category, the button reads <b>Edit this category</b> and opens it directly.) You can:</p>
@@ -140,19 +141,48 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 </ul>
 <p>On <b>Debts</b>, tap an account to see its terms and notes, and use <b>Update balance</b> whenever you have a fresh number. Card use (utilization) shows your balances against your limits, with a mark at 30%. <b>What you owe</b> breaks your total down by account in one bar, with loans and cards totaled separately.</p>
 
+<h3 id="notcounted">Money that isn't spending</h3>
+<p>Some money leaves your account without being spent: money you lend a friend, a bill you front for someone, or money you pass along. Open <b>Spending → Manage categories</b>, edit a group (or add a new one, such as "Money for others" with categories like <i>Lent to friends</i> and <i>Paid back to me</i>) and turn off <b>Count as spending</b>. That group stays out of spending, budgets and money in, and shows on its own under <b>Not counted as spending</b>, next to Toward debt. Turn on <b>Track what's owed back to me</b> to see a running total of what's still owed: everything that went out minus everything that came back, across all months. A month never turns red because of money in these groups. Money you give with no plan to get it back (gifts) is still spending.</p>
+<p>For a dinner you split, there's an easier way: put the money your friend sends back in the same category as the dinner, and the two net out.</p>
+<h3 id="rules">Sorting rules</h3>
+<p>New imports and bank syncs are sorted by rules: if a description contains certain words, it goes to a category. When you change a transaction's category, Homeba$e offers to <b>sort future transactions like this automatically</b> and suggests the words to match. For Zelle and Cash App lines it suggests the person's name, and only for the same direction (money out to them, or money in from them), so payments to a friend can go to <i>Lent to friends</i> and their payments back to <i>Paid back to me</i>. Venmo lines from most banks don't say who the money went to, so a rule would catch every Venmo payment; sort those by hand.</p>
+<p>See and change every rule under <b>Transactions → Sorting rules</b> (also in Manage categories). Rules are checked top to bottom, and the first match wins. You can edit the words, category and direction, move a rule up, delete it, add your own, sort past transactions by a rule, or sort uncategorized transactions that now match. Each rule shows whether it's a starter rule, one you added, or one learned from your edits.</p>
+
+<h2 id="banksync">Bank sync (SimpleFIN)</h2>
+<p>Instead of exporting CSVs, you can link your banks through <a href="https://beta-bridge.simplefin.org/" rel="noopener">SimpleFIN Bridge</a>, an independent service that shares read-only transaction data with apps you choose. It costs about $15 a year, paid to SimpleFIN. It can't move money, and Homeba$e never sees your bank passwords.</p>
+<ol>
+  <li>Sign up at SimpleFIN Bridge and connect your banks there.</li>
+  <li>Create a setup token for a new app and copy it.</li>
+  <li>In Homeba$e, open <b>Connected accounts</b>, paste the token under <b>Automatic bank sync</b> and choose <b>Link</b>.</li>
+  <li>Match each SimpleFIN account to the Homeba$e account it feeds, or add it as a new one.</li>
+</ol>
+<p>After that, Homeba$e checks SimpleFIN once a day when you open it (SimpleFIN itself updates about once a day), or choose <b>Sync now</b>. Checking and card accounts you already import bring in new transactions, sorted by your rules; anything already imported from a CSV is recognized and skipped. Loans and other cards bring in their balances, which update the Debts page. Pending transactions wait until they post.</p>
+<p><b>Where your data comes from</b> on Connected accounts lists every account and how its data arrives: synced by SimpleFIN, a CSV you import, or a balance you update. Accounts SimpleFIN can't reach stay on CSV imports or manual balances; <b>Check support</b> searches SimpleFIN's list of banks for each one. If SimpleFIN reports a problem (for example, a bank asking you to sign in again), its message shows on the same page.</p>
+<p>The access link SimpleFIN gives Homeba$e is saved in your browser and, with Google sign-in, in your private Drive folder, like your AI key. It isn't included in downloaded backups. <b>Unlink</b> removes it from Homeba$e; to fully revoke access, also delete the connection in SimpleFIN Bridge.</p>
+
+<h2 id="plan">Payoff plan</h2>
+<p><b>Payoff plan</b> (in the menu, under Debts) helps you decide how to pay off what you owe. It averages your money in and spending over your last three full months, subtracts your minimum payments, and shows the <b>room</b> you have each month. Slide the <b>extra</b> amount (or tap a suggestion) to see what changes.</p>
+<ul>
+  <li><b>Compare plans:</b> <i>highest interest first</i> (costs the least interest), <i>smallest balance first</i> (quicker first payoffs) and <i>minimums only</i>, each with a debt-free date and total interest. Choose <b>Use this plan</b> to keep one.</li>
+  <li><b>Your plan:</b> what to pay this month, and when each debt is paid off. When a debt is gone, its payment rolls into the next.</li>
+  <li><b>0% promos:</b> balances with deferred interest (common on store cards) get money set aside so they're cleared before their deadlines. If the amount isn't enough, the plan says how much more would do it.</li>
+  <li><b>AI suggestions</b> (with your AI key): ideas for where extra money could come from in your budget, deadlines to watch, and how the plans compare for you.</li>
+</ul>
+<p>It's an estimate: minimum payments are held steady, new card purchases aren't included, and cards without a known APR assume 24% after any 0% period (add the real APR on Connected accounts). Not financial advice.</p>
+
 <h2 id="bills">Bills &amp; subscriptions</h2>
 <p>On the Bills page, choose <b>Add a bill</b> for anything you pay monthly: rent, utilities, phone, insurance, loan payments. Give it a due day and say whether it's on autopay. Bills due soon, and bills you pay by hand, appear in Needs attention.</p>
 <p>At the top, <b>Next month</b> projects what your bills and subscriptions will cost, with a bar for each showing how the total breaks down (by category for bills, by service for subscriptions) and how much goes out on autopay. The four tiles open what they count: tap <b>due in 7 days</b> or <b>not fully on autopay</b> to list just those bills, and <b>Show all bills</b> to go back.</p>
 <p>Choose <b>Add a subscription</b> for streaming, apps and memberships. Mark one canceled when you stop it; it moves to the Canceled list so you can see what you've cut. Every bill and subscription has an <b>Edit</b> button to change or remove it.</p>
 
 <h2 id="dashboard">The dashboard</h2>
-<p>The Overview shows the month you pick at the top. Cards include your checking balance (Month or Year view), the month at a glance, card use, where the money went, and what needs attention. Tap any bar or slice to drill into it. The four figures are color-coded: take-home pay and what you kept in green, spending in orange, your lowest balance in yellow, and red if you spent more than came in. <b>Needs attention</b> groups bills due soon, categories over budget, and deadlines; tap a bill or category to open it, or choose <b>Done</b> to clear a deadline.</p>
+<p>The Overview shows the month you pick at the top. Cards include your checking balance (Month or Year view), the month at a glance, card use, where the money went, and what needs attention. Tap any bar or slice to drill into it. The figures are color-coded: take-home pay and what you kept in green, spending in orange, what you paid <b>toward debt</b> in blue, your lowest balance in yellow, and red when more went out than came in. Loan and card payments (the <b>Debt payments</b> group) aren't counted as spending: paying more than planned shows as <b>extra payoff</b>, never as over budget, and a month only turns red if your spending plus your regular payments were more than came in. If you paid extra from savings, the Kept figure shows what came from savings instead of a red overspent number. <b>Needs attention</b> groups bills due soon, categories over budget, and deadlines; tap a bill or category to open it, or choose <b>Done</b> to clear a deadline.</p>
 <p>Choose <b>Customize</b> to rearrange cards by dragging, change their size, remove them, or add others: upcoming bills, debt overview, monthly trend, subscriptions and insights. Choose <b>Done</b> to save the layout.</p>
 
 <h2 id="ai">Insights &amp; chat (AI)</h2>
 <p>The sparkle button at the top opens <b>Insights</b>, a review of the month against your budgets and earlier months with suggestions, and <b>Chat</b>, where you ask questions such as "Where did most of my money go this month?". The badge counts the month's findings.</p>
 <h3>Turning on AI</h3>
-<p>Open <b>Insights</b> (the sparkle button) and use <b>Connect Gemini</b>: get a key from Google AI Studio, paste it in and choose Connect. The app checks the key right away. You can also manage it under <b>Settings → AI for Insights &amp; chat</b>, where OpenAI is available as an alternative. With Google sign-in, your key is saved in your private Drive folder, so your other devices pick it up. Without a key, everything except Insights and chat still works. Inside Claude, AI works automatically.</p>
+<p>Open <b>Insights</b> (the sparkle button) and use <b>Connect Gemini</b>: get a key from Google AI Studio, paste it in and choose Connect. The app checks the key right away. You can also manage it under <b>Settings → AI</b>, where OpenAI is available as an alternative. With Google sign-in, your key is saved in your private Drive folder, so your other devices pick it up. Without a key, everything except Insights, chat and Payoff plan suggestions still works.</p>
 <table>
   <tr><th>Service</th><th>Where to get a key</th><th>Privacy</th></tr>
   <tr><td>Google Gemini</td><td><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a></td><td>Turn on billing for the key's project (see below). Costs are typically a few cents a month for personal use.</td></tr>
@@ -169,35 +199,34 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 
 <h2 id="install">Install, offline &amp; updates</h2>
 <ul>
-  <li><b>Install:</b> In Chrome, choose <b>Install as an app</b> in Settings or the install icon in the address bar. On a phone, use your browser's <b>Add to Home Screen</b>; the Homeba$e logo becomes the app icon. If your phone or computer is in dark mode when you add or install it, you get the navy icon; in light mode, the white one. The icon doesn't switch afterward, so to change it, remove the app and add it again in the other mode. In Safari on a Mac, choose <b>File → Add to Dock</b>.</li>
+  <li><b>Install:</b> In Chrome, choose <b>Settings → Help &amp; about → Install</b> or the install icon in the address bar. On a phone, use your browser's <b>Add to Home Screen</b>; the Homeba$e logo becomes the app icon. If your phone or computer is in dark mode when you add or install it, you get the navy icon; in light mode, the white one. The icon doesn't switch afterward, so to change it, remove the app and add it again in the other mode. In Safari on a Mac, choose <b>File → Add to Dock</b>.</li>
   <li><b>iPhone and iPad with Google sign-in:</b> Google doesn't allow sign-in inside apps added to the Home Screen, and it shows "This browser or app may not be secure." Use Homeba$e in Safari instead. For an icon, tap <b>Share → Add to Home Screen</b> in Safari and turn off <b>Open as Web App</b>, so the icon opens in Safari. Using it without an account works fine as a Home Screen app.</li>
   <li><b>Offline:</b> once it has been opened, Homeba$e loads without internet. AI features need a connection.</li>
   <li><b>Updates:</b> new versions arrive automatically the next time you open the app, with a short note about what changed. Your data isn't touched by updates.</li>
+  <li><b>Homeba$e Beta:</b> the next version, before everyone gets it, at <a href="https://c8creative.github.io/Homebase/beta/">c8creative.github.io/Homebase/beta</a>. It has its own app icon (with a Beta badge) and can be installed next to the regular app. The beta keeps its own copy of your data: choose <b>Copy my data from Homeba$e</b> when you first open it, or <b>Copy data from Homeba$e</b> in Settings → Data &amp; backups for a fresh copy later. Your regular data is never changed by the beta, and what you change in the beta stays there. Your theme, AI key and bank-sync link are shared.</li>
 </ul>
 
 <h2 id="privacy">Privacy policy</h2>
-<p class="mute">Effective December 12, 2026</p>
+<p class="mute">Effective December 19, 2026</p>
 <p>Homeba$e is a personal project, not a company. It has no advertising, no analytics, no tracking and no server of its own. This policy explains what data the app handles and where it goes, for each way of using it.</p>
 <h3>What the app handles</h3>
-<p>Only what you put in: transactions you import, budgets, categories, accounts, debts, bills, subscriptions, notes, saved insights, your display name and, on the web, your AI key and settings.</p>
+<p>Only what you put in: transactions you import, budgets, categories, accounts, debts, bills, subscriptions, notes, saved insights and payoff plans, your display name, your AI key and settings, and, if you turn on bank sync, the SimpleFIN access link and the transactions and balances it brings in.</p>
 <h3>Where it's stored and who can see it</h3>
 <table>
   <tr><th>Mode</th><th>Where your data is</th><th>Who can read it</th></tr>
   <tr><td>Sign in with Google</td><td>In Homeba$e's hidden app folder in your own Google Drive.</td><td>Only you. The app asks only for access to its own folder, not the rest of your Drive. The app's maker cannot open your Drive.</td></tr>
   <tr><td>Without an account</td><td>In your browser on your computer (browser storage). Nothing is uploaded.</td><td>Only you, on that computer and browser.</td></tr>
-  <tr><td>Inside Claude</td><td>In the artifact's storage on your Claude account, operated by Anthropic.</td><td>Only you. Other people using the same app keep separate, private data that you can't see, and they can't see yours.</td></tr>
 </table>
 <h3>AI services</h3>
-<p>AI is optional. When you use Insights, chat or AI categorizing, the data needed for that request is sent directly from your browser to the service you chose (Google Gemini or OpenAI on the web; Anthropic's Claude inside Claude) and is handled under that company's terms and privacy policy. See <a href="#ai">what the AI sees</a>, and the note on Gemini's free tier.</p>
+<p>AI is optional. When you use Insights, chat or AI categorizing, the data needed for that request is sent directly from your browser to the service you chose (Google Gemini or OpenAI) and is handled under that company's terms and privacy policy. See <a href="#ai">what the AI sees</a>, and the note on Gemini's free tier.</p>
 <h3>Other connections</h3>
-<p>The web version loads from GitHub Pages, which, like any web host, receives standard request information such as your IP address. The app may load fonts from Google Fonts. Links to your banks open their own websites, which Homeba$e doesn't control.</p>
+<p>If you turn on <a href="#banksync">bank sync</a>, your browser contacts SimpleFIN Bridge directly, about once a day, to fetch your transactions and balances. SimpleFIN and its data provider handle your bank connection under their own terms and privacy policy; Homeba$e never sees your bank sign-in. The web version loads from GitHub Pages, which, like any web host, receives standard request information such as your IP address. The app may load fonts from Google Fonts. Links to your banks open their own websites, which Homeba$e doesn't control.</p>
 <h3>Cookies and storage</h3>
-<p>Homeba$e sets no cookies. It uses your browser's storage only to save your data and preferences (theme, menu state, layout, AI settings).</p>
+<p>Homeba$e sets no cookies. It uses your browser's storage only to save your data and preferences (theme, menu state, layout, AI settings and the bank-sync link).</p>
 <h3>Deleting your data</h3>
 <ul>
   <li><b>On the web:</b> clear site data for the Homeba$e address in your browser settings. Download a backup first if you want to keep anything.</li>
   <li><b>Google Drive:</b> in Google Drive settings, under Manage apps, choose Homeba$e and delete its hidden app data. Remove its access in your Google Account's security settings.</li>
-  <li><b>Inside Claude:</b> remove accounts and their imported data on the Connected accounts page. Deleting the artifact erases all of its stored data.</li>
 </ul>
 <h3>Security</h3>
 <p>The app's code is public on GitHub, so anyone can see exactly what it does, and every change is visible in its history. Keep your device, browser and accounts secure; anyone using your unlocked computer and browser can open your data.</p>

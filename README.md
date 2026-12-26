@@ -25,6 +25,14 @@ Not sure yet? **Explore the demo** shows the app with made-up data, and **Take t
 
 Tap a transaction to change its category: search the list, or type a new name to create one. **Spending → Manage categories** lets you rename, regroup, add and delete categories and groups.
 
+## Debts and the payoff plan
+
+Loan and card payments count as progress on what you owe, not as spending: paying more than planned shows as extra payoff. **Payoff plan** compares paying the highest interest first, the smallest balance first and minimums only, with a debt-free date for each.
+
+## Bank sync (optional)
+
+Link your banks through [SimpleFIN Bridge](https://beta-bridge.simplefin.org/) (about $15 a year, paid to SimpleFIN, read-only) and Homeba$e brings in new transactions and balances once a day. **Connected accounts** shows which accounts sync and which still need a CSV import or a balance update. See [help](https://c8creative.github.io/Homebase/help.html#banksync).
+
 ## AI insights and chat (optional)
 
 Open **Insights** (the sparkle button) and choose **Connect Gemini**, or use **Settings**:

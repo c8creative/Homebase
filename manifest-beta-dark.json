@@ -1,0 +1,28 @@
+{
+ "name": "Homeba$e Beta",
+ "short_name": "Homeba$e Beta",
+ "description": "Beta of Homeba$e, the personal finance dashboard: try new features on your own data before they reach everyone.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0a2540",
+ "theme_color": "#0a2540",
+ "icons": [
+  {
+   "src": "icon-beta-dark-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-beta-dark-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-beta-dark-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
