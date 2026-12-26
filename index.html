@@ -2121,18 +2121,46 @@ function balFits(rows,acct){
   if(cashOld||cashNew||cardOld||cardNew)return {ok:true,order:cashOld||cardOld?'old':'new'};
   return {ok:false};
 }
-function savedLayout(sig){return ((S.cfg&&S.cfg.impLayouts)||[]).find(x=>x.sig===sig)||null}
-function suggestAccount(name,hint){
-  const nm=(String(name||'')+' '+String(hint||'')).toLowerCase();
-  const list=accounts().filter(a=>a.k);
-  const hit=list.find(a=>[a.n,a.inst,a.id].some(x=>x&&String(x).length>2&&nm.includes(String(x).toLowerCase().split(/[ (]/)[0])));
-  if(hit)return hit;
-  const last4=(nm.match(/(\d{4})/)||[])[1];
-  if(last4){const m=list.find(a=>String(a.n+' '+a.id+' '+(a.note||'')).includes(last4));if(m)return m}
-  if(/card|visa|mastercard|amex/.test(nm)){const cards=list.filter(a=>String(a.k).startsWith('card:'));if(cards.length===1)return cards[0]}
+function savedLayouts(){return (S.cfg&&S.cfg.impLayouts)||[]}
+function savedLayout(sig){return savedLayouts().find(x=>x.sig===sig)||null}
+function savedFor(sig,acct){return savedLayouts().find(x=>x.sig===sig&&x.acct===acct)||null}
+function fileNamePattern(name){return String(name||'').toLowerCase().replace(/\.(csv|ofx|qfx)$/,'').replace(/20\d{2}[-_.]?\d{2}[-_.]?\d{2}/g,'').replace(/\d{1,2}[-_.]\d{1,2}[-_.]20\d{2}/g,'').replace(/[^a-z]+/g,' ').trim()}
+function acctChoices(){
+  const pending=((S.imp&&S.imp.drafts)||[]).flatMap(d=>d.pending||[]);
+  const seen=new Set(),out=[];
+  for(const a of [...accounts().filter(x=>x.k),...pending]){if(!a.k||seen.has(a.k))continue;seen.add(a.k);out.push(a)}
+  return out;
+}
+function acctName(k){const a=acctChoices().find(x=>x.k===k);return a?a.n:(k||'')}
+function fileAccountIds(name,text,last4){
+  const head=String(text||'').split(/\r?\n/).slice(0,8).join(' ');
+  const blob=String(name||'')+' '+head+' '+(last4||'');
+  return [...new Set((blob.match(/\d{4,}/g)||[]).filter(id=>!(/^(19|20)\d{2}$/.test(id)||/^(19|20)\d{6}$/.test(id))))];
+}
+function accountsIdentified(name,text,last4){
+  const ids=fileAccountIds(name,text,last4),list=acctChoices();
+  const byId=list.filter(a=>ids.some(id=>String(a.n+' '+(a.note||'')+' '+a.id+' '+(a.last4||'')).includes(id)));
+  if(byId.length===1)return byId[0];
+  const pat=fileNamePattern(name);
+  if(pat){const hits=savedLayouts().filter(x=>x.filePat===pat&&list.some(a=>a.k===x.acct));
+    const keys=[...new Set(hits.map(x=>x.acct))];
+    if(keys.length===1)return list.find(a=>a.k===keys[0])||null}
   return null;
 }
-function acctChoices(){return accounts().filter(a=>a.k)}
+function uniqueKnownAccount(fmt){
+  const list=acctChoices();
+  if(fmt==='Capital One checking'){const chk=list.filter(a=>a.k==='chk'||/checking/i.test(a.type||a.n||''));return chk.length===1?chk[0]:null}
+  if(fmt==='Capital One card'||fmt==='Citi card'){const cards=list.filter(a=>String(a.k).startsWith('card:'));return cards.length===1?cards[0]:null}
+  return null;
+}
+function suggestAccount(name,hint){
+  const id=accountsIdentified(name,hint,'');
+  if(id)return id;
+  const nm=(String(name||'')+' '+String(hint||'')).toLowerCase();
+  const list=acctChoices();
+  const hits=list.filter(a=>[a.n,a.inst].some(x=>x&&String(x).length>2&&nm.includes(String(x).toLowerCase().split(/[ (]/)[0])));
+  return hits.length===1?hits[0]:null;
+}
 function newAcctKey(type,id,pending){
   const card=/card/i.test(type);
   if(card)return 'card:'+id;
@@ -2142,22 +2170,24 @@ function newAcctKey(type,id,pending){
 }
 /* ---------- import: questions, then preview ---------- */
 function draftQuestions(d){
-  const q=[],saved=!d.ignoreSaved&&d.layout&&savedLayout(d.layout.sig);
-  if(saved&&!d.answers.usedSaved){
-    d.answers={...d.answers,dateOrder:saved.dateOrder||d.answers.dateOrder,flip:!!saved.flip,acct:saved.acct,usedSaved:true,fromSaved:true};
-    if(saved.acct&&!acctChoices().some(a=>a.k===saved.acct)&&!(d.pending||[]).some(a=>a.k===saved.acct))d.answers.acct=null;
-  }
+  const q=[];
   if(d.layout&&d.layout.dateAsk&&!d.answers.dateOrder)q.push({kind:'date',file:d.name,example:d.layout.dateExample});
   if(d.layout&&d.layout.pairAsk&&!d.answers.pairDone)q.push({kind:'pair',file:d.name,cols:d.layout.pairCols});
-  if(d.rows&&d.rows.length&&!d.answers.dirDone){
-    const known=d.rows.every(r=>r.dirKnown);
-    if(known){d.answers.dirDone=true;d.answers.flip=false}
-    else if(d.answers.fromSaved&&d.answers.flip!=null)d.answers.dirDone=true;
-    else{const s=sampleSpend(d.rows);q.push({kind:'dir',file:d.name,s:s.s,a:Math.abs(s.raw),raw:s.raw})}
-  }
   if(d.needAcct&&!d.answers.acct){
-    if(d.answers.fromSaved&&saved&&saved.acct)d.answers.acct=saved.acct;
-    else q.push({kind:'acct',file:d.name,suggest:d.suggest||null});
+    const identified=!d.ignoreSaved&&accountsIdentified(d.name,d.text||'',d.last4||'');
+    const ofxSaved=!d.ignoreSaved&&d.ofxHash&&savedLayouts().find(x=>x.ofxHash===d.ofxHash&&acctChoices().some(a=>a.k===x.acct));
+    const knownOne=!d.ignoreSaved&&d.knownFmt&&uniqueKnownAccount(d.fmt);
+    if(identified)d.answers.acct=identified.k;
+    else if(ofxSaved)d.answers.acct=ofxSaved.acct;
+    else if(knownOne)d.answers.acct=knownOne.k;
+    else q.push({kind:'acct',file:d.name,suggest:d.suggest||identified||null});
+  }
+  if(d.rows&&d.rows.length&&d.answers.acct&&!d.answers.dirDone){
+    const known=d.rows.every(r=>r.dirKnown);
+    const saved=!d.ignoreSaved&&d.layout&&savedFor(d.layout.sig,d.answers.acct);
+    if(known){d.answers.dirDone=true;d.answers.flip=false}
+    else if(saved&&saved.flip!=null){d.answers.flip=!!saved.flip;d.answers.dirDone=true;if(saved.dateOrder&&d.layout&&d.table){d.answers.dateOrder=saved.dateOrder;d.rows=rawGeneric(d.table,d.layout,saved.dateOrder);d.unread=d.rows.unread||[]}}
+    else{const s=sampleSpend(d.rows);q.push({kind:'dir',file:d.name,s:s.s,a:Math.abs(s.raw),raw:s.raw})}
   }
   if(d.answers.dirDone&&d.answers.acct&&d.rows&&!d.answers.balDone){
     const built=applyFlip(d.rows,!!d.answers.flip).map(r=>({...r,k:d.answers.acct}));
@@ -2177,13 +2207,13 @@ function finishDrafts(drafts){
     if(d.err){files.push({name:d.name,fmt:d.fmt||'Unrecognized',err:d.err,exp:d.exp});continue}
     if(d.skip){files.push({name:d.name,fmt:d.fmt,err:'Not saved. The amounts did not match the running balance.',exp:d.exp});continue}
     if(d.pp){files.push({name:d.name,fmt:d.fmt,pp:d.pp,exp:d.exp});continue}
-    if(d.known){files.push({name:d.name,fmt:d.fmt,rows:d.rows,exp:d.exp,unread:d.unread||[]});continue}
-    let rows=applyFlip(d.rows,!!d.answers.flip).map(r=>({...r,k:d.answers.acct}));
+    if(d.known&&d.fmt==='Rocket Money'){files.push({name:d.name,fmt:d.fmt,rows:d.rows,exp:d.exp,unread:d.unread||[]});continue}
+    let rows=(d.known?d.rows:applyFlip(d.rows,!!d.answers.flip)).map(r=>({...r,k:d.answers.acct||r.k}));
     if(rows.length>1&&rows[0].d>rows[rows.length-1].d)rows.reverse();
     files.push({name:d.name,fmt:d.fmt,rows,exp:d.exp,layout:d.layout,answers:d.answers,pending:d.pending||[],unread:d.unread||(d.rows&&d.rows.unread)||[]});
   }
   const I=prepare(files);I.drafts=drafts;I.pending=drafts.flatMap(d=>d.pending||[]);
-  I.layouts=drafts.filter(d=>d.layout&&d.answers&&d.answers.acct).map(d=>({sig:d.layout.sig,dateOrder:d.answers.dateOrder||d.layout.dateOrder||'mdy',flip:!!d.answers.flip,acct:d.answers.acct,name:d.name}));
+  I.layouts=drafts.filter(d=>d.answers&&d.answers.acct&&(d.layout||d.ofxHash||d.knownFmt)).map(d=>({sig:(d.layout&&d.layout.sig)||d.fmt||'file',dateOrder:(d.answers.dateOrder||(d.layout&&d.layout.dateOrder)||'mdy'),flip:!!d.answers.flip,acct:d.answers.acct,name:d.name,filePat:fileNamePattern(d.name),ofxHash:d.ofxHash||null}));
   return I;
 }
 function showImportState(){
@@ -2198,19 +2228,23 @@ function readImportFile(text,name){
     const o=parseOFX(text,name);
     if(o.err)return {name,fmt:o.fmt,err:o.err};
     const rows=(o.rows||[]).map(r=>({d:r.d,s:r.s,a:r.a,raw:r.a,dirKnown:true}));
-    return {name,fmt:o.fmt,rows,needAcct:true,answers:{},suggest:suggestAccount(name,o.last4?('card '+o.last4):''),ofx:true,card:o.card,last4:o.last4};
+    return {name,fmt:o.fmt,rows,needAcct:true,answers:{},suggest:suggestAccount(name,o.last4?('card '+o.last4):''),ofx:true,card:o.card,last4:o.last4,ofxHash:o.acctHash,text:''};
   }
   const table=readTable(text),rows=table.rows;
   if(rows.length<1)return {name,fmt:'Empty',err:'No rows found.'};
   const ki=findKnownHeader(rows);
-  if(ki>=0){const known=normalize(rows.slice(ki),name);if(known)return {...known,known:true,answers:{}}}
+  if(ki>=0){const known=normalize(rows.slice(ki),name);if(known){
+    if(known.pp)return {...known,known:true,answers:{}};
+    if(known.fmt==='Rocket Money')return {...known,known:true,answers:{},unread:[]};
+    const parsed=known.rows.map(r=>({d:r.d,s:r.s,a:r.a,raw:r.a,dirKnown:true,bal:r.bal}));
+    return {name,fmt:known.fmt,rows:parsed,known:true,knownFmt:true,needAcct:true,answers:{},suggest:uniqueKnownAccount(known.fmt),text,unread:[]};
+  }}
   const layout=detectLayout(rows,table.delim);
   if(layout.err)return {name,fmt:'Unrecognized',err:layout.err};
-  const saved=savedLayout(layout.sig);
-  const order=(saved&&saved.dateOrder)||layout.dateOrder||'mdy';
+  const order=layout.dateOrder||'mdy';
   const raw=layout.pairAsk?Object.assign([],{unread:[]}):rawGeneric(rows,layout,order);
   if(!raw.length&&!layout.pairAsk)return {name,fmt:layout.fmt,err:'No transactions found in this file.',unread:raw.unread||[]};
-  return {name,fmt:layout.fmt,layout,table:rows,rows:raw,unread:raw.unread||[],needAcct:true,answers:saved&&saved.dateOrder?{dateOrder:saved.dateOrder}:{},suggest:suggestAccount(name,'')};
+  return {name,fmt:layout.fmt,layout,table:rows,rows:raw,unread:raw.unread||[],needAcct:true,answers:{},suggest:suggestAccount(name,text.slice(0,500)),text};
 }
 function answerImport(btn){
   const I=S.imp;if(!I||!I.ask)return;
@@ -2228,17 +2262,21 @@ function answerImport(btn){
   else if(kind==='acct-new'){
     const n=(($('#imp-an')||{}).value||'').trim(),type=(($('#imp-at')||{}).value)||'Checking';
     if(!n){toast('Name the account first.');return}
-    const id=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'-'+Date.now().toString(36).slice(-4);
     const pending=(I.drafts||[]).flatMap(x=>x.pending||[]);
-    const k=newAcctKey(type,id,pending);
-    d.pending=[...(d.pending||[]),{id,n,inst:'',type,src:'csv',k,grp:'bank'}];
-    d.answers.acct=k;
+    const same=pending.find(a=>a.n.toLowerCase()===n.toLowerCase());
+    if(same)d.answers.acct=same.k;
+    else{
+      const id=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'-'+Date.now().toString(36).slice(-4);
+      const k=newAcctKey(type,id,pending);
+      d.pending=[...(d.pending||[]),{id,n,inst:'',type,src:'csv',k,grp:'bank'}];
+      d.answers.acct=k;
+    }
   }else if(kind==='bal'){if(v==='stop')d.skip=true;d.answers.balDone=true}
   I.ask=null;showImportState();
 }
 function redoImport(){
   const I=S.imp;if(!I||!I.drafts)return;
-  for(const d of I.drafts)if(d.layout||d.ofx){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
+  for(const d of I.drafts)if(d.layout||d.ofx||d.knownFmt){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
   S.imp={drafts:I.drafts};showImportState();
 }
 function rule(desc,a,k){
@@ -2352,7 +2390,7 @@ async function saveImport(){
     const pending=(I.pending||[]).filter(p=>!accounts().some(a=>a.id===p.id||a.k===p.k));
     const accs=[...accounts(),...pending].map(a=>{const x=a.src==='enrich'?exp.pp:a.k?exp[a.k]:null;return x&&x>(a.exp||'')?{...a,exp:x}:a});
     const layouts=[...(S.cfg.impLayouts||[])];
-    for(const L of I.layouts||[]){const i=layouts.findIndex(x=>x.sig===L.sig);if(i>=0)layouts[i]=L;else layouts.push(L)}
+    for(const L of I.layouts||[]){const i=layouts.findIndex(x=>x.sig===L.sig&&x.acct===L.acct&&(x.ofxHash||'')===(L.ofxHash||''));if(i>=0)layouts[i]=L;else layouts.push(L)}
     await saveCfg({...S.cfg,accounts:accs,asof:lastD,lastImport:TODAY,...(layouts.length?{impLayouts:layouts}:{})});
     toast(!I.add.length&&!I.enrich.length?'Marked as up to date.':`Saved ${I.add.length} new transactions${I.enrich.length?` and ${I.enrich.length} store names`:''}.`);S.imp=null;$('#imp-sheet').hidden=true;
     const ms=months();S.month=ms[ms.length-1];render();
@@ -2883,14 +2921,14 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-bill-new]'))bil
 function parseOFX(t,name){
   const tag=(b,k)=>{const m=b.match(new RegExp('<'+k+'>([^<\\r\\n]*)','i'));return m?m[1].trim():''};
   const unesc=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&apos;/g,"'").replace(/&quot;/g,'"');
-  const isCard=/<CCACCTFROM>/i.test(t),last4=(tag(t,'ACCTID').replace(/\D/g,'').slice(-4))||'';
+  const isCard=/<CCACCTFROM>/i.test(t),acctId=tag(t,'ACCTID'),last4=(acctId.replace(/\D/g,'').slice(-4))||'',acctHash=acctId?hid('ofx:'+acctId):'';
   const rows=[];
   for(const m of t.matchAll(/<STMTTRN>([\s\S]*?)(?=<\/STMTTRN>|<STMTTRN>|<\/BANKTRANLIST>)/gi)){const b=m[1],d=tag(b,'DTPOSTED'),a=parseFloat(tag(b,'TRNAMT'));
     if(!/^\d{8}/.test(d)||isNaN(a)||!a)continue;
     rows.push({d:d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8),s:unesc([tag(b,'NAME'),tag(b,'MEMO')].filter(Boolean).join(' ')).trim()||'Transaction',a:+a.toFixed(2)})}
   if(!rows.length)return {name,fmt:'Quicken file',err:'No transactions found in this file.'};
   rows.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
-  return {name,fmt:isCard?'Quicken file (card)':'Quicken file (bank)',rows,card:isCard,last4};
+  return {name,fmt:isCard?'Quicken file (card)':'Quicken file (bank)',rows,card:isCard,last4,acctHash};
 }
 /* ---------- add a transaction by hand ---------- */
 function txForm(){
