@@ -3198,6 +3198,12 @@ const accounts=()=>(S.cfg&&S.cfg.accounts)||ACC_DEFAULT;
 const SRC={sfin:'SimpleFIN bank sync, daily',csv:'CSV export you import',enrich:'Export used to name PayPal lines in checking',read:'Balance read from the lender\'s site',check:'Cross-check only',manual:'Entered by hand'};
 // update reminders: accounts bank sync can't reach come due a month after the export was made (or the balance was last read)
 const addMonth=d=>{const y=+d.slice(0,4),m=+d.slice(5,7),n=new Date(y,m+1,0).getDate();return dStr(new Date(y,m,Math.min(+d.slice(8,10),n)))};
+const nextUpd=(ref,a)=>{ // automatic: a month after the last one; or the schedule set on the account
+  if(a.remind==='14'){const x=new Date(+ref.slice(0,4),+ref.slice(5,7)-1,+ref.slice(8,10)+14);return dStr(x)}
+  if(a.remind==='q')return addMonth(addMonth(addMonth(ref)));
+  const day=a.remind==='day'?+a.rday:0;if(!(day>=1&&day<=31))return addMonth(ref);
+  const on=(y,m)=>dStr(new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate()))),y=+ref.slice(0,4),m=+ref.slice(5,7)-1;
+  return on(y,m)>ref?on(y,m):on(y,m+1)};
 const manualSrc=a=>['csv','enrich','read','manual'].includes(a.src);
 function exportDate(f,made,last){ // when the bank made this file: its own date stamp, then a date in its name, then the file's date, then today
   const ok=d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=TODAY&&d>=(last||'2000')&&!isNaN(Date.parse(d))?d:null;
@@ -3211,7 +3217,7 @@ function updDue(a){ // {ref,due} for an account you update yourself; null when i
   if(a.src==='csv'){if(!ref)ref=accRows(a).reduce((x,r)=>r.d>x?r.d:x,'')}
   else if(a.src==='enrich')ref=ref||S.cfg.lastImport||'';
   else ref=[ref,d&&d.asof,a.at].filter(Boolean).sort().pop()||'';
-  return ref?{ref,due:addMonth(ref)}:null;
+  return ref?{ref,due:nextUpd(ref,a)}:null;
 }
 const daysAgo=d=>d?Math.floor((T0-new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)))/864e5):null;
 function accRows(a){const out=[];if(!a.k)return out;for(const m of months())for(const r of S.tx[m])if((r.k||'chk')===a.k)out.push(r);return out}
@@ -3252,7 +3258,8 @@ function accForm(a){
     <label>Sign-in page<input name="url" type="url" value="${esc(a.url||'')}" placeholder="https://"></label>
     <label>Group<select name="grp"><option value="bank"${a.grp==='bank'?' selected':''}>Banking &amp; cards</option><option value="loan"${a.grp==='loan'?' selected':''}>Loans</option><option value="check"${a.grp==='check'?' selected':''}>Cross-check</option></select></label>
     <label>Note<input name="note" value="${esc(a.note||'')}"></label>
-    <label>Remind me to update<select name="remind"><option value="">Monthly, if it isn't synced</option><option value="off"${a.remind==='off'?' selected':''}>Never</option></select></label>
+    <label>Remind me to update<select name="remind">${[['','A month after the last export or update'],['day','On a set day each month'],['14','Every 2 weeks'],['q','Every 3 months'],['off','Never']].map(([v,l])=>`<option value="${v}"${(a.remind||'')===v?' selected':''}>${l}</option>`).join('')}</select></label>
+    <label id="rday-l"${a.remind==='day'?'':' hidden'}>Day of the month<input name="rday" type="number" min="1" max="31" step="1" inputmode="numeric" value="${esc(a.rday||'')}" placeholder="e.g. 5"></label>
     <p class="mute" style="margin:6px 0 0;font-size:14px">For a card or loan, add what you owe to see it under Debts.</p>
     <label>Balance owed<input name="bal" type="number" step="0.01" inputmode="decimal" value="${dl&&dl.bal!=null?esc(dl.bal):''}"></label>
     <label>Credit limit (cards)<input name="lim" type="number" step="0.01" inputmode="decimal" value="${dl&&dl.lim?esc(dl.lim):''}"></label>
@@ -3261,6 +3268,7 @@ function accForm(a){
     <div class="line" style="margin:0"><button class="btn pri" type="submit">${a.id?'Save':'Add account'}</button><button class="btn" type="button" data-x>Cancel</button></div>`,fd=>{
       const o={...a};for(const k of ['n','inst','type','src','url','grp','note','remind'])o[k]=(fd.get(k)||'').trim();
       if(o.url&&!/^https:\/\//i.test(o.url)){toast('Use a sign-in link that starts with https://');return}
+      if(o.remind==='day'){const dd=Math.round(+fd.get('rday'));if(!(dd>=1&&dd<=31)){toast('Pick a day from 1 to 31 for the reminder.');return}o.rday=dd}else delete o.rday;
       if(!o.id)o.id=o.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'-'+Date.now().toString(36).slice(-4);
       const num=k=>{const v=String(fd.get(k)||'').trim();return v===''?null:+v},isCard=/card/i.test(o.type),isLoan=/loan|pay later/i.test(o.type);
       if(!o.k&&o.src==='csv')o.k=isCard?'card:'+o.id:accounts().some(x=>x.k==='chk'&&x.id!==o.id)?'acct:'+o.id:'chk';
@@ -3272,6 +3280,7 @@ function accForm(a){
       $('#sheet2').hidden=true;saveCfg({...S.cfg,accounts:nl,debts}).then(()=>{render();toast(a.id?'Account saved.':'Account added.',()=>saveCfg(prev).then(render))}).catch(()=>{});
     });
 }
+document.addEventListener('change',e=>{if(e.target.name==='remind'){const l=$('#rday-l');if(l)l.hidden=e.target.value!=='day'}});
 function accRemove(id){
   const a=accounts().find(x=>x.id===id);if(!a)return;const x=accState(a);
   sheet2(`<h2 style="margin:0">Remove ${esc(a.n)}?</h2><p class="mute" style="margin:0">It comes off this list. Choose what happens to what it brought in:</p>
