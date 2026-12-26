@@ -760,7 +760,7 @@ a.util:hover{border-color:var(--sky)}
     <div class="dtools"><button class="iconbtn" type="button" id="dash-edit" aria-label="Customize" title="Customize"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button></div></div>
   <div class="editbar" id="editbar" hidden><span><b>Customizing your dashboard.</b> Drag cards by the handle, pick a size, or remove them.</span><span class="eb"><button class="btn sm" id="dash-add">+ Add widget</button><button class="btn sm" id="dash-reset">Reset</button><button class="btn sm pri" id="dash-done">Done</button></span></div>
   <div class="dash" id="dash">
-    <div class="w" data-w="bal"><details class="panel" data-pid="ov-bal" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><h2>Checking balance</h2><span class="meta" id="bal-meta"></span><span class="seg2" id="bal-seg" role="group" aria-label="Chart range"><button data-rng="month" aria-pressed="true">Month</button><button data-rng="year" aria-pressed="false">Year</button></span><i class="chev"></i></summary>
+    <div class="w" data-w="bal"><details class="panel" data-pid="ov-bal" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/></svg></span><h2>Checking balance</h2><span class="meta" id="bal-meta"></span><span class="seg2" id="bal-seg" role="group" aria-label="Chart range"><button data-rng="month" aria-pressed="true">Month</button><button data-rng="year" aria-pressed="false">Year</button></span><i class="chev"></i></summary>
       <div class="pbody"><div class="chart" id="balwrap"><svg id="bal" role="img" aria-label="Checking balance over time"></svg><div class="tip" id="baltip"></div></div></div></details></div>
     <div class="w" data-w="figs"><div class="figs" id="ov-figs"></div></div>
     <div class="w" data-w="util"><a class="util" id="ov-util" href="#debts" hidden></a></div>
@@ -768,7 +768,7 @@ a.util:hover{border-color:var(--sky)}
     <div class="w" data-w="att"><details class="panel" data-pid="ov-att" open><summary><span class="ibox warn hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></span><h2>Needs attention</h2><span class="meta" id="ov-att-meta"></span><i class="chev"></i></summary><div class="pbody"><ul class="att" id="ov-att"></ul></div></details></div>
     <div class="w" data-w="bills"><details class="panel" data-pid="ov-bills" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><h2>Upcoming bills</h2><span class="meta" id="wb-meta"></span><i class="chev"></i></summary><div class="pbody" id="wb-body"></div></details></div>
     <div class="w" data-w="debt"><details class="panel" data-pid="ov-debt" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/></svg></span><h2>Debt snapshot</h2><span class="meta" id="wd-meta"></span><i class="chev"></i></summary><div class="pbody" id="wd-body"></div></details></div>
-    <div class="w" data-w="trend"><details class="panel" data-pid="ov-trend" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><h2>Month by month</h2><span class="meta" id="wt-meta"></span><i class="chev"></i></summary><div class="pbody" id="wt-body"></div></details></div>
+    <div class="w" data-w="trend"><details class="panel" data-pid="ov-trend" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span><h2>Month by month</h2><span class="meta" id="wt-meta"></span><i class="chev"></i></summary><div class="pbody" id="wt-body"></div></details></div>
     <div class="w" data-w="subs"><details class="panel" data-pid="ov-subs" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/></svg></span><h2>Subscriptions</h2><span class="meta" id="ws-meta"></span><i class="chev"></i></summary><div class="pbody" id="ws-body"></div></details></div>
     <div class="w" data-w="ins"><details class="panel" data-pid="ov-ins" open><summary><span class="ibox hic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><h2>Latest insights</h2><span class="meta" id="wi-meta"></span><i class="chev"></i></summary><div class="pbody" id="wi-body"></div></details></div>
   </div>
@@ -1535,7 +1535,7 @@ function rTx(){
   else fb.hidden=true;
   rows.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);
   const out=rows.filter(r=>r.a<0).reduce((a,r)=>a-r.a,0),inn=rows.filter(r=>r.a>0).reduce((a,r)=>a+r.a,0);
-  $('#tx-p').textContent='Search and filter below. Tap any transaction to change its category or add a note.';$('#tx-tiles').innerHTML=tileH('bag',rows.length.toLocaleString('en-US'),'transactions')+tileH('repeat',money(out),'money out')+tileH('check',money(inn),'money in')+tileH('pct',(inn-out<0?'−':'+')+money(Math.abs(inn-out)),'net');
+  $('#tx-p').textContent='Search and filter below. Tap any transaction to change its category or add a note.';$('#tx-tiles').innerHTML=tileH('bag',rows.length.toLocaleString('en-US'),'transactions')+tileH('repeat',money(out),'money out')+tileH('check',money(inn),'money in')+tileH('bank',(inn-out<0?'−':'+')+money(Math.abs(inn-out)),'net');
   $('#tx-list').innerHTML=txList(rows,S.shown)||(months().length?'<li class="empty">No matches.</li>':'<li class="eli">'+emptyArt('bag','No transactions yet','Import a file from your bank or card, or add one by hand.','<a class="btn pri" href="#import">Import transactions</a>')+'</li>');
   $('#tx-more').hidden=rows.length<=S.shown;
 }
@@ -1772,7 +1772,7 @@ function rateLabel(x){const pr=x.bk.find(b=>b.r0!=null&&!b.def&&b.bal>0.5);retur
 function planHTML(P){
   const {ds,res}=P,sel=res[P.strat]||res.aval,o={};
   const dfree=r=>r.never?'Not paid off':ymLabel(r.end);o.dfree=dfree(sel);
-  o.tiles=tileH('card',money(P.owed),'owed now')+tileH('repeat',money(P.mins),'scheduled payments a month')+tileH(P.room>=0?'pct':'warn',money(Math.abs(P.room)),P.room>=0?'room a month after minimums':'short each month after minimums',P.room>=0?'':'warn')+tileH('flag',esc(o.dfree),'debt-free with your plan');
+  o.tiles=tileH('card',money(P.owed),'owed now')+tileH('repeat',money(P.mins),'scheduled payments a month')+tileH(P.room>=0?'bank':'warn',money(Math.abs(P.room)),P.room>=0?'room a month after minimums':'short each month after minimums',P.room>=0?'':'warn')+tileH('flag',esc(o.dfree),'debt-free with your plan');
   o.tot=`Scheduled payments ${money(P.mins)} + extra <b>${money(P.extra)}</b> = <b>${money(P.mins+P.extra)}</b> a month.${P.extra>P.room+0.5&&P.room>=0?` <span style="color:var(--amberink)">That's more than your average room, so part of it would come from savings.</span>`:''}`;
   const best=['aval','snow'].reduce((a,k)=>res[k].interest<res[a].interest-0.5?k:a,'aval');
   const firstWin=k=>{const v=Object.values(res[k].paid);return v.length?Math.min(...v):null};
@@ -2533,7 +2533,7 @@ function budTotals(){
   $$('[data-bt]').forEach(e=>{e.textContent=money(tot(e.dataset.bt))});
   const inc=tot('in'),dt=tot(DEBT),sp=S.cfg.groups.filter(g=>!['in','xfer','other',DEBT].includes(g.id)&&!g.ns).reduce((a,g)=>a+tot(g.id),0),left=inc-sp-dt;
   const tl=(ic,v,l,w)=>`<div class="tile${w?' '+w:''}"><span class="ibox">${icon(ic)}</span><div><b>${v}</b><span class="l">${l}</span></div></div>`;
-  $('#dt-tiles').innerHTML=tl('pct',money(inc),'expected income a month')+tl('bag',money(sp),'budgeted for spending')+(dt?tl('bank',money(dt),'planned toward debt'+cardHint('dt-card')):'')+tl(left>=0?'check':'warn',money(Math.abs(left)),inc?(left>=0?'left over each month':'more than expected income'):'add expected income under Money in',left<0?'warn':'');
+  $('#dt-tiles').innerHTML=tl('check',money(inc),'expected income a month')+tl('bag',money(sp),'budgeted for spending')+(dt?tl('bank',money(dt),'planned toward debt'+cardHint('dt-card')):'')+tl(left>=0?'check':'warn',money(Math.abs(left)),inc?(left>=0?'left over each month':'more than expected income'):'add expected income under Money in',left<0?'warn':'');
   const oldNote=$('#dt-cardnote');if(oldNote)oldNote.remove();
 }
 async function saveCfg(next){
@@ -3662,7 +3662,7 @@ function showOnboard(){setGate(showOnboard);
   <p class="gate-or">Not ready yet?</p>
   <div class="choices three">
     <button class="choice" type="button" id="onb-tour"><span class="ci">${icon('check')}</span><span class="ct"><h3>Take a quick tour</h3><p>A one-minute walkthrough on sample data.</p></span></button>
-    <button class="choice" type="button" id="onb-demo"><span class="ci">${icon('pct')}</span><span class="ct"><h3>Explore the demo</h3><p>Try every feature with made-up numbers.</p></span></button>
+    <button class="choice" type="button" id="onb-demo"><span class="ci">${icon('bag')}</span><span class="ct"><h3>Explore the demo</h3><p>Try every feature with made-up numbers.</p></span></button>
     <label class="choice" tabindex="0"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Restore a backup</h3><p>Bring in a backup file from another copy.</p></span><input type="file" accept=".json,application/json" id="onb-restore" hidden></label>
   </div>`;
   $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='transactions';render();openImport();toast('Budget created. Import your transactions next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
@@ -3689,8 +3689,8 @@ boot();
 
 const setNav=()=>document.documentElement.style.setProperty('--navh',((document.querySelector('header')||{}).offsetHeight||0)+'px');addEventListener('resize',setNav);setTimeout(setNav,50);
 /* ---------- dashboard widgets ---------- */
-const WIDGETS={bal:{n:'Checking balance',d:'Daily balance with Month and Year views',z:'l',ic:'pct'},figs:{n:'Month at a glance',d:'Money in, spent, kept and lowest balance',z:'l',ic:'cal'},util:{n:'Credit card use',d:'Total utilization across your cards',z:'l',ic:'card'},where:{n:'Where it went',d:'All money out, by group, with debt kept separate',z:'l',ic:'bag'},att:{n:'Needs attention',d:'Due dates, overspending and open items',z:'l',ic:'warn'},
-  bills:{n:'Upcoming bills',d:'What\'s due soon',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'bank'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'pct'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
+const WIDGETS={bal:{n:'Checking balance',d:'Daily balance with Month and Year views',z:'l',ic:'bank'},figs:{n:'Month at a glance',d:'Money in, spent, kept and lowest balance',z:'l',ic:'cal'},util:{n:'Credit card use',d:'Total utilization across your cards',z:'l',ic:'card'},where:{n:'Where it went',d:'All money out, by group, with debt kept separate',z:'l',ic:'bag'},att:{n:'Needs attention',d:'Due dates, overspending and open items',z:'l',ic:'warn'},
+  bills:{n:'Upcoming bills',d:'What\'s due soon',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'bank'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'cal'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
 const DASH_DEFAULT=[{id:'att',z:'l'},{id:'bal',z:'l'},{id:'figs',z:'l'},{id:'util',z:'l'},{id:'where',z:'l'}];
 const dashStored=()=>(S.cfg.dash||DASH_DEFAULT).filter(x=>WIDGETS[x.id]);
 const dashLayout=()=>(S.dashDraft||dashStored()).filter(x=>WIDGETS[x.id]);
