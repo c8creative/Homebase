@@ -2183,7 +2183,8 @@ async function refreshData(){
     if(sfURL()&&((S.cfg&&S.cfg.sf&&S.cfg.sf.accts)||[]).some(s=>s.map&&s.map!=='skip')){
       const at=Date.parse((S.cfg.sf||{}).at||'')||0,mins=Math.round((Date.now()-at)/6e4);
       if(mins>=60){await sfSync({});if(SF.err)note=' Bank sync: '+SF.err}else note=` Bank sync ran ${mins<1?'just now':mins+' min ago'}; SimpleFIN updates about once a day.`;
-    }
+    }else if(sfURL())note=' Bank sync is linked, but your accounts aren\'t matched in this app yet. Open Connected accounts to match them.';
+    else if(accounts().some(a=>a.src==='sfin'))note=' Bank sync isn\'t linked on this device. Open Connected accounts to link it.';
     const after=months().reduce((a,m)=>a+(S.tx[m]||[]).length,0),n=after-before,lt=S.cfg&&S.cfg.asof;
     render();toast((n>0?`${n} new transaction${n===1?'':'s'}.`:'Up to date.')+(lt?` Data through ${fullDate(lt)}.`:'')+note);
   }catch(e){toast(e&&e.code==='auth'?'Your Google sign-in ended. Sign in again, then refresh.':'Couldn\'t refresh right now. Check your connection and try again.')}
@@ -2710,7 +2711,7 @@ async function restoreBackup(file){
 async function applyBackup(b,done){
   try{await queue(()=>R.cfg.set(b.cfg));for(const [m,rows] of Object.entries(b.tx))if(/^\d{4}-\d{2}$/.test(m)&&Array.isArray(rows))await queue(()=>txDoc(m).set({rows}));
     for(const [m,v] of Object.entries(b.ins||{}))if(/^\d{4}-\d{2}$/.test(m)&&v&&Array.isArray(v.items))await queue(()=>insDoc(m).set(v));
-    S.noData=false;setGate(null);const ms=Object.keys(b.tx).filter(m=>/^\d{4}-\d{2}$/.test(m)).sort();if(ms.length)S.month=ms[ms.length-1];location.hash='overview';render();toast(done)}catch(e){toast('Couldn\'t bring the data in.')}
+    S.noData=false;setGate(null);const ms=Object.keys(b.tx).filter(m=>/^\d{4}-\d{2}$/.test(m)).sort();if(ms.length)S.month=ms[ms.length-1];location.hash='overview';if(sfURL())savePrefs();SF.tried=false;render();toast(done)}catch(e){toast('Couldn\'t bring the data in.')}
 }
 // beta only: bring in a copy of the regular app's data (Drive file or browser storage). The regular data isn't changed.
 async function readRegularDocs(){
@@ -3336,7 +3337,7 @@ function sfMatch(list){ // pair each SimpleFIN account with a Homeba$e account, 
         else if(m&&m!=='skip'){const a=accs.find(x=>x.id===m);if(a&&a.src!=='sfin'){a.src0=a.src;a.src='sfin'}}
         return {...s,map:m||'skip'}});
       $('#sheet2').hidden=true;
-      try{await saveCfg({...S.cfg,accounts:accs,debts,sf:{...(S.cfg.sf||{}),accts:out}});render();sfSync({manual:true})}catch(e){}
+      try{await saveCfg({...S.cfg,accounts:accs,debts,sf:{...(S.cfg.sf||{}),accts:out,...(out.some((s,i)=>s.map!=='skip'&&s.map!==list[i].map)?{at:null}:{})}});render();sfSync({manual:true})}catch(e){}
   });
 }
 async function sfLink(){
@@ -3373,6 +3374,7 @@ async function sfSync(o={}){
     await saveCfg({...S.cfg,accounts:accs,debts,asof:lastD,sf:{...cf,at:new Date().toISOString(),accts:list,errs,got:I.add.length}});
     SF.err=null;SF.res={add:I.add.length,dup:I.dup,bal:nb};
     const unmatched=list.filter(s=>!s.map).length;
+    if(o.manual&&unmatched&&unmatched===list.length){SF.busy=false;render();sfMatch(list);return}
     if(o.manual||I.add.length)toast(`SimpleFIN: ${I.add.length} new transaction${I.add.length===1?'':'s'}${nb?`, ${nb} balance${nb===1?'':'s'} updated`:''}.${unmatched?` ${unmatched} new account${unmatched===1?' needs':'s need'} matching on Connected accounts.`:''}`);
     if(I.add.length){const ms=months();if(!S.month||S.month<ms[ms.length-1])S.month=ms[ms.length-1]}
   }catch(e){SF.err=e.message||'Couldn\'t sync with SimpleFIN.';if(o.manual)toast(SF.err)}
