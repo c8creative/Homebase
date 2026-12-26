@@ -1142,6 +1142,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Download a backup</b><small>Everything in one file you can restore later.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-json">Download</button></div></div>
 <div class="st-row"><div class="st-l"><b>Restore a backup</b><small>Replaces your settings and the months in the file.</small></div><div class="st-c"><label class="btn sm" tabindex="0">Choose file<input type="file" accept=".json,application/json" id="st-restore" hidden></label></div></div>
 <div class="st-row"><div class="st-l"><b>Export transactions</b><small>A CSV file for Excel or Google Sheets.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-csv">Export CSV</button></div></div>
+<div class="st-row" id="st-find-row"><div class="st-l"><b>Find newer data</b><small>Compares this app's data with the Beta's and this browser's, so you can use the newest.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-find">Compare</button></div></div>
 <div class="st-row betaonly"><div class="st-l"><b>Copy data from Homeba$e</b><small>Replace the beta's copy with your regular app's latest data.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-copy">Copy</button></div></div>
     </div></section>
     <section class="st-sec" data-sec="about"><h3>Help &amp; about</h3><div class="st-card">
@@ -2206,6 +2207,7 @@ function rSettings(){
   const who=S.gname||(S.me&&S.me.name)||'';
   $('#st-store').textContent=S.demo?'The demo uses made-up data. Nothing you change is saved.':S.drive?`A private Homeba$e folder in your Google Drive${who?` (${who})`:''}. Your other devices open the same data when you sign in.`:LOCAL?'This browser on this computer. Nothing is uploaded, so download a backup now and then.':'Your Claude account.';
   $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button>':'';
+  $('#st-find-row').hidden=BETA;
   const cf=(S.cfg&&S.cfg.sf)||{};
   $('#st-sf').textContent=sfURL()?`Linked to SimpleFIN${cf.at?`, last synced ${dLabel(cf.at.slice(0,10))}`:''}.`:'Not linked. Optional: brings in transactions and balances once a day.';
   {const ms=months(),n=ms.reduce((a,m)=>a+(S.tx[m]||[]).length,0);$('#st-imp').textContent=S.cfg&&n?`${n.toLocaleString('en-US')} transactions over ${ms.length} month${ms.length===1?'':'s'}, through ${fullDate(S.cfg.asof||ms[ms.length-1]+'-28')}.${S.cfg.lastImport?` Last import ${dLabel(S.cfg.lastImport)}.`:''}`:'Nothing imported yet.'}
@@ -2230,6 +2232,7 @@ $('#set-sheet').addEventListener('click',e=>{
   if(b.id==='st-json'){exportJSON();return}
   if(b.id==='st-csv'){exportCSV();return}
   if(b.id==='st-copy'){closeSettings();betaCopy();return}
+  if(b.id==='st-find'){closeSettings();findNewer();return}
   if(b.id==='st-refresh'){closeSettings();refreshData();return}
   if(b.id==='st-out'){closeSettings();gSignOut();return}
   if(b.id==='st-in'){closeSettings();const g=$('#gin-btn');if(g)g.click();return}
@@ -2619,7 +2622,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='1.4.0',APP_NEWS='New: a clearer Overview that puts what needs attention first, a chart of all your money out, simpler Bills, and a tidier look on phones.';
+const APP_VER='2.0.0',APP_NEWS='Homeba$e 2: a clearer Overview, a chart of all your money out, simpler Bills and a tidier look on phones. Missing recent data? Settings → Data & backups → Find newer data.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -2712,10 +2715,54 @@ async function applyBackup(b,done){
 // beta only: bring in a copy of the regular app's data (Drive file or browser storage). The regular data isn't changed.
 async function readRegularDocs(){
   if(S.drive)return (await driveRead('homebase.json')).docs;
-  return await new Promise((ok,no)=>{let rq;try{rq=indexedDB.open('homebase',1)}catch(e){no(e);return}
+  return readBrowserDocs('homebase');
+}
+function readBrowserDocs(name){
+  return new Promise((ok,no)=>{let rq;try{rq=indexedDB.open(name,1)}catch(e){no(e);return}
     rq.onupgradeneeded=()=>rq.result.createObjectStore('docs');rq.onerror=()=>no(rq.error);
     rq.onsuccess=()=>{const idb=rq.result,seed={},c=idb.transaction('docs','readonly').objectStore('docs').openCursor();
       c.onsuccess=()=>{const cur=c.result;if(cur){seed[cur.key]=cur.value;cur.continue()}else{idb.close();ok(seed)}};c.onerror=()=>no(c.error)}});
+}
+// regular app: list every copy of the data this person has (this app, the beta, this browser) with its latest date, and use the one they pick
+function copyInfo(docs){
+  const cfg=docs['cfg/main'],tx={},ins={};let last='',n=0;
+  for(const [k,v] of Object.entries(docs)){const m=k.slice(3);if(k.startsWith('tx/')&&v){tx[m]=[...(v.rows||[]),...(v.more||[])];for(const r of tx[m]){n++;if(r.d>last)last=r.d}}if(k.startsWith('ins/')&&v)ins[m]=v}
+  return cfg&&Array.isArray(cfg.cats)?{cfg,tx,ins,last,n,sf:(docs['prefs/main']||{}).sf||''}:null;
+}
+async function findNewer(){
+  if(BETA||S.demo){toast('Exit the demo first, then try again.');return}
+  if(!R.cfg||!S.fresh.cfg||!S.fresh.tx){toast('Still loading — try again in a moment.');return}
+  toast('Looking for your data…');
+  const cur={};if(S.cfg)cur['cfg/main']=S.cfg;for(const m in S.tx)cur['tx/'+m]={rows:S.tx[m]};
+  const here=copyInfo(cur)||{last:'',n:0},src=[];let missed=false;
+  if(S.drive)src.push(['Beta, in your Google Drive',()=>driveRead('homebase-beta.json').then(r=>r.docs)]);
+  src.push(['Beta, in this browser only',()=>readBrowserDocs('homebase-beta')]);
+  if(S.drive)src.push(['Homeba$e, in this browser only',()=>readBrowserDocs('homebase')]);
+  const found=[];
+  for(const [name,get] of src){try{const i=copyInfo(await get());if(i&&i.n)found.push({name,...i})}catch(e){if(e&&e.code)missed=true}}
+  found.sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:b.n-a.n);
+  $('#toast').hidden=true;
+  const line=i=>`${i.n.toLocaleString('en-US')} transaction${i.n===1?'':'s'}${i.last?`, through ${esc(fullDate(i.last))}`:''}`;
+  sheet2(`<h2 style="margin:0">Your copies of Homeba$e data</h2>
+    <p class="mute" style="margin:0"><b style="color:var(--ink);font-weight:600">This app now:</b> ${line(here)}.</p>
+    ${found.length?`<div class="choices" style="margin:4px 0 0">${found.map((f,i)=>`<button class="choice" type="button" data-copy="${i}"><span class="ct"><h3>${esc(f.name)}${f.last>here.last?' <span class="tag sky">Newer</span>':''}</h3><p>${line(f)}</p></span><span class="arr" aria-hidden="true">›</span></button>`).join('')}</div>`:'<p style="margin:0">No other copies found here. If you used Homeba$e on another device without signing in, open it there and download a backup.</p>'}
+    ${missed?'<p class="hint" style="margin:0">One copy couldn\'t be read. Sign in to Google again and try once more.</p>':''}
+    <div class="line" style="margin:0"><button class="btn" type="button" data-x>Close</button></div>`,()=>{});
+  $$('#sheet2 [data-copy]').forEach(b=>b.onclick=()=>useCopy(found[+b.dataset.copy],here,line));
+}
+function useCopy(f,here,line){
+  const older=f.last<here.last;
+  sheet2(`<h2 style="margin:0">Use this copy?</h2>
+    <p class="mute" style="margin:0"><b style="color:var(--ink);font-weight:600">${esc(f.name)}:</b> ${line(f)}.</p>
+    <p class="mute" style="margin:0">Your budgets, accounts, debts, bills and rules are replaced with this copy's, and each month in it replaces the same month here. The copy itself isn't changed. A backup of this app's current data downloads first.</p>
+    ${older?'<p style="margin:0;color:var(--warnink)">This copy is older than what you have now.</p>':''}
+    <div class="line" style="margin:0"><button class="btn pri" type="submit">Back up and use it</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
+    $('#sheet2').hidden=true;
+    if(here.n)await exportJSON();
+    if(f.sf&&!LS.get('mt.sf'))LS.set('mt.sf',f.sf);
+    await applyBackup({cfg:f.cfg,tx:f.tx,ins:f.ins},`Done. Your data now runs through ${fullDate(f.last)}.`);
+    savePrefs(); // keep the bank link with this app too, so other devices can sync
+  });
 }
 async function betaCopy(){
   if(!BETA||S.demo)return;if(!R.cfg){toast('Still loading — try again in a moment.');return}
