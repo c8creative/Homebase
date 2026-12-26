@@ -9,7 +9,7 @@ It works on computers, tablets and phones, installs like an app (Chrome's instal
 ## Where your data lives
 
 - **Sign in with Google (recommended):** your data is saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it, and it follows you to any device where you sign in. The app asks only for its own folder and can't see your other Drive files.
-- **Without an account:** everything stays in that browser on that computer and nothing is uploaded. Download a backup now and then (**Import & budgets → Download backup**). You can switch to Google later from the account menu: **Sign in with Google** moves your budget into your Drive.
+- **Without an account:** everything stays in that browser on that computer and nothing is uploaded. Download a backup now and then (**Settings → Data & backups → Download**). You can switch to Google later from the account menu: **Sign in with Google** moves your budget into your Drive.
 
 There are no ads, no tracking and no Homeba$e server that holds your data.
 
