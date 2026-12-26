@@ -89,7 +89,6 @@ Remove a line when it's fixed.
 - `panel()` has no icon, so 20 cards on five pages lack one.
 - Accounts show a letter on Connected accounts and a type icon on Debts and Payoff plan.
 - The percent icon has several meanings.
-- Bills has two cards named "Next month".
 
 ## Decisions
 | Date | Decision |

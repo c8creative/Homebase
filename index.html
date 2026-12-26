@@ -1586,7 +1586,7 @@ function rBills(){
     const head=`<div class="pj-head"><div><b class="pj-big">${money(tot+st)}</b><span class="pj-cap">in bills and subscriptions${esc(rng)}</span></div><div class="pj-split"><span><b>${bills.length}</b> bill${bills.length===1?'':'s'}</span><span><b>${act.length}</b> subscription${act.length===1?'':'s'}</span></div></div>`;
     const brow=bills.length?`<div class="pj-row"><div class="pj-l"><b>Bills</b><span>${money(tot)} a month</span></div>${sbar(bp,'Bills by category')}${split.length>1||by.man+by.min>0?`<p class="pj-note">${split.map(([v,l,c])=>`<span style="white-space:nowrap"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c};margin-right:6px"></i>${money(v)} ${l}</span>`).join(' · ')}${by.man+by.min>0?` <button class="linkbtn" type="button" data-blf="manual">See which</button>`:''}</p>`:''}</div>`:'';
     const srow=act.length?`<div class="pj-row"><div class="pj-l"><b>Subscriptions</b><span>${cents(st)} a month</span></div>${sbar(sp,'Subscriptions by service')}</div>`:'';
-    el.innerHTML=panel('bl-proj',`Next month · ${mname}`,`${money(tot+st)} projected`,head+brow+srow,'',innerWidth>600);wireSbar(el)}}
+    el.innerHTML=panel('bl-proj',`Coming in ${mname}`,`${money(tot+st)} projected`,head+brow+srow,'',innerWidth>600);wireSbar(el)}}
   const bRow=({b,i,d})=>{const man=/^no/i.test(b.auto||'');return `<div class="bill${man?' warn':''}"><div class="dbadge">${d?`<b>${d.getDate()}</b><span>${MN[d.getMonth()]}</span>`:'<b>—</b>'}</div><span class="ibox${man?' warn':''}">${icon(billIcon(b))}</span><div><div class="t">${esc(b.n)}</div><div class="bdgs">${autoBadge(b.auto)}${b.cat?bdg(b.cat,'dim'):''}</div></div><div class="amt2">${cents(b.b)}<small>a month</small></div><div class="bact"><button class="ebtn" type="button" data-bill-edit="${i}" aria-label="Edit ${esc(b.n)}" title="Edit">${PENCIL}</button></div>${notesBox(bullets(b.note))}</div>`};
   const FL={soon:['due soon',x=>x.d&&(x.d-T0)/864e5<=10,'Due soon']};
   let html='';
@@ -1596,7 +1596,7 @@ function rBills(){
     const manRows=payMan,minRows=minOnly,n=manRows.length+minRows.length;
     html=`<div class="fbar" role="status">${icon('filter')}<span>Showing bills to pay manually, and bills on Autopay, minimum only.</span><button class="btn sm" type="button" data-blf="all">Show all bills</button></div>`+(n?(manRows.length?panel('bl-f-manual','Pay manually',`${manRows.length} · ${money(manRows.reduce((a,x)=>a+x.b.b,0))}`,manRows.map(bRow).join('')):'')+(minRows.length?panel('bl-f-min','Autopay, minimum only',`${minRows.length} · ${money(minRows.reduce((a,x)=>a+x.b.b,0))}`,minRows.map(bRow).join('')):''):'<p class="empty" style="padding:16px 0">None right now.</p>');
   }else{
-  const groups=[['Due soon',x=>x.d&&(x.d-T0)/864e5<=10],['Later this month',x=>x.d&&x.d.getMonth()===T0.getMonth()],['Next month',x=>x.d],['No set date',()=>true]];
+  const groups=[['Due soon',x=>x.d&&(x.d-T0)/864e5<=10],['Later this month',x=>x.d&&x.d.getMonth()===T0.getMonth()],['Due next month',x=>x.d],['No set date',()=>true]];
   const used=new Set();
   for(const [g,f] of groups){const rows=bills.filter(x=>!used.has(x)&&f(x));rows.forEach(x=>used.add(x));if(!rows.length)continue;
     html+=panel('bl-'+g.replace(/\W/g,''),g,`${rows.length} · ${money(rows.reduce((a,x)=>a+x.b.b,0))}`,rows.map(bRow).join(''))}
