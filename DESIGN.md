@@ -1,0 +1,150 @@
+# Homeba$e design guide
+
+The one source for how Homeba$e looks, behaves and reads. Every person and AI tool follows it. If the app and this guide disagree, say so; don't pick one quietly.
+
+**Who it's for:** anyone managing their own money, often on a phone, often new to budgeting, and wary of sharing financial data. Not one person's setup.
+
+## Principles
+1. **One app, every page.** The same thing looks, works and is named the same everywhere.
+2. **Answer first.** Lead with the number or status, then the detail behind a tap.
+3. **Never save a guess.** If the app isn't sure, ask one plain question.
+4. **Progress, not blame.** Paying down debt is good news. Red is for real problems.
+5. **Everything is easy to reach on a phone.** No hidden "More" menu.
+
+## How to make any UI change
+1. **Find** every place the pattern appears: all pages, drill-downs, dialogs, empty states and the demo.
+2. **Change the shared part**, not one page. If the pattern is copied by hand, move it into a shared function first.
+3. **Update this guide** in the same commit if a rule changed or a pattern was added.
+4. **Report** a table with a row per page: done, already right, or not applicable. Never leave other pages "for a later pass".
+
+A new pattern needs a reason why an existing one doesn't work. Ask Josh before adding one.
+
+## Foundations
+**Color.** Use variables only, never new hard-coded colors. Light is the default and dark must work. Chart, logo and page-icon colors may be fixed values, defined in one place (`PAL`, the logo gradient, `HICO`).
+
+| Meaning | Text | Fill |
+|---|---|---|
+| Main text / secondary text | `--ink` / `--mute` | |
+| Page / card / inset | | `--bg` / `--panel` / `--panel2` |
+| Action, link, toward debt | `--sky` | `--sky` |
+| Money in, kept, success | `--okink` | `--okfill` |
+| Spent | `--orink` | `--orfill` |
+| Lowest balance | `--ylink` | `--ylfill` |
+| Coming deadline | `--amberink` | |
+| Over budget, needs action | `--warnink` | `--pink` |
+
+- Blue never means money in. Red never means ordinary spending or a debt payment.
+- Month figures: kept is green, spent is orange, lowest balance is yellow, toward debt is blue.
+- Toward debt is blue on bars and its main total. Other debt figures use normal text.
+- Red means over budget or needs action.
+- Color is never the only signal: add a word, sign or icon.
+
+**Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
+
+**Shape.** Cards 18, tiles and rows 16, icon boxes 8-11, buttons fully rounded. Use an existing value, not a new one.
+
+**Size.** Touch targets are at least 44 x 44 on phones. Check 320, 360, 390, 600, 601, 768, 820, 860, 861, 1024 and 1440 px, because layouts break between the usual sizes. No text may cross its card's edge, overlap anything, break mid-number or be cut off. Where a bigger button would look heavy, enlarge the tap area and keep the visible control smaller.
+
+## Patterns
+| Pattern | Rule | Shared part |
+|---|---|---|
+| Page header | Icon, title, one short line of status, then actions | `.hh`, `.hico` |
+| Card | Icon, title, quiet detail, arrow at the right edge. **Every card made with `panel()` has an icon.** Section headings, budget groups (color dot) and insights don't need one. Stores and subscriptions keep letter tiles | `panel()`, `.panel`, `.hic` |
+| Card footer | Full-width row with a thin divider, a label and an arrow, at least 44 px tall, for every "show all", "see all", "open" and "more" link in a card | `.cfoot` |
+| Tiles | Icon, figure, label. An arrow appears only if it opens something. Two columns until four fit. **Tiles always describe what's open:** inside a group, category or store they show that part only, for the chosen month | `.tiles`, `.tile` |
+| Card heading | Title and quiet detail share one block (`.pt`). The detail drops under the title when there isn't room; the title never shrinks to make space | `panel()`, `.pt` |
+| Items inside a card | **Plain icon, no box, no background.** Gray, or red or amber when it means something. Only page titles, card headings, tiles and dialog titles get a boxed icon | `.atic`, `.ibox` in rows |
+| Account row | Same type icon, name and order of details on every page | `.dcard`, `.ibox` |
+| Transaction row | Letter tile, store, category, amount. Money in is green with a + | `txList()`, `.tx` |
+| Labels on rows | Short status only. Green good, amber soon, red act now, gray neutral | badges |
+| Switch between views Two or three choices in one control. In a card heading on phones it takes its own row, split evenly | `.seg2` |
+| Meter row | One line to read: **name, amount, "of" budget, then a tag only if it needs attention** ("$18.50 over"). The meter goes under it. Never stack figures on the right. Used for spending, debt and card use on every page | `rowHead()`, `barRows()`, `goodRow()`, `.rh` |
+| Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
+| Empty state | What goes here, why it helps, and one action | `emptyArt()` |
+| Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
+
+**Page actions**
+- One filled main action per page, always with a label (`.btn.pri`).
+- A second "Add" action is outlined with a label (`.btn`).
+- **Import** is outlined. At 600 px and under it is icon only; above that it is icon plus "Import". Its screen reader name is always "Import transactions". Other repeated tools (sorting rules, categories) stay icon-only, with a name for screen readers and on hover (`.iconbtn`).
+- The same tool has the same icon, name and style on every page.
+- Occasional actions are text only (`.btn.quiet`). Deleting uses `.btn.danger` and offers undo or a confirmation.
+
+**Close or Cancel**
+- **X** closes something you were viewing. Nothing is lost.
+- **Cancel** abandons something you were filling in, and sits beside the main button. Forms have no X.
+- Escape works on both. Never use a button labeled "Close".
+
+**Icons.** Line icons from `IC` through `icon()`. One meaning each, the same in the menu, page title, tiles and cards. The percent icon is only for percentages and rates, never for a balance, income or money left over. The warning icon is only for things that need action. Bank is only for bank accounts and balances.
+
+| Icon | One meaning |
+|---|---|
+| `info` | Extra explanation |
+| `list` | Transactions |
+| `flag` | Payoff plan, notes, a group of fun spending |
+| `chev` | Opens or goes onward |
+| `filter` | A list is filtered |
+| `chat` | Insights and chat |
+| `card` | Credit cards and card use |
+| `car` | Auto loans and car costs |
+| `grad` | Student loans |
+| `bank` | Bank accounts and balances |
+| `bag` | Spending |
+| `bike` | Pay later |
+| `home` | Overview, housing, bills |
+| `bolt` | Utilities |
+| `phone` | Phone bills |
+| `shield` | Insurance |
+| `check` | Done, money in, up to date, a cross-check |
+| `warn` | Needs action |
+| `clock` | A date or deadline |
+| `repeat` | Subscriptions, scheduled payments, transfers |
+| `pct` | A percentage or rate |
+| `lock` | Closed or private |
+| `cal` | Dates, bills, a month |
+| `paypal` | PayPal |
+| `apple` | Apple |
+| `pause` | Canceled |
+| `imp` | Import transactions |
+| `net` | Net of money in and money out |
+| `debt` | Debt as a whole, toward debt |
+| `loan` | Loans that are not a car, student or pay-later loan |
+| `data` | Where data comes from, backups |
+
+## Words
+- Plain and short. No finance jargon, and explain any term that can't be avoided.
+- Sentence case. Name buttons by what they do: "Import transactions", not "Import a CSV".
+- One name per thing. Two cards on a page never share a title.
+- Bills are only: **Autopay**, **Autopay, minimum only**, **Pay manually**.
+- "Due soon" is 10 days. Never call a bill overdue; the app doesn't check payments.
+- Whole dollars in summaries, cents in lists.
+- APR is fine. Write **Pay later**, not BNPL.
+
+**Menu.** Every main page and Insights & chat has the same size, weight and icon style. Settings, help and similar links are smaller and sit apart.
+
+## Accessibility
+- Text meets 4.5:1 contrast in both themes. Focus is always visible.
+- Everything works by keyboard. Icon-only buttons have a name.
+- Charts have their figures as text nearby.
+
+## Known gaps
+Remove a line when it's fixed.
+
+## Decisions
+| Date | Decision |
+|---|---|
+| 12/13/2026 | No bottom tab bar; the logo opens a drawer with every section |
+| 12/19/2026 | Debt payments are progress, never spending |
+| 12/26/2026 | One button system, and a card footer for every "show all" |
+| 12/26/2026 | Viewing dialogs close with an X |
+| 12/26/2026 | Fix a pattern everywhere, not on one page |
+| 12/26/2026 | Import is icon-only at 600 px and under, icon plus "Import" above that, always named Import transactions |
+| 12/26/2026 | X is for dialogs you view; forms use Cancel and have no X |
+| 12/26/2026 | Bank is only for bank accounts and balances |
+| 12/26/2026 | Boxed icons are for the parent card; items inside use plain icons |
+| 12/26/2026 | Past-month bars sit beside the meter on Spending |
+| 12/26/2026 | Amounts sit in line with the name, not stacked on the right |
+| 12/26/2026 | Tiles inside a group, category or store cover only that part, for the chosen month |
+| 12/26/2026 | Insights & chat is a full menu item, the same size and weight as the others |
+| 12/26/2026 | Toward debt is blue on bars and its main total |
+| 12/26/2026 | Red means over budget or needs action |
