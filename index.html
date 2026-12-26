@@ -547,7 +547,10 @@ a.btn,label.btn{color:inherit}a.btn.pri,label.btn.pri{color:var(--onacc)}
 @media(max-width:600px){.bin{width:108px}.bsum{text-align:left}}
 .impbox{width:min(900px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;display:grid;gap:14px;align-content:start}
 @media(min-width:700px){.impbox{border-radius:20px}}
-.imph{display:flex;align-items:center;gap:12px}
+.imph{display:flex;align-items:center;gap:6px}
+.imph h2{flex:1;min-width:0;font-size:22px;white-space:nowrap}
+.imph .htip{flex:none}
+.impbox:has(.htip.open){overflow:visible}
 .drop .dico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--skyrgb),.14);color:var(--sky)}
 .drop .dico svg{width:26px;height:26px}
 .hero .hh{display:flex;gap:16px;align-items:center}
@@ -876,7 +879,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <style>
 .drop{display:grid;place-items:center;gap:10px;text-align:center;border:2px dashed var(--line);border-radius:18px;padding:32px 16px;background:var(--panel)}
-.drop[hidden],#imp-intro[hidden]{display:none}
+.drop[hidden]{display:none}
 .drop.on{border-color:var(--sky)}
 .drop input{display:none}
 .imp{margin-top:18px}
@@ -901,6 +904,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .impunread{margin:0 0 8px}
 .impunread summary{min-height:44px}
 .impunread ul{margin:6px 0 0;padding-left:18px}
+.impdups{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.impdups h3{margin:0 0 6px;font-size:17px}
+.impdup{display:grid;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.impdup:first-of-type{border-top:0}
+.impdup .dupacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.impdup .btn{min-height:44px;justify-content:center}
 .impq{display:grid;gap:12px}
 .impq h2{margin:0;font-size:22px}
 .impq .qline{margin:0;font-size:17px;line-height:1.4}
@@ -1139,8 +1148,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </form>
 </div>
 <div class="sheet" id="imp-sheet" hidden><div class="impbox" role="dialog" aria-modal="true" aria-labelledby="imp-t">
-  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0;flex:1">Import transactions</h2><button class="btn sm" type="button" id="imp-close">Close</button></div>
-  <p class="mute" id="imp-intro" style="margin:0">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</p>
+  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0;flex:1">Import transactions</h2><span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span><button class="btn sm" type="button" id="imp-close">Close</button></div>
   <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose files</span><input type="file" id="files" accept=".csv,text/csv,.ofx,.qfx" multiple></label>
   <div class="imp" id="imp"></div>
 </div></div>
@@ -2028,6 +2036,8 @@ function looksData(row){
 }
 function headerName(h,i){return String((h&&h[i])||'').trim().toLowerCase()}
 function idColName(n){return /^(check( number| no\.?| #)?|cheque|reference|ref(erence)?( number| no\.?| #)?|card( no\.?| number)?|account( number| no\.?| id)?|acct( id| no\.?)?|confirmation|transaction id|id)$/i.test(String(n||'').trim())}
+function acctColName(n){return /^(card(\s*(no\.?|number|#))?|account(\s*(number|no\.?|id|#))?|acct(\s*(id|no\.?|number|#))?)$/i.test(String(n||'').trim())}
+function txIdColName(n){return /^(transaction id|fitid|confirmation)$/i.test(String(n||'').trim())}
 function amtColName(n){return /amount|amt|debit|credit|withdraw|deposit|paid out|paid in|money out|money in|balance/.test(String(n||''))}
 function detectLayout(table,delim){
   let hi=-1;for(let i=0;i<Math.min(table.length,30);i++)if(looksHeader(table[i])){hi=i;break}
@@ -2070,8 +2080,10 @@ function detectLayout(table,delim){
   const dord=dateOrderOf(dates);
   const typeAll=typ?body.every(r=>typeDir(r[typ.c])):false;
   const sig=(delim||',')+'::'+(noHeader?'nohdr:'+n:header.map(x=>x.toLowerCase()).join('|'));
-  return {fmt:noHeader?'Bank file':'Bank CSV',delim,noHeader,header,bodyStart:start,style,sig,
+  const acctCol=cols.find(c=>acctColName(c.name)),txId=cols.find(c=>txIdColName(c.name));
+  return {fmt:noHeader?'Bank file':'Bank CSV',delim,noHeader,header,headerAt:hi,bodyStart:start,style,sig,
     date:date.c,desc:desc.c,amount:amount?amount.c:-1,debit:debit?debit.c:-1,credit:credit?credit.c:-1,type:typ&&typeAll?typ.c:-1,typePartial:!!(typ&&!typeAll),bal:bal?bal.c:-1,
+    acctCol:acctCol?acctCol.c:-1,txId:txId?txId.c:-1,
     pairAsk,pairCols,dateOrder:dord.order,dateAsk:!!dord.ask,dateExample:dord.example||'',dateConflict:!!dord.conflict,body};
 }
 function typeDir(t){
@@ -2104,12 +2116,13 @@ function rawGeneric(table,layout,order){
     }
     if(!d||!s||!a){unread.push({d:rawDate,s:s||rawDate||'Line',why:!d?'Date could not be read':!s?'No description':'No amount'});continue}
     const o={d,s,a:+a.toFixed(2),raw:a,dirKnown:!!dir||layout.debit>=0||layout.credit>=0};if(layout.bal>=0){const b=readAmt(r[layout.bal],style);if(b!=null)o.bal=b}
+    if(layout.txId>=0){const x=String(r[layout.txId]||'').trim();if(x)o.x='csv:'+x}
     rows.push(o);
   }
   rows.unread=unread;
   return rows;
 }
-function applyFlip(rows,flip){return rows.map(r=>{const a=flip?-r.raw:r.raw;const o={d:r.d,s:r.s,a:+a.toFixed(2)};if(r.bal!=null)o.bal=r.bal;if(r.k)o.k=r.k;return o})}
+function applyFlip(rows,flip){return rows.map(r=>{const a=flip?-r.raw:r.raw;const o={d:r.d,s:r.s,a:+a.toFixed(2)};if(r.bal!=null)o.bal=r.bal;if(r.k)o.k=r.k;if(r.x)o.x=r.x;return o})}
 function balFits(rows,acct){
   if(rows.length<2||rows.filter(r=>r.bal!=null).length<2)return {ok:true,skip:true};
   const close=(a,b)=>Math.abs(a-b)<0.03;
@@ -2133,20 +2146,68 @@ function acctChoices(){
   return out;
 }
 function acctName(k){const a=acctChoices().find(x=>x.k===k);return a?a.n:(k||'')}
-function fileAccountIds(name,text,last4){
-  const head=String(text||'').split(/\r?\n/).slice(0,8).join(' ');
-  const blob=String(name||'')+' '+head+' '+(last4||'');
-  return [...new Set((blob.match(/\d{4,}/g)||[]).filter(id=>!(/^(19|20)\d{2}$/.test(id)||/^(19|20)\d{6}$/.test(id))))];
+function acctDigits(s){
+  const d=String(s||'').replace(/\D/g,'');
+  if(d.length<4)return '';
+  if(/^(19|20)\d{2}$/.test(d)||/^(19|20)\d{6}$/.test(d))return '';
+  return d;
 }
-function accountsIdentified(name,text,last4){
-  const ids=fileAccountIds(name,text,last4),list=acctChoices();
-  const byId=list.filter(a=>ids.some(id=>String(a.n+' '+(a.note||'')+' '+a.id+' '+(a.last4||'')).includes(id)));
-  if(byId.length===1)return byId[0];
-  const pat=fileNamePattern(name);
-  if(pat){const hits=savedLayouts().filter(x=>x.filePat===pat&&list.some(a=>a.k===x.acct));
-    const keys=[...new Set(hits.map(x=>x.acct))];
-    if(keys.length===1)return list.find(a=>a.k===keys[0])||null}
-  return null;
+function labeledAcctIds(line){
+  const s=String(line||''),ids=[];
+  if(!/\b(account|acct|card)\b/i.test(s))return ids;
+  const re=/\b(?:account|acct|card)(?:\s*(?:number|no\.?|num|#|id|ending(?:\s+in)?))?\s*[:#]?\s*([*xX\d][*xX\d\s\-]{2,}\d)/ig;
+  let m;while(m=re.exec(s)){const d=acctDigits(m[1]);if(d)ids.push(d)}
+  return ids;
+}
+function fileNameIds(name){
+  return [...new Set((String(name||'').match(/\d{4,}/g)||[]).map(acctDigits).filter(Boolean))];
+}
+function idsOverlap(fileIds,saved){
+  return fileIds.some(f=>saved.some(a=>f===a||f.endsWith(a)||a.endsWith(f)));
+}
+function savedAcctIds(a){
+  const ids=[],push=s=>{const d=acctDigits(s);if(d)ids.push(d);const m=String(s||'').match(/\d{4,}/g);if(m)for(const x of m){const v=acctDigits(x);if(v)ids.push(v)}};
+  push(a.last4);push(a.n);push(a.note);
+  for(const L of savedLayouts())if(L.acct===a.k&&L.acctIds)for(const id of L.acctIds)push(id);
+  return [...new Set(ids)];
+}
+function tableHeaderAt(table,d){
+  if(d&&d.layout&&d.layout.headerAt>=0)return d.layout.headerAt;
+  if(d&&d.headerAt>=0)return d.headerAt;
+  if(!table)return -1;
+  for(let i=0;i<Math.min(table.length,30);i++)if(looksHeader(table[i]))return i;
+  return -1;
+}
+function fileProvenIds(d){
+  if(!d||d.ofx)return [];
+  const ids=[],table=d.table;
+  if(table&&table.length){
+    const hi=tableHeaderAt(table,d),preEnd=hi>=0?hi:0;
+    for(let i=0;i<preEnd;i++)ids.push(...labeledAcctIds((table[i]||[]).join(' ')));
+    if(hi<0)for(let i=0;i<Math.min(table.length,8);i++){if(looksData(table[i]))break;ids.push(...labeledAcctIds((table[i]||[]).join(' ')))}
+    let col=d.layout&&d.layout.acctCol>=0?d.layout.acctCol:-1;
+    if(col<0&&hi>=0)col=table[hi].findIndex(n=>acctColName(n));
+    if(col>=0){
+      const seen=new Set(),start=hi>=0?hi+1:0;
+      for(const r of table.slice(start)){const v=acctDigits(r[col]);if(v)seen.add(v)}
+      if(seen.size===1)ids.push([...seen][0]);
+    }
+  }else if(d.text){
+    const lines=String(d.text).split(/\r?\n/);
+    for(const line of lines.slice(0,12)){if(looksHeader(line.split(/,|;|\t/)))break;ids.push(...labeledAcctIds(line))}
+  }
+  return [...new Set(ids)];
+}
+function provenAccount(d){
+  if(!d)return null;
+  if(d.ofx){
+    if(!d.ofxHash)return null;
+    const hit=savedLayouts().find(x=>x.ofxHash===d.ofxHash&&acctChoices().some(a=>a.k===x.acct));
+    return hit?acctChoices().find(a=>a.k===hit.acct)||null:null;
+  }
+  const ids=fileProvenIds(d);if(!ids.length)return null;
+  const hits=acctChoices().filter(a=>idsOverlap(ids,savedAcctIds(a)));
+  return hits.length===1?hits[0]:null;
 }
 function uniqueKnownAccount(fmt){
   const list=acctChoices();
@@ -2154,13 +2215,18 @@ function uniqueKnownAccount(fmt){
   if(fmt==='Capital One card'||fmt==='Citi card'){const cards=list.filter(a=>String(a.k).startsWith('card:'));return cards.length===1?cards[0]:null}
   return null;
 }
-function suggestAccount(name,hint){
-  const id=accountsIdentified(name,hint,'');
-  if(id)return id;
-  const nm=(String(name||'')+' '+String(hint||'')).toLowerCase();
+function suggestImportAccount(d){
   const list=acctChoices();
-  const hits=list.filter(a=>[a.n,a.inst].some(x=>x&&String(x).length>2&&nm.includes(String(x).toLowerCase().split(/[ (]/)[0])));
-  return hits.length===1?hits[0]:null;
+  const ids=[...fileProvenIds(d),...(d.last4?[d.last4]:[]),...fileNameIds(d.name)];
+  if(ids.length){const hits=list.filter(a=>idsOverlap(ids,savedAcctIds(a)));if(hits.length===1)return hits[0]}
+  const pat=fileNamePattern(d.name);
+  if(pat){const keys=[...new Set(savedLayouts().filter(x=>x.filePat===pat&&list.some(a=>a.k===x.acct)).map(x=>x.acct))];
+    if(keys.length===1)return list.find(a=>a.k===keys[0])||null}
+  const known=d.knownFmt&&uniqueKnownAccount(d.fmt);if(known)return known;
+  const nm=String(d.name||'').toLowerCase();
+  const nameHits=list.filter(a=>[a.n,a.inst].some(x=>x&&String(x).length>2&&nm.includes(String(x).toLowerCase().split(/[ (]/)[0])));
+  if(nameHits.length===1)return nameHits[0];
+  return null;
 }
 function newAcctKey(type,id,pending){
   const card=/card/i.test(type);
@@ -2175,17 +2241,14 @@ function draftQuestions(d){
   if(d.layout&&d.layout.dateAsk&&!d.answers.dateOrder)q.push({kind:'date',file:d.name,example:d.layout.dateExample});
   if(d.layout&&d.layout.pairAsk&&!d.answers.pairDone)q.push({kind:'pair',file:d.name,cols:d.layout.pairCols});
   if(d.needAcct&&!d.answers.acct){
-    const identified=!d.ignoreSaved&&accountsIdentified(d.name,d.text||'',d.last4||'');
-    const ofxSaved=!d.ignoreSaved&&d.ofxHash&&savedLayouts().find(x=>x.ofxHash===d.ofxHash&&acctChoices().some(a=>a.k===x.acct));
-    const knownOne=!d.ignoreSaved&&d.knownFmt&&uniqueKnownAccount(d.fmt);
-    if(identified)d.answers.acct=identified.k;
-    else if(ofxSaved)d.answers.acct=ofxSaved.acct;
-    else if(knownOne)d.answers.acct=knownOne.k;
-    else q.push({kind:'acct',file:d.name,suggest:d.suggest||identified||null});
+    const proven=!d.ignoreSaved&&provenAccount(d);
+    if(proven){d.answers.acct=proven.k;d.acctProven=true}
+    else q.push({kind:'acct',file:d.name,suggest:d.suggest||suggestImportAccount(d)});
   }
   if(d.rows&&d.rows.length&&d.answers.acct&&!d.answers.dirDone){
     const known=d.rows.every(r=>r.dirKnown);
-    const saved=!d.ignoreSaved&&d.layout&&savedFor(d.layout.sig,d.answers.acct);
+    const acctOk=d.acctProven||d.acctConfirmed;
+    const saved=!d.ignoreSaved&&acctOk&&d.layout&&savedFor(d.layout.sig,d.answers.acct);
     if(known){d.answers.dirDone=true;d.answers.flip=false}
     else if(saved&&saved.flip!=null){d.answers.flip=!!saved.flip;d.answers.dirDone=true;if(saved.dateOrder&&d.layout&&d.table){d.answers.dateOrder=saved.dateOrder;d.rows=rawGeneric(d.table,d.layout,saved.dateOrder);d.unread=d.rows.unread||[]}}
     else{const s=sampleSpend(d.rows);q.push({kind:'dir',file:d.name,s:s.s,a:Math.abs(s.raw),raw:s.raw})}
@@ -2214,7 +2277,7 @@ function finishDrafts(drafts){
     files.push({name:d.name,fmt:d.fmt,rows,exp:d.exp,layout:d.layout,answers:d.answers,pending:d.pending||[],unread:d.unread||(d.rows&&d.rows.unread)||[]});
   }
   const I=prepare(files);I.drafts=drafts;I.pending=drafts.flatMap(d=>d.pending||[]);
-  I.layouts=drafts.filter(d=>d.answers&&d.answers.acct&&(d.layout||d.ofxHash||d.knownFmt)).map(d=>({sig:(d.layout&&d.layout.sig)||d.fmt||'file',dateOrder:(d.answers.dateOrder||(d.layout&&d.layout.dateOrder)||'mdy'),flip:!!d.answers.flip,acct:d.answers.acct,name:d.name,filePat:fileNamePattern(d.name),ofxHash:d.ofxHash||null}));
+  I.layouts=drafts.filter(d=>d.answers&&d.answers.acct&&(d.layout||d.ofxHash||d.knownFmt)).map(d=>({sig:(d.layout&&d.layout.sig)||d.fmt||'file',dateOrder:(d.answers.dateOrder||(d.layout&&d.layout.dateOrder)||'mdy'),flip:!!d.answers.flip,acct:d.answers.acct,name:d.name,filePat:fileNamePattern(d.name),ofxHash:d.ofxHash||null,acctIds:fileProvenIds(d)}));
   return I;
 }
 function showImportState(){
@@ -2228,8 +2291,9 @@ function readImportFile(text,name){
   if(/\.(ofx|qfx)$/i.test(name)||/<OFX>/i.test(text.slice(0,4000))){
     const o=parseOFX(text,name);
     if(o.err)return {name,fmt:o.fmt,err:o.err};
-    const rows=(o.rows||[]).map(r=>({d:r.d,s:r.s,a:r.a,raw:r.a,dirKnown:true}));
-    return {name,fmt:o.fmt,rows,needAcct:true,answers:{},suggest:suggestAccount(name,o.last4?('card '+o.last4):''),ofx:true,card:o.card,last4:o.last4,ofxHash:o.acctHash,text:''};
+    const rows=(o.rows||[]).map(r=>({d:r.d,s:r.s,a:r.a,raw:r.a,dirKnown:true,x:r.x}));
+    const draft={name,fmt:o.fmt,rows,needAcct:true,answers:{},ofx:true,card:o.card,last4:o.last4,ofxHash:o.acctHash,text:''};
+    draft.suggest=suggestImportAccount(draft);return draft;
   }
   const table=readTable(text),rows=table.rows;
   if(rows.length<1)return {name,fmt:'Empty',err:'No rows found.'};
@@ -2238,14 +2302,16 @@ function readImportFile(text,name){
     if(known.pp)return {...known,known:true,answers:{}};
     if(known.fmt==='Rocket Money')return {...known,known:true,answers:{},unread:[]};
     const parsed=known.rows.map(r=>({d:r.d,s:r.s,a:r.a,raw:r.a,dirKnown:true,bal:r.bal}));
-    return {name,fmt:known.fmt,rows:parsed,known:true,knownFmt:true,needAcct:true,answers:{},suggest:uniqueKnownAccount(known.fmt),text,unread:[]};
+    const draft={name,fmt:known.fmt,rows:parsed,known:true,knownFmt:true,needAcct:true,answers:{},text,table:rows,headerAt:ki,unread:[]};
+    draft.suggest=suggestImportAccount(draft);return draft;
   }}
   const layout=detectLayout(rows,table.delim);
   if(layout.err)return {name,fmt:'Unrecognized',err:layout.err};
   const order=layout.dateOrder||'mdy';
   const raw=layout.pairAsk?Object.assign([],{unread:[]}):rawGeneric(rows,layout,order);
   if(!raw.length&&!layout.pairAsk)return {name,fmt:layout.fmt,err:'No transactions found in this file.',unread:raw.unread||[]};
-  return {name,fmt:layout.fmt,layout,table:rows,rows:raw,unread:raw.unread||[],needAcct:true,answers:{},suggest:suggestAccount(name,text.slice(0,500)),text};
+  const draft={name,fmt:layout.fmt,layout,table:rows,rows:raw,unread:raw.unread||[],needAcct:true,answers:{},text};
+  draft.suggest=suggestImportAccount(draft);return draft;
 }
 function answerImport(btn){
   const I=S.imp;if(!I||!I.ask)return;
@@ -2259,25 +2325,25 @@ function answerImport(btn){
   }
   else if(kind==='dir'){const spent=v==='spent';d.answers.flip=spent?q.raw>0:q.raw<0;d.answers.dirDone=true}
   else if(kind==='acct-other')d.answers.pickAcct=true;
-  else if(kind==='acct')d.answers.acct=v;
+  else if(kind==='acct'){d.answers.acct=v;d.acctConfirmed=true}
   else if(kind==='acct-new'){
     const n=(($('#imp-an')||{}).value||'').trim(),type=(($('#imp-at')||{}).value)||'Checking';
     if(!n){toast('Name the account first.');return}
     const pending=(I.drafts||[]).flatMap(x=>x.pending||[]);
     const same=pending.find(a=>a.n.toLowerCase()===n.toLowerCase());
-    if(same)d.answers.acct=same.k;
+    if(same){d.answers.acct=same.k;d.acctConfirmed=true}
     else{
       const id=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'-'+Date.now().toString(36).slice(-4);
       const k=newAcctKey(type,id,pending);
       d.pending=[...(d.pending||[]),{id,n,inst:'',type,src:'csv',k,grp:'bank'}];
-      d.answers.acct=k;
+      d.answers.acct=k;d.acctConfirmed=true;
     }
   }else if(kind==='bal'){if(v==='stop')d.skip=true;d.answers.balDone=true}
   I.ask=null;showImportState();
 }
 function redoImport(){
   const I=S.imp;if(!I||!I.drafts)return;
-  for(const d of I.drafts)if(d.layout||d.ofx||d.knownFmt){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
+  for(const d of I.drafts)if(d.layout||d.ofx||d.knownFmt){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;d.acctProven=false;d.acctConfirmed=false;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
   S.imp={drafts:I.drafts};showImportState();
 }
 function rule(desc,a,k){
@@ -2287,19 +2353,39 @@ function rule(desc,a,k){
   return ['other',''];
 }
 const hid=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
-function prepare(files){
+function descKey(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function dayGap(a,b){return Math.abs(Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8))-Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8)))/864e5}
+function prepare(files,opt){
+  const sync=!!(opt&&opt.sync);
   const all=[];for(const m of Object.keys(S.tx))for(const r of S.tx[m])all.push(r);
-  const used=new Set(),add=[],enrich=[];let dup=0;
-  const near=(a,b)=>Math.abs(Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8))-Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8)))<=2*864e5;
+  const used=new Set(),add=[],enrich=[],maybe=[];let dup=0;
   const pool=all.concat();
   for(const f of files){if(!f.rows)continue;
-    f.add=0;f.dup=0;
+    f.add=0;f.dup=0;f.maybe=0;
     f.rows.forEach((r,i)=>{
-      const hit=(r.x&&pool.find(e=>e.x===r.x))||pool.find(e=>!used.has(e)&&(e.k||'chk')===r.k&&Math.abs(e.a-r.a)<0.005&&near(e.d,r.d));
+      const sameAcct=e=>(e.k||'chk')===(r.k||'chk');
+      let hit=r.x?pool.find(e=>e.x&&e.x===r.x):null,possible=null;
+      if(!hit){
+        const cands=pool.filter(e=>!used.has(e)&&sameAcct(e)&&Math.abs(e.a-r.a)<0.005);
+        hit=cands.find(e=>{
+          if(r.x&&e.x)return e.x===r.x;
+          return e.d===r.d&&descKey(e.s)===descKey(r.s);
+        })||null;
+        if(!hit)possible=cands.find(e=>{
+          if(r.x&&e.x&&e.x!==r.x)return false;
+          return dayGap(e.d,r.d)<=2;
+        })||null;
+      }
       if(hit){used.add(hit);dup++;f.dup++;return}
-      let [c,p]=rule(r.cs||r.s,r.a,r.k),m;
-      if(c==='pp'&&r.a<0){const sb=S.cfg.subs.find(s=>s.act&&/paypal/i.test(s.via)&&Math.abs(s.amt+r.a)<0.005);if(sb){c='subs';m=sb.n}}
-      const o={id:hid(r.d+r.s+r.a+r.k+i+f.name+(r.x||'')),d:r.d,s:r.s,a:+r.a.toFixed(2),c,k:r.k};if(p)o.p=p;if(m)o.m=m;if(r.bal!=null)o.bal=r.bal;if(r.x)o.x=r.x;
+      let [c,p]=rule(r.cs||r.s,r.a,r.k),mer;
+      if(c==='pp'&&r.a<0){const sb=S.cfg.subs.find(s=>s.act&&/paypal/i.test(s.via)&&Math.abs(s.amt+r.a)<0.005);if(sb){c='subs';mer=sb.n}}
+      const o={id:hid(r.d+r.s+r.a+r.k+i+f.name+(r.x||'')),d:r.d,s:r.s,a:+r.a.toFixed(2),c,k:r.k};if(p)o.p=p;if(mer)o.m=mer;if(r.bal!=null)o.bal=r.bal;if(r.x)o.x=r.x;
+      if(possible){
+        used.add(possible);
+        if(sync){dup++;f.dup++;return}
+        maybe.push({id:o.id,row:o,existing:possible,keep:true,file:f.name});
+        f.maybe++;
+      }
       add.push(o);pool.push(o);used.add(o);f.add++;
     })}
   const pps=files.filter(f=>f.pp).flatMap(f=>f.pp);
@@ -2307,7 +2393,7 @@ function prepare(files){
     for(const p of pps){const t=Date.UTC(+p.d.slice(0,4),+p.d.slice(5,7)-1,+p.d.slice(8));
       const r=cand.find(r=>!taken.has(r)&&Math.abs(r.a-p.a)<0.005&&(()=>{const dt=(Date.UTC(+r.d.slice(0,4),+r.d.slice(5,7)-1,+r.d.slice(8))-t)/864e5;return dt>=0&&dt<=4})());
       if(r){taken.add(r);let [c]=rule(p.n,r.a,'');enrich.push({r,n:p.n,c:(r.c==='pp'||r.c==='other')&&c!=='other'&&c!=='pp'?c:r.c})}}}
-  return {files,add,enrich,dup};
+  return {files,add,enrich,dup,maybe};
 }
 function rImportAsk(ask){
   const el=$('#imp'),q=ask.q,d=ask.draft;
@@ -2355,14 +2441,28 @@ function rImportAsk(ask){
   }
 }
 function importChrome(asking){
-  const intro=$('#imp-intro'),drop=$('#drop');
-  if(intro)intro.hidden=!!asking;
+  const drop=$('#drop');
   if(drop)drop.hidden=!!asking;
 }
 function fileMoney(rows){
   const inn=(rows||[]).filter(r=>r.a>0).reduce((s,r)=>s+r.a,0);
   const out=(rows||[]).filter(r=>r.a<0).reduce((s,r)=>s-r.a,0);
   return {inn,out};
+}
+function toggleImportDup(i,v){
+  const I=S.imp;if(!I||!I.maybe||!I.maybe[i])return;
+  const m=I.maybe[i],keep=v==='keep';
+  if(!!m.keep===keep)return;
+  m.keep=keep;
+  const f=(I.files||[]).find(x=>x.name===m.file);
+  if(keep){
+    if(!I.add.some(r=>r.id===m.id))I.add.push(m.row);
+    if(f){f.add=(f.add||0)+1;f.dup=Math.max(0,(f.dup||0)-1)}
+  }else{
+    I.add=I.add.filter(r=>r.id!==m.id);
+    if(f){f.add=Math.max(0,(f.add||0)-1);f.dup=(f.dup||0)+1}
+  }
+  rImport();
 }
 function rImport(){
   const el=$('#imp'),I=S.imp;if(!I){el.innerHTML='';importChrome(false);return}
@@ -2372,13 +2472,16 @@ function rImport(){
     const acct=[...new Set((f.rows||[]).map(r=>acctName(r.k)).filter(Boolean))].join(', ');
     const m=fileMoney(f.rows);
     const unread=(f.unread||[]).length;
-    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${acct?` · ${esc(acct)}`:''}${f.rows?` · in ${cents(m.inn)}, out ${cents(m.out)}`:''}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}</li>`;
+    const maybeN=f.maybe||0;
+    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${maybeN?`, ${maybeN} possible duplicate${maybeN===1?'':'s'}`:''}${acct?` · ${esc(acct)}`:''}${f.rows?` · in ${cents(m.inn)}, out ${cents(m.out)}`:''}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}</li>`;
   }).join('');
   const unk=I.add.filter(r=>r.c==='other').length;
   const tot=fileMoney(I.add);
   const unread=I.files.flatMap(f=>f.unread||[]);
+  const maybe=I.maybe||[];
   const canRedo=(I.drafts||[]).some(d=>d.layout||d.ofx||d.knownFmt);
   el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Money in ${cents(tot.inn)}, money out ${cents(tot.out)}. Check the categories, then save.</p>
+  ${maybe.length?`<div class="impdups"><h3>Possible duplicates</h3><p class="mute">These look close to transactions already in Homeba$e. Keep a line if it is a new purchase, or skip it if it is the same one.</p>${maybe.map((m,i)=>`<div class="impdup"><div><b>${esc(dLabel(m.row.d))}</b> ${esc(m.row.s)} · ${esc(cents(m.row.a))}${m.keep?'':' · skipped'}</div><div class="mute">Already here: ${esc(dLabel(m.existing.d))} ${esc(m.existing.s)} · ${esc(cents(m.existing.a))}</div><div class="dupacts"><button class="btn${m.keep?' pri':''}" type="button" data-dup="${i}" data-v="keep">Keep</button><button class="btn${m.keep?'':' pri'}" type="button" data-dup="${i}" data-v="skip">Skip</button></div></div>`).join('')}</div>`:''}
   ${unread.length?`<details class="impunread"><summary>${unread.length} line${unread.length===1?'':'s'} could not be read</summary><ul>${unread.map(u=>`<li>${esc(u.d||'')} ${esc(u.s||'')} — ${esc(u.why||'Could not read')}</li>`).join('')}</ul></details>`:''}
   <div class="line"><button class="btn pri" id="imp-save" ${I.files.some(f=>f.exp)?'':'disabled'}>${I.add.length||I.enrich.length?`Save ${I.add.length+I.enrich.length} changes`:'Mark as up to date'}</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
   ${canRedo?`<p style="margin:0"><button class="btn quiet" type="button" id="imp-redo">Change how this file was read</button></p>`:''}
@@ -2864,7 +2967,7 @@ $('#in-go').onclick=analyze;$('#ask-go').onclick=()=>ask();$('#ask-new').onclick
 const files=async list=>{if(!S.cfg)return;const drafts=[];for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');const o=readImportFile(t,f.name);const last=(o.rows||o.pp||[]).reduce((x,r)=>r.d>x?r.d:x,'');const made=(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000)))?((t.match(/<DTSERVER>\s*(\d{8})/i)||[])[1]):null;const madeD=made?`${made.slice(0,4)}-${made.slice(4,6)}-${made.slice(6,8)}`:null;if(last)o.exp=exportDate(f,madeD,last);drafts.push(o)}catch(e){drafts.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp={drafts};showImportState();openImport()};
 $('#files').onchange=e=>{files([...e.target.files]);e.target.value=''};
 const drop=$('#drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');files([...e.dataTransfer.files])};
-$('#imp').addEventListener('click',e=>{if(e.target.id==='imp-save')saveImport();else if(e.target.id==='imp-x'){S.imp=null;rImport()}else if(e.target.id==='imp-ai')aiCategorize();else if(e.target.id==='imp-redo')redoImport();else{const b=e.target.closest('[data-iq]');if(b)answerImport(b)}});
+$('#imp').addEventListener('click',e=>{if(e.target.id==='imp-save')saveImport();else if(e.target.id==='imp-x'){S.imp=null;rImport()}else if(e.target.id==='imp-ai')aiCategorize();else if(e.target.id==='imp-redo')redoImport();else{const dup=e.target.closest('[data-dup]');if(dup){toggleImportDup(+dup.dataset.dup,dup.dataset.v);return}const b=e.target.closest('[data-iq]');if(b)answerImport(b)}});
 $('#imp').addEventListener('change',e=>{const i=e.target.dataset.ic;if(i!=null)S.imp.add[+i].c=e.target.value});
 $('#bud').addEventListener('input',e=>{const id=e.target.dataset.b;if(id)budgetEdit(id,e.target.value)});
 
@@ -2938,9 +3041,11 @@ function parseOFX(t,name){
   const unesc=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&apos;/g,"'").replace(/&quot;/g,'"');
   const isCard=/<CCACCTFROM>/i.test(t),acctId=tag(t,'ACCTID'),last4=(acctId.replace(/\D/g,'').slice(-4))||'',acctHash=acctId?hid('ofx:'+acctId):'';
   const rows=[];
-  for(const m of t.matchAll(/<STMTTRN>([\s\S]*?)(?=<\/STMTTRN>|<STMTTRN>|<\/BANKTRANLIST>)/gi)){const b=m[1],d=tag(b,'DTPOSTED'),a=parseFloat(tag(b,'TRNAMT'));
+  for(const m of t.matchAll(/<STMTTRN>([\s\S]*?)(?=<\/STMTTRN>|<STMTTRN>|<\/BANKTRANLIST>)/gi)){const b=m[1],d=tag(b,'DTPOSTED'),a=parseFloat(tag(b,'TRNAMT')),fit=tag(b,'FITID');
     if(!/^\d{8}/.test(d)||isNaN(a)||!a)continue;
-    rows.push({d:d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8),s:unesc([tag(b,'NAME'),tag(b,'MEMO')].filter(Boolean).join(' ')).trim()||'Transaction',a:+a.toFixed(2)})}
+    const o={d:d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8),s:unesc([tag(b,'NAME'),tag(b,'MEMO')].filter(Boolean).join(' ')).trim()||'Transaction',a:+a.toFixed(2)};
+    if(fit)o.x='ofx:'+(acctHash||'x')+':'+fit;
+    rows.push(o)}
   if(!rows.length)return {name,fmt:'Quicken file',err:'No transactions found in this file.'};
   rows.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
   return {name,fmt:isCard?'Quicken file (card)':'Quicken file (bank)',rows,card:isCard,last4,acctHash};
@@ -3843,7 +3948,7 @@ async function sfSync(o={}){
       if(a.k){const tx=(s.transactions||[]).filter(x=>!x.pending&&x.posted&&+x.amount).sort((x,y)=>x.posted-y.posted);
         if(a.k==='chk'){let run=bal;for(let i=tx.length-1;i>=0;i--){tx[i]._b=+run.toFixed(2);run-=+tx[i].amount}} // running checking balance, counted back from today's
         files.push({name:'SimpleFIN '+a.n,rows:tx.map(x=>({d:sfDate(x.posted),s:String(x.description||x.payee||x.memo||'').trim(),cs:[x.description,x.payee,x.memo].filter(Boolean).join(' '),a:+(+x.amount).toFixed(2),k:a.k,x:'sf:'+s.id+':'+x.id,...(x._b!=null?{bal:x._b}:{})})).filter(r=>r.d)})}}
-    const I=prepare(files),changed={};
+    const I=prepare(files,{sync:true}),changed={};
     for(const r of I.add){const m=r.d.slice(0,7);changed[m]=changed[m]||(S.tx[m]||[]).map(x=>({...x}));changed[m].push(r)}
     for(const [m,rows] of Object.entries(changed)){rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);await queue(()=>txDoc(m).set({rows}));S.tx[m]=rows}
     const lastD=I.add.reduce((a,r)=>r.d>a?r.d:a,S.cfg.asof||'');
