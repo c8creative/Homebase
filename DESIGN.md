@@ -34,6 +34,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Over budget, needs action | `--warnink` | `--pink` |
 
 - Blue never means money in. Red never means ordinary spending or a debt payment.
+- Month figures: kept is green, spent is orange, lowest balance is yellow, toward debt is blue. Red only means more went out than came in.
 - Color is never the only signal: add a word, sign or icon.
 
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
@@ -47,7 +48,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 |---|---|---|
 | Page header | Icon, title, one short line of status, then actions | `.hh`, `.hico` |
 | Card | Icon, title, quiet detail, arrow at the right edge. **Every card has an icon** | `panel()`, `.panel`, `.hic` |
-| Card footer | Full-width row with a label and arrow, for every "show all" or "open" | `.cfoot` |
+| Card footer | Full-width row with a thin divider, a label and an arrow, at least 44 px tall, for every "show all", "see all", "open" and "more" link in a card | `.cfoot` |
 | Tiles | Icon, figure, label. An arrow appears only if it opens something | `.tiles`, `.tile` |
 | Account row | Same type icon, name and order of details on every page | `.dcard`, `.ibox` |
 | Transaction row | Letter tile, store, category, amount. Money in is green with a + | `txList()`, `.tx` |

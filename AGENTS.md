@@ -42,10 +42,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 - Settings is a dialog with sections on desktop and a bottom sheet on phones.
 
 ## Design
-- Use the existing CSS variables (`--ink`, `--panel`, `--sky` and so on), never new hard-coded colors. Light is the default theme; dark must work too. The font is Hanken Grotesk.
-- Month figures: kept is green, spent is orange, lowest balance is yellow, toward debt is blue. Red only means more went out than came in.
-- Wording is plain and short, with no finance jargon.
-- Buttons: primary is filled, one per page at most. Secondary is outlined, for other real actions. Quiet is text only, for occasional actions. A card footer is a full-width row with a thin divider, a label and an arrow, at least 44 px tall. Use it for every "show all", "see all", "open" and "more" link in a card.
+`DESIGN.md` is the source for every UI decision. For every UI change, follow its **How to make any UI change** steps.
 
 ## Before opening a pull request
 When you fix something on one page, check every other page for the same issue. Fix it there too, or list it in the pull request.
