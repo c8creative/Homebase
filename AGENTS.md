@@ -2,6 +2,17 @@
 
 Homeba$e is a personal finance web app that real people use with real money data. Several AI tools work on it, so follow these rules and keep changes small.
 
+## The objective: read this first
+**Homeba$e is a product that anyone can use for their own personal finances and banking.** Josh uses it too, but he is one user, not the specification. It will be free at first, with an optional monthly contribution.
+
+Before you plan, build or review anything, check it against people who aren't Josh:
+- **Any bank or lender.** Never build for a named list. Work from what the data contains, ask the person when unsure, and never save a guess about whether money came in or went out, or which account it belongs to.
+- **Any situation.** No debt or a lot of it, several checking accounts, joint accounts, irregular pay, no bank sync, no AI key.
+- **Any starting point.** It must make sense with no data, partial data and years of data.
+- **Any comfort level.** Many people are new to budgeting, on a phone, and wary of sharing financial data.
+
+Josh's accounts and requests are examples of a wider need. Solve the general need, then confirm it also works for his. If a request only fits one person's setup, say so and suggest the general version. Restate this objective at the top of every plan.
+
 ## Branches and publishing
 - `main` is the live app: https://c8creative.github.io/Homebase/
 - `beta` is the next version: https://c8creative.github.io/Homebase/beta/
@@ -42,4 +53,5 @@ When you fix something on one page, check every other page for the same issue. F
 2. Check every view you touched at about 390, 820 and 1440 px wide, in light and dark, with no console errors.
 3. If a calculation changed, work one month out by hand and compare it.
 4. Update `help.html` if people will notice the change. Leave `APP_VER` and `APP_NEWS` alone; they change at release.
-5. In the pull request, say what changed, what you checked and what you're unsure about.
+5. Test with made-up data that looks nothing like Josh's: other banks, other account types, and a new user with nothing set up.
+6. In the pull request, say how the change serves the objective, what changed, what you checked and what you're unsure about.
