@@ -1467,7 +1467,8 @@ function rSpending(){
   const m=S.month,s=sum(m),[lvl,id]=S.drill.length?S.drill[S.drill.length-1].split(/:(.*)/s):['',''];
   const crumbs=[`<button data-crumb="0">All spending</button>`];
   S.drill.forEach((d,i)=>{const [k,v]=d.split(/:(.*)/s);crumbs.push('›',`<button data-crumb="${i+1}">${esc(k==='g'?G(v).n:k==='c'?C(v).n:v)}</button>`)});
-  $('#sp-crumbs').innerHTML=crumbs.join(' ');
+  $('#sp-crumbs').hidden=!S.drill.length;
+  $('#sp-crumbs').innerHTML=S.drill.length?crumbs.join(' '):'';
   {const b0=spendGroups().reduce((a,g)=>a+gBudget(g.id),0),left=b0-s.spent,ms=months(),pi=ms.indexOf(m)-1,ps=pi>=0?sum(ms[pi]).spent:null,ch=ps?Math.round((s.spent-ps)/ps*100):null;
    $('#sp-tiles').innerHTML=tileH('bag',money(s.spent),'spent in '+MF[+m.slice(5,7)-1])+tileH('cal',money(b0),'monthly budget')+tileH(left>=0?'check':'warn',money(Math.abs(left)),left>=0?'left in budget':'over budget',left>=0?'':'warn')+tileH('pct',ch==null?'—':(ch>0?'+':'')+ch+'%','vs '+(pi>=0?mShort(ms[pi]):'last month'))}
   const body=$('#sp-body');
