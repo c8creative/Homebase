@@ -99,15 +99,17 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (your initial, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
 
 <h2 id="import">Importing transactions</h2>
-<p>On <b>Transactions</b>, choose <b>Import transactions</b>. In the window that opens, drop one or more CSV or Quicken files, or tap to choose them. The <b>Import</b> buttons on Connected accounts and in Settings → Data &amp; backups open the same window. Homeba$e recognizes:</p>
+<p>On <b>Transactions</b>, choose <b>Import transactions</b>. In the window that opens, drop one or more CSV or Quicken files, or tap to choose them. The <b>Import</b> buttons on Connected accounts and in Settings → Data &amp; backups open the same window. Homeba$e reads files from any bank or card. It works out the columns from their names and from what is in them, including files that use semicolons or tabs, extra lines above the header, or no header at all.</p>
 <table>
   <tr><th>Source</th><th>What happens</th></tr>
   <tr><td>Rocket Money export</td><td>All accounts in the file are imported.</td></tr>
-  <tr><td>Quicken files (.qfx, .ofx)</td><td>Offered by most banks as "Quicken" or "Money" downloads. Card files go to the matching card account, or a new one named by the card's last four digits.</td></tr>
+  <tr><td>Quicken files (.qfx, .ofx)</td><td>Offered by most banks as "Quicken" or "Money" downloads. Homeba$e asks which account the file belongs to before saving.</td></tr>
   <tr><td>Capital One checking or card, Citi card</td><td>Recognized from their column layout.</td></tr>
   <tr><td>PayPal activity</td><td>Used to name "PayPal" lines in your checking account with the real store.</td></tr>
-  <tr><td>Any other bank CSV</td><td>Works if it has date, description and amount columns (or separate debit and credit columns).</td></tr>
+  <tr><td>Any other bank or card file</td><td>Dates, descriptions, amounts, debit and credit columns, and a running balance are found even when the headings are unusual.</td></tr>
 </table>
+<p>If Homeba$e cannot tell whether a line is money you spent, it asks with a real line from the file, such as “Is COFFEE $5.25 money you spent?” It never files a card under checking on a guess. It may suggest an account, and you confirm it or add a new one. If a date could be day-first or month-first, it asks. If the file has a running balance and the amounts do not add up, it says so and waits for you to decide.</p>
+<p>After you confirm a file, Homeba$e remembers that layout and account, so the next matching file needs no questions. Choose <b>Change how this file was read</b> on the preview if you want to answer again.</p>
 <p>Before anything is saved you see a preview. Lines already in Homeba$e are skipped, and each new line gets a category from your rules. Change any category in the preview, or let the AI suggest categories for the unknown ones if you've turned AI on.</p>
 <h3>No Rocket Money? No problem</h3>
 <p>Download transactions straight from each bank's or card's website. Look for <b>Download</b> or <b>Export</b> on the transactions or activity page, and choose CSV, or Quicken/QFX if that's offered. Bills and subscriptions aren't imported: add them once on the Bills page.</p>
@@ -252,8 +254,8 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>Copy the key again with no spaces, check the service matches the key, and for Gemini make sure the key's project is active in Google AI Studio. Clear the Model box to use the default.</p>
 <h3>"AI is busy — try again in a minute"</h3>
 <p>The service hit a rate limit, which is common on free tiers. Wait a minute and try again.</p>
-<h3>An import says "Unrecognized"</h3>
-<p>The file needs date, description and amount columns (or debit and credit). Some banks offer several export formats; choose CSV or "spreadsheet".</p>
+<h3>An import says it couldn't find the transactions</h3>
+<p>The file needs a date, a description and an amount on each line (or separate debit and credit amounts). Some banks offer several export formats; choose CSV or "spreadsheet". If the dates or amounts look wrong in the preview, choose <b>Change how this file was read</b> and answer the questions again.</p>
 <h3>Something looks wrong in a month</h3>
 <p>Open Transactions, filter by the month, and check for duplicates or a wrong category. Fix categories as described in <a href="#import">Importing transactions</a>.</p>
 </main>
