@@ -1367,12 +1367,15 @@ function rOverview(){
   const notes=undated.map(f=>({ic:'flag',tone:'dim',t:f.t,d:f.d,done:f.id}));
   const row=o=>{const inner=`<span class="atic ${o.tone||''}">${icon(o.ic)}</span><span class="attx"><span class="attt">${esc(o.t)}</span>${o.d?`<small>${esc(o.d)}</small>`:''}</span><span class="atv">${o.v?`<b>${esc(o.v)}</b>`:''}${o.vs?`<small class="${o.vsc||''}">${esc(o.vs)}</small>`:''}</span>`;
     if(o.done)return `<li class="atr"><div class="atm">${inner}<button class="atdone" type="button" data-done="${esc(o.done)}" aria-label="Mark done: ${esc(o.t)}" title="Mark done">${icon('check')}<span>Done</span></button></div></li>`;
+    if(o.acc)return `<li class="atr"><button class="atm go" type="button" data-acc-open="${esc(o.acc)}">${inner}<span class="atch" aria-hidden="true">${icon('chev')}</span></button></li>`;
     return o.href?`<li class="atr"><a class="atm go" href="${o.href}">${inner}<span class="atch" aria-hidden="true">${icon('chev')}</span></a></li>`:`<li class="atr"><button class="atm go" type="button" data-go="${esc(o.go)}">${inner}<span class="atch" aria-hidden="true">${icon('chev')}</span></button></li>`};
   const sec=(h,arr)=>arr.length?`<li class="ath">${esc(h)}</li>`+arr.map(row).join(''):'';
-  const cnt=actBills.length+Math.min(5,over.length)+dlSoon.length+autoBills.length+dlLater.length+notes.length;
+  const upd=accounts().map(a=>({a,u:updDue(a)})).filter(x=>x.u&&x.u.due<=TODAY).sort((x,y)=>x.u.due<y.u.due?-1:1).map(({a,u})=>{const f=a.src==='csv'||a.src==='enrich';
+    return {ic:'bank',tone:'amber',t:a.n,d:f?'A new statement or export should be ready':'Time to update its balance',v:'',vs:`${f?(a.exp?'Last export':'Data through'):'Last updated'} ${dLabel(u.ref)}`,acc:a.id}});
+  const cnt=upd.length+actBills.length+Math.min(5,over.length)+dlSoon.length+autoBills.length+dlLater.length+notes.length;
   const more=notes.length?`<li class="atmore"><details><summary class="cfoot">${notes.length} more note${notes.length>1?'s':''}<i class="cchev" aria-hidden="true"></i></summary><ul class="att">${notes.map(row).join('')}</ul></details></li>`:'';
-  const full=(sec('Needs action',actBills)+sec('Over budget',over.slice(0,5))+sec('Deadlines',dlSoon)+sec('Due soon',autoBills)+sec('Later deadlines',dlLater)+more)||`<li class="atempty"><span class="atic">${icon('check')}</span>Nothing needs you right now.</li>`;
-  const urgent=[...actBills,...over.slice(0,5),...dlSoon,...autoBills,...dlLater,...notes];
+  const full=(sec('Needs action',actBills)+sec('Over budget',over.slice(0,5))+sec('Deadlines',dlSoon)+sec('Time to update',upd)+sec('Due soon',autoBills)+sec('Later deadlines',dlLater)+more)||`<li class="atempty"><span class="atic">${icon('check')}</span>Nothing needs you right now.</li>`;
+  const urgent=[...actBills,...over.slice(0,5),...dlSoon,...upd,...autoBills,...dlLater,...notes];
   const phone=innerWidth<=600&&urgent.length>3;
   const attFoot=phone?`<li class="atmore"><button class="cfoot" type="button" id="att-all">${S.attAll?'Show less':`Show all ${urgent.length}`}<i class="cchev" aria-hidden="true"></i></button></li>`:'';
   $('#ov-att').innerHTML=phone&&!S.attAll?urgent.slice(0,3).map(row).join('')+attFoot:full+attFoot;
@@ -1936,7 +1939,7 @@ function rImport(){
   const fl=I.files.map(f=>`<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}</li>`).join('');
   const unk=I.add.filter(r=>r.c==='other').length;
   el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Check the categories, then save.</p>
-  <div class="line"><button class="btn pri" id="imp-save" ${I.add.length||I.enrich.length?'':'disabled'}>Save ${I.add.length+I.enrich.length} changes</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
+  <div class="line"><button class="btn pri" id="imp-save" ${I.files.some(f=>f.exp)?'':'disabled'}>${I.add.length||I.enrich.length?`Save ${I.add.length+I.enrich.length} changes`:'Mark as up to date'}</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
   ${I.add.length?`<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Date</th><th>Description</th><th class="n">Amount</th><th>Category</th></tr></thead><tbody>${I.add.slice(0,300).map((r,i)=>`<tr><td>${esc(dLabel(r.d))}</td><td>${esc(r.s)}</td><td class="n">${cents(r.a)}</td><td><select data-ic="${i}" aria-label="Category">${S.cfg.cats.map(c=>`<option value="${esc(c.id)}"${c.id===r.c?' selected':''}>${esc(c.n)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`:''}`;
 }
 async function aiCategorize(){
@@ -1956,8 +1959,10 @@ async function saveImport(){
   for(const r of I.add){const m=r.d.slice(0,7);changed[m]=changed[m]||(S.tx[m]||[]).map(x=>({...x}));changed[m].push(r)}
   for(const e of I.enrich){const m=e.r.d.slice(0,7);changed[m]=changed[m]||(S.tx[m]||[]).map(x=>({...x}));const t=changed[m].find(x=>x.id===e.r.id);if(t){t.m=e.n;t.c=e.c}}
   try{for(const [m,rows] of Object.entries(changed)){rows.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);await queue(()=>txDoc(m).set({rows}));S.tx[m]=rows}
-    const lastD=I.add.reduce((a,r)=>r.d>a?r.d:a,S.cfg.asof||'');await saveCfg({...S.cfg,asof:lastD,lastImport:TODAY});
-    toast(`Saved ${I.add.length} new transactions${I.enrich.length?` and ${I.enrich.length} store names`:''}.`);S.imp=null;$('#imp-sheet').hidden=true;
+    const lastD=I.add.reduce((a,r)=>r.d>a?r.d:a,S.cfg.asof||'');const exp={};for(const f of I.files)if(f.exp)for(const k of f.pp?['pp']:new Set(f.rows.map(r=>r.k)))if(!exp[k]||f.exp>exp[k])exp[k]=f.exp;
+    const accs=accounts().map(a=>{const x=a.src==='enrich'?exp.pp:a.k?exp[a.k]:null;return x&&x>(a.exp||'')?{...a,exp:x}:a});
+    await saveCfg({...S.cfg,accounts:accs,asof:lastD,lastImport:TODAY});
+    toast(!I.add.length&&!I.enrich.length?'Marked as up to date.':`Saved ${I.add.length} new transactions${I.enrich.length?` and ${I.enrich.length} store names`:''}.`);S.imp=null;$('#imp-sheet').hidden=true;
     const ms=months();S.month=ms[ms.length-1];render();
   }catch(e){toast(e&&e.code==='quota_exceeded'?'Storage is full.':'Couldn\'t save — try again.');btn.disabled=false}
 }
@@ -2411,7 +2416,7 @@ $('#ef').addEventListener('click',e=>{if(e.target.id==='ef-rules'){$('#sheet').h
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true;$('#rules-sheet').hidden=true;if(!$('#set-sheet').hidden)closeSettings()}});
 $('#in-go').onclick=analyze;$('#ask-go').onclick=()=>ask();$('#ask-new').onclick=()=>{S.chat=[];$('#ask-log').innerHTML='';$('#ask-new').hidden=true;rChatEmpty()};
-const files=async list=>{if(!S.cfg)return;const parsed=[];for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');if(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000))){parsed.push(parseOFX(t,f.name));continue}const rows=parseCSV(t);parsed.push(rows.length>1?normalize(rows,f.name):{name:f.name,fmt:'Empty',err:'No rows found.'})}catch(e){parsed.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp=prepare(parsed);rImport();openImport()};
+const files=async list=>{if(!S.cfg)return;const parsed=[],stamp=(p,made)=>{const last=(p.rows||p.pp||[]).reduce((x,r)=>r.d>x?r.d:x,'');if(last)p.exp=exportDate(p.f,made,last);delete p.f;return p};for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');if(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000))){const o=parseOFX(t,f.name),sv=(t.match(/<DTSERVER>\s*(\d{8})/i)||[])[1];o.f=f;parsed.push(stamp(o,sv?`${sv.slice(0,4)}-${sv.slice(4,6)}-${sv.slice(6,8)}`:null));continue}const rows=parseCSV(t);const o=rows.length>1?normalize(rows,f.name):{name:f.name,fmt:'Empty',err:'No rows found.'};o.f=f;parsed.push(stamp(o))}catch(e){parsed.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp=prepare(parsed);rImport();openImport()};
 $('#files').onchange=e=>{files([...e.target.files]);e.target.value=''};
 const drop=$('#drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');files([...e.dataTransfer.files])};
 $('#imp').addEventListener('click',e=>{if(e.target.id==='imp-save')saveImport();else if(e.target.id==='imp-x'){S.imp=null;rImport()}else if(e.target.id==='imp-ai')aiCategorize()});
@@ -3191,6 +3196,23 @@ function rWidgets(){
 const ACC_DEFAULT=[];
 const accounts=()=>(S.cfg&&S.cfg.accounts)||ACC_DEFAULT;
 const SRC={sfin:'SimpleFIN bank sync, daily',csv:'CSV export you import',enrich:'Export used to name PayPal lines in checking',read:'Balance read from the lender\'s site',check:'Cross-check only',manual:'Entered by hand'};
+// update reminders: accounts bank sync can't reach come due a month after the export was made (or the balance was last read)
+const addMonth=d=>{const y=+d.slice(0,4),m=+d.slice(5,7),n=new Date(y,m+1,0).getDate();return dStr(new Date(y,m,Math.min(+d.slice(8,10),n)))};
+const manualSrc=a=>['csv','enrich','read','manual'].includes(a.src);
+function exportDate(f,made,last){ // when the bank made this file: its own date stamp, then a date in its name, then the file's date, then today
+  const ok=d=>d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=TODAY&&d>=(last||'2000')&&!isNaN(Date.parse(d))?d:null;
+  const inName=[...String(f.name||'').matchAll(/(20\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?!\d)|(?<!\d)(0[1-9]|1[0-2])[-_.](0[1-9]|[12]\d|3[01])[-_.](20\d{2})/g)].map(m=>ok(m[1]?`${m[1]}-${m[2]}-${m[3]}`:`${m[6]}-${m[4]}-${m[5]}`)).filter(Boolean).sort().pop();
+  return ok(made)||inName||ok(f.lastModified?dStr(new Date(f.lastModified)):null)||TODAY;
+}
+function updDue(a){ // {ref,due} for an account you update yourself; null when it's synced, off, paid off or never updated
+  if(!manualSrc(a)||a.remind==='off')return null;
+  const d=a.debt&&(S.cfg.debts||[]).find(x=>x.id===a.debt);if(d&&(d.closed||!(d.bal>0))&&a.src!=='csv')return null;
+  let ref=a.exp||'';
+  if(a.src==='csv'){if(!ref)ref=accRows(a).reduce((x,r)=>r.d>x?r.d:x,'')}
+  else if(a.src==='enrich')ref=ref||S.cfg.lastImport||'';
+  else ref=[ref,d&&d.asof,a.at].filter(Boolean).sort().pop()||'';
+  return ref?{ref,due:addMonth(ref)}:null;
+}
 const daysAgo=d=>d?Math.floor((T0-new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)))/864e5):null;
 function accRows(a){const out=[];if(!a.k)return out;for(const m of months())for(const r of S.tx[m])if((r.k||'chk')===a.k)out.push(r);return out}
 function accState(a){
@@ -3203,8 +3225,9 @@ function accState(a){
   else {last=a.at||null;info=a.note||''}
   if(d&&a.src==='csv')info+=` · balance ${money(d.bal)} read ${dLabel(d.asof)}`;
   const age=daysAgo(last);
-  const st=last==null?['Not connected','dim','pause']:age<=10?['Up to date','ok','check']:['Needs update','amber','clock'];
-  return {rows,last,age,info,st,d};
+  const u=updDue(a);
+  const st=last==null?['Not connected','dim','pause']:manualSrc(a)&&!u?['Up to date','ok','check']:u?(u.due>TODAY?['Up to date','ok','check']:['Needs update','amber','clock']):age<=10?['Up to date','ok','check']:['Needs update','amber','clock'];
+  return {rows,last,age,info,st,d,u};
 }
 function rAccounts(){
   const list=accounts(),G2={bank:'Banking & cards',loan:'Loans',check:'Cross-check',other:'Other'};
@@ -3214,8 +3237,8 @@ function rAccounts(){
   const nsf=list.filter(a=>a.src==='sfin').length;
   $('#ac-tiles').innerHTML=list.length?tileH('bank',String(list.length),'accounts')+tileH('check',String(list.length-stale),'up to date')+tileH('clock',String(stale),stale===1?'needs an update':'need an update',stale?'warn':'')+(sfURL()||nsf?tileH('repeat',String(nsf),'synced by SimpleFIN'):tileH('card',String(list.filter(a=>a.debt).length),'cards & loans')):'';
   $('#ac-list').innerHTML=(Object.entries(by).map(([g,arr])=>panel('ac-'+g,G2[g]||g,`${arr.length}`,arr.map(a=>{const x=accState(a);return `<details class="dcard" data-aid="${esc(a.id)}"><summary class="acc"><span class="alogo" style="background:${avColor(a.inst||a.n)}">${esc((a.inst||a.n).charAt(0))}</span><div><h3 style="font-size:17px;font-weight:600;margin:0">${esc(a.n)}</h3><div class="bdgs">${bdg(x.st[0],x.st[1],x.st[2])}${bdg(a.type||'','dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3" style="font-size:18px">${x.d?money(x.d.bal):x.rows.length?x.rows.length+'<small>transactions</small>':''}</div><i class="chev"></i></summary>
-    <div class="accb"><div class="kv" style="margin:0"><span>How data arrives</span><span>${esc(SRC[a.src]||a.src)}</span><span>Imported data</span><span>${esc(x.info)}</span>${x.d?`<span>Shown under</span><span>Debts · ${esc(x.d.n)}</span>`:''}${a.note?`<span>Note</span><span>${esc(a.note)}</span>`:''}</div>
-    <div class="acts">${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}${a.src==='csv'||a.src==='enrich'?'<a class="btn sm" href="#import">Import CSV</a>':''}<button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">Edit</button><button class="btn sm danger" type="button" data-acc-rm="${esc(a.id)}">Remove</button></div></div></details>`}).join(''))).join('')||emptyArt('bank','No accounts yet','Add your checking account, cards and loans. Cards and loans with a balance show up under Debts.',''))+sfPanel()+covPanel();
+    <div class="accb"><div class="kv" style="margin:0"><span>How data arrives</span><span>${esc(SRC[a.src]||a.src)}</span><span>Imported data</span><span>${esc(x.info)}</span>${x.d?`<span>Shown under</span><span>Debts · ${esc(x.d.n)}</span>`:''}${x.u?`<span>${a.src==='csv'||a.src==='enrich'?(a.exp?'Last export':'Data through'):'Last updated'}</span><span>${esc(fullDate(x.u.ref))}</span><span>Next update</span><span>${x.u.due>TODAY?'Around '+esc(fullDate(x.u.due)):'Ready now'}</span>`:''}${a.note?`<span>Note</span><span>${esc(a.note)}</span>`:''}</div>
+    <div class="acts">${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}${a.src==='csv'||a.src==='enrich'?'<a class="btn sm" href="#import">Import CSV</a>':''}${x.u&&x.u.due<=TODAY?`<button class="btn sm" type="button" data-acc-ok="${esc(a.id)}">Nothing changed</button>`:''}<button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">${(a.src==='read'||a.src==='manual')&&x.d?'Update or edit':'Edit'}</button><button class="btn sm danger" type="button" data-acc-rm="${esc(a.id)}">Remove</button></div></div></details>`}).join(''))).join('')||emptyArt('bank','No accounts yet','Add your checking account, cards and loans. Cards and loans with a balance show up under Debts.',''))+sfPanel()+covPanel();
   {const cf=S.cfg.sf||{},sf=$('#ac-list details[data-pid="ac-sf"]');if(sf&&(SF.err||(cf.errs||[]).length||(cf.accts||[]).some(s=>!s.map)))sf.open=true}
 }
 function sheet2(html,onsubmit){const f=$('#f2');f.innerHTML=html;f.onsubmit=e=>{e.preventDefault();onsubmit(new FormData(f))};$('#sheet2').hidden=false;f.querySelector('input,select,button')?.focus();f.querySelector('[data-x]')?.addEventListener('click',()=>$('#sheet2').hidden=true)}
@@ -3229,13 +3252,14 @@ function accForm(a){
     <label>Sign-in page<input name="url" type="url" value="${esc(a.url||'')}" placeholder="https://"></label>
     <label>Group<select name="grp"><option value="bank"${a.grp==='bank'?' selected':''}>Banking &amp; cards</option><option value="loan"${a.grp==='loan'?' selected':''}>Loans</option><option value="check"${a.grp==='check'?' selected':''}>Cross-check</option></select></label>
     <label>Note<input name="note" value="${esc(a.note||'')}"></label>
+    <label>Remind me to update<select name="remind"><option value="">Monthly, if it isn't synced</option><option value="off"${a.remind==='off'?' selected':''}>Never</option></select></label>
     <p class="mute" style="margin:6px 0 0;font-size:14px">For a card or loan, add what you owe to see it under Debts.</p>
     <label>Balance owed<input name="bal" type="number" step="0.01" inputmode="decimal" value="${dl&&dl.bal!=null?esc(dl.bal):''}"></label>
     <label>Credit limit (cards)<input name="lim" type="number" step="0.01" inputmode="decimal" value="${dl&&dl.lim?esc(dl.lim):''}"></label>
     <label>Monthly payment<input name="pay" type="number" step="0.01" inputmode="decimal" value="${dl&&dl.pay?esc(dl.pay):''}"></label>
     <label>Interest rate (APR %)<input name="apr" type="number" step="0.01" inputmode="decimal" value="${dl&&dl.apr!=null?esc(+(dl.apr*100).toFixed(2)):''}"></label></div>
     <div class="line" style="margin:0"><button class="btn pri" type="submit">${a.id?'Save':'Add account'}</button><button class="btn" type="button" data-x>Cancel</button></div>`,fd=>{
-      const o={...a};for(const k of ['n','inst','type','src','url','grp','note'])o[k]=(fd.get(k)||'').trim();
+      const o={...a};for(const k of ['n','inst','type','src','url','grp','note','remind'])o[k]=(fd.get(k)||'').trim();
       if(o.url&&!/^https:\/\//i.test(o.url)){toast('Use a sign-in link that starts with https://');return}
       if(!o.id)o.id=o.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'-'+Date.now().toString(36).slice(-4);
       const num=k=>{const v=String(fd.get(k)||'').trim();return v===''?null:+v},isCard=/card/i.test(o.type),isLoan=/loan|pay later/i.test(o.type);
@@ -3522,7 +3546,9 @@ $$('#v-overview details[data-pid]').forEach(d=>{if(panelSaved('mt.p.'+d.dataset.
 $('#ac-add').onclick=()=>accForm();
 $('#dash-edit').onclick=startEdit;$('#dash-done').onclick=()=>endEdit(true);$('#dash-add').onclick=addWidgetSheet;$('#dash-reset').onclick=()=>setDraft(()=>DASH_DEFAULT.map(x=>({...x})));
 $('#sheet2').onclick=e=>{if(e.target.id==='sheet2')$('#sheet2').hidden=true};
-document.addEventListener('click',e=>{const ig=e.target.closest('[data-ins-go]');if(ig){goLink(ig.dataset.insGo);return}const ae=e.target.closest('[data-acc-edit]');if(ae){accForm(accounts().find(a=>a.id===ae.dataset.accEdit));return}const ar=e.target.closest('[data-acc-rm]');if(ar){accRemove(ar.dataset.accRm);return}});
+document.addEventListener('click',e=>{const ig=e.target.closest('[data-ins-go]');if(ig){goLink(ig.dataset.insGo);return}const ao=e.target.closest('[data-acc-open]');if(ao){const id=ao.dataset.accOpen;location.hash='accounts';setTimeout(()=>{const d=$(`#ac-list details[data-aid="${CSS.escape(id)}"]`);if(!d)return;const p=d.closest('details.panel');if(p)p.open=true;d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})},120);return}
+  const ak=e.target.closest('[data-acc-ok]');if(ak){const prev=S.cfg;saveCfg({...S.cfg,accounts:accounts().map(a=>a.id===ak.dataset.accOk?{...a,exp:TODAY}:a)}).then(()=>{render();toast('Marked as up to date.',()=>saveCfg(prev).then(render))}).catch(()=>{});return}
+  const ae=e.target.closest('[data-acc-edit]');if(ae){accForm(accounts().find(a=>a.id===ae.dataset.accEdit));return}const ar=e.target.closest('[data-acc-rm]');if(ar){accRemove(ar.dataset.accRm);return}});
 $('#ins-btn').onclick=()=>S.drawer?closeDrawer():openDrawer();
 $('#drawer-x').onclick=closeDrawer;
 $$('.dtabs button').forEach(b=>b.onclick=()=>drawerTab(b.dataset.dt));
