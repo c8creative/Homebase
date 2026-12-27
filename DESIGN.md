@@ -80,6 +80,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Dropdown | The app's own down arrow, 18 px, 12 px in from the right edge, in muted ink. Never the browser's arrow, which sits against the border | `select`, `.cp-b` |
 | Money that came in on balance | No meter: name, amount and a green "Counted in Money in" tag | `barRows()` |
 | Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
+| Your picture | A circle: the Google picture if it's on, else the first letter of the name, else the `user` icon. Never a letter from a made-up name such as "You" | `drawAv()`, `.avatar` |
 | Empty state | What goes here, why it helps, and one action | `emptyArt()` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
 
@@ -99,6 +100,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 
 | Icon | One meaning |
 |---|---|
+| `user` | You: your settings, and your spot in the top corner when there's no name or picture |
 | `info` | Extra explanation |
 | `list` | Transactions |
 | `flag` | Payoff plan, notes, a group of fun spending |
@@ -204,3 +206,6 @@ Remove a line when it's fixed.
 | 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |
 | 12/27/2026 | Every product shows it is made by c8creative, with the mark and name at the bottom |
 | 12/27/2026 | Footer columns appear only when they have something in them, so nothing leaves a gap at any width |
+| 12/27/2026 | Ask "What should we call you?" right after someone chooses to start without an account, and the first time they sign in with Google (filled in from Google). Without an account it can be skipped |
+| 12/27/2026 | The Google profile picture shows by default for people signed in with Google, with an On/Off switch in Settings → General |
+| 12/27/2026 | With Google sign-in, a person's name is kept in their Drive and leaves the browser when they sign out, so it never shows up for the next person |

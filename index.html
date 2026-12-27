@@ -107,6 +107,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 8
 .acct:hover{border-color:var(--sky)}
 .avatar{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff5c8a);color:#fff;font-weight:700}
 .avatar.big{width:52px;height:52px;font-size:22px}
+.av-t{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden}.av-t img{display:block;width:100%;height:100%;object-fit:cover}.av-t .ic{width:56%;height:56%}.avatar:has(.av-t img){background:none}
 .avatar .dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2fbf71;border:2px solid var(--panel)}
 .avatar .dot.off{background:#f2a600}
 .who{display:flex;gap:12px;align-items:center}.who b{display:block;font-size:17px}.who span{font-size:14px;color:var(--mute)}.who .who-l{display:flex;align-items:center;gap:2px}.who .htip-p{color:var(--bg);line-height:1.45}
@@ -534,9 +535,9 @@ html[data-motion=off] .fx i,html[data-motion=off] .fx s{animation-play-state:pau
     <div class="pop"><button class="iconbtn" id="set-btn" aria-label="Settings" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       
     </div>
-    <div class="pop"><button class="acct" id="acct-btn" aria-label="Account" aria-expanded="false" aria-haspopup="true"><span class="avatar" id="av"> <i class="dot" id="sync-dot"></i></span><span class="aname" id="aname"></span></button>
+    <div class="pop"><button class="acct" id="acct-btn" aria-label="Account" aria-expanded="false" aria-haspopup="true"><span class="avatar" id="av"><span class="av-t"></span><i class="dot" id="sync-dot"></i></span><span class="aname" id="aname"></span></button>
       <div class="popm" id="acct-pop" hidden role="dialog" aria-label="Account"><div class="grab" aria-hidden="true"></div>
-        <div class="who"><span class="avatar big" id="av2"></span><div><b id="aname2"></b><span class="who-l"><span id="who-sub">Signed in with your Claude account</span><span class="htip"><button class="htip-b" type="button" aria-label="Where your data is saved" aria-expanded="false" aria-controls="priv-txt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="priv-txt"></span></span></span></div></div>
+        <div class="who"><span class="avatar big" id="av2"><span class="av-t"></span></span><div><b id="aname2"></b><span class="who-l"><span id="who-sub">Signed in with your Claude account</span><span class="htip"><button class="htip-b" type="button" aria-label="Where your data is saved" aria-expanded="false" aria-controls="priv-txt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="priv-txt"></span></span></span></div></div>
         <div class="prow"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/></svg><span id="sync-state">Synced</span></div>
         <div class="sync" id="sync"></div>
         <button class="btn sm pri gin" id="gin-btn" type="button" hidden><span class="gchip" id="gin-g"></span>Sign in with Google</button>
@@ -620,6 +621,8 @@ html[data-gate="1"] header{display:none}
 @media(max-width:900px){.side{box-shadow:none!important;visibility:hidden;transition:transform .22s,visibility 0s .22s}.navopen .side{box-shadow:var(--shadow)!important;visibility:visible;transition:transform .22s,visibility 0s}}
 .choices.three .choice{grid-template-columns:auto minmax(0,1fr);padding:14px}.choices.three .choice h3{font-size:16px}.choices.three .ci{width:38px;height:38px;border-radius:12px}
 .choice.wide{max-width:760px}
+.nm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;max-width:460px;padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}.nm .nm-w{grid-column:1/-1;margin:0}.nm .chk{min-height:44px}
+.nm-l{display:grid;gap:6px;font-size:15px;color:var(--mute)}.nm-l input{font:inherit;font-size:17px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%;box-sizing:border-box}
 .gate-or{margin:26px 0 10px;color:var(--mute);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .gate-foot{margin:18px 0 0;font-size:14.5px}.gate-foot a,.linkbtn{color:var(--sky)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:var(--sky);font-weight:500;text-decoration:none}
@@ -1332,7 +1335,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="st-nav"><h2 id="st-t">Settings</h2><nav aria-label="Settings sections"><button type="button" data-st="general"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>General</span></button><button type="button" data-st="ai" class="lonly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.8 4.7 4.7 1.8-4.7 1.8L12 16.5l-1.8-4.7L5.5 10l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>AI</span></button><button type="button" data-st="sync"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/></svg><span>Accounts &amp; sync</span></button><button type="button" data-st="data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/></svg><span>Data &amp; backups</span></button><button type="button" data-st="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.6M12 16.8v.2"/></svg><span>Help &amp; about</span></button></nav><p class="st-ver" id="st-ver"></p></div>
   <div class="st-main"><button class="iconbtn st-x" type="button" data-st-close aria-label="Close settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <section class="st-sec" data-sec="general"><h3>General</h3><div class="st-card">
-<div class="st-row lonly"><div class="st-l"><b>Your name</b><small>Used in greetings and the account menu.</small></div><div class="st-c"><input id="me-name" autocomplete="off" placeholder="Your first name" aria-label="Your name"></div></div>
+<div class="st-row lonly"><div class="st-l"><b>Your name</b><small id="me-txt">Used in greetings and the account menu.</small></div><div class="st-c"><input id="me-name" autocomplete="off" placeholder="Your first name" aria-label="Your name" maxlength="40"></div></div>
+<div class="st-row lonly" id="pic-row" hidden><div class="st-l"><b>Google profile picture</b><small id="pic-txt"></small></div><div class="st-c"><div class="seg seg-2" id="pic-seg" role="group" aria-label="Google profile picture"><button type="button" data-pic="on" aria-pressed="true">On</button><button type="button" data-pic="off" aria-pressed="false">Off</button></div><button class="btn sm" type="button" id="pic-in">Sign in with Google</button></div></div>
 <div class="st-row"><div class="st-l"><b>Appearance</b><small>Light, dark, or match your device.</small></div><div class="st-c"><div class="seg" id="theme-seg"><button data-theme-set="light" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>Light</button><button data-theme-set="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</button><button data-theme-set="system" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20"/></svg>System</button></div></div></div>
 <div class="st-theme"><div class="st-l"><b id="th-l">Theme</b><small>Changes the look of the whole app, in light or dark. Money colors and charts stay the same.</small></div><div class="thg" id="thg" role="radiogroup" aria-labelledby="th-l"></div></div>
 <div class="st-row" id="mo-row" hidden><div class="st-l"><b>Animation</b><small id="mo-txt">Let this theme move.</small></div><div class="st-c"><div class="seg seg-2" id="mo-seg"><button type="button" data-mo="on" aria-pressed="true">On</button><button type="button" data-mo="off" aria-pressed="false">Off</button></div></div></div>
@@ -1751,7 +1755,7 @@ function fillCatSelect(sel,val,withAll){
 }
 
 /* ---------- bills & subscriptions ---------- */
-const IC={list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/>',flag:'<path d="M5.5 20.5v-16M5.5 4.5h11l-2.2 4 2.2 4h-11"/>',chev:'<path d="M9.5 6l6 6-6 6"/>',filter:'<path d="M4 5.5h16l-6.2 7.2V19l-3.6-1.8v-4.5z"/>',chat:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',car:'<path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.4h9a2 2 0 0 1 1.9 1.4L20 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><path d="M6.5 19v2M17.5 19v2"/>',grad:'<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15"/>',bank:'<path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/>',bag:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M9 6h3"/>',home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',bolt:'<path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13z"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',shield:'<path d="M12 3l7.5 3v6c0 4.6-3.3 7.8-7.5 9-4.2-1.2-7.5-4.4-7.5-9V6z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',warn:'<path d="M12 4 21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',repeat:'<path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/>',pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',paypal:'<path d="M8 20l2.5-15h5a4 4 0 0 1 0 8h-4"/><path d="M6 17l2-12"/>',apple:'<path d="M15.5 3.5c-1.2.2-2.6 1.2-2.8 2.8 1.4.1 2.6-1 2.8-2.8z"/><path d="M12 7.5c-1.3 0-2-.8-3.5-.8C6.4 6.7 5 8.6 5 11.3c0 3.4 2.4 9.2 4.6 9.2 1.1 0 1.4-.7 2.4-.7s1.3.7 2.4.7c2 0 3.6-4 3.6-4-1.6-.7-2.5-2-2.5-3.6 0-1.4.8-2.6 1.9-3.2-.8-1.2-2-1.7-3.2-1.7-1.3 0-1.9.8-2.2.8z"/>',pause:'<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',imp:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>',net:'<path d="M12 4v8M8 8h8M8 16h8"/>',debt:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>',loan:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',data:'<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>'};
+const IC={user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/>',flag:'<path d="M5.5 20.5v-16M5.5 4.5h11l-2.2 4 2.2 4h-11"/>',chev:'<path d="M9.5 6l6 6-6 6"/>',filter:'<path d="M4 5.5h16l-6.2 7.2V19l-3.6-1.8v-4.5z"/>',chat:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',card:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/>',car:'<path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.4h9a2 2 0 0 1 1.9 1.4L20 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><path d="M6.5 19v2M17.5 19v2"/>',grad:'<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15"/>',bank:'<path d="M3 9.5 12 4l9 5.5M5 10v7.5M9.7 10v7.5M14.3 10v7.5M19 10v7.5M3 20h18"/>',bag:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M9 6h3"/>',home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>',bolt:'<path d="M13 2.5 4.5 14H11l-1 7.5L19.5 10H13z"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',shield:'<path d="M12 3l7.5 3v6c0 4.6-3.3 7.8-7.5 9-4.2-1.2-7.5-4.4-7.5-9V6z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',warn:'<path d="M12 4 21.5 20h-19z"/><path d="M12 10v4.5M12 17.4v.1"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',repeat:'<path d="M17 3.5l3 3-3 3"/><path d="M4 11.5v-1a4 4 0 0 1 4-4h12M7 20.5l-3-3 3-3"/><path d="M20 12.5v1a4 4 0 0 1-4 4H4"/>',pct:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',paypal:'<path d="M8 20l2.5-15h5a4 4 0 0 1 0 8h-4"/><path d="M6 17l2-12"/>',apple:'<path d="M15.5 3.5c-1.2.2-2.6 1.2-2.8 2.8 1.4.1 2.6-1 2.8-2.8z"/><path d="M12 7.5c-1.3 0-2-.8-3.5-.8C6.4 6.7 5 8.6 5 11.3c0 3.4 2.4 9.2 4.6 9.2 1.1 0 1.4-.7 2.4-.7s1.3.7 2.4.7c2 0 3.6-4 3.6-4-1.6-.7-2.5-2-2.5-3.6 0-1.4.8-2.6 1.9-3.2-.8-1.2-2-1.7-3.2-1.7-1.3 0-1.9.8-2.2.8z"/>',pause:'<circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/>',imp:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/>',net:'<path d="M12 4v8M8 8h8M8 16h8"/>',debt:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12h8"/>',loan:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',data:'<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 12v6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-6"/>'};
 const icon=(k,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.card}</svg>`;
 $$('#dash .hic[data-ic]').forEach(el=>{el.innerHTML=icon(el.dataset.ic)});
 $$('.impbtn').forEach(b=>{b.innerHTML=icon('imp')+'<span class="implab">Import</span>'});
@@ -2989,6 +2993,8 @@ function stShow(sec){
 function rSettings(){
   const c=aiCfg(),nm=c.prov==='openai'?'OpenAI':'Google Gemini';
   $('#st-ai').innerHTML=c.key?`<span class="st-ok">${icon('check','s')}AI is on, using ${esc(nm)}.</span>`:`<span class="st-off">AI is off. Add a key to turn on Insights, chat and payoff suggestions.</span>`;
+  {const i=$('#me-name');i.disabled=!!S.demo;i.value=S.demo?'Alex':myName();i.placeholder=(S.drive&&S.gname)||'Your first name';$('#me-txt').textContent=S.demo?'The demo uses a made-up name.':'Used in greetings and the account menu.'}
+  rPic();
   const who=S.gname||(S.me&&S.me.name)||'';
   $('#st-store').textContent=S.demo?'The demo uses made-up data. Nothing you change is saved.':S.drive?`A private Homebase folder in your Google Drive${who?` (${who})`:''}. Your other devices open the same data when you sign in.`:LOCAL?'This browser on this computer. Nothing is uploaded, so download a backup now and then.':'Your Claude account.';
   $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button>':'';
@@ -2999,6 +3005,12 @@ function rSettings(){
   $('#st-json').hidden=$('#st-csv').hidden=!S.dl;
   $('#st-vn').textContent=APP_VER+(BETA?' beta':'');$('#st-news').textContent=APP_NEWS;$('#st-ver').textContent=`${APP_NAME} ${APP_VER}`;
   const k=$('#ai-key');k.type='password';$('#ai-show').textContent='Show';$('#ai-show').setAttribute('aria-pressed','false');
+}
+function rPic(){ // the picture comes with Google sign-in, so without it this row offers to sign in
+  const on=S.drive&&S.gpic,off=S.photo===false;
+  $('#pic-row').hidden=S.demo||!(S.drive||DRIVE_ON);$('#pic-seg').hidden=!on;$('#pic-in').hidden=!!S.drive;
+  $('#pic-txt').textContent=on?'Shown in the account menu. When you change it on Google, Homebase picks it up the next time you sign in.':S.drive?'Google didn\'t send a picture, so Homebase shows your initial.':'Sign in with Google to use the picture from your Google Account.';
+  $$('#pic-seg [data-pic]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.pic==='off')===off)));
 }
 function openSettings(sec){
   rSettings();let s=sec;if(!s){try{s=localStorage.getItem('mt.setsec')}catch(e){}}
@@ -3020,14 +3032,15 @@ $('#set-sheet').addEventListener('click',e=>{
   if(b.id==='st-find'){closeSettings();findNewer();return}
   if(b.id==='st-refresh'){closeSettings();refreshData();return}
   if(b.id==='st-out'){closeSettings();gSignOut();return}
-  if(b.id==='st-in'){closeSettings();const g=$('#gin-btn');if(g)g.click();return}
+  if(b.dataset.pic){S.photo=b.dataset.pic==='on';savePrefs();rPic();rChrome();return}
+  if(b.id==='st-in'||b.id==='pic-in'){closeSettings();const g=$('#gin-btn');if(g)g.click();return}
 });
 $('#set-sheet').addEventListener('keydown',e=>{ // arrow keys move between sections
   const n=e.target.closest('[data-st]');if(!n||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();
   const bs=$$('#set-sheet [data-st]').filter(b=>b.offsetParent),i=bs.indexOf(n),j=(i+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;stShow(bs[j].dataset.st);bs[j].focus()});
 $('#st-restore').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f){closeSettings();restoreBackup(f)}};
 $('#st-restore').parentElement.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#st-restore').click()}};
-$('#me-name').addEventListener('change',()=>{const v=$('#me-name').value.trim();LS.set('mt.name',v);S.me={...(S.me||{}),name:v||S.gname||''};savePrefs();rChrome();if(S.cfg)render();toast(v?'Name saved.':'Name cleared.')});
+$('#me-name').addEventListener('change',()=>{if(S.demo)return;const v=$('#me-name').value.trim();setName(v);rChrome();if(S.cfg)render();toast(v?'Name saved.':'Name cleared.')});
 
 /* ---------- sorting rules ---------- */
 // a rule: [text to match ('A|B' = either), category, payee id, '' both ways | '-' money out only | '+' money in only, {by:'you'|'auto', at}]
@@ -3474,7 +3487,7 @@ const localDL={save:async({filename,data})=>{const a=document.createElement('a')
 function localChrome(){
   document.documentElement.dataset.local='1';
   $('#local-set').hidden=false;
-  const c=aiCfg();$('#ai-prov').value=c.prov||'gemini';$('#ai-key').value=c.key||'';$('#ai-model').value=c.model||'';$('#me-name').value=LS.get('mt.name')||'';
+  const c=aiCfg();$('#ai-prov').value=c.prov||'gemini';$('#ai-key').value=c.key||'';$('#ai-model').value=c.model||'';
   $('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];
 
   $('#foot-priv').textContent='Private by design · no ads or tracking';
@@ -3487,8 +3500,7 @@ function localChrome(){
 }
 function saveLocalSettings(){
   const prov=$('#ai-prov').value,key=$('#ai-key').value.trim(),model=$('#ai-model').value.trim();
-  LS.set('mt.ai',JSON.stringify({prov,key,model}));LS.set('mt.name',$('#me-name').value.trim());
-  S.me={...(S.me||{}),name:$('#me-name').value.trim()||S.gname||''};S.sample=aiAdapter({prov,key,model});
+  LS.set('mt.ai',JSON.stringify({prov,key,model}));S.sample=aiAdapter({prov,key,model});
   savePrefs();
   rChrome();if(S.cfg)render();rChatEmpty();
   if(!key){toast('Saved. AI is off until you add a key.');return}
@@ -3636,6 +3648,34 @@ function driveStatus(){
 function driveGateHTML(inner){setGate(driveGateHTML.cur||null);$$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';const o=$('#onb');o.hidden=false;o.innerHTML=inner}
 const G_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>';
 function hintHTML(id,txt,href,link){return `<span class="htip"><button class="htip-b" type="button" aria-label="More about this option" aria-expanded="false" aria-controls="${id}">${icon('info')}</button><span class="htip-p" role="tooltip" id="${id}">${txt}<br><a href="${href}" target="_blank" rel="noopener">${link} ›</a></span></span>`}
+/* your name: with Google it's kept in Drive (S.pname, saved in prefs/main); mt.name is only for using this browser without an account, so one person's name never shows up for the next */
+const myName=()=>S.drive?S.pname||'':LS.get('mt.name')||'';
+const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
+function setName(v){if(S.drive){S.pname=v;LS.set('mt.gname',firstName(v||S.gname));savePrefs()}else LS.set('mt.name',v);S.me={...(S.me||{}),name:v||(S.drive&&S.gname)||''}}
+const gPic=u=>/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(u||'')?u.replace(/=s\d+-c$/,'=s192-c'):''; // big enough for the account menu on sharp screens
+async function hasLocal(){try{const db=await idbDB();return (await db.doc('cfg/main').get()).exists}catch(e){return false}}
+function askName({google,name='',done,back}){ // one question before a new person starts: done(name, use Google picture)
+  const draw=()=>{if($('#nm-form')&&!$('#onb').hidden)return; // already open: keep what's typed
+  driveGateHTML(`<h1>What should we call you?</h1>
+  <p class="mute gate-sub">Your name is for greetings and the account menu. ${google?'It\'s saved in your own Google Drive.':'It stays in this browser.'} You can change it any time in Settings.</p>
+  <form class="nm" id="nm-form" novalidate><span class="avatar big" id="nm-av" aria-hidden="true"><span class="av-t"></span></span>
+    <label class="nm-l">Your name<input id="nm-in" autocomplete="given-name" maxlength="40" placeholder="First name" value="${esc(name)}"></label>
+    ${google&&S.gpic?'<label class="chk nm-w"><input type="checkbox" id="nm-pic" checked> Use my Google profile picture</label>':''}
+    <div class="line nm-w"><button class="btn pri" type="submit">Continue</button>${google?'':'<button class="btn quiet" type="button" id="nm-skip">Skip for now</button>'}</div></form>
+  ${back?'<p class="gate-foot"><button class="linkbtn" type="button" id="nm-back">Back to sign-in options</button></p>':''}`);
+  const i=$('#nm-in'),pc=$('#nm-pic'),show=()=>drawAv($('#nm-av'),i.value||(google?S.gname:''),pc&&pc.checked?S.gpic:'');
+  const fin=v=>{$('#nm-form').querySelectorAll('button').forEach(b=>b.disabled=true);done(v,!pc||pc.checked)};
+  i.oninput=show;if(pc)pc.onchange=show;show();
+  $('#nm-form').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v&&!(google&&S.gname)){toast(google?'Type a name to continue.':'Type a name, or choose Skip for now.');i.focus();return}fin(v)};
+  if($('#nm-skip'))$('#nm-skip').onclick=()=>fin('');if($('#nm-back'))$('#nm-back').onclick=back;
+  scrollTo(0,0);i.focus({preventScroll:true})};
+  driveGateHTML.cur=draw;$('#onb').innerHTML='';draw();
+}
+async function startLocal(back){ // use this browser without an account
+  const go=v=>{LS.set('mt.name',v);LS.set('mt.mode','local');LS.set('mt.chose','1');S.me={...(S.me||{}),name:v};return startReal().then(rChrome)};
+  const v=await hasLocal()?LS.get('mt.name'):''; // a name saved here counts only if this browser's own budget goes with it
+  if(v)go(v);else askName({done:go,back});
+}
 function driveChooser(has){driveGateHTML.cur=()=>driveChooser(has);
   driveGateHTML(`<h1>Welcome to Homebase</h1>
   <p class="mute gate-sub">${has?'This browser already has a budget. Choose where to keep it.':'Your money dashboard. Choose where your data lives; you can move it later with a backup.'}</p>
@@ -3646,7 +3686,7 @@ function driveChooser(has){driveGateHTML.cur=()=>driveChooser(has);
   ${iosNote()}<p class="gate-foot"><a href="help.html#privacy" target="_blank" rel="noopener">How your data stays private</a></p>`);
   $('#g-in').onclick=has?async()=>{try{await gSignIn()}catch(e){gErr(e);return}
     LS.set('mt.mode','local');LS.set('mt.chose','1');await startReal();rChrome();gUpgrade()}:gStart;
-  $('#g-local').onclick=()=>{LS.set('mt.mode','local');LS.set('mt.chose','1');startReal().then(rChrome)};
+  $('#g-local').onclick=()=>startLocal(()=>driveChooser(has));
 }
 function driveSignin(){driveGateHTML.cur=driveSignin;
   const n=LS.get('mt.gname');
@@ -3654,7 +3694,7 @@ function driveSignin(){driveGateHTML.cur=driveSignin;
   <p class="mute gate-sub">Your Homebase data is in your Google Drive.</p>
   <button class="choice pri wide" type="button" id="g-in"><span class="ci">${G_ICON}</span><span class="ct"><h3>Continue with Google</h3><p>Opens your data from your Google Drive.</p></span><span class="arr" aria-hidden="true">›</span></button>
   ${iosNote()}<p class="gate-foot"><button class="linkbtn" type="button" id="g-local">Use this browser only instead</button></p>`);
-  $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');LS.set('mt.chose','1');startReal().then(rChrome)};
+  $('#g-in').onclick=gStart;$('#g-local').onclick=()=>startLocal(driveSignin);
 }
 async function gStart(){
   const b=$('#g-in');if(b){b.disabled=true;if(IOS_APP)setTimeout(()=>b.disabled=false,4000)} // a Home Screen app may never hear that Google's window was closed
@@ -3668,24 +3708,29 @@ async function driveOpen(){driveGateHTML.cur=driveSignin;
   GD.docs=new Map(Object.entries(seed));
   const pr=seed['prefs/main'];
   if(pr&&pr.ai&&pr.ai.key&&!aiCfg().key){LS.set('mt.ai',JSON.stringify(pr.ai));S.sample=aiAdapter(pr.ai);localChrome()}
-  if(pr&&pr.name&&!LS.get('mt.name')){LS.set('mt.name',pr.name);S.me={...(S.me||{}),name:pr.name}}
   if(pr&&pr.sf&&!LS.get('mt.sf'))LS.set('mt.sf',pr.sf);
-  try{const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();if(u&&u.given_name)LS.set('mt.gname',u.given_name);if(u&&u.name)S.gname=u.name;if(!LS.get('mt.name')&&u&&u.name)S.me={...(S.me||{}),name:u.name}}catch(e){}
+  let given='';S.gname=S.gpic='';
+  try{const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();if(u){S.gname=u.name||'';given=u.given_name||S.gname;S.gpic=gPic(u.picture)}}catch(e){}
+  S.pname=(pr&&pr.name)||'';S.photo=!(pr&&pr.photo===false);
+  if(S.pname&&S.pname===LS.get('mt.name'))LS.set('mt.name',''); // it lives in Drive now, so don't leave it behind for the next person in this browser
+  const isNew=!pr&&!seed['cfg/main'];
+  if(isNew)await new Promise(ok=>askName({google:true,name:given,done:(v,pic)=>{S.pname=v;S.photo=pic;ok()}}));
+  S.me={...(S.me||{}),name:S.pname||S.gname};LS.set('mt.gname',firstName(S.pname||given));
   setGate(null);$('#onb').hidden=true;S.drive=true;
   $('#foot-priv').textContent='Saved to your own Google Drive';
-  bindStore(memDB(seed,driveWrite),'');
+  bindStore(memDB(seed,driveWrite),'');if(isNew)savePrefs();
   listen();rChrome();
 }
 function driveWrite(p,v){v==null?GD.docs.delete(p):GD.docs.set(p,v);GD.dirty=true;clearTimeout(GD.timer);GD.timer=setTimeout(driveSave,1200);driveStatus()}
 async function driveGate(){ // true when Drive mode handled startup
   const mode=LS.get('mt.mode');
   if(mode==='drive'){if(gLive())await driveOpen();else driveSignin();return true}
-  let has=false;try{const db=await idbDB();has=(await db.doc('cfg/main').get()).exists}catch(e){}
+  const has=await hasLocal();
   if(mode==='local'&&(LS.get('mt.chose')||!has))return false;
   driveChooser(has);return true;
 }
 function gSignOut(){driveGateHTML.cur=null;
-  const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','');try{localStorage.removeItem('mt.sf')}catch(e){}location.reload()}; // the bank-sync link comes back from Drive at the next sign-in
+  const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','');LS.set('mt.gname','');try{localStorage.removeItem('mt.sf')}catch(e){}location.reload()}; // the bank-sync link comes back from Drive at the next sign-in
   if(GD.dirty){sheet2(`<h2 style="margin:0">Sign out with unsaved changes?</h2><p class="mute" style="margin:0">Your latest changes haven't reached Google Drive yet.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Sign out anyway</button><button class="btn" type="button" data-x>Cancel</button></div>`,()=>{$('#sheet2').hidden=true;go()});return}
   go();
 }
@@ -4091,7 +4136,7 @@ const SF_START='https://bridge.simplefin.org/simplefin/create',SF_FIND='https://
 const SF={busy:false,err:null,tried:false,res:null};
 const sfURL=()=>LOCAL?(LS.get('mt.sf')||''):'';
 const sfFor=a=>((S.cfg&&S.cfg.sf&&S.cfg.sf.accts)||[]).find(x=>x.map===a.id);
-function savePrefs(){if(S.drive&&S.db)S.db.doc('prefs/main').set({ai:aiCfg(),name:LS.get('mt.name')||'',...(sfURL()?{sf:sfURL()}:{})}).catch(()=>{})}
+function savePrefs(){if(S.drive&&S.db)S.db.doc('prefs/main').set({ai:aiCfg(),name:myName(),...(S.photo===false?{photo:false}:{}),...(sfURL()?{sf:sfURL()}:{})}).catch(()=>{})}
 function sfNote(latest){ // how fresh the data is, for the Overview's opening line
   const cf=(S.cfg&&S.cfg.sf)||{},on=sfURL()&&(cf.accts||[]).some(s=>s.map&&s.map!=='skip');
   if(!on)return latest<TODAY?' Import newer exports to bring it up to date.':'';
@@ -4295,10 +4340,16 @@ function togglePop(b,p){const open=$(p).hidden;closePops(p);$(p).hidden=!open;$(
 function openDrawer(tab){S.drawer=true;const d=$('#drawer');d.classList.add('open');d.inert=false;$('#ins-btn').setAttribute('aria-expanded','true');if(tab)drawerTab(tab);if(S.cfg)rInsights();rChatEmpty();setTimeout(()=>{(tab==='chat'?$('#ask-q'):$('#drawer-x')).focus()},260)}
 function closeDrawer(){S.drawer=false;const d=$('#drawer');d.classList.remove('open');d.inert=true;$('#ins-btn').setAttribute('aria-expanded','false')}
 function drawerTab(t){$$('.dtabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.dt===t)));$('#dt-ins').hidden=t!=='ins';$('#dt-chat').hidden=t!=='chat';if(t==='chat'){rChatEmpty();$('#ask-log').scrollTop=1e9}}
+function drawAv(el,n,pic){ // the Google picture once it has loaded, else the first letter of the name, else a plain person
+  const t=el.querySelector('.av-t'),ini=([...String(n||'').trim()][0]||'').toUpperCase(),k=(pic||'')+'|'+ini;if(t.dataset.k===k)return;t.dataset.k=k;
+  if(ini)t.textContent=ini;else t.innerHTML=icon('user');
+  if(pic){const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onload=()=>{if(t.dataset.k===k)t.replaceChildren(im)};im.src=pic}
+}
+const myPic=()=>S.drive&&S.photo!==false?S.gpic||'':'';
 function rChrome(){
   {const it=(S.ins[S.month]&&S.ins[S.month].items)||[],n=it.length,el=$('#ins-n');el.hidden=!n;el.textContent=n;$('#ins-btn').setAttribute('aria-label',n?`Insights, ${n} for ${mLabel(S.month)}`:'Insights')}
-  const n=S.demo?'Alex (demo)':(S.me&&S.me.name)||(S.cfg&&S.cfg.owner)||'You',ini=n.trim().charAt(0).toUpperCase()||'?';
-  $('#aname').textContent=n;$('#aname2').textContent=n;$('#av2').textContent=ini;$('#av').firstChild.nodeValue=ini;
+  const n=S.demo?'Alex (demo)':(S.me&&S.me.name)||(S.cfg&&S.cfg.owner)||'';
+  $('#aname').textContent=$('#aname2').textContent=n||'You';for(const a of ['#av','#av2'])drawAv($(a),n,myPic());
   const syncTxt=$('#sync').textContent,ok=!syncTxt&&S.fresh.cfg;
   $('#sync-dot').classList.toggle('off',!ok&&!S.demo);$('#sync-state').textContent=S.demo?'Demo mode: sample data, changes aren\'t saved':S.drive?(GD.err?'Not saved yet — see the note below':GD.dirty||GD.saving?'Saving…':'All changes saved'):LOCAL?'':ok?'Synced and saved to your account':'Syncing…';
   $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Saved in this browser':'Signed in with your Claude account';
