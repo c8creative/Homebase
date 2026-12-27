@@ -176,8 +176,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .cin .line{margin:0;justify-content:space-between}
 /* footer */
 .foot{margin-top:auto;border-top:1px solid var(--line);padding-block:28px 36px;display:grid;gap:20px;color:var(--mute);font-size:14px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:24px}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 32px;align-items:start}.fgrid p{margin:0;max-width:44ch}.fgrid p+p{margin-top:8px}.fgrid .nb{white-space:nowrap} /* only blocks with something in them, so there are never gaps */
 .foot h4{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);font-weight:600}
 .foot a{color:var(--mute);text-decoration:none;display:flex;align-items:center;gap:6px;padding:3px 0}
 .foot a:hover{color:var(--sky)}
@@ -1094,10 +1093,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </main>
 <footer class="wrap foot">
   <div class="fgrid">
-    <div><div class="fb"><span class="mark" aria-hidden="true"><svg viewBox="30 30 340 340"><use href="#hb-mark"/></svg></span><span><svg class="hb-name" viewBox="0 -80 467.7 92" role="img" aria-label="Homebase"><use href="#hb-name"/></svg></span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
+    <div><div class="fb"><span class="mark" aria-hidden="true"><svg viewBox="30 30 340 340"><use href="#hb-mark"/></svg></span><span><svg class="hb-name" viewBox="0 -80 467.7 92" role="img" aria-label="Homebase"><use href="#hb-name"/></svg></span></div><p>Personal finance dashboard: spending, bills, debts and trends in one place.</p><p id="foot-data"></p></div>
     <div id="foot-links" style="display:contents"></div>
   </div>
-  <div class="fbot"><span>© 2026 c8creative · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Charts colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
+  <div class="fbot"><span>© 2026 c8creative · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Chart colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
 </footer>
 </div></div>
 
@@ -3916,7 +3915,7 @@ function rFootLinks(){
   const el=$('#foot-links');if(!el)return;
   const G2={bank:'Banking & cards',loan:'Loans',check:'Cross-check'},by={};
   for(const a of accounts()){if(!a.url||!/^https:\/\//i.test(a.url))continue;const g=a.grp in G2?a.grp:'bank';by[g]=by[g]||new Map();const m=by[g];if(m.has(a.url))m.get(a.url).push(a);else m.set(a.url,[a])}
-  el.innerHTML=['bank','loan','check'].map(g=>`<div>${by[g]?`<h4>${G2[g]}</h4>`+[...by[g]].map(([u,arr])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(arr.length>1?(arr[0].inst||arr[0].n):arr[0].n)}</a>`).join(''):''}${g==='check'?'<p style="margin:10px 0 0">Balances come from your lenders; checking and card activity from your exports. Not financial advice.</p>':''}</div>`).join('');
+  el.innerHTML=['bank','loan','check'].filter(g=>by[g]).map(g=>`<div><h4>${G2[g]}</h4>${[...by[g]].map(([u,arr])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(arr.length>1?(arr[0].inst||arr[0].n):arr[0].n)}</a>`).join('')}</div>`).join('')+'<div><p>Balances come from your lenders; checking and card activity from your exports. Not financial advice.</p></div>';
 }
 $('#ai-save').onclick=saveLocalSettings;$('#ai-prov').onchange=()=>{$('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];$('#ai-model').value=''};
 
@@ -4309,7 +4308,7 @@ function rChrome(){
   $('#demo-btn .ml').textContent=S.demo?'Exit demo':'Explore demo';
   rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
-  $('#foot-data').textContent=lt?`Data through ${fullDate(lt)}${li?` · last import ${fullDate(li)}`:''}.`:'';
+  $('#foot-data').innerHTML=lt?`<span class="nb">Data through ${esc(fullDate(lt))}${li?',':'.'}</span>${li?` <span class="nb">last import ${esc(fullDate(li))}.</span>`:''}`:'';
   $('#set-last').textContent=lt?`Transactions through ${fullDate(lt)}.`:'';
 }
 $('#menu').onclick=()=>{$('#shell').classList.add('navopen');$('#scrim').hidden=false;$('#tabs a.on')?.focus()};

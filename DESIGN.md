@@ -201,3 +201,4 @@ Remove a line when it's fixed.
 | 12/27/2026 | The website lives beside the app at `/Homebase/welcome/`; its links always open the main app |
 | 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |
 | 12/27/2026 | Every product shows it is made by c8creative, with the mark and name at the bottom |
+| 12/27/2026 | Footer columns appear only when they have something in them, so nothing leaves a gap at any width |
