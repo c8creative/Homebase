@@ -64,6 +64,10 @@ html.beta .lname::after,html.beta .hb-brand>span:not(.mark)::after{content:'Beta
 .side .colbtn{width:44px;padding-inline:0;justify-content:center;flex:none;margin-left:0}[data-side=c] .side .colbtn{width:100%}
 .nver{flex:none;font:inherit;font-size:12.5px;line-height:1.2;color:var(--mute);background:none;border:0;border-radius:10px;min-height:32px;padding:6px 12px;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
 .nver:hover{color:var(--ink);background:rgba(var(--skyrgb),.08)}
+/* who makes it: the c8creative mark keeps its own colors on every theme */
+.c8{display:flex;align-items:center;gap:9px;flex:none;color:var(--mute);font-size:13px;line-height:1.2;text-decoration:none}.c8 b{color:var(--ink);font-weight:600}.c8:hover{color:var(--ink)}.c8 img{flex:none;display:block}
+.side .c8{min-height:36px;padding:6px 12px;border-radius:10px}.side .c8:hover{background:rgba(var(--skyrgb),.08)}[data-side=c] .side .c8{justify-content:center;padding-inline:0}[data-side=c] .side .c8 span{display:none}
+.gate-c8{display:none}@media(max-width:1023px){html[data-gate="1"] .gate-c8{display:flex;justify-content:center;padding-block:0 32px}}
 [data-side=c] .nver{text-align:center;padding-inline:0}[data-side=c] .nv-w{display:none}
 .sidebtn{font:inherit;font-size:15px}
 #tabs .sidebtn{font-size:inherit;font-weight:500}
@@ -172,8 +176,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .cin .line{margin:0;justify-content:space-between}
 /* footer */
 .foot{margin-top:auto;border-top:1px solid var(--line);padding-block:28px 36px;display:grid;gap:20px;color:var(--mute);font-size:14px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:24px}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 32px;align-items:start}.fgrid p{margin:0;max-width:44ch}.fgrid p+p{margin-top:8px}.fgrid .nb{white-space:nowrap} /* only blocks with something in them, so there are never gaps */
 .foot h4{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);font-weight:600}
 .foot a{color:var(--mute);text-decoration:none;display:flex;align-items:center;gap:6px;padding:3px 0}
 .foot a:hover{color:var(--sky)}
@@ -191,6 +194,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  #tabs a,.side .sidebtn{flex-direction:column;justify-content:center!important;gap:5px;padding:9px 2px!important;min-height:60px;text-align:center;white-space:normal;border-radius:14px}
  .side .lbl{display:none!important}.side .slbl{display:block}
  .nver{text-align:center;padding-inline:0!important}.nv-w{display:none!important}
+ .side .c8{justify-content:center;min-height:44px;padding-inline:0}.side .c8 span{display:none}
  #tabs a:not(:has(.slbl)) .lbl{display:block!important}
  #tabs a .lbl,.side .slbl{font-size:11.5px;line-height:1.15;font-weight:600;letter-spacing:.01em}
  .ptitle{flex:1 1 auto!important}.mon{flex:0 0 auto!important}
@@ -211,6 +215,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  html.nav-lock,html.nav-lock body{overflow:hidden}
  .side{width:min(304px,86vw)!important;padding:16px 12px calc(16px + env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
  .nver{min-height:44px;text-align:left!important;padding-inline:12px!important}.nv-w{display:inline!important}
+ .side .c8{min-height:44px;justify-content:flex-start!important;padding-inline:12px!important}.side .c8 span{display:inline!important}
  .side-x{display:grid;gap:4px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
  .side-x .mfoot{display:flex;gap:8px;align-items:flex-start;margin:10px 12px 0;font-size:12.5px;color:var(--mute)}
  .side-x .mfoot .ic{width:15px;height:15px;flex:none;margin-top:1px}
@@ -344,7 +349,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .st-card{border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
 .st-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
 .st-row:first-child{border-top:0}
-.st-l b{display:block;font-size:15px;font-weight:600}.st-l small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px;line-height:1.45}.st-l a{color:var(--sky)}
+.st-l b{display:block;font-size:15px;font-weight:600}.st-l small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px;line-height:1.45}.st-l a{color:var(--sky)}.st-c8{display:flex;align-items:center;gap:12px}.st-c8 img{flex:none}
 .st-c{display:flex;align-items:center;gap:8px;justify-content:flex-end}.st-c:empty{display:none}
 .st-c input,.st-c select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:260px;max-width:100%}
 .st-key{display:flex;gap:6px;align-items:center}.st-key input{width:212px}
@@ -510,6 +515,7 @@ html[data-motion=off] .fx i,html[data-motion=off] .fx s{animation-play-state:pau
   <div class="grow"></div>
   <button class="sidebtn colbtn" id="collapse" type="button" title="Collapse menu" aria-label="Collapse menu"><svg class="ic colic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M9.5 4v16M15.5 10l-2 2 2 2"/></svg></button>
   <button class="nver" type="button" id="nav-ver" title="What's new in this version"><span class="nv-w">Version </span><span id="nv-n"></span></button>
+  <a class="c8" href="https://github.com/c8creative" target="_blank" rel="noopener" title="Made by c8creative" aria-label="Made by c8creative"><img src="c8creative.svg" width="22" height="19" alt=""><span>Made by <b>c8creative</b></span></a>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
 <div class="maincol">
@@ -1083,13 +1089,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="bgrid" id="bud"></div>
 </section>
 <div class="wrap onb" id="onb" hidden></div>
+<div class="wrap gate-c8"><a class="c8" href="https://github.com/c8creative" target="_blank" rel="noopener"><img src="c8creative.svg" width="22" height="19" alt=""><span>Made by <b>c8creative</b></span></a></div>
 </main>
 <footer class="wrap foot">
   <div class="fgrid">
-    <div><div class="fb"><span class="mark" aria-hidden="true"><svg viewBox="30 30 340 340"><use href="#hb-mark"/></svg></span><span><svg class="hb-name" viewBox="0 -80 467.7 92" role="img" aria-label="Homebase"><use href="#hb-name"/></svg></span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
+    <div><div class="fb"><span class="mark" aria-hidden="true"><svg viewBox="30 30 340 340"><use href="#hb-mark"/></svg></span><span><svg class="hb-name" viewBox="0 -80 467.7 92" role="img" aria-label="Homebase"><use href="#hb-name"/></svg></span></div><p>Personal finance dashboard: spending, bills, debts and trends in one place.</p><p id="foot-data"></p></div>
     <div id="foot-links" style="display:contents"></div>
   </div>
-  <div class="fbot"><span>© 2026 Homebase · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Charts colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
+  <div class="fbot"><span>© 2026 c8creative · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Chart colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
 </footer>
 </div></div>
 
@@ -1358,6 +1365,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Take the tour</b><small>A one-minute walk through the app.</small></div><div class="st-c"><button class="btn sm" id="tour-btn" type="button">Start</button></div></div>
 <div class="st-row"><div class="st-l"><b>Help &amp; docs</b><small>Guides, privacy and troubleshooting.</small></div><div class="st-c"><a class="btn sm" href="help.html" target="_blank" rel="noopener">Open ↗</a></div></div>
 <div class="st-row st-inst"><div class="st-l"><b>Install as an app</b><small>Open Homebase in its own window, with its own icon.</small></div><div class="st-c"><button class="btn sm" id="install" type="button" hidden>Install</button></div></div>
+<div class="st-row"><div class="st-l st-c8"><img src="c8creative.svg" width="32" height="28" alt=""><div><b>c8creative</b><small>The maker of Homebase.</small></div></div><div class="st-c"><a class="btn sm" href="https://github.com/c8creative" target="_blank" rel="noopener">GitHub ↗</a></div></div>
 <div class="st-row"><div class="st-l"><b>Version</b><small><span id="st-news"></span></small></div><div class="st-c"><span class="st-vn" id="st-vn"></span></div></div>
 <div class="st-row betaonly"><div class="st-l"><b>You’re using the beta</b><small>New features before everyone else, with its own copy of your data.</small></div><div class="st-c"><a class="btn sm" href="../" target="_blank" rel="noopener">Open the regular app ↗</a></div></div>
     </div></section>
@@ -3409,7 +3417,7 @@ function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').h
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.3.0',APP_NEWS='The logo is now one color, and the tour shows where the themes are and lets you try one.';
+const APP_VER='2.3.1',APP_NEWS='The tour shows where the themes are and lets you try one, and the menu says who makes Homebase: c8creative.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -3907,7 +3915,7 @@ function rFootLinks(){
   const el=$('#foot-links');if(!el)return;
   const G2={bank:'Banking & cards',loan:'Loans',check:'Cross-check'},by={};
   for(const a of accounts()){if(!a.url||!/^https:\/\//i.test(a.url))continue;const g=a.grp in G2?a.grp:'bank';by[g]=by[g]||new Map();const m=by[g];if(m.has(a.url))m.get(a.url).push(a);else m.set(a.url,[a])}
-  el.innerHTML=['bank','loan','check'].map(g=>`<div>${by[g]?`<h4>${G2[g]}</h4>`+[...by[g]].map(([u,arr])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(arr.length>1?(arr[0].inst||arr[0].n):arr[0].n)}</a>`).join(''):''}${g==='check'?'<p style="margin:10px 0 0">Balances come from your lenders; checking and card activity from your exports. Not financial advice.</p>':''}</div>`).join('');
+  el.innerHTML=['bank','loan','check'].filter(g=>by[g]).map(g=>`<div><h4>${G2[g]}</h4>${[...by[g]].map(([u,arr])=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(arr.length>1?(arr[0].inst||arr[0].n):arr[0].n)}</a>`).join('')}</div>`).join('')+'<div><p>Balances come from your lenders; checking and card activity from your exports. Not financial advice.</p></div>';
 }
 $('#ai-save').onclick=saveLocalSettings;$('#ai-prov').onchange=()=>{$('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];$('#ai-model').value=''};
 
@@ -4300,7 +4308,7 @@ function rChrome(){
   $('#demo-btn .ml').textContent=S.demo?'Exit demo':'Explore demo';
   rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
-  $('#foot-data').textContent=lt?`Data through ${fullDate(lt)}${li?` · last import ${fullDate(li)}`:''}.`:'';
+  $('#foot-data').innerHTML=lt?`<span class="nb">Data through ${esc(fullDate(lt))}${li?',':'.'}</span>${li?` <span class="nb">last import ${esc(fullDate(li))}.</span>`:''}`:'';
   $('#set-last').textContent=lt?`Transactions through ${fullDate(lt)}.`:'';
 }
 $('#menu').onclick=()=>{$('#shell').classList.add('navopen');$('#scrim').hidden=false;$('#tabs a.on')?.focus()};
