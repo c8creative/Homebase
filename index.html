@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homebase</title>
 <script>if(/\/beta(\/|$)/i.test(location.pathname))document.documentElement.classList.add('beta');try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c';var y=localStorage.getItem('mt.style');if(y&&y!=='classic')document.documentElement.dataset.style=y;if(localStorage.getItem('mt.motion')==='off')document.documentElement.dataset.motion='off'}catch(e){document.documentElement.dataset.theme='dark'}
-/* demo link: ?demo opens the demo in this tab only, so it never changes what a saved budget or an installed copy opens to. ?theme=light|dark and ?style=<theme id> set the look for someone new here; a look the person already has is left alone */
-(function(){var q=new URLSearchParams(location.search);if(!q.has('demo'))return;window.DEMO_LINK=1;var h=document.documentElement,th=q.get('theme'),st=q.get('style');
-try{sessionStorage.setItem('mt.demo','1');if(!localStorage.getItem('mt.theme')||localStorage.getItem('mt.look')==='link'){if(/^(light|dark)$/.test(th||'')){localStorage.setItem('mt.theme',th);h.dataset.theme=th}if(/^(classic|snow|stars|blossom|ocean|candy|sunset|confetti|contours)$/.test(st||'')){localStorage.setItem('mt.style',st);if(st==='classic')delete h.dataset.style;else h.dataset.style=st}localStorage.setItem('mt.look','link')}}catch(e){}
-['demo','theme','style'].forEach(function(k){q.delete(k)});var s=q.toString().replace(/=(?=&|$)/g,'');try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}})()</script>
+/* demo link: ?demo opens the demo in this tab only, so it never changes what a saved budget or an installed copy opens to. ?theme=light|dark and ?style=<theme id> set the look for that demo, in that tab; the look someone chose for their own budget is never touched. &tour starts the walkthrough */
+(function(){var q=new URLSearchParams(location.search),h=document.documentElement,l=null;if(q.has('demo')){window.DEMO_LINK=1;if(q.has('tour'))window.DEMO_TOUR=1}
+try{if(window.DEMO_LINK){var th=q.get('theme'),st=q.get('style');sessionStorage.setItem('mt.demo','1');sessionStorage.setItem('mt.look',JSON.stringify({theme:/^(light|dark)$/.test(th)?th:'',style:/^(classic|snow|stars|blossom|ocean|candy|sunset|confetti|contours)$/.test(st)?st:'',isNew:!localStorage.getItem('mt.theme')}))}
+if(sessionStorage.getItem('mt.demo')==='1')l=JSON.parse(sessionStorage.getItem('mt.look'))}catch(e){}
+if(l){if(l.theme)h.dataset.theme=l.theme==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):l.theme;if(l.style==='classic')delete h.dataset.style;else if(l.style)h.dataset.style=l.style}
+if(!window.DEMO_LINK)return;['demo','tour','theme','style'].forEach(function(k){q.delete(k)});var s=q.toString().replace(/=(?=&|$)/g,'');try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}})()</script>
 <meta name="claude:search" content="A personal finance tracker and budget dashboard. Shows money in, spending and what was kept each month, a checking-balance chart, and spending by group that drills down to categories, merchants and single transactions. Includes bills, subscriptions, debt balances, AI budget insights, CSV import from bank exports and CSV export. Similar to Mint, Copilot or YNAB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -3355,32 +3357,38 @@ const TOUR=[
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
   {v:'plan',sel:'#pl-body',t:'Plan your payoff',x:'See the room you have after spending and minimums, compare payoff plans, and find your debt-free date. Debt payments count as progress, not spending.'},
   {sel:'#set-btn',ph:'#menu',t:'Settings',x:()=>'Your name and light or dark'+(LOCAL?', your AI key':'')+', where your data is saved, backups, the tour and Help, all in one place.'},
+  {set:'general',sel:'#thg',t:'Pick a theme',x:'Themes are in Settings, under General. Tap one to try it now. Every theme works in light and dark, and money colors stay the same.'},
   {sel:'#acct-btn',t:'Account & backups',x:'Download a backup, open your connected accounts or explore the demo with made-up data.'},
   {t:'You\'re all set',x:'Help & docs (in Settings) covers every feature in more detail, including how your data is kept private.',end:true}];
 let TI=-1;
 function tourEl(s){if(!s)return null;const e=(innerWidth<=600&&s.ph)?$(s.ph):$(s.sel);if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height?e:null}
 function tourShow(i){
   TI=i;const s=TOUR[i];closePops();
+  if(s.set)openSettings(s.set);else if(!$('#set-sheet').hidden)closeSettings(); // a step can point inside Settings
   if(s.v&&S.view!==s.v){location.hash=s.v;setTimeout(()=>tourPlace(s),380)}else tourPlace(s);
 }
 function tourPlace(s){
   let e=tourEl(s);
   if(e){const r0=e.getBoundingClientRect();e.scrollIntoView({block:r0.height>innerHeight*0.6?'start':'center',behavior:'instant'})}
   requestAnimationFrame(()=>{
-    e=tourEl(s);const hole=$('#tour-hole'),tip=$('#tour-tip');
+    e=tourEl(s);const hole=$('#tour-hole'),tip=$('#tour-tip'),block=$('.tour-block');block.style.clipPath='';
     $('#tour-t').textContent=s.t;$('#tour-x').textContent=typeof s.x==='function'?s.x():s.x;
     $('#tour-n').textContent=`${TI+1} of ${TOUR.length}`;$('#tour-back').hidden=TI===0;$('#tour-next').textContent=s.end?'Done':'Next';
     tip.style.visibility='hidden';tip.hidden=false;
     if(e){const r=e.getBoundingClientRect(),p=8,top=Math.max(8,r.top-p),bot=Math.min(innerHeight-8,r.bottom+p);
       Object.assign(hole.style,{display:'block',left:(r.left-p)+'px',top:top+'px',width:(r.width+p*2)+'px',height:Math.max(0,bot-top)+'px'});
       const tw=tip.offsetWidth,th=tip.offsetHeight,cl=x=>Math.min(Math.max(12,x),innerWidth-tw-12);let L,T;
-      if(r.height>innerHeight*0.5&&r.right+16+tw<innerWidth){L=r.right+16;T=Math.max(12,Math.min(top,innerHeight-th-12))}
+      if(s.set&&r.left-28-tw>12){L=r.left-28-tw;T=Math.max(12,Math.min(top,innerHeight-th-12))}
+      else if(r.height>innerHeight*0.5&&r.right+16+tw<innerWidth){L=r.right+16;T=Math.max(12,Math.min(top,innerHeight-th-12))}
       else if(bot+12+th<innerHeight-8){T=bot+12;L=cl(r.left)}
       else if(top-th-12>8){T=top-th-12;L=cl(r.left)}
       else{T=innerHeight-th-16;L=cl((innerWidth-tw)/2)}
       Object.assign(tip.style,{left:L+'px',top:T+'px'});
+      if(s.set){ // what's highlighted can be used during this step: open the blocker there, above the callout
+        const l=r.left-p,rt=r.right+p,b=L<rt&&L+tw>l&&T<bot&&T>top?T-12:bot;hole.style.height=(b-top)+'px';
+        block.style.clipPath=`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${l}px ${top}px,${rt}px ${top}px,${rt}px ${b}px,${l}px ${b}px,${l}px ${top}px)`}
     }else{hole.style.display='none';Object.assign(tip.style,{left:Math.max(12,(innerWidth-tip.offsetWidth)/2)+'px',top:Math.max(12,(innerHeight-tip.offsetHeight)/2)+'px'})}
-    tip.style.visibility='';$('#tour-next').focus();
+    tip.style.visibility='';$('#tour-next').focus();if(s.set)setTimeout(()=>$('#tour-next').focus(),60); // Settings takes the focus when it opens
   });
 }
 function startTour(){
@@ -3390,11 +3398,11 @@ function startTour(){
     document.body.append(d);
     $('#tour-next').onclick=()=>TI<TOUR.length-1?tourShow(TI+1):endTour();$('#tour-back').onclick=()=>TI>0&&tourShow(TI-1);$('#tour-skip').onclick=endTour;
     addEventListener('resize',()=>{if(TI>=0)tourPlace(TOUR[TI])});
-    document.addEventListener('keydown',e=>{if(TI<0)return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')$('#tour-next').click();else if(e.key==='ArrowLeft'&&TI>0)tourShow(TI-1)},true);
+    document.addEventListener('keydown',e=>{if(TI<0||(/^Arrow/.test(e.key)&&e.target.closest('#thg')))return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')$('#tour-next').click();else if(e.key==='ArrowLeft'&&TI>0)tourShow(TI-1)},true);
   }
   closeNav&&closeNav();if(S.drawer)closeDrawer();$('#tour').hidden=false;document.body.classList.add('touring');tourShow(0);
 }
-function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('touring');LS.set('mt.tour','done');location.hash='overview'}
+function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').hidden=true;document.body.classList.remove('touring');LS.set('mt.tour','done');location.hash='overview'}
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
@@ -3716,11 +3724,12 @@ function startDemo(announce){
   bar.hidden=false;rChrome();setNav();
   if(announce){location.hash='overview';toast('Showing the demo. Exit any time from the banner or the account menu.')}
 }
-function exitDemo(){LS.set('mt.demo','');window.DEMO_LINK=0;try{sessionStorage.removeItem('mt.demo')}catch(e){}closePops();startReal().then(()=>{rChrome();setNav();location.hash='overview';render();setTimeout(()=>{if(!S.gate&&!S.demo)toast('Back to your own data.')},600)})}
+function exitDemo(){LS.set('mt.demo','');window.DEMO_LINK=0;LOOK.leave();closePops();startReal().then(()=>{rChrome();setNav();location.hash='overview';render();setTimeout(()=>{if(!S.gate&&!S.demo)toast('Back to your own data.')},600)})}
 async function boot(){
   await 0; // let the rest of the script finish setting up first
   if(LOCAL){S.user=null;S.me={name:LS.get('mt.name')||'',isOwner:true};S.owner=true;S.dl=localDL;S.sample=aiAdapter(aiCfg());localChrome();
-    if(demoTab()||LS.get('mt.demo')==='1')startDemo(false);else await startReal();rChrome();return}
+    if(demoTab()||LS.get('mt.demo')==='1')startDemo(false);else await startReal();rChrome();
+    if(window.DEMO_TOUR){window.DEMO_TOUR=0;setTimeout(startTour,700)}return}
   const u=await use('user');S.user=u;
   try{S.me=u?await u.me():null}catch(e){S.me=null}
   S.owner=!!(S.me&&S.me.isOwner);
@@ -4248,7 +4257,14 @@ function goLink(l){
 const LINKNAME=l=>{const [k,a,b]=l.split(':');if(k==='spending')return a==='g'?'Open '+G(b).n:a?'Open '+C(a).n:'Open Spending';return 'Open '+({debts:'Debts',bills:'Bills',transactions:'Transactions',overview:'Overview'}[k]||'')};
 /* ---------- app chrome: theme, side menu, popovers, drawer ---------- */
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-function setTheme(t){LS.set('mt.theme',t);const eff=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;document.documentElement.dataset.theme=eff;applyPalette();$$('#theme-seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));if(S.cfg)render()}
+/* light or dark, and the theme. In a demo opened from a link they stay in that tab, so trying one never changes someone's own budget */
+const LOOK={demo(){try{return sessionStorage.getItem('mt.demo')==='1'?JSON.parse(sessionStorage.getItem('mt.look')):null}catch(e){return null}},
+  get(k){const l=LOOK.demo();return(l&&l[k])||LS.get('mt.'+k)},
+  set(k,v){const l=LOOK.demo();if(!l){LS.set('mt.'+k,v);return}l[k]=v;try{sessionStorage.setItem('mt.look',JSON.stringify(l))}catch(e){}},
+  leave(){const l=LOOK.demo();try{sessionStorage.removeItem('mt.demo');sessionStorage.removeItem('mt.look')}catch(e){}if(!l)return;
+    if(l.isNew){if(l.theme)LS.set('mt.theme',l.theme);if(l.style)LS.set('mt.style',l.style)} // someone new keeps what they saw or picked
+    setTheme(LS.get('mt.theme')||'light');setStyle(LS.get('mt.style')||'classic')}};
+function setTheme(t){LOOK.set('theme',t);const eff=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;document.documentElement.dataset.theme=eff;applyPalette();$$('#theme-seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===t)));if(S.cfg)render()}
 /* themes: decoration only, remembered on this device like light and dark */
 const STYLES=[['classic','Classic'],['snow','Snowfall',1],['stars','Starry night',1],['blossom','Cherry blossom',1],['ocean','Ocean',1],['candy','Cotton candy'],['sunset','Sunset'],['confetti','Confetti'],['contours','Contours']];
 const CALM=matchMedia('(prefers-reduced-motion:reduce)');
@@ -4257,12 +4273,12 @@ function rStyle(){const id=document.documentElement.dataset.style||'classic',cur
   $$('#thg [data-sty]').forEach(b=>{const on=b.dataset.sty===cur[0];b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
   $('#mo-row').hidden=!cur[2];$('#mo-seg').parentElement.hidden=CALM.matches;$('#mo-txt').textContent=CALM.matches?'Your device is set to reduce motion, so this theme stays still.':'Let this theme move. Turn it off if you find it distracting.';
   $$('#mo-seg [data-mo]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mo==='off')===off)))}
-function setStyle(k){const h=document.documentElement;if(k==='classic')delete h.dataset.style;else h.dataset.style=k;LS.set('mt.style',k);LS.set('mt.look','');rStyle()}
+function setStyle(k){const h=document.documentElement;if(k==='classic')delete h.dataset.style;else h.dataset.style=k;LOOK.set('style',k);rStyle()}
 $('#thg').onclick=e=>{const b=e.target.closest('[data-sty]');if(b)setStyle(b.dataset.sty)};
 $('#thg').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const l=$$('#thg [data-sty]'),b=l[(l.indexOf(document.activeElement)+d+l.length)%l.length];setStyle(b.dataset.sty);b.focus()};
 $('#mo-seg').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;const h=document.documentElement;if(b.dataset.mo==='off')h.dataset.motion='off';else delete h.dataset.motion;LS.set('mt.motion',b.dataset.mo);rStyle()};
 CALM.addEventListener('change',rStyle);if(!STYLES.some(x=>x[0]===document.documentElement.dataset.style))delete document.documentElement.dataset.style;rStyle();
-matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if((LS.get('mt.theme')||'light')==='system')setTheme('system')});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if((LOOK.get('theme')||'light')==='system')setTheme('system')});
 function setSide(c){document.documentElement.dataset.side=c?'c':'';LS.set('mt.side',c?'c':'');{const b=$('#collapse'),n=c?'Expand menu':'Collapse menu';b.title=n;b.setAttribute('aria-label',n)}setTimeout(setNav,250)}
 function closeNav(){$('#shell').classList.remove('navopen');$('#scrim').hidden=true}
 function closePops(except){for(const [b,p] of [['#acct-btn','#acct-pop']]){if(p===except)continue;$(p).hidden=true;$(b).setAttribute('aria-expanded','false')}}
@@ -4329,7 +4345,7 @@ new MutationObserver(()=>{$('#mon-btn-l').textContent=$('#mlabel').textContent})
 $('#mon-btn-l').textContent=$('#mlabel').textContent;
 $('#set-btn').onclick=e=>{e.stopPropagation();closePops();openSettings()};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
-$('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b){LS.set('mt.look','');setTheme(b.dataset.themeSet)}};
+$('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
 $('#acct-csv').onclick=()=>{closePops();exportCSV()};$('#acct-json').onclick=()=>{closePops();exportJSON()};
 let panelUser=0;
 function markPanelUser(e){const sum=e.target.closest&&e.target.closest('summary');if(!sum)return;const d=sum.closest('details');if(!(d instanceof HTMLDetailsElement)||!(d.dataset.pid||d.dataset.did))return;if(e.target.closest('button,a,input,select,textarea'))return;panelUser=1}
@@ -4355,7 +4371,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();closeNav();$('#sheet2').hidden=true;if(S.drawer&&$('#sheet').hidden)closeDrawer()}});
 $('#ask-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
-setTheme(LS.get('mt.theme')||'light');setSide(LS.get('mt.side')==='c');
+setTheme(LOOK.get('theme')||'light');setSide(LS.get('mt.side')==='c');
 }
 </script>
 </body>
