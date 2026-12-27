@@ -248,7 +248,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 /* ---------- brand mark, Insights button, heading icons: one loud thing at a time ---------- */
 .mark{background:none!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important;width:36px;height:36px}
 .mark svg{width:100%!important;height:100%!important}
-:root{--roof:var(--sky)}html.beta{--roof:var(--ylfill)} /* the beta has a yellow roof */
+:root{--roof:currentColor}html.beta{--roof:var(--ylfill)} /* the logo is one color, the text color: white in dark, navy in light. The beta has a yellow roof */
 .logo .mark{width:34px;height:34px}
 .ptitle .hb-brand .mark,.ptitle .mark{width:30px!important;height:30px!important}
 .foot .fb .mark{width:28px;height:28px}
@@ -433,8 +433,6 @@ html[data-style] .side{background:var(--nv)}
 [data-theme=dark][data-style=confetti] .fx-page{--o:.13}[data-style=ocean] .fx-page{--o:.45}[data-theme=dark][data-style=ocean] .fx-page{--o:.3}
 /* menu text a step stronger on color, and the current page as a soft white pill */
 html[data-style] .side{--mute:var(--nm)}
-/* the logo keeps its own colors on every theme */
-html[data-style]:not(.beta){--roof:#1f6fd1}html[data-style][data-theme=dark]:not(.beta){--roof:#8fd3ff}
 html[data-style] #tabs a.on{background:rgba(255,255,255,.62)}
 html[data-style] #tabs a:hover:not(.on),html[data-style] .side .sidebtn:hover,html[data-style] .nver:hover{background:rgba(255,255,255,.38)}
 html[data-style=confetti] #tabs a.on,html[data-style=contours] #tabs a.on{background:rgba(var(--skyrgb),.16)}
