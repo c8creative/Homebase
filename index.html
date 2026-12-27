@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homebase</title>
-<script>if(/\/beta(\/|$)/i.test(location.pathname))document.documentElement.classList.add('beta');try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c';var y=localStorage.getItem('mt.style');if(y&&y!=='classic')document.documentElement.dataset.style=y;if(localStorage.getItem('mt.motion')==='off')document.documentElement.dataset.motion='off'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<script>if(/\/beta(\/|$)/i.test(location.pathname))document.documentElement.classList.add('beta');try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c';var y=localStorage.getItem('mt.style');if(y&&y!=='classic')document.documentElement.dataset.style=y;if(localStorage.getItem('mt.motion')==='off')document.documentElement.dataset.motion='off'}catch(e){document.documentElement.dataset.theme='dark'}
+/* demo link: ?demo opens the demo in this tab only, so it never changes what a saved budget or an installed copy opens to. ?theme=light|dark and ?style=<theme id> set the look for someone new here; a look the person already has is left alone */
+(function(){var q=new URLSearchParams(location.search);if(!q.has('demo'))return;window.DEMO_LINK=1;var h=document.documentElement,th=q.get('theme'),st=q.get('style');
+try{sessionStorage.setItem('mt.demo','1');if(!localStorage.getItem('mt.theme')||localStorage.getItem('mt.look')==='link'){if(/^(light|dark)$/.test(th||'')){localStorage.setItem('mt.theme',th);h.dataset.theme=th}if(/^(classic|snow|stars|blossom|ocean|candy|sunset|confetti|contours)$/.test(st||'')){localStorage.setItem('mt.style',st);if(st==='classic')delete h.dataset.style;else h.dataset.style=st}localStorage.setItem('mt.look','link')}}catch(e){}
+['demo','theme','style'].forEach(function(k){q.delete(k)});var s=q.toString().replace(/=(?=&|$)/g,'');try{history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}})()</script>
 <meta name="claude:search" content="A personal finance tracker and budget dashboard. Shows money in, spending and what was kept each month, a checking-balance chart, and spending by group that drills down to categories, merchants and single transactions. Includes bills, subscriptions, debt balances, AI budget insights, CSV import from bank exports and CSV export. Similar to Mint, Copilot or YNAB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -3703,8 +3707,9 @@ async function startReal(){
   else{const id=S.me&&S.me.id;if(!id){S.dbNull=true;showEmpty();rChrome();return}bindStore(db,'data/users/'+id)}
   listen();
 }
+const demoTab=()=>{try{return sessionStorage.getItem('mt.demo')==='1'}catch(e){return !!window.DEMO_LINK}}; // opened from a ?demo link: this tab only
 function startDemo(announce){
-  setGate(null);resetState();S.demo=true;LS.set('mt.demo','1');document.documentElement.dataset.demo='1';
+  setGate(null);resetState();S.demo=true;if(!demoTab())LS.set('mt.demo','1');document.documentElement.dataset.demo='1';
   bindStore(memDB(makeDemo()),'');{const d=new Date(NOW.getFullYear(),NOW.getMonth()-1,1);S.month=d.getFullYear()+'-'+pad(d.getMonth()+1)}listen();
   let bar=$('#demobar');
   if(!bar){bar=document.createElement('div');bar.id='demobar';bar.className='demobar';bar.setAttribute('role','status');
@@ -3713,11 +3718,11 @@ function startDemo(announce){
   bar.hidden=false;rChrome();setNav();
   if(announce){location.hash='overview';toast('Showing the demo. Exit any time from the banner or the account menu.')}
 }
-function exitDemo(){LS.set('mt.demo','');closePops();startReal().then(()=>{rChrome();setNav();location.hash='overview';render();toast('Back to your own data.')})}
+function exitDemo(){LS.set('mt.demo','');window.DEMO_LINK=0;try{sessionStorage.removeItem('mt.demo')}catch(e){}closePops();startReal().then(()=>{rChrome();setNav();location.hash='overview';render();setTimeout(()=>{if(!S.gate&&!S.demo)toast('Back to your own data.')},600)})}
 async function boot(){
   await 0; // let the rest of the script finish setting up first
   if(LOCAL){S.user=null;S.me={name:LS.get('mt.name')||'',isOwner:true};S.owner=true;S.dl=localDL;S.sample=aiAdapter(aiCfg());localChrome();
-    if(LS.get('mt.demo')==='1')startDemo(false);else await startReal();rChrome();return}
+    if(demoTab()||LS.get('mt.demo')==='1')startDemo(false);else await startReal();rChrome();return}
   const u=await use('user');S.user=u;
   try{S.me=u?await u.me():null}catch(e){S.me=null}
   S.owner=!!(S.me&&S.me.isOwner);
@@ -4254,7 +4259,7 @@ function rStyle(){const id=document.documentElement.dataset.style||'classic',cur
   $$('#thg [data-sty]').forEach(b=>{const on=b.dataset.sty===cur[0];b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
   $('#mo-row').hidden=!cur[2];$('#mo-seg').parentElement.hidden=CALM.matches;$('#mo-txt').textContent=CALM.matches?'Your device is set to reduce motion, so this theme stays still.':'Let this theme move. Turn it off if you find it distracting.';
   $$('#mo-seg [data-mo]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mo==='off')===off)))}
-function setStyle(k){const h=document.documentElement;if(k==='classic')delete h.dataset.style;else h.dataset.style=k;LS.set('mt.style',k);rStyle()}
+function setStyle(k){const h=document.documentElement;if(k==='classic')delete h.dataset.style;else h.dataset.style=k;LS.set('mt.style',k);LS.set('mt.look','');rStyle()}
 $('#thg').onclick=e=>{const b=e.target.closest('[data-sty]');if(b)setStyle(b.dataset.sty)};
 $('#thg').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const l=$$('#thg [data-sty]'),b=l[(l.indexOf(document.activeElement)+d+l.length)%l.length];setStyle(b.dataset.sty);b.focus()};
 $('#mo-seg').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;const h=document.documentElement;if(b.dataset.mo==='off')h.dataset.motion='off';else delete h.dataset.motion;LS.set('mt.motion',b.dataset.mo);rStyle()};
@@ -4326,7 +4331,7 @@ new MutationObserver(()=>{$('#mon-btn-l').textContent=$('#mlabel').textContent})
 $('#mon-btn-l').textContent=$('#mlabel').textContent;
 $('#set-btn').onclick=e=>{e.stopPropagation();closePops();openSettings()};
 $('#acct-btn').onclick=e=>{e.stopPropagation();togglePop('#acct-btn','#acct-pop')};
-$('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b)setTheme(b.dataset.themeSet)};
+$('#theme-seg').onclick=e=>{const b=e.target.closest('[data-theme-set]');if(b){LS.set('mt.look','');setTheme(b.dataset.themeSet)}};
 $('#acct-csv').onclick=()=>{closePops();exportCSV()};$('#acct-json').onclick=()=>{closePops();exportJSON()};
 let panelUser=0;
 function markPanelUser(e){const sum=e.target.closest&&e.target.closest('summary');if(!sum)return;const d=sum.closest('details');if(!(d instanceof HTMLDetailsElement)||!(d.dataset.pid||d.dataset.did))return;if(e.target.closest('button,a,input,select,textarea'))return;panelUser=1}
