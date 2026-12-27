@@ -351,7 +351,8 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .st-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
 .st-row:first-child{border-top:0}
 .st-l b{display:block;font-size:15px;font-weight:600}.st-l small{display:block;margin-top:2px;color:var(--mute);font-size:13.5px;line-height:1.45}.st-l a{color:var(--sky)}.st-c8{display:flex;align-items:center;gap:12px}.st-c8 img{flex:none}
-.st-c{display:flex;align-items:center;gap:8px;justify-content:flex-end}.st-c:empty{display:none}
+.st-c{display:flex;align-items:center;gap:8px;justify-content:flex-end}.st-c:empty{display:none}#st-store-a{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:1023px){.st-row:has(#st-store-a .btn+.btn){grid-template-columns:1fr;gap:10px}.st-row:has(#st-store-a .btn+.btn) .st-c{justify-content:flex-start}} /* two buttons leave no room for the text beside them */
 .st-c input,.st-c select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:260px;max-width:100%}
 .st-key{display:flex;gap:6px;align-items:center}.st-key input{width:212px}
 .st-c .seg{min-width:300px}.st-c .seg-2{min-width:150px;grid-template-columns:1fr 1fr}@media(min-width:601px){.seg-2 button{min-height:36px}}
@@ -1364,6 +1365,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Export transactions</b><small>A CSV file for Excel or Google Sheets.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-csv">Export CSV</button></div></div>
 <div class="st-row" id="st-find-row"><div class="st-l"><b>Find newer data</b><small>Compares this app's data with the Beta's and this browser's, so you can use the newest.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-find">Compare</button></div></div>
 <div class="st-row betaonly"><div class="st-l"><b>Copy data from Homebase</b><small>Replace the beta's copy with your regular app's latest data.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-copy">Copy</button></div></div>
+<div class="st-row" id="st-over-row" hidden><div class="st-l"><b>Start over</b><small>Erases your budget and settings from this browser. You can download a backup first.</small></div><div class="st-c"><button class="btn sm danger" type="button" id="st-over">Start over</button></div></div>
     </div></section>
     <section class="st-sec" data-sec="about"><h3>Help &amp; about</h3><div class="st-card">
 <div class="st-row"><div class="st-l"><b>Take the tour</b><small>A one-minute walk through the app.</small></div><div class="st-c"><button class="btn sm" id="tour-btn" type="button">Start</button></div></div>
@@ -3053,8 +3055,8 @@ function rSettings(){
   rPic();
   const who=S.gname||(S.me&&S.me.name)||'';
   $('#st-store').textContent=S.demo?'The demo uses made-up data. Nothing you change is saved.':S.drive?`A private Homebase folder in your Google Drive${who?` (${who})`:''}. Your other devices open the same data when you sign in.`:LOCAL?'This browser on this computer. Nothing is uploaded, so download a backup now and then.':'Your Claude account.';
-  $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button>':'';
-  $('#st-find-row').hidden=BETA;
+  $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button><button class="btn sm" type="button" id="st-out">Sign out</button>':'';
+  $('#st-find-row').hidden=BETA;$('#st-over-row').hidden=!localOnly();
   const cf=(S.cfg&&S.cfg.sf)||{};
   $('#st-sf').textContent=sfURL()?`Linked to SimpleFIN${cf.at?`, last synced ${dLabel(cf.at.slice(0,10))}`:''}.`:'Not linked. Optional: brings in transactions and balances once a day.';
   {const ms=months(),n=ms.reduce((a,m)=>a+(S.tx[m]||[]).length,0);$('#st-imp').textContent=S.cfg&&n?`${n.toLocaleString('en-US')} transactions over ${ms.length} month${ms.length===1?'':'s'}, through ${fullDate(S.cfg.asof||ms[ms.length-1]+'-28')}.${S.cfg.lastImport?` Last import ${dLabel(S.cfg.lastImport)}.`:''}`:'Nothing imported yet.'}
@@ -3087,7 +3089,8 @@ $('#set-sheet').addEventListener('click',e=>{
   if(b.id==='st-copy'){closeSettings();betaCopy();return}
   if(b.id==='st-find'){closeSettings();findNewer();return}
   if(b.id==='st-refresh'){closeSettings();refreshData();return}
-  if(b.id==='st-out'){closeSettings();gSignOut();return}
+  if(b.id==='st-out'){closeSettings();signOut();return}
+  if(b.id==='st-over'){closeSettings();startOver();return}
   if(b.dataset.pic){S.photo=b.dataset.pic==='on';savePrefs();rPic();rChrome();return}
   if(b.id==='st-in'||b.id==='pic-in'){closeSettings();const g=$('#gin-btn');if(g)g.click();return}
 });
@@ -3728,6 +3731,7 @@ function askName({google,name='',done,back}){ // one question before a new perso
   driveGateHTML.cur=draw;$('#onb').innerHTML='';draw();
 }
 async function startLocal(back){ // use this browser without an account
+  if(await hasLocal())unstashLocal();
   const go=v=>{LS.set('mt.name',v);LS.set('mt.mode','local');LS.set('mt.chose','1');S.me={...(S.me||{}),name:v};return startReal().then(rChrome)};
   const v=await hasLocal()?LS.get('mt.name'):''; // a name saved here counts only if this browser's own budget goes with it
   if(v)go(v);else askName({done:go,back});
@@ -3782,11 +3786,77 @@ async function driveGate(){ // true when Drive mode handled startup
   const mode=LS.get('mt.mode');
   if(mode==='drive'){if(gLive())await driveOpen();else driveSignin();return true}
   const has=await hasLocal();
+  if(mode==='out'&&has){localSignin();return true}
   if(mode==='local'&&(LS.get('mt.chose')||!has))return false;
   driveChooser(has);return true;
 }
+/* using this browser without an account: signing out keeps the budget here behind the start screen, starting over erases it */
+const localOnly=()=>LOCAL&&!S.drive&&!S.demo;
+const lsDel=(...ks)=>{for(const k of ks)try{localStorage.removeItem(k)}catch(e){}};
+const LEFT=BETA?'mt.left.beta':'mt.left'; // tells this app's other open tabs to leave too, so none of them shows or saves the old budget
+addEventListener('storage',e=>{if(e.key===LEFT&&e.newValue&&localOnly())location.reload()});
+function leave(msg){
+  if(msg)try{sessionStorage.setItem('mt.msg',msg)}catch(e){}
+  LS.set(LEFT,String(Date.now()));history.replaceState(null,'',location.pathname+location.search);location.reload();
+}
+// the name, AI key and bank link belong to this browser's budget. Put them away with it, so the next person to sign in here doesn't get them
+async function stashLocal(){
+  if(await hasLocal()||!LS.get('mt.local'))LS.set('mt.local',JSON.stringify({name:LS.get('mt.name')||'',ai:LS.get('mt.ai')||'',sf:LS.get('mt.sf')||''}));
+  lsDel('mt.name','mt.ai','mt.sf');
+}
+function unstashLocal(){
+  let k=null;try{k=JSON.parse(LS.get('mt.local')||'null')}catch(e){}if(!k)return;
+  for(const [n,v] of [['mt.name',k.name],['mt.ai',k.ai],['mt.sf',k.sf]])if(v)LS.set(n,v);else lsDel(n);
+  lsDel('mt.local');S.sample=aiAdapter(aiCfg());localChrome();
+}
+function signOut(){if(S.drive)gSignOut();else localSignOut()}
+function localSignOut(){
+  const go=async()=>{$('#sheet2').hidden=true;clearTimeout(bt);
+    try{if(S.cfg&&S.fresh.cfg)await saveCfg(S.cfg);await wq}catch(e){} // finish a budget change that was still waiting to save
+    await stashLocal();LS.set('mt.mode','out');lsDel('mt.chose');leave()};
+  if(!S.cfg){go();return} // nothing saved yet, so there's nothing to explain
+  sheet2(`<h2 style="margin:0">Sign out?</h2><p class="mute" style="margin:0">Your budget stays in this browser, so anyone who uses it can open it from the start screen. To remove it, start over instead.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Sign out</button><button class="btn danger" type="button" id="so-over">Start over</button><button class="btn" type="button" data-x>Cancel</button></div>`,go);
+  $('#so-over').onclick=startOver;
+}
+function localSignin(){driveGateHTML.cur=localSignin;
+  driveGateHTML(`<h1>You're signed out</h1>
+  <p class="mute gate-sub">A budget is still saved in this browser.</p>
+  <div class="choices two">
+    <button class="choice pri" type="button" id="g-local"><span class="ci">${icon('lock')}</span><span class="ct"><h3>Open this browser's budget</h3><p>Picks up where it was left.</p></span><span class="arr" aria-hidden="true">›</span></button>
+    <button class="choice" type="button" id="g-in"><span class="ci">${G_ICON}</span><span class="ct"><h3>Sign in with Google</h3><p>Opens the budget in your own Google Drive. The one in this browser stays here.</p></span><span class="arr" aria-hidden="true">›</span></button>
+  </div>
+  ${iosNote()}<p class="gate-foot"><button class="linkbtn" type="button" id="g-over">Start over</button></p>`);
+  $('#g-local').onclick=()=>{unstashLocal();LS.set('mt.mode','local');LS.set('mt.chose','1');S.me={...(S.me||{}),name:LS.get('mt.name')||''};startReal().then(rChrome)};
+  $('#g-in').onclick=gStart;$('#g-over').onclick=startOver;
+}
+async function startOver(){
+  try{await wq}catch(e){}
+  const OTHER=BETA?'homebase':'homebase-beta',on=BETA?'The regular Homebase':'Homebase Beta';let mine=null,other=null;
+  try{mine=copyInfo(await readBrowserDocs(IDB_NAME));other=copyInfo(await readBrowserDocs(OTHER))}catch(e){toast('Couldn\'t read this browser\'s data. Nothing was erased.');return}
+  let st={};try{st=JSON.parse(LS.get('mt.local')||'null')||{}}catch(e){}
+  const key=!!aiCfg().key||/"key":"[^"]/.test(st.ai||''),sf=!!(LS.get('mt.sf')||st.sf),name=!!(LS.get('mt.name')||st.name),nt=mine?mine.n:0;
+  const list=[nt?`${nt.toLocaleString('en-US')} transaction${nt===1?'':'s'}`:'',...(mine?['budgets','accounts','debts','bills','sorting rules']:[]),...(other?[]:[name?'name':'',key?'AI key':'',sf?'bank link':''])].filter(Boolean);
+  const what=list.length>1?list.slice(0,-1).join(', ')+' and '+list[list.length-1]:list[0]||'settings';
+  sheet2(`<h2 style="margin:0">Erase everything and start over?</h2>
+    <p class="mute" style="margin:0">This erases your <b style="color:var(--ink);font-weight:600">${esc(what)}</b> from this browser. It can't be undone.</p>
+    ${other?`<p class="mute" style="margin:0">${on} keeps its own copy in this browser. That copy stays, along with the name, AI key and bank link you share with it.</p>`:sf?'<p class="mute" style="margin:0">To cut off bank access completely, also delete the Homebase connection in SimpleFIN Bridge.</p>':''}
+    ${mine?'<div><button class="btn" type="button" id="so-bak">Download a backup first</button><p class="hint" id="so-bs" role="status" style="margin:8px 0 0" hidden></p></div>':''}
+    <div class="line" style="margin:0"><button class="btn danger" type="submit">Erase everything</button><button class="btn" type="button" data-x>Cancel</button></div>`,()=>eraseBrowser(!!other));
+  if(mine)$('#so-bak').onclick=async()=>{const fn=`finance-backup-${TODAY}.json`,el=$('#so-bs');
+    try{await S.dl.save({filename:fn,data:JSON.stringify({cfg:mine.cfg,tx:mine.tx,ins:mine.ins},null,1)});el.textContent=`Make sure ${fn} is in your downloads before you erase.`}catch(e){el.textContent='Couldn\'t download here. Don\'t erase yet if you want to keep anything.'}
+    el.hidden=false};
+}
+async function eraseBrowser(keep){ // keep: the other app (regular or Beta) still has a budget here and shares these settings
+  const b=$('#sheet2 [type=submit]');if(b){b.disabled=true;b.textContent='Erasing…'}
+  clearTimeout(bt);try{await wq}catch(e){}
+  try{await new Promise((ok,no)=>{const rq=indexedDB.open(IDB_NAME,1);rq.onupgradeneeded=()=>rq.result.createObjectStore('docs');rq.onerror=()=>no(rq.error);
+    rq.onsuccess=()=>{const db=rq.result,w=db.transaction('docs','readwrite');w.objectStore('docs').clear();w.oncomplete=()=>{db.close();ok()};w.onerror=w.onabort=()=>no(w.error)}})}
+  catch(e){$('#sheet2').hidden=true;toast('Couldn\'t erase. Your data is still here.');return}
+  lsDel('mt.chose','mt.gname','mt.setsec','mt.tour','mt.rng',...(keep?[]:['mt.name','mt.ai','mt.sf','mt.local']));
+  LS.set('mt.mode',keep?'out':'');leave('Everything was erased. You\'re starting fresh.');
+}
 function gSignOut(){driveGateHTML.cur=null;
-  const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','');LS.set('mt.gname','');try{localStorage.removeItem('mt.sf')}catch(e){}location.reload()}; // the bank-sync link comes back from Drive at the next sign-in
+  const go=()=>{try{if(GD.tok&&window.google&&google.accounts)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(e){}GD.tok=null;LS.set('mt.mode','out');LS.set('mt.gname','');const pr=GD.docs&&GD.docs.get('prefs/main');if(!GD.dirty&&pr&&pr.ai&&pr.ai.key&&pr.ai.key===aiCfg().key)lsDel('mt.ai');lsDel('mt.sf');location.reload()}; // the bank-sync link and AI key come back from Drive at the next sign-in
   if(GD.dirty){sheet2(`<h2 style="margin:0">Sign out with unsaved changes?</h2><p class="mute" style="margin:0">Your latest changes haven't reached Google Drive yet.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Sign out anyway</button><button class="btn" type="button" data-x>Cancel</button></div>`,()=>{$('#sheet2').hidden=true;go()});return}
   go();
 }
@@ -3839,6 +3909,7 @@ async function boot(){
   await 0; // let the rest of the script finish setting up first
   if(LOCAL){S.user=null;S.me={name:LS.get('mt.name')||'',isOwner:true};S.owner=true;S.dl=localDL;S.sample=aiAdapter(aiCfg());localChrome();
     if(demoTab()||LS.get('mt.demo')==='1')startDemo(false);else await startReal();rChrome();
+    try{const m=sessionStorage.getItem('mt.msg');if(m){sessionStorage.removeItem('mt.msg');toast(m)}}catch(e){}
     if(window.DEMO_TOUR){window.DEMO_TOUR=0;setTimeout(startTour,700)}return}
   const u=await use('user');S.user=u;
   try{S.me=u?await u.me():null}catch(e){S.me=null}
@@ -4002,7 +4073,9 @@ function showOnboard(){setGate(showOnboard);
     <button class="choice" type="button" id="onb-tour"><span class="ci">${icon('check')}</span><span class="ct"><h3>Take a quick tour</h3><p>A one-minute walkthrough on sample data.</p></span></button>
     <button class="choice" type="button" id="onb-demo"><span class="ci">${icon('bag')}</span><span class="ct"><h3>Explore the demo</h3><p>Try every feature with made-up numbers.</p></span></button>
     <label class="choice" tabindex="0"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Restore a backup</h3><p>Bring in a backup file from another copy.</p></span><input type="file" accept=".json,application/json" id="onb-restore" hidden></label>
-  </div>`;
+  </div>
+  ${DRIVE_ON?`<p class="gate-foot"><button class="linkbtn" type="button" id="onb-back">${S.drive?'Sign out':'Back to sign-in options'}</button></p>`:''}`;
+  if($('#onb-back'))$('#onb-back').onclick=signOut;
   $('#onb-go').onclick=async()=>{const b=$('#onb-go');b.disabled=true;try{await saveCfg(starterCfg());S.noData=false;setGate(null);location.hash='transactions';render();openImport();toast('Budget created. Import your transactions next.')}catch(e){b.disabled=false;toast('Couldn\'t save. Check that you have access to use this app, then try again.')}};
   $('#onb-demo').onclick=()=>startDemo(true);
   if($('#onb-copy'))$('#onb-copy').onclick=betaCopy;
@@ -4019,7 +4092,7 @@ function rFootLinks(){
 $('#ai-save').onclick=saveLocalSettings;$('#ai-prov').onchange=()=>{$('#ai-model').placeholder=AI_DEF[$('#ai-prov').value];$('#ai-model').value=''};
 
 $('#tour-btn').onclick=()=>{closePops();$('#set-sheet').hidden=true;startTour()};
-$('#gout').onclick=()=>{closePops();gSignOut()};
+$('#gout').onclick=()=>{closePops();signOut()};
 $('#demo-btn').onclick=()=>{closePops();S.demo?exitDemo():startDemo(true)};
 
 route();
@@ -4411,7 +4484,7 @@ function rChrome(){
   $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Saved in this browser':'Signed in with your Claude account';
   $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homebase folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Settings → Data & backups.'):'Your data is private to your Claude account. Nobody else who uses Homebase can see it.';
   $('#demo-btn .ml').textContent=S.demo?'Exit demo':'Explore demo';
-  rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
+  rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!(S.drive||(DRIVE_ON&&localOnly()));$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');
   $('#foot-data').innerHTML=lt?`<span class="nb">Data through ${esc(fullDate(lt))}${li?',':'.'}</span>${li?` <span class="nb">last import ${esc(fullDate(li))}.</span>`:''}`:'';
   $('#set-last').textContent=lt?`Transactions through ${fullDate(lt)}.`:'';

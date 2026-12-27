@@ -11,7 +11,7 @@ Effective December 27, 2026. The full policy, with the rest of the help guide, i
 - **Bank sync is optional.** If you link SimpleFIN Bridge, your browser fetches read-only transactions and balances from SimpleFIN directly, about once a day. Homebase never sees your bank sign-in. The SimpleFIN access link is kept like your AI key (your browser, and your Drive folder with Google sign-in) and isn't in downloaded backups.
 - **AI is optional.** When you use it, the data needed for that request goes straight from your browser to the service you chose (Google Gemini or OpenAI) under that company's terms. On Gemini's free tier, Google may use and human-review what's sent, so turn on billing for your Gemini key's project.
 - No cookies. Browser storage holds only your data and preferences.
-- To delete your data: clear the site's data in your browser; for Google Drive, delete Homebase's hidden app data under Drive settings → Manage apps.
+- To delete your data: without an account, choose Start over in Settings → Data & backups, or clear the site's data in your browser; for Google Drive, delete Homebase's hidden app data under Drive settings → Manage apps.
 - The code is public in this repository, so anyone can check what it does.
 
 Questions: open an issue in this repository.
