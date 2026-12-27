@@ -129,6 +129,15 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | `loan` | Loans that are not a car, student or pay-later loan |
 | `data` | Where data comes from, backups |
 
+## Website
+`welcome/index.html` is the page for people who have never heard of Homebase. It is dark only and wears one of the app's eight themes, starting with Starry night; visitors can switch it.
+- **Links always open the main app, never Beta.** The demo button passes the chosen theme along (`?demo&theme=dark&style=ocean`).
+- **Every number and picture comes from the demo.** If the demo data or the app's look changes, update the figures in the page and retake the pictures in `welcome/img/` (dark theme, demo data, November 2026): `over` and `spend` at 1280 x 800, 1.5x; `p1` to `p4` at 390 x 800, 2x.
+- **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
+- **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps.
+- **Motion** stops with the page's own switch and the device's reduced-motion setting, and nothing may stay hidden if it doesn't run.
+- No analytics, cookies or outside services. The font is served with the page.
+
 ## Words
 - Plain and short. No finance jargon, and explain any term that can't be avoided.
 - Sentence case. Name buttons by what they do: "Import transactions", not "Import a CSV".
@@ -187,3 +196,4 @@ Remove a line when it's fixed.
 | 12/26/2026 | New logo: home plate, roof and "$" in the guide's colors. The name beside it is plain "Homebase", because a second "$" is redundant |
 | 12/26/2026 | The name is "Homebase" everywhere, with no "$" in the word. The "$" stays in the logo mark |
 | 12/27/2026 | The logo is one color: white, or navy on light pages. The app icon is white on navy in both modes. Only Beta keeps a colored roof |
+| 12/27/2026 | The website lives beside the app at `/Homebase/welcome/`; its links always open the main app |

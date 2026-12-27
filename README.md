@@ -2,7 +2,7 @@
 
 A personal finance dashboard: spending, bills, debts and trends in one place.
 
-**Open it:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
+**Website:** https://c8creative.github.io/Homebase/welcome/ · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
 It works on computers, tablets and phones, installs like an app (Chrome's install icon, Safari's File > Add to Dock, or Add to Home Screen on a phone), and works offline once it's been opened.
 
