@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" data-th="stars">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homebase: where did my money go?</title>
+<meta name="description" content="Homebase shows where your money went, from the whole month down to a single purchase, then helps you decide what to change. Free to start. Try the demo with no sign-up and no bank login.">
+<link rel="canonical" href="https://c8creative.github.io/Homebase/welcome/">
+<meta name="theme-color" content="#0a0c25">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homebase">
+<meta property="og:title" content="Where did my money go?">
+<meta property="og:description" content="Homebase shows you, from the whole month down to a single purchase. Free to start.">
+<meta property="og:url" content="https://c8creative.github.io/Homebase/welcome/">
+<meta property="og:image" content="https://c8creative.github.io/Homebase/welcome/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where did my money go? One month of money splitting into bills, food, shopping, debt and what was kept.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon-tab.png" media="(prefers-color-scheme: light)"><link rel="icon" href="../icon-dark-tab.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preload" href="font/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(font/hanken-grotesk.woff2) format('woff2')}
+
+/* ---------- themes ----------
+   The app's own dark themes, with darker page backgrounds so text stands out. Cards keep the app's colors.
+   --n1 to --n3 color the big scenes, --l1 to --l3 are the drifting layers, --art is the picture. Money colors never change with the theme. */
+[data-th=stars]{--bg:#0a0c25;--panel:#1d2259;--panel2:#282e6c;--mute:#b9bfe8;--sky:#adb9ff;--line:rgba(173,185,255,.18);--onacc:#11153f;--veil:#090b26;--n1:#070921;--n2:#101033;--n3:#211844;--t1:240px;--t2:200px;--t3:260px;--l1:url(img/stars-l1.svg);--l2:url(img/stars-l2.svg);--l3:url(img/stars-l3.svg);--art:url(img/stars-art.svg)}
+[data-th=snow]{--bg:#061729;--panel:#11375f;--panel2:#17436f;--mute:#adc8e2;--sky:#93d2ff;--line:rgba(147,210,255,.18);--onacc:#0b2847;--veil:#07192f;--n1:#06172c;--n2:#09223d;--n3:#0e2d4c;--t1:220px;--t2:260px;--t3:180px;--l1:url(img/snow-l1.svg);--l2:url(img/snow-l2.svg);--l3:url(img/snow-l3.svg);--art:url(img/snow-art.svg)}
+[data-th=blossom]{--bg:#150c1e;--panel:#36214a;--panel2:#452b5c;--mute:#d3bedd;--sky:#c0bbff;--line:rgba(192,187,255,.18);--onacc:#241533;--veil:#200c1c;--n1:#200b1d;--n2:#2b1125;--n3:#38182c;--t1:260px;--t2:300px;--t3:220px;--l1:url(img/blossom-l1.svg);--l2:url(img/blossom-l2.svg);--l3:url(img/blossom-l3.svg);--art:url(img/blossom-art.svg)}
+[data-th=ocean]{--bg:#031922;--panel:#0a3c4e;--panel2:#0f4a5d;--mute:#a8ced9;--sky:#82dbef;--line:rgba(130,219,239,.18);--onacc:#062b3a;--n1:#031e26;--n2:#042d3c;--n3:#06394f;--t1:240px;--t2:300px;--t3:380px;--l1:url(img/ocean-l1.svg);--l2:url(img/ocean-l2.svg);--l3:url(img/ocean-l3.svg);--art:url(img/ocean-art.svg)}
+[data-th=candy]{--bg:#121029;--panel:#2e2963;--panel2:#3b3577;--mute:#c6c1ea;--sky:#b8bdff;--line:rgba(184,189,255,.18);--onacc:#1f1b46;--n1:#381637;--n2:#241b47;--n3:#0d2e4a;--art:url(img/candy-art.svg)}
+[data-th=sunset]{--bg:#170f22;--panel:#3a264f;--panel2:#4a325f;--mute:#d6c2d5;--sky:#bfc4ff;--line:rgba(191,196,255,.18);--onacc:#271a3b;--n1:#1a102d;--n2:#351632;--n3:#481f2e;--art:url(img/sunset-art.svg)}
+[data-th=confetti]{--bg:#061525;--panel:#0f3054;--panel2:#13395f;--mute:#a9c3db;--sky:#8fd3ff;--line:rgba(143,211,255,.18);--onacc:#0a2540;--veil:#051423;--n1:#051322;--n2:#061627;--n3:#07192c;--t1:240px;--l1:url(img/confetti-l1.svg)}
+[data-th=contours]{--bg:#061525;--panel:#0f3054;--panel2:#13395f;--mute:#a9c3db;--sky:#8fd3ff;--line:rgba(143,211,255,.18);--onacc:#0a2540;--veil:#051423;--n1:#051322;--n2:#061729;--n3:#071b30;--t1:240px;--l1:url(img/contours-l1.svg)}
+/* the little swatches on the theme buttons */
+[data-set=stars]{--sw:linear-gradient(180deg,#1a1a52,#5b46b5)}[data-set=snow]{--sw:linear-gradient(180deg,#0e3763,#a9d4f5)}[data-set=blossom]{--sw:linear-gradient(180deg,#5b2747,#f4a9c4)}[data-set=ocean]{--sw:linear-gradient(180deg,#074860,#35b6cf)}
+[data-set=candy]{--sw:linear-gradient(135deg,#d57fc4,#6f9fe6)}[data-set=sunset]{--sw:linear-gradient(180deg,#552450,#ff9d5c)}[data-set=confetti]{--sw:conic-gradient(#ff5c8a 0 25%,#f2b705 0 50%,#74e0ad 0 75%,#8fd3ff 0)}[data-set=contours]{--sw:repeating-radial-gradient(circle at 30% 30%,#0b2c4e 0 4px,#9cc3ee 4px 6px)}
+
+/* ---------- basics ---------- */
+:root{color-scheme:dark;--art-level:.11;--gap:clamp(84px,8.4vw,128px);--side:clamp(20px,5vw,72px);--green:#74e0ad;--blue:#8fd3ff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;font:18px/1.5 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;color:#fff;background:var(--bg);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .6s}
+h1,h2,p,dl,dd{margin:0}
+a{color:var(--sky)}a:hover{color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:10;padding:12px 18px;border-radius:12px;background:#fff;color:#0a1236}.skip:focus{top:12px;color:#0a1236}
+.wrap{position:relative;max-width:1344px;margin-inline:auto;padding-inline:var(--side)}
+.split{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 56px}
+.pair{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:48px 72px}
+main{display:block;outline:0;overflow-x:clip}
+section{position:relative;padding-top:var(--gap);scroll-margin-top:20px}
+h1,h2{font-weight:300;text-wrap:balance}
+h1{flex:1 1 540px;font-size:clamp(56px,8.7vw,126px);line-height:.95;letter-spacing:-.035em}
+h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.022em}
+.big{line-height:.95;letter-spacing:-.03em}
+.say{flex:1 1 320px;max-width:430px;color:var(--mute);text-wrap:pretty}
+.under{margin-top:20px;max-width:480px}
+.fine{font-size:15px;color:var(--mute)}
+.pri,.sec{display:inline-flex;align-items:center;min-height:52px;text-decoration:none}
+.pri{justify-content:center;padding:0 28px;border-radius:26px;background:var(--sky);color:var(--onacc);font-weight:600;white-space:nowrap;transition:background-color .6s,transform .2s}.pri:hover{color:var(--onacc);transform:translateY(-2px)}
+.sec{font-weight:500}
+.go2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+/* a soft dark patch behind text that sits on a scene */
+.veil{position:relative;isolation:isolate}.veil::before{content:'';position:absolute;inset:-12px -24px;z-index:-1;background:var(--veil,transparent);filter:blur(20px);opacity:.9;border-radius:30px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .6s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:11px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(19px,5.6vw,23px);letter-spacing:-.01em}.brand svg{flex:none;width:34px;height:33px}
+.links{display:flex;gap:32px;font-size:16px;font-weight:500}.links a{color:#fff;text-decoration:none;padding:10px 0}.links a:hover{color:var(--sky)}
+.top .pri{min-height:44px;padding:0 clamp(14px,4.6vw,20px);font-size:clamp(15px,4.2vw,16px)}
+
+/* ---------- scenes: the theme's art, kept faint so text stays easy to read ---------- */
+.sc{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--n1),var(--n2) 60%,var(--n3))}
+.tiles{position:absolute;inset:0;opacity:var(--art-level)}
+.sc i{position:absolute;inset:calc(-1*var(--t)) calc(-1*var(--t)) 0 0;background:var(--l) 0 0/var(--t) var(--t)}
+.sc i:nth-child(1){--l:var(--l1,none);--t:calc(var(--t1,0px)*1.7);--d:22s}.sc i:nth-child(2){--l:var(--l2,none);--t:calc(var(--t2,0px)*1.7);--d:36s}.sc i:nth-child(3){--l:var(--l3,none);--t:calc(var(--t3,0px)*1.7);--d:52s}
+.sc s{position:absolute;right:0;bottom:0;width:100%;aspect-ratio:240/130;background:var(--art,none) right bottom/100% auto no-repeat}
+.hero-sc{background:linear-gradient(180deg,var(--n1),var(--n2) 55%,var(--n3));-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.hero-sc .tiles{-webkit-mask:linear-gradient(#000 26%,transparent 50%);mask:linear-gradient(#000 26%,transparent 50%)}
+[data-th=stars] .sc s{width:clamp(270px,46vw,680px);bottom:auto;top:clamp(0px,4vw,70px)}[data-th=stars] .cta .sc s{top:8%}
+[data-th=blossom] .sc s{width:clamp(360px,62vw,900px)}
+[data-th=ocean] .hero-sc .tiles{-webkit-mask:none;mask:none}
+[data-th=ocean] .sc s{width:clamp(300px,40vw,560px);bottom:clamp(20px,1vw,30px);z-index:2}
+[data-th=ocean] .sc i{inset:auto calc(-1*var(--t)) 0 0;height:var(--h);background-size:var(--t) 100%}[data-th=ocean] .sc i:nth-child(1){--h:110px;z-index:3;--d:14s}[data-th=ocean] .sc i:nth-child(2){--h:150px;z-index:2;--d:21s}[data-th=ocean] .sc i:nth-child(3){--h:190px;--d:30s}
+[data-th=ocean] .hero-sc i:nth-child(1){--h:46%}[data-th=ocean] .hero-sc i:nth-child(2){--h:52%}[data-th=ocean] .hero-sc i:nth-child(3){--h:58%}
+
+/* ---------- 1. where did my money go ---------- */
+.hero{padding:clamp(44px,5.4vw,80px) 0 clamp(56px,6vw,88px)}
+.hero .split{gap:32px 56px}
+.lead{flex:1 1 320px;max-width:400px;display:flex;flex-direction:column;gap:22px}.lead p:first-child{font-size:20px;line-height:1.45;text-wrap:pretty}
+.flow{position:relative;height:535px;margin-top:clamp(36px,4vw,60px)}
+.flow svg{position:absolute;left:0;top:0;width:66%;height:100%;display:block;overflow:visible}
+.flow path{transition:opacity .35s}.ribs .dim{opacity:.16}
+.lane{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:0 72;stroke-dashoffset:var(--o);vector-effect:non-scaling-stroke;opacity:.62}.lane.dim{opacity:.1}
+.min{position:absolute;left:max(var(--side),calc(50% - 600px));top:52px;line-height:1.1;font-size:17px;font-weight:600}.min b{display:block;margin-top:4px;font-size:clamp(32px,3.6vw,48px);font-weight:300;color:var(--green)}
+.fl{position:absolute;left:calc(66% + 8px);display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border:0;border-radius:22px;background:none;white-space:nowrap;transition:opacity .35s,background-color .2s}.fl:hover,.fl[aria-pressed=true]{background:rgba(255,255,255,.12)}.fl.dim{opacity:.62}
+.fl b{font-weight:600;font-size:17px}.fl span{font-weight:300;font-size:26px}
+.below{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 48px;margin-top:26px}
+#inside{flex:1 1 380px;max-width:640px;min-height:81px;text-wrap:pretty}
+.wearing b{color:#fff;font-weight:600}
+.dots{display:flex;flex-wrap:wrap;margin-left:-8px}
+.dot{flex:none;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}.dot span{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--sw);transition:transform .2s}.dot:hover span{transform:scale(1.12)}.dot[aria-pressed=true] span{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+
+/* ---------- 2. spreadsheet and Homebase, side by side ---------- */
+.versus{padding-top:clamp(64px,6.4vw,100px)}
+.cmp{--x:52%;position:relative;aspect-ratio:1280/800;margin-top:clamp(32px,4vw,56px);border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.45);background:var(--panel)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}.cmp input:focus-visible+.grip span{outline:3px solid #fff}
+.grip{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;z-index:2;pointer-events:none}.grip span{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;color:#0a1236;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.sheet{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#fff;color:#222;font:13px/24px Arial,Helvetica,sans-serif}
+.sheet .fx{height:34px;display:flex;align-items:center;gap:14px;padding:0 12px;border-bottom:1px solid #dcdcdc;color:#555}
+.sheet table{border-collapse:collapse;table-layout:fixed;width:1216px}.sheet td,.sheet th{border:1px solid #dcdcdc;padding:0 6px;height:25px;overflow:hidden;white-space:nowrap;font-weight:400;text-align:left}.sheet th{background:#f1f1f1;color:#666;text-align:center}.sheet .n{text-align:right}.sheet .bad{background:#fde2e2;color:#b3261e}
+
+/* ---------- 3. follow it down ---------- */
+.half{flex:1 1 420px;max-width:600px}
+.steps{display:grid;gap:4px;margin-top:28px}
+.step{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline;width:100%;padding:16px 18px;border:0;border-radius:16px;background:none;text-align:left;transition:background-color .2s}.step:hover{background:rgba(255,255,255,.06)}.step[aria-pressed=true]{background:var(--panel2)}
+.step b{font-size:20px;font-weight:600}.step span{font-size:26px;font-weight:300}
+.step em{grid-column:1/-1;width:var(--w);height:8px;border-radius:4px;background:#d28e05;opacity:.4;transition:opacity .3s}.step.lit em{opacity:1}
+.fone{margin:0 auto;width:min(350px,100%);height:690px;border-radius:40px;border:8px solid #05070f;background:var(--bg);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.track{display:flex;width:400%;transform:translateX(calc(var(--at,0)*-25%));transition:transform .5s cubic-bezier(.3,.7,.2,1)}.track img{width:25%;height:auto}
+
+/* ---------- 4. ask it why ---------- */
+.ask{align-items:flex-start}.ask .half{flex-basis:380px;max-width:520px}
+.chips{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.chip{min-height:48px;padding:10px 18px;border-radius:24px;border:1px solid var(--line);background:var(--panel);text-align:left;line-height:1.3;transition:background-color .2s}.chip:hover,.chip[aria-pressed=true]{background:var(--panel2);border-color:var(--sky)}
+.card{flex:1 1 440px;max-width:640px;border-radius:22px;border:1px solid var(--line);background:var(--panel);padding:clamp(20px,2.4vw,32px);box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.talk{min-height:236px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.me{align-self:flex-end;max-width:86%;padding:12px 18px;border-radius:20px 20px 4px 20px;background:var(--sky);color:var(--onacc);font-weight:500;line-height:1.4}
+.it{max-width:94%;padding:14px 18px;border-radius:20px 20px 20px 4px;background:var(--panel2)}
+.finds{margin-top:20px;border-top:1px solid var(--line)}.finds>div{padding:16px 0;border-bottom:1px solid var(--line)}.finds>div:last-child{padding-bottom:0;border:0}
+.finds p{font-size:16px;color:var(--mute)}.finds .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:18px;font-weight:600;color:#fff}.finds .h span{color:var(--sky)}.finds .h .ok{color:var(--green)}
+
+/* ---------- 5. debt ---------- */
+.extra{max-width:640px;margin-top:36px}.extra label{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-weight:600}.extra output{font-size:34px;font-weight:300;line-height:1.1}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}.rng::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:rgba(255,255,255,.22)}.rng::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.22)}.rng::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--blue);border:4px solid #fff}.rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--blue);border:4px solid #fff}
+.free{margin-top:28px;display:flex;align-items:center;gap:clamp(14px,2vw,28px)}.free p{padding-right:20px}
+.b1{flex:0 0 var(--w);height:44px;background:var(--blue);transition:flex-basis .45s cubic-bezier(.3,.7,.2,1)}.b2{height:44px;background:rgba(255,255,255,.26)}
+.when{line-height:1.25;font-size:16px}.when b{display:block;margin-bottom:6px;font-size:clamp(27px,3.6vw,52px);font-weight:300;line-height:1.08;letter-spacing:-.015em}.free .when b{color:var(--blue)}
+.later{margin-top:36px;margin-bottom:14px;text-align:right}
+
+/* ---------- 6. make it yours, and the last call ---------- */
+.scene{overflow:hidden;overflow:clip}
+#themes{margin-top:var(--gap);padding:clamp(110px,8.4vw,130px) 0 clamp(84px,7.6vw,120px);scroll-margin-top:60px}
+#themes h2{font-size:clamp(48px,8vw,120px)}
+#themes .say{margin-top:28px;max-width:560px;font-size:20px;line-height:1.45;color:#fff}
+.picks{display:flex;flex-wrap:wrap;gap:10px;max-width:800px;margin-top:40px}
+.thb{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 18px 8px 10px;border-radius:28px;border:1px solid rgba(255,255,255,.22);background:var(--bg);font-weight:500;white-space:nowrap}.thb:hover{border-color:#fff}.thb[aria-pressed=true]{background:#fff;color:#0a1236;border-color:#fff}
+.thb span{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:var(--sw)}
+.shot{width:100%;max-width:1000px;height:auto;margin:clamp(36px,4vw,56px) auto 0;border-radius:18px;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.calm{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;text-align:center}.calm .thb{padding-left:18px;min-height:48px}
+.cta{min-height:clamp(440px,40vw,580px);display:flex;align-items:center;padding:0}.cta .wrap{width:100%;padding-block:80px 130px}.cta h2{max-width:900px;font-size:clamp(50px,8.4vw,124px)}.cta .go2{margin-top:32px}.cta .sec{color:#fff}
+
+/* ---------- 7 and 8. your data, free to start ---------- */
+dl{margin-top:clamp(32px,4vw,56px)}dl>div{padding:24px 0;display:flex;flex-wrap:wrap;gap:6px 40px;border-top:1px solid var(--line)}dl>div:last-child{border-bottom:1px solid var(--line)}
+dt{flex:1 1 260px;font-size:24px;font-weight:500;line-height:1.3}dd{flex:2 1 420px;max-width:700px}
+.open{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}.open .sec{min-height:44px}
+.free2{padding-bottom:clamp(72px,7.2vw,110px)}.free2 .pair{align-items:flex-start;gap:40px 72px}.free2 h2{font-size:clamp(54px,7.6vw,112px)}.free2 .say{margin-top:24px;max-width:440px;font-weight:700}
+.a{flex:1 1 360px;max-width:520px}.faq{flex:1 1 460px;max-width:660px;border-bottom:1px solid var(--line)}
+details{border-top:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;cursor:pointer;list-style:none;font-size:20px;font-weight:500;line-height:1.3}summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}details p{padding:0 40px 26px 0;color:var(--mute);text-wrap:pretty}
+
+/* ---------- footer ---------- */
+.strip{display:flex;height:8px}.strip i{flex:var(--g) 1 0;background:var(--c)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:26px 36px;font-size:16px;color:var(--mute)}.foot nav{display:flex;flex-wrap:wrap;gap:0 28px}.foot a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:#fff}
+
+/* ---------- small screens ---------- */
+@media(max-width:900px){.links{display:none}}
+@media(max-width:640px){.flow svg{width:50%}.min{top:0}.min b{font-size:26px}.fl{left:calc(50% + 2px);gap:7px;padding:0 8px}.fl b{font-size:15px}.fl span{font-size:19px}.cmp{aspect-ratio:auto;height:560px}.shot{width:760px;max-width:none}}
+@media(max-width:360px){.flow svg{width:44%}.fl{left:44%}}
+
+/* ---------- motion ----------
+   Everything here stops with the page's own switch (.still) and with the device's reduced-motion setting.
+   .rv elements arrive as you scroll: --an is the move, --a and --z are how far into the screen it starts and ends. */
+.rv{--an:up;--a:0px;--z:230px}
+.say.rv{--a:30px;--z:280px}.thb.rv:nth-child(even){--a:50px;--z:280px}
+.step.rv{--an:left;--z:240px}.step em.rv{--an:bar;--a:80px;--z:420px}
+.cmp.rv{--an:lift;--z:420px}.card.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}.shot.rv{--an:tilt;--z:420px}
+.me.rv{--an:right;--a:60px;--z:320px}.it.rv{--an:left;--a:100px;--z:380px}
+.b1.rv{--an:grow;--a:60px;--z:460px}.b2.rv{--an:sweep;--a:40px;--z:520px}
+@media screen and (prefers-reduced-motion:no-preference){
+html:not(.still){scroll-behavior:smooth}
+html:not(.still) .lane{animation:lane 2.6s linear infinite}html:not(.still) .ribs{animation:run 1.5s cubic-bezier(.3,.7,.2,1)}
+html:not(.still) h1,html:not(.still) .lead{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}html:not(.still) .lead{animation-delay:.15s}
+html:not(.still) .fl{animation:pop .5s backwards;animation-delay:calc(.75s + var(--i)*.07s)}
+html[data-th=stars]:not(.still) .sc i{animation:twinkle 6s ease-in-out infinite alternate}html[data-th=stars]:not(.still) .sc i:nth-child(2){animation-duration:4s;animation-delay:-3s}
+html[data-th=snow]:not(.still) .sc i{animation:fall var(--d) linear infinite}html[data-th=blossom]:not(.still) .sc i{animation:drift var(--d) linear infinite}
+html[data-th=ocean]:not(.still) .sc i{animation:wave var(--d) linear infinite}html[data-th=ocean]:not(.still) .sc i:nth-child(2){animation-direction:reverse}html[data-th=ocean]:not(.still) .sc s{animation:bob 5s ease-in-out infinite alternate}
+html:not(.still) .off :is(i,.lane){animation-play-state:paused} /* nothing moves off screen */
+}
+/* browsers that can tie an animation to scrolling */
+@supports (animation-timeline:view()){@media screen and (prefers-reduced-motion:no-preference){
+html:not(.still) .rv{animation:var(--an) linear both;animation-timeline:view();animation-range:entry var(--a) entry var(--z)}
+.cmp{view-timeline:--cmp block}.scene{view-timeline:--scene block}
+html:not(.still) .cmp:not(.used) .sheet{animation:wipe linear both;animation-timeline:--cmp;animation-range:entry 300px entry 780px}html:not(.still) .cmp:not(.used) .grip{animation:drag linear both;animation-timeline:--cmp;animation-range:entry 300px entry 780px}
+html:not(.still) .scene .sc s{animation:rising linear both;animation-timeline:--scene;animation-range:entry 10% entry 100%}
+html[data-th=ocean]:not(.still) .scene .sc s{animation:bob 5s ease-in-out infinite alternate,sail linear both;animation-timeline:auto,--scene;animation-range:normal,entry 10% entry 100%}
+}}
+/* every other browser: the script adds .wait to what's below the screen, then .go when it comes into view */
+@media screen and (prefers-reduced-motion:no-preference){
+html:not(.still) .rv.wait{animation:var(--an) .9s cubic-bezier(.2,.7,.2,1) both paused}
+html:not(.still) .cmp.wait:not(.used) .sheet{animation:wipe 1.4s .5s cubic-bezier(.4,0,.2,1) both paused}html:not(.still) .cmp.wait:not(.used) .grip{animation:drag 1.4s .5s cubic-bezier(.4,0,.2,1) both paused}
+html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet,.grip){animation-play-state:running}
+}
+@keyframes up{from{opacity:0;translate:0 70px}}@keyframes pop{from{opacity:0;translate:-18px 0}}@keyframes left{from{opacity:0;translate:-90px 0}}@keyframes right{from{opacity:0;translate:90px 0}}
+@keyframes lift{from{opacity:0;translate:0 130px;scale:.94}}@keyframes fone{from{opacity:0;translate:0 170px;rotate:7deg}}@keyframes tilt{from{opacity:0;transform:perspective(1300px) rotateX(24deg) translateY(130px) scale(.92)}}
+@keyframes bar{from{width:0}}@keyframes grow{from{flex-basis:0%}}@keyframes sweep{from{clip-path:inset(0 100% 0 0)}}@keyframes wipe{from{clip-path:inset(0 3% 0 0)}}@keyframes drag{from{left:97%}}@keyframes rising{from{translate:0 190px}}@keyframes sail{from{translate:75% 0}}
+@keyframes lane{from{stroke-dashoffset:var(--o)}to{stroke-dashoffset:calc(var(--o) - 72px)}}@keyframes run{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes fall{to{transform:translate3d(0,var(--t),0)}}@keyframes drift{to{transform:translate3d(calc(-1*var(--t)),var(--t),0)}}@keyframes wave{to{transform:translate3d(calc(-1*var(--t)),0,0)}}@keyframes twinkle{from{opacity:.4}}@keyframes bob{from{transform:translateY(5px) rotate(-1.4deg)}to{transform:translateY(-5px) rotate(1.4deg)}}
+</style>
+<!-- without scripts the page still reads in full; only the controls that need them are hidden -->
+<noscript><style>.wearing,.dots,.picks,.calm,.chips,.extra,.cmp input{display:none}</style></noscript>
+</head>
+<body>
+<!-- Links always open the main app, never Beta. The demo button starts the walkthrough in the light Classic theme. -->
+<a class="skip" href="#top">Skip to the page</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top" aria-label="Homebase, back to top"><svg viewBox="20 20 360 350" fill="#fff" aria-hidden="true"><path d="M365.02 204.98A6 6 0 0 1 356.54 204.98L200 48.44L43.46 204.98A6 6 0 0 1 34.98 204.98L31.76 201.76A6 6 0 0 1 30 197.51L30 54A24 24 0 0 1 54 30L346 30A24 24 0 0 1 370 54L370 197.51A6 6 0 0 1 368.24 201.76Z"/><path fill-rule="evenodd" d="M59.73 229.73A7 7 0 0 1 59.73 219.83L193.64 85.92A9 9 0 0 1 206.36 85.92L340.27 219.83A7 7 0 0 1 340.27 229.73L216.97 353.03A24 24 0 0 1 183.03 353.03ZM210.4 146.6A1.4 1.4 0 0 0 211.8 148L226.69 148A4 4 0 0 1 229.52 149.17L252.83 172.48A4 4 0 0 1 254 175.31L254 183.88A4 4 0 0 1 250 187.88L231.02 187.88A3.02 3.02 0 0 1 228 184.86L228 184.86A1.06 1.06 0 0 0 227.69 184.12L217.99 174.41A1.4 1.4 0 0 0 217 174L183 174A1.4 1.4 0 0 0 182.01 174.41L172.41 184.01A1.4 1.4 0 0 0 172 185L172 195A1.4 1.4 0 0 0 172.41 195.99L182.01 205.59A1.4 1.4 0 0 0 183 206L226.69 206A4 4 0 0 1 229.52 207.17L252.83 230.48A4 4 0 0 1 254 233.31L254 262.69A4 4 0 0 1 252.83 265.52L229.52 288.83A4 4 0 0 1 226.69 290L211.8 290A1.4 1.4 0 0 0 210.4 291.4L210.4 301A4 4 0 0 1 206.4 305L193.6 305A4 4 0 0 1 189.6 301L189.6 291.4A1.4 1.4 0 0 0 188.2 290L173.31 290A4 4 0 0 1 170.48 288.83L147.17 265.52A4 4 0 0 1 146 262.69L146 254.12A4 4 0 0 1 150 250.12L168.98 250.12A3.02 3.02 0 0 1 172 253.14L172 253.14A1.06 1.06 0 0 0 172.31 253.88L182.01 263.59A1.4 1.4 0 0 0 183 264L217 264A1.4 1.4 0 0 0 217.99 263.59L227.59 253.99A1.4 1.4 0 0 0 228 253L228 243A1.4 1.4 0 0 0 227.59 242.01L217.99 232.41A1.4 1.4 0 0 0 217 232L173.31 232A4 4 0 0 1 170.48 230.83L147.17 207.52A4 4 0 0 1 146 204.69L146 175.31A4 4 0 0 1 147.17 172.48L170.48 149.17A4 4 0 0 1 173.31 148L188.2 148A1.4 1.4 0 0 0 189.6 146.6L189.6 137A4 4 0 0 1 193.6 133L206.4 133A4 4 0 0 1 210.4 137Z"/></svg><span>Homebase</span></a>
+<nav class="links" aria-label="Main"><a href="#follow">What it does</a><a href="#ask">Ask AI</a><a href="#themes">Themes</a><a href="#data">Your data</a></nav>
+<a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;tour&amp;theme=light&amp;style=classic">Explore the demo</a>
+</div></header>
+
+<main id="top" tabindex="-1">
+
+<!-- ---------- 1. where did my money go ---------- -->
+<section class="hero">
+<div class="sc hero-sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i></div></div>
+<div class="wrap split">
+<h1>Where did my money go?</h1>
+<div class="lead veil">
+<p>Homebase shows you, from the whole month down to a single purchase. Then it helps you decide what to change.</p>
+<p class="fine"><b>Free to start</b>. The demo needs no sign-up and no bank login.</p>
+<div class="go2"><a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;tour&amp;theme=light&amp;style=classic">Explore the demo</a><a class="sec" href="https://c8creative.github.io/Homebase/">Open Homebase</a></div>
+</div>
+</div>
+<!-- one demo month, drawn to scale: 100% of the height is the $5,245 that came in -->
+<div class="flow">
+<svg viewBox="0 0 1000 535" preserveAspectRatio="none" role="img" aria-label="Of $5,245 that came in: bills $2,042, food $711, shopping $512, car $179, subscriptions $80, fun $20, toward debt $671, and $1,029 kept."><g class="ribs"><rect x="0" y="125.9" width="330" height="283.2" fill="#74e0ad"/>
+<path d="M328 125.9C520 125.9 530 0 720 0L1000 0L1000 110.3L720 110.3C530 110.3 520 236.2 328 236.2Z" fill="#e76624" data-k="bills"/>
+<path d="M328 236.2C520 236.2 530 146.3 720 146.3L1000 146.3L1000 184.7L720 184.7C530 184.7 520 274.6 328 274.6Z" fill="#d28e05" data-k="food"/>
+<path d="M328 274.6C520 274.6 530 220.7 720 220.7L1000 220.7L1000 248.3L720 248.3C530 248.3 520 302.2 328 302.2Z" fill="#a0632f" data-k="shop"/>
+<path d="M328 302.2C520 302.2 530 284.3 720 284.3L1000 284.3L1000 294L720 294C530 294 520 311.9 328 311.9Z" fill="#9887ef" data-k="car"/>
+<path d="M328 311.9C520 311.9 530 330 720 330L1000 330L1000 334.3L720 334.3C530 334.3 520 316.2 328 316.2Z" fill="#00a888" data-k="subs"/>
+<path d="M328 316.2C520 316.2 530 370.3 720 370.3L1000 370.3L1000 372.7L720 372.7C530 372.7 520 317.3 328 317.3Z" fill="#0aac23" data-k="fun"/>
+<path d="M328 317.3C520 317.3 530 408.7 720 408.7L1000 408.7L1000 444.9L720 444.9C530 444.9 520 353.5 328 353.5Z" fill="#8fd3ff" data-k="debt"/>
+<path d="M328 353.5C520 353.5 530 480.9 720 480.9L1000 480.9L1000 536.5L720 536.5C530 536.5 520 409.1 328 409.1Z" fill="#74e0ad" data-k="kept"/>
+</g>
+<path class="lane" d="M0 136.9L330 136.9C520 136.9 530 11 720 11L1000 11" data-k="bills" style="--o:0px;animation-duration:2.20s"/>
+<path class="lane" d="M0 159L330 159C520 159 530 33.1 720 33.1L1000 33.1" data-k="bills" style="--o:48px;animation-duration:2.20s"/>
+<path class="lane" d="M0 181L330 181C520 181 530 55.1 720 55.1L1000 55.1" data-k="bills" style="--o:24px;animation-duration:2.20s"/>
+<path class="lane" d="M0 203.1L330 203.1C520 203.1 530 77.2 720 77.2L1000 77.2" data-k="bills" style="--o:0px;animation-duration:2.20s"/>
+<path class="lane" d="M0 225.2L330 225.2C520 225.2 530 99.2 720 99.2L1000 99.2" data-k="bills" style="--o:48px;animation-duration:2.20s"/>
+<path class="lane" d="M0 245.8L330 245.8C520 245.8 530 155.9 720 155.9L1000 155.9" data-k="food" style="--o:13px;animation-duration:2.20s"/>
+<path class="lane" d="M0 265L330 265C520 265 530 175.1 720 175.1L1000 175.1" data-k="food" style="--o:61px;animation-duration:2.20s"/>
+<path class="lane" d="M0 288.4L330 288.4C520 288.4 530 234.5 720 234.5L1000 234.5" data-k="shop" style="--o:47px;animation-duration:2.55s"/>
+<path class="lane" d="M0 307.1L330 307.1C520 307.1 530 289.1 720 289.1L1000 289.1" data-k="car" style="--o:64px;animation-duration:3.60s"/>
+<path class="lane" d="M0 314L330 314C520 314 530 332.1 720 332.1L1000 332.1" data-k="subs" style="--o:9px;animation-duration:2.90s"/>
+<path class="lane" d="M0 326.3L330 326.3C520 326.3 530 417.8 720 417.8L1000 417.8" data-k="debt" style="--o:26px;animation-duration:2.20s"/>
+<path class="lane" d="M0 344.5L330 344.5C520 344.5 530 435.9 720 435.9L1000 435.9" data-k="debt" style="--o:2px;animation-duration:2.20s"/>
+<path class="lane" d="M0 367.4L330 367.4C520 367.4 530 494.8 720 494.8L1000 494.8" data-k="kept" style="--o:60px;animation-duration:2.55s"/>
+<path class="lane" d="M0 395.2L330 395.2C520 395.2 530 522.6 720 522.6L1000 522.6" data-k="kept" style="--o:36px;animation-duration:2.55s"/>
+</svg>
+<p class="min">Money in<b>$5,245</b></p>
+<button type="button" class="fl" data-k="bills" aria-pressed="false" style="--i:1;top:33px"><b>Bills</b><span>$2,042</span></button>
+<button type="button" class="fl" data-k="food" aria-pressed="false" style="--i:2;top:143px"><b>Food</b><span>$711</span></button>
+<button type="button" class="fl" data-k="shop" aria-pressed="false" style="--i:3;top:212px"><b>Shopping</b><span>$512</span></button>
+<button type="button" class="fl" data-k="car" aria-pressed="false" style="--i:4;top:267px"><b>Car</b><span>$179</span></button>
+<button type="button" class="fl" data-k="subs" aria-pressed="false" style="--i:5;top:310px"><b>Subscriptions</b><span>$80</span></button>
+<button type="button" class="fl" data-k="fun" aria-pressed="false" style="--i:6;top:349px"><b>Fun</b><span>$20</span></button>
+<button type="button" class="fl" data-k="debt" aria-pressed="false" style="--i:7;top:405px"><b>Toward debt</b><span>$671</span></button>
+<button type="button" class="fl" data-k="kept" aria-pressed="false" style="--i:8;top:487px"><b>Kept</b><span>$1,029</span></button>
+</div>
+<div class="wrap below">
+<p id="inside" aria-live="polite">Tap a band to see what’s inside. This is one month in the demo, with made-up numbers, drawn to scale.</p>
+<div>
+<p class="fine wearing">This page is wearing <b>Starry night</b>. Try another:</p>
+<div class="dots" role="group" aria-label="Page theme"><button type="button" class="dot" data-set="stars" aria-label="Starry night" title="Starry night" aria-pressed="true"><span></span></button><button type="button" class="dot" data-set="snow" aria-label="Snowfall" title="Snowfall" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="blossom" aria-label="Cherry blossom" title="Cherry blossom" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="ocean" aria-label="Ocean" title="Ocean" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="candy" aria-label="Cotton candy" title="Cotton candy" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="sunset" aria-label="Sunset" title="Sunset" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="confetti" aria-label="Confetti" title="Confetti" aria-pressed="false"><span></span></button><button type="button" class="dot" data-set="contours" aria-label="Contours" title="Contours" aria-pressed="false"><span></span></button></div>
+</div>
+</div>
+</section>
+
+<!-- ---------- 2. spreadsheet and Homebase, side by side ---------- -->
+<section class="versus">
+<div class="wrap split">
+<h2 class="rv">You outgrew the spreadsheet.</h2>
+<p class="say rv">Same month, same numbers. Homebase sorts your transactions, adds them up and draws the picture, so there are no formulas to fix. Drag to compare.</p>
+</div>
+<div class="wrap">
+<div class="cmp rv">
+<picture><source media="(max-width:640px)" data-img="p1" srcset="img/stars-p1.webp"><img data-img="over" src="img/stars-over.webp" loading="lazy" alt="The same month in Homebase: money in, spent, kept and lowest balance, with a chart of the checking balance." width="1920" height="1200"></picture>
+<div class="sheet" aria-hidden="true"><div class="fx"><span>G5</span><i>fx</i><span>=SUMIFS(C2:C45,D2:D45,"Food")+#REF!</span></div><table><colgroup><col style="width:40px"><col style="width:96px"><col style="width:290px"><col style="width:104px"><col style="width:176px"><col style="width:40px"><col style="width:150px"><col style="width:130px"><col style="width:190px"></colgroup>
+<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>
+<tr><th>1</th><td><b>Date</b></td><td><b>Description</b></td><td class="n"><b>Amount</b></td><td><b>Category</b></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>2</th><td>11/1/26</td><td>PAYROLL ACME DESIGN CO DIR DEP</td><td class="n">2,610.42</td><td>Paychecks</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>3</th><td>11/1/26</td><td>MAPLE COURT APTS RENT</td><td class="n">-1,650.00</td><td>Rent</td><td></td><td>Category</td><td class="n">Total</td><td></td></tr>
+<tr><th>4</th><td>11/1/26</td><td>SUSHI BAR</td><td class="n">-26.04</td><td>Dining out</td><td></td><td>Bills</td><td class="n">2,041.90</td><td></td></tr>
+<tr><th>5</th><td>11/2/26</td><td>FITCLUB MEMBERSHIP</td><td class="n">-39.99</td><td>Subscriptions</td><td></td><td>Food</td><td class="n">711.23</td><td></td></tr>
+<tr><th>6</th><td>11/3/26</td><td>LAKESIDE CU AUTO PMT</td><td class="n">-412.36</td><td>Car loan</td><td></td><td>Shopping</td><td class="n">512.29</td><td></td></tr>
+<tr><th>7</th><td>11/3/26</td><td>GREEN GROCER</td><td class="n">-83.63</td><td>???</td><td></td><td>Car</td><td class="n bad">#REF!</td><td></td></tr>
+<tr><th>8</th><td>11/4/26</td><td>NETFLIX.COM</td><td class="n">-15.49</td><td>Subscriptions</td><td></td><td>Subs</td><td class="n">80.45</td><td></td></tr>
+<tr><th>9</th><td>11/5/26</td><td>SAFEGUARD AUTO INS</td><td class="n">-118.40</td><td>Insurance</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>10</th><td>11/5/26</td><td>FOODRUSH DELIVERY</td><td class="n">-24.74</td><td>Food delivery</td><td></td><td>Money in</td><td class="n">5,245.13</td><td></td></tr>
+<tr><th>11</th><td>11/5/26</td><td>FUELSTOP 0412</td><td class="n">-45.38</td><td>Gas &amp; car care</td><td></td><td>Left over?</td><td class="n bad">#REF!</td><td></td></tr>
+<tr><th>12</th><td>11/6/26</td><td>PAYLATER INSTALLMENT</td><td class="n">-48.00</td><td>Cards &amp; pay-later</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>13</th><td>11/7/26</td><td>SPOTIFY USA</td><td class="n">-11.99</td><td>Subscriptions</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>14</th><td>11/8/26</td><td>CITY POWER &amp; LIGHT</td><td class="n">-128.51</td><td>???</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>15</th><td>11/9/26</td><td>FED LOAN SERVICING</td><td class="n">-210.50</td><td>Student loan</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>16</th><td>11/10/26</td><td>GREEN GROCER</td><td class="n">-103.86</td><td>Groceries</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>17</th><td>11/10/26</td><td>SHOPLY ONLINE</td><td class="n">-38.72</td><td>Online orders</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>18</th><td>11/11/26</td><td>FIBERNET INTERNET</td><td class="n">-59.99</td><td>Electric &amp; internet</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>19</th><td>11/12/26</td><td>BRIGHTWAVE WIRELESS</td><td class="n">-85.00</td><td>Phone</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>20</th><td>11/13/26</td><td>FUELSTOP 0412</td><td class="n">-36.24</td><td>Gas &amp; car care</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>21</th><td>11/13/26</td><td>SHOPLY ONLINE</td><td class="n">-42.80</td><td>???</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>22</th><td>11/14/26</td><td>CLOUDBOX STORAGE</td><td class="n">-2.99</td><td>Subscriptions</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>23</th><td>11/15/26</td><td>PAYROLL ACME DESIGN CO DIR DEP</td><td class="n">2,610.42</td><td>Paychecks</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>24</th><td>11/15/26</td><td>SUSHI BAR</td><td class="n">-32.17</td><td>Dining out</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>25</th><td>11/16/26</td><td>SUSHI BAR</td><td class="n">-32.89</td><td>Dining out</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>26</th><td>11/16/26</td><td>HOME GOODS MART</td><td class="n">-89.21</td><td>Other shopping</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>27</th><td>11/17/26</td><td>GREEN GROCER</td><td class="n">-103.88</td><td>Groceries</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>28</th><td>11/18/26</td><td>STREAMPLUS</td><td class="n">-9.99</td><td>???</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>29</th><td>11/18/26</td><td>GADGET DEPOT HEADPHONES</td><td class="n">-249.99</td><td>Other shopping</td><td></td><td></td><td></td><td></td></tr>
+<tr><th>30</th><td>11/20/26</td><td>HARBOR CARD PAYMENT</td><td class="n">-320.94</td><td>Cards &amp; pay-later</td><td></td><td></td><td></td><td></td></tr></table></div>
+<input type="range" min="4" max="96" value="52" aria-label="Compare the spreadsheet with Homebase">
+<div class="grip" aria-hidden="true"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+</div>
+</div>
+</section>
+
+<!-- ---------- 3. follow it down ---------- -->
+<section id="follow">
+<div class="wrap pair">
+<div class="half">
+<h2 class="rv">Follow it down to one purchase.</h2>
+<p class="say under rv">Food looked high? Open it. Groceries? Open that too. Three taps take you from the month to the store and the day.</p>
+<div class="steps" role="group" aria-label="Spending levels">
+<button type="button" class="step lit rv" aria-pressed="true"><b>Spending</b><span>$3,545</span><em class="rv" style="--w:100%"></em></button>
+<button type="button" class="step rv" aria-pressed="false"><b>Food</b><span>$711</span><em class="rv" style="--w:20.1%"></em></button>
+<button type="button" class="step rv" aria-pressed="false"><b>Groceries</b><span>$429</span><em class="rv" style="--w:12.1%"></em></button>
+<button type="button" class="step rv" aria-pressed="false"><b>Green Grocer</b><span>$291</span><em class="rv" style="--w:8.2%"></em></button>
+</div>
+</div>
+<div class="fone rv"><div class="track">
+<img data-img="p1" src="img/stars-p1.webp" loading="lazy" alt="Spending: $3,545 in November, in six groups." width="780" height="1600">
+<img data-img="p2" src="img/stars-p2.webp" loading="lazy" alt="Food: $711 across groceries, dining out and delivery." width="780" height="1600">
+<img data-img="p3" src="img/stars-p3.webp" loading="lazy" alt="Groceries: $429, by month and by store." width="780" height="1600">
+<img data-img="p4" src="img/stars-p4.webp" loading="lazy" alt="Green Grocer: three purchases, $291 in all." width="780" height="1600">
+</div></div>
+</div>
+</section>
+
+<!-- ---------- 4. ask it why ---------- -->
+<section id="ask">
+<div class="wrap pair ask">
+<div class="half">
+<h2 class="rv">Then ask it why.</h2>
+<p class="say under rv">Turn on AI and Homebase reads your month: what crept up, which free trial started charging, what you could cut. Ask follow-up questions in plain English.</p>
+<div class="chips" role="group" aria-label="Example questions">
+<button type="button" class="chip rv" aria-pressed="true">Where did most of my money go this month?</button>
+<button type="button" class="chip rv" aria-pressed="false">Which subscriptions could I cut, and how much would I save?</button>
+<button type="button" class="chip rv" aria-pressed="false">How does my dining out compare month to month?</button>
+</div>
+<p class="fine under">AI is optional and uses your own Google Gemini or OpenAI key. Everything else works without it.</p>
+</div>
+<div class="card rv">
+<div class="talk">
+<p class="me rv">Where did most of my money go this month?</p>
+<p class="it rv">Bills took $2,042 of the $3,545 you spent, and $1,650 of that was rent. Food came next at $711, then shopping at $512, which is $242 over its budget.</p>
+<p class="sr" id="said" aria-live="polite"></p>
+</div>
+<div class="finds">
+<div class="rv"><p class="h">StreamPlus is now a paid plan <span>Save $10 a month</span></p><p>$9.99 a month since the trial ended. Cancel it if you don’t use it.</p></div>
+<div class="rv"><p class="h">Online orders crept up <span>Save $40 a month</span></p><p>A monthly cap on Shoply orders would keep about $40.</p></div>
+<div class="rv"><p class="h">Dining out back under budget <span class="ok">Going well</span></p><p>Six meals out, down from ten the month before.</p></div>
+</div>
+<p class="fine" style="margin-top:18px;font-size:14px">Examples written from the demo’s made-up numbers.</p>
+</div>
+</div>
+</section>
+
+<!-- ---------- 5. debt ---------- -->
+<section id="debt">
+<div class="wrap split">
+<h2 class="rv">Paying down debt counts as progress.</h2>
+<p class="say rv">Debt payments never show up as overspending. See the day you’d be done, then watch it move as you add a little extra.</p>
+</div>
+<div class="wrap"><div class="extra">
+<label for="extra">Extra each month <output for="extra">$100</output></label>
+<input id="extra" class="rng" type="range" min="0" max="500" step="25" value="100">
+</div></div>
+<!-- both bands are to scale: the full width is the 247 months that minimum payments take -->
+<div class="free"><div class="b1 rv" aria-hidden="true" style="--w:20.65%"></div>
+<p class="when" aria-live="polite"><b>Debt-free <span id="freeby">Feb 2031</span></b>Highest interest first, <span id="freecost">$5,239</span> in interest</p></div>
+<p class="wrap when later"><b>Debt-free Jun 2047</b>Only the minimums, $16,025 in interest</p>
+<div class="b2 rv" aria-hidden="true"></div>
+<p class="wrap fine" style="margin-top:16px">The demo’s five debts, $42,669 in all. The longer the band, the longer it takes.</p>
+</section>
+
+<!-- ---------- 6. make it yours ---------- -->
+<section id="themes" class="scene">
+<div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
+<div class="wrap">
+<h2 class="big rv">Make it yours.</h2>
+<p class="say veil rv">Eight themes, each in light and dark. Snow falls, stars twinkle, petals drift and the boat bobs along. Pick one and this whole page changes with it.</p>
+<div class="picks" role="group" aria-label="Themes">
+<button type="button" class="thb rv" data-set="stars" aria-pressed="true"><span></span>Starry night</button>
+<button type="button" class="thb rv" data-set="snow" aria-pressed="false"><span></span>Snowfall</button>
+<button type="button" class="thb rv" data-set="blossom" aria-pressed="false"><span></span>Cherry blossom</button>
+<button type="button" class="thb rv" data-set="ocean" aria-pressed="false"><span></span>Ocean</button>
+<button type="button" class="thb rv" data-set="candy" aria-pressed="false"><span></span>Cotton candy</button>
+<button type="button" class="thb rv" data-set="sunset" aria-pressed="false"><span></span>Sunset</button>
+<button type="button" class="thb rv" data-set="confetti" aria-pressed="false"><span></span>Confetti</button>
+<button type="button" class="thb rv" data-set="contours" aria-pressed="false"><span></span>Contours</button>
+</div>
+<img class="shot rv" data-img="spend" src="img/stars-spend.webp" loading="lazy" alt="The Spending page in the chosen theme, with matching menu art, cards and buttons." width="1920" height="1200">
+<div class="calm"><p class="veil">Prefer it still? The app has a switch for that, and so does this page.</p><button type="button" class="thb" id="calm" aria-pressed="false">Turn animation off</button></div>
+</div>
+</section>
+
+<!-- ---------- 7. your data ---------- -->
+<section id="data">
+<div class="wrap split">
+<h2 class="rv">Your data stays yours.</h2>
+<p class="say rv"><i>There’s no Homebase server, so there’s no company database with your budget in it.</i><br>No ads, no tracking, and no bank login to hand over.</p>
+</div>
+<div class="wrap">
+<dl>
+<div class="rv"><dt>Getting it in</dt><dd>Drop in a CSV or Quicken file from any bank or card, or add things by hand. Bank sync is optional: SimpleFIN, a separate service, is read-only and costs about $15 a year.</dd></div>
+<div class="rv"><dt>Where it’s kept</dt><dd>In your browser, or in a private folder in your own Google Drive if you sign in. Homebase can’t see your other files.</dd></div>
+<div class="rv"><dt>When you use AI</dt><dd>What’s needed to answer goes straight from your browser to the AI service you chose, with your own key.</dd></div>
+<div class="rv"><dt>Getting it out</dt><dd>Download a backup of everything, or export your transactions as a CSV file, any time.</dd></div>
+</dl>
+<p class="open"><span>The code is public, so anyone can check what it does.</span><a class="sec" href="https://c8creative.github.io/Homebase/help.html#privacy">Read the privacy policy</a></p>
+</div>
+</section>
+
+<!-- ---------- 8. free to start ---------- -->
+<section class="free2">
+<div class="wrap pair">
+<div class="a">
+<h2 class="big rv">Free to start.</h2>
+<p class="say rv">Every feature is included: spending, bills, debts, the payoff plan, themes and backups. Bank sync and AI are optional, and the companies that run them bill you directly.</p>
+</div>
+<div class="faq">
+<details class="rv" open><summary>Can I try it without adding my own data?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Yes. The demo fills the app with five months of made-up numbers, and nothing you change there is saved.</p></details>
+<details class="rv"><summary>Does it work on my phone?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Yes, in your phone’s browser, and you can add it to your home screen. On an iPhone or iPad, use it in Safari if you sign in with Google.</p></details>
+<details class="rv"><summary>What if I clear my browser or change phones?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Without signing in, your budget lives only in that browser, so clearing its data can erase it. Download a backup now and then, or sign in with Google and it follows you to your other devices.</p></details>
+<details class="rv"><summary>Is it only for US dollars?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>For now, yes. You can import a file from any bank, but amounts show in US dollars.</p></details>
+</div>
+</div>
+</section>
+
+<!-- ---------- 9. last call ---------- -->
+<section class="scene cta" aria-label="Try the demo">
+<div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
+<div class="wrap">
+<h2 class="big rv">Find out where it went.</h2>
+<div class="go2"><a class="pri" href="https://c8creative.github.io/Homebase/?demo&amp;tour&amp;theme=light&amp;style=classic">Explore the demo</a><a class="sec" href="https://c8creative.github.io/Homebase/">Open Homebase</a></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="strip" aria-hidden="true"><i style="--g:2042;--c:#e76624"></i><i style="--g:711;--c:#d28e05"></i><i style="--g:512;--c:#a0632f"></i><i style="--g:179;--c:#9887ef"></i><i style="--g:80;--c:#00a888"></i><i style="--g:20;--c:#0aac23"></i><i style="--g:671;--c:#8fd3ff"></i><i style="--g:1029;--c:#74e0ad"></i></div>
+<div class="wrap foot"><span>Homebase isn’t financial advice.</span><nav aria-label="Footer"><a href="https://c8creative.github.io/Homebase/help.html">Help</a><a href="https://c8creative.github.io/Homebase/help.html#privacy">Privacy policy</a><a href="https://github.com/c8creative/Homebase">Source code</a></nav></div>
+</footer>
+
+<script>
+(()=>{
+/* Every figure comes from the app's demo. If the demo data changes, change these, the numbers in the page and the pictures in img/. */
+const INSIDE={
+  bills:'Bills, $2,042: rent $1,650, electric and internet $189, insurance $118, phone $85.',
+  food:'Food, $711: groceries $429, dining out $179, delivery $103.',
+  shop:'Shopping, $512: online orders $173, everything else $339. That’s $242 over its budget.',
+  car:'Car, $179: four stops for gas.',
+  subs:'Subscriptions, $80: five of them, and one is a free trial that started charging.',
+  fun:'Fun, $20: one night at the movies.',
+  debt:'Toward debt, $671: car loan $412, student loan $211, cards and pay later $48. Homebase counts this as progress, not spending.',
+  kept:'Kept, $1,029: 20% of what came in.'};
+/* the app's own payoff plan for $0 to $500 extra a month, in steps of $25: debt-free date, months, total interest */
+const PLAN=[['Aug 2031',57,'$6,035'],['Jul 2031',56,'$5,803'],['May 2031',54,'$5,600'],['Mar 2031',52,'$5,413'],['Feb 2031',51,'$5,239'],['Dec 2030',49,'$5,077'],['Nov 2030',48,'$4,925'],['Oct 2030',47,'$4,782'],['Aug 2030',45,'$4,648'],['Jul 2030',44,'$4,522'],['Jun 2030',43,'$4,402'],['May 2030',42,'$4,289'],['Apr 2030',41,'$4,182'],['Mar 2030',40,'$4,081'],['Feb 2030',39,'$3,984'],['Jan 2030',38,'$3,891'],['Jan 2030',38,'$3,802'],['Dec 2029',37,'$3,719'],['Nov 2029',36,'$3,640'],['Oct 2029',35,'$3,563'],['Oct 2029',35,'$3,490']];
+const ANSWERS=[
+  'Bills took $2,042 of the $3,545 you spent, and $1,650 of that was rent. Food came next at $711, then shopping at $512, which is $242 over its budget.',
+  'StreamPlus became a paid plan at $9.99 a month when its trial ended. FitClub is your biggest at $39.99. Cutting both would save about $50 a month.',
+  'You spent $179 on six meals out in November, down from $290 on ten in October. September was $173.'];
+const root=document.documentElement,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const calm=()=>root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
+
+/* themes: the page and its pictures change together */
+const picks=$$('[data-set]');
+function wear(th){
+  root.dataset.th=th;
+  picks.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===th));
+  $('.wearing b').textContent=$('.thb[data-set='+th+']').textContent;
+  $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
+  $$('[data-img]').forEach(el=>{
+    const src='img/'+th+'-'+el.dataset.img+'.webp',at=el.tagName==='SOURCE'?'srcset':'src';el.want=src;
+    if(at==='src'&&el.complete&&el.naturalWidth){const n=new Image();n.src=src;n.decode().catch(()=>{}).then(()=>{if(el.want===src)el.src=src})} // already showing: swap once the new one is ready
+    else el.setAttribute(at,src)});
+}
+picks.forEach(b=>b.onclick=()=>wear(b.dataset.set));
+
+/* the bands: tap one to see inside, tap again to close */
+const bands=$$('.fl'),hint=$('#inside').textContent;let sel='';
+bands.forEach(b=>b.onclick=()=>{sel=sel===b.dataset.k?'':b.dataset.k;
+  bands.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===sel));
+  $$('.flow [data-k]').forEach(x=>x.classList.toggle('dim',!!sel&&x.dataset.k!==sel));
+  $('#inside').textContent=sel?INSIDE[sel]:hint});
+
+/* spreadsheet and Homebase */
+const cmp=$('.cmp');$('input',cmp).oninput=e=>{cmp.classList.add('used');cmp.style.setProperty('--x',e.target.value+'%')};
+
+/* follow it down */
+const steps=$$('.step');steps.forEach((b,i)=>b.onclick=()=>{press(steps,b);steps.forEach((s,j)=>s.classList.toggle('lit',j<=i));$('.track').style.setProperty('--at',i)});
+
+/* ask it why: the answer types itself out; screen readers get it whole */
+const asks=$$('.chip');let timer;
+asks.forEach((b,i)=>b.onclick=()=>{clearInterval(timer);press(asks,b);$('.me').textContent=b.textContent;const it=$('.it'),a=ANSWERS[i];it.setAttribute('aria-hidden','true');$('#said').textContent=a;
+  if(calm()){it.textContent=a;return}
+  let n=1;it.textContent=a[0];timer=setInterval(()=>{n+=3;it.textContent=a.slice(0,n);if(n>=a.length)clearInterval(timer)},24)});
+
+/* debt */
+$('#extra').oninput=e=>{const p=PLAN[e.target.value/25];$('.extra output').textContent='$'+e.target.value;$('.b1').style.setProperty('--w',(p[1]/247*100).toFixed(2)+'%');$('#freeby').textContent=p[0];$('#freecost').textContent=p[2]};
+
+/* the animation switch */
+$('#calm').onclick=e=>{const off=root.classList.toggle('still');e.target.setAttribute('aria-pressed',off);e.target.textContent=off?'Turn animation on':'Turn animation off'};
+
+/* motion helpers */
+if('IntersectionObserver'in window){
+  const seen=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));$$('.flow,.sc').forEach(e=>seen.observe(e));
+  if(!(window.CSS&&CSS.supports('animation-timeline:view()'))&&!calm()){
+    const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+    $$('.rv').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('wait');io.observe(e)}});
+  }
+}
+})();
+</script>
+</body>
+</html>
