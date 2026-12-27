@@ -34,6 +34,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 - Saved data is `cfg/main` (settings, categories, rules, bills, debts, accounts), `tx/YYYY-MM` (transactions) and `ins/YYYY-MM` (insights). Transaction amounts are negative for money out. Existing data must keep loading, so new fields are optional.
 - The beta keeps separate data (the `BETA` flag, `DATA_FILE`, `IDB_NAME`). Don't merge the two stores.
 - `help.html` is the user guide, `PRIVACY.md` the privacy policy, `sw.js` the offline support.
+- `welcome/` is the public website, separate from the app: one plain page with its own pictures and font. Its rules are under **Website** in `DESIGN.md`.
 
 ## Product decisions to keep
 - Paying down debt is progress. It is never counted as spending or as over budget.

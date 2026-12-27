@@ -41,15 +41,18 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 
 **Logo.** A home plate cut by a roof line, with a "$" in the diamond below. `index.html` draws it once, as `#hb-mark`, with the name as `#hb-name`. Use those; never paste in another copy. `help.html` is a separate page, so it has its own copy: change both together.
 
-| Theme | Diamond and name | Roof (`--roof`) |
+**The logo is one color: white.** On a light page, where white would disappear, the whole logo is navy instead. No blue roof, and it never takes a theme's accent color.
+
+| Where | Diamond and name | Roof (`--roof`) |
 |---|---|---|
-| Light and dark | `--ink` | `--sky` |
-| Beta | `--ink` | `--ylfill` |
+| Dark theme | `--ink` (white) | same |
+| Light theme | `--ink` (navy) | same |
+| Beta only | `--ink` | `--ylfill`, so the test app is never mistaken for the real one |
 
 - **The name is always written "Homebase", with no "$":** beside the mark, in sentences and as the installed app's name. Beside the mark it is one color. Only the drawing in the mark has a "$".
 - At 24 px and below, use the heavier cut (`icon-tab.png` and its dark and Beta versions).
-- One-color versions are all `--ink` or all white. No gradients, outlines or shadows on the mark.
-- App icons: white background in light mode, `#0a2540` in dark mode.
+- No gradients, outlines or shadows on the mark.
+- App icon: all white on `#0a2540`, in light and dark mode. Browser tab icon: white in dark mode, `#0a2540` in light mode. Beta keeps its yellow roof, on a white background in light mode.
 
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
 
@@ -126,6 +129,15 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | `loan` | Loans that are not a car, student or pay-later loan |
 | `data` | Where data comes from, backups |
 
+## Website
+`welcome/index.html` is the page for people who have never heard of Homebase. It is dark only and wears one of the app's eight themes, starting with Starry night; visitors can switch it.
+- **Links always open the main app, never Beta.** The demo button starts the walkthrough in the light Classic theme (`?demo&tour&theme=light&style=classic`).
+- **Every number and picture comes from the demo.** If the demo data or the app's look changes, update the figures in the page and retake the pictures in `welcome/img/` (dark theme, demo data, November 2026): `over` and `spend` at 1280 x 800, 1.5x; `p1` to `p4` at 390 x 800, 2x.
+- **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
+- **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps.
+- **Motion** stops with the page's own switch and the device's reduced-motion setting, and nothing may stay hidden if it doesn't run.
+- No analytics, cookies or outside services. The font is served with the page.
+
 ## Words
 - Plain and short. No finance jargon, and explain any term that can't be avoided.
 - Sentence case. Name buttons by what they do: "Import transactions", not "Import a CSV".
@@ -183,3 +195,6 @@ Remove a line when it's fixed.
 | 12/26/2026 | Red means over budget or needs action |
 | 12/26/2026 | New logo: home plate, roof and "$" in the guide's colors. The name beside it is plain "Homebase", because a second "$" is redundant |
 | 12/26/2026 | The name is "Homebase" everywhere, with no "$" in the word. The "$" stays in the logo mark |
+| 12/27/2026 | The logo is one color: white, or navy on light pages. The app icon is white on navy in both modes. Only Beta keeps a colored roof |
+| 12/27/2026 | The website lives beside the app at `/Homebase/welcome/`; its links always open the main app |
+| 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |

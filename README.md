@@ -2,7 +2,7 @@
 
 A personal finance dashboard: spending, bills, debts and trends in one place.
 
-**Open it:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
+**Website:** https://c8creative.github.io/Homebase/welcome/ · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
 It works on computers, tablets and phones, installs like an app (Chrome's install icon, Safari's File > Add to Dock, or Add to Home Screen on a phone), and works offline once it's been opened.
 
@@ -20,6 +20,8 @@ There are no ads, no tracking and no Homebase server that holds your data.
 3. Add your cards and loans in **Connected accounts** to see Debts, and your bills on the Bills page.
 
 Not sure yet? **Explore the demo** shows the app with made-up data, and **Take the tour** walks through each part.
+
+**Link straight to the demo:** https://c8creative.github.io/Homebase/?demo. It opens in that tab only and leaves any saved budget and its theme alone. `theme` (`light` or `dark`) and `style` (`classic`, or a theme such as `stars` or `ocean`) set the demo's look, and a page name opens there: `?demo&theme=dark&style=ocean#spending`. Add `tour` to start the walkthrough: `?demo&tour`.
 
 ## Categories
 
