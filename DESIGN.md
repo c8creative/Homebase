@@ -138,7 +138,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
 - **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps.
 - **Motion** stops with the page's own switch and the device's reduced-motion setting, and nothing may stay hidden if it doesn't run.
-- **Install always means the main app.** Say that Google sign-in doesn't work inside Home Screen apps on iPhone and iPad.
+- **Install always means the main app.** Google sign-in works inside Home Screen apps on iPhone and iPad (Josh tried it, 12/27/2026), so never block it or warn against it up front. Offer the Safari steps only when a sign-in doesn't finish.
 - No analytics, cookies or outside services. The font is served with the page.
 
 ## Words
