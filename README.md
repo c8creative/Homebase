@@ -61,3 +61,7 @@ New versions are published here. You get them automatically the next time you op
 - [AGENTS.md](AGENTS.md): the objective, branch rules, privacy rules and code layout, for people and AI tools.
 - [DESIGN.md](DESIGN.md): the design guide for how the app looks, behaves and reads.
 - To run it on your computer, serve this folder (`python3 -m http.server 8000`) and open http://localhost:8000/?local.
+
+---
+
+<a href="https://github.com/c8creative"><img src="c8creative.svg" width="28" align="center" alt=""></a> &nbsp;Homebase is made by [c8creative](https://github.com/c8creative).

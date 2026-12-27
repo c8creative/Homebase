@@ -54,6 +54,8 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - No gradients, outlines or shadows on the mark.
 - App icon: all white on `#0a2540`, in light and dark mode. Browser tab icon: white in dark mode, `#0a2540` in light mode. Beta keeps its yellow roof, on a white background in light mode.
 
+**Maker.** Homebase is a c8creative product, and every place people meet it says so: the bottom of the app's menu, the welcome screen, Settings → Help & about, the Help page and the website's footer. The mark is `c8creative.svg`: always use that file, in its own colors, on every theme. The name is written `c8creative`, in lowercase. Homebase's own logo stays the main one; the maker's is smaller and at the bottom, once per screen.
+
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
 
 **Shape.** Cards 18, tiles and rows 16, icon boxes 8-11, buttons fully rounded. Use an existing value, not a new one.
@@ -198,3 +200,5 @@ Remove a line when it's fixed.
 | 12/27/2026 | The logo is one color: white, or navy on light pages. The app icon is white on navy in both modes. Only Beta keeps a colored roof |
 | 12/27/2026 | The website lives beside the app at `/Homebase/welcome/`; its links always open the main app |
 | 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |
+| 12/27/2026 | Every product shows it is made by c8creative, with the mark and name at the bottom |
+| 12/27/2026 | Footer columns appear only when they have something in them, so nothing leaves a gap at any width |
