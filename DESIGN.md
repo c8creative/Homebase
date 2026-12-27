@@ -131,7 +131,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 
 ## Website
 `welcome/index.html` is the page for people who have never heard of Homebase. It is dark only and wears one of the app's eight themes, starting with Starry night; visitors can switch it.
-- **Links always open the main app, never Beta.** The demo button starts the walkthrough in the Classic theme, dark to match the page (`?demo&tour&theme=dark&style=classic`).
+- **Links always open the main app, never Beta.** The demo button starts the walkthrough in the light Classic theme (`?demo&tour&theme=light&style=classic`).
 - **Every number and picture comes from the demo.** If the demo data or the app's look changes, update the figures in the page and retake the pictures in `welcome/img/` (dark theme, demo data, November 2026): `over` and `spend` at 1280 x 800, 1.5x; `p1` to `p4` at 390 x 800, 2x.
 - **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
 - **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps.
