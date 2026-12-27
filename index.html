@@ -684,9 +684,11 @@ li.eli{list-style:none;padding:0;border:0}
 
 #tour[hidden]{display:none}
 .tour-block{position:fixed;inset:0;z-index:300}
-.tour-hole{position:fixed;z-index:301;border-radius:14px;box-shadow:0 0 0 9999px rgba(2,8,20,.66);outline:2px solid var(--sky);outline-offset:2px;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
-.tour-tip{position:fixed;z-index:302;width:min(330px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow);color:var(--ink)}
-.tour-tip h3{margin:2px 0 6px;font-size:18px}.tour-tip p{margin:0 0 14px;color:var(--mute);font-size:14.5px;line-height:1.5}
+.tour-hole,.tour-tip{--panel:#0a2540;--ink:#fff;--mute:#d3e0ee;--sky:#8fd3ff;--onacc:#0a2540;--line:rgba(255,255,255,.34);--dim:.5} /* callouts are the opposite of the page and never take the theme's colors: navy on light, white on dark */
+[data-theme=dark] .tour-hole,[data-theme=dark] .tour-tip{--panel:#fff;--ink:#0a2540;--mute:#40566f;--sky:#1f6fd1;--onacc:#fff;--line:rgba(10,37,64,.28);--dim:.72}
+.tour-hole{position:fixed;z-index:301;border-radius:14px;box-shadow:0 0 0 9999px rgba(2,8,20,var(--dim));outline:3px solid var(--panel);outline-offset:2px;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tour-tip{position:fixed;z-index:302;width:min(340px,calc(100vw - 24px));background:var(--panel);border-radius:18px;padding:18px 18px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 24px 60px rgba(2,8,20,.5);color:var(--ink)}
+.tour-tip h3{margin:2px 0 6px;font-size:20px;font-weight:600}.tour-tip p{margin:0 0 16px;color:var(--mute);font-size:15px;line-height:1.5}
 .tour-n{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sky);font-weight:600}
 .tour-b{display:flex;gap:8px;align-items:center}
 body.touring .demobar{z-index:1}

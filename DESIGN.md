@@ -197,3 +197,4 @@ Remove a line when it's fixed.
 | 12/26/2026 | The name is "Homebase" everywhere, with no "$" in the word. The "$" stays in the logo mark |
 | 12/27/2026 | The logo is one color: white, or navy on light pages. The app icon is white on navy in both modes. Only Beta keeps a colored roof |
 | 12/27/2026 | The website lives beside the app at `/Homebase/welcome/`; its links always open the main app |
+| 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |
