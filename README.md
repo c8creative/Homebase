@@ -33,13 +33,17 @@ Money you lend, front for someone or pass along can stay out of your spending: t
 
 Loan and card payments count as progress on what you owe, not as spending: paying more than planned shows as extra payoff. **Payoff plan** compares paying the highest interest first, the smallest balance first and minimums only, with a debt-free date for each.
 
+## Reports
+
+**Reports** turns the categories you already have into something you can hand to a tax preparer, an employer or keep for yourself. Tick the categories that belong, count all of one, a percentage or single transactions, and save it as a PDF or CSV. Everything is made on your device. Reports organize your records and aren't tax advice.
+
 ## Bank sync (optional)
 
 Link your banks through [SimpleFIN Bridge](https://beta-bridge.simplefin.org/) (about $15 a year, paid to SimpleFIN, read-only) and Homebase brings in new transactions and balances once a day. **Connected accounts** shows which accounts sync and which still need a CSV import or a balance update. Accounts that don't sync get a reminder when a new export should be ready. See [help](https://c8creative.github.io/Homebase/help.html#banksync).
 
 ## AI insights and chat (optional)
 
-Open **Insights** (the sparkle button) and choose **Connect Gemini**, or use **Settings**:
+Open **Insights** at the top and choose **Connect Gemini**, or use **Settings**:
 
 - **Google Gemini:** a key from [Google AI Studio](https://aistudio.google.com/apikey). Turn on billing for its project: on Gemini's free tier, Google may use and review what's sent.
 - **OpenAI:** a key from your OpenAI API account (billed per use, separate from ChatGPT Plus).

@@ -82,6 +82,9 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
 | Your picture | A circle: the Google picture if it's on, else the first letter of the name, else the `user` icon. Never a letter from a made-up name such as "You" | `drawAv()`, `.avatar` |
 | Empty state | What goes here, why it helps, and one action | `emptyArt()` |
+| Month | One slim pill, 36 px tall, with no fill: the short month and year between two arrows, or on phones the month and a down arrow. The tap area is 44 px. It stays quieter than the buttons beside it | `.mon`, `.mbtn` |
+| Top button with a name | Icon and label above 600 px, icon only on phones: Insights | `.aib`, `.aibl` |
+| Report | What goes in on the left, the finished report on the right and always in view. On phones the report comes after the choices, and each heading shows how many are ticked and the total | `.rpg`, `rReports()` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
 
 **Page actions**
@@ -107,6 +110,9 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | `chev` | Opens or goes onward |
 | `filter` | A list is filtered |
 | `chat` | Insights and chat |
+| `report` | Reports |
+| `calc` | A tax preparer |
+| `work` | An employer |
 | `card` | Credit cards and card use |
 | `car` | Auto loans and car costs |
 | `grad` | Student loans |
@@ -152,7 +158,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - Whole dollars in summaries, cents in lists.
 - APR is fine. Write **Pay later**, not BNPL.
 
-**Menu.** Every main page and Insights & chat has the same size, weight and icon style. Settings, help and similar links are smaller and sit apart.
+**Menu.** Every main page has the same size, weight and icon style. Something that already has a button at the top of every page isn't in the menu too. Settings, help and similar links are smaller and sit apart.
 
 ## Accessibility
 - Text meets 4.5:1 contrast in both themes. Focus is always visible.
@@ -177,7 +183,7 @@ Remove a line when it's fixed.
 | 12/26/2026 | Past-month bars sit beside the meter on Spending |
 | 12/26/2026 | Amounts sit in line with the name, not stacked on the right |
 | 12/26/2026 | Tiles inside a group, category or store cover only that part, for the chosen month |
-| 12/26/2026 | Insights & chat is a full menu item, the same size and weight as the others |
+| 12/26/2026 | Insights & chat is a full menu item, the same size and weight as the others. Replaced on 12/27/2026: it's only the button at the top |
 | 12/26/2026 | Icon-only page tools (Categories, Customize) sit beside the title, not under the text |
 | 12/26/2026 | Import is a plain labeled button in Settings and account cards, where the other buttons have labels |
 | 12/26/2026 | Default Overview order: Needs attention, Checking balance, figures, Where it went, Credit cards last |
@@ -216,3 +222,9 @@ Remove a line when it's fixed.
 | 12/27/2026 | A name, AI key and bank link belong to one person's budget. They leave the browser's shared settings at sign-out, so the next person never gets them |
 | 12/27/2026 | The c8creative mark appears once, in the footer, and not in the menu (Josh: elements were getting repetitive). Before adding anything that repeats what's already on the screen, leave it out |
 | 12/27/2026 | Messages at the bottom use the screen's width, up to 560 px, so they don't become tall and narrow on phones |
+| 12/27/2026 | Reports takes the place of Insights & chat in the menu, because Insights already has a button at the top of every page (Josh) |
+| 12/27/2026 | The Insights button is labeled "Insights" on tablets and computers, and is the icon alone on phones (Josh) |
+| 12/27/2026 | The month control is a slim outline with the short month ("Nov 2026") on every screen, so it doesn't outweigh the buttons beside it (Josh) |
+| 12/27/2026 | A report uses the categories people already have and never changes them. Names in a report belong to that report only |
+| 12/27/2026 | Nothing in a report is ticked for people, and suggested names can always be changed, because only they know what was for work. Reports say they aren't tax advice |
+| 12/27/2026 | A report keeps the dates it was made for. It never rolls over to a new year by itself |
