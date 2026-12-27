@@ -42,6 +42,7 @@ th{color:var(--mute);font-weight:600}
 kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
 .top{display:none}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}main,aside{min-width:0;overflow-wrap:anywhere}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside nav .grp{width:100%;margin:8px 0 0}main{padding:28px 20px 60px}}
+.made{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--line)}.made a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--mute);text-decoration:none}.made b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -262,6 +263,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>The file needs a date, a description and an amount on each line (or separate debit and credit amounts). Some banks offer several export formats; choose CSV or "spreadsheet". If the dates or amounts look wrong in the preview, choose <b>Change how this file was read</b> and answer the questions again.</p>
 <h3>Something looks wrong in a month</h3>
 <p>Open Transactions, filter by the month, and check for duplicates or a wrong category. Fix categories as described in <a href="#import">Importing transactions</a>.</p>
+<p class="made"><a href="https://github.com/c8creative"><img src="c8creative.svg" width="28" height="24" alt=""><span>Homebase is made by <b>c8creative</b></span></a></p>
 </main>
 </div>
 </body>
