@@ -20,7 +20,7 @@ The one source for how Homeba$e looks, behaves and reads. Every person and AI to
 A new pattern needs a reason why an existing one doesn't work. Ask Josh before adding one.
 
 ## Foundations
-**Color.** Use variables only, never new hard-coded colors. Light is the default and dark must work. Chart, logo and page-icon colors may be fixed values, defined in one place (`PAL`, the logo gradient, `HICO`).
+**Color.** Use variables only, never new hard-coded colors. Light is the default and dark must work. Chart, logo and page-icon colors may be fixed values, defined in one place (`PAL`, `HICO`).
 
 | Meaning | Text | Fill |
 |---|---|---|
@@ -38,6 +38,18 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - Toward debt is blue on bars and its main total. Other debt figures use normal text.
 - Red means over budget or needs action.
 - Color is never the only signal: add a word, sign or icon.
+
+**Logo.** A home plate cut by a roof line, with a "$" in the diamond below. `index.html` draws it once, as `#hb-mark`, with the name as `#hb-name`. Use those; never paste in another copy. `help.html` is a separate page, so it has its own copy: change both together.
+
+| Theme | Diamond and name | Roof (`--roof`) |
+|---|---|---|
+| Light and dark | `--ink` | `--sky` |
+| Beta | `--ink` | `--ylfill` |
+
+- Beside the mark, the name is plain "Homebase" in one color. The mark already has the "$". In sentences, and as the installed app's name, it is still Homeba$e.
+- At 24 px and below, use the heavier cut (`icon-tab.png` and its dark and Beta versions).
+- One-color versions are all `--ink` or all white. No gradients, outlines or shadows on the mark.
+- App icons: white background in light mode, `#0a2540` in dark mode.
 
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
 
@@ -160,3 +172,4 @@ Remove a line when it's fixed.
 | 12/26/2026 | A chart's lowest-point label sits under the point, clear of the line |
 | 12/26/2026 | Toward debt is blue on bars and its main total |
 | 12/26/2026 | Red means over budget or needs action |
+| 12/26/2026 | New logo: home plate, roof and "$" in the guide's colors. The name beside it is plain "Homebase", because a second "$" is redundant |
