@@ -1,6 +1,6 @@
-# Homeba$e design guide
+# Homebase design guide
 
-The one source for how Homeba$e looks, behaves and reads. Every person and AI tool follows it. If the app and this guide disagree, say so; don't pick one quietly.
+The one source for how Homebase looks, behaves and reads. Every person and AI tool follows it. If the app and this guide disagree, say so; don't pick one quietly.
 
 **Who it's for:** anyone managing their own money, often on a phone, often new to budgeting, and wary of sharing financial data. Not one person's setup.
 
@@ -20,7 +20,7 @@ The one source for how Homeba$e looks, behaves and reads. Every person and AI to
 A new pattern needs a reason why an existing one doesn't work. Ask Josh before adding one.
 
 ## Foundations
-**Color.** Use variables only, never new hard-coded colors. Light is the default and dark must work. Chart, logo and page-icon colors may be fixed values, defined in one place (`PAL`, the logo gradient, `HICO`).
+**Color.** Use variables only, never new hard-coded colors. Light is the default and dark must work. Chart, logo and page-icon colors may be fixed values, defined in one place (`PAL`, `HICO`).
 
 | Meaning | Text | Fill |
 |---|---|---|
@@ -38,6 +38,18 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - Toward debt is blue on bars and its main total. Other debt figures use normal text.
 - Red means over budget or needs action.
 - Color is never the only signal: add a word, sign or icon.
+
+**Logo.** A home plate cut by a roof line, with a "$" in the diamond below. `index.html` draws it once, as `#hb-mark`, with the name as `#hb-name`. Use those; never paste in another copy. `help.html` is a separate page, so it has its own copy: change both together.
+
+| Theme | Diamond and name | Roof (`--roof`) |
+|---|---|---|
+| Light and dark | `--ink` | `--sky` |
+| Beta | `--ink` | `--ylfill` |
+
+- **The name is always written "Homebase", with no "$":** beside the mark, in sentences and as the installed app's name. Beside the mark it is one color. Only the drawing in the mark has a "$".
+- At 24 px and below, use the heavier cut (`icon-tab.png` and its dark and Beta versions).
+- One-color versions are all `--ink` or all white. No gradients, outlines or shadows on the mark.
+- App icons: white background in light mode, `#0a2540` in dark mode.
 
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
 
@@ -59,6 +71,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Labels on rows | Short status only. Green good, amber soon, red act now, gray neutral | badges |
 | Switch between views Two or three choices in one control. In a card heading on phones it takes its own row, split evenly | `.seg2` |
 | Meter row | One line to read: **name, amount, "of" budget, then a tag only if it needs attention** ("$18.50 over"). The meter goes under it. Never stack figures on the right. Used for spending, debt and card use on every page | `rowHead()`, `barRows()`, `goodRow()`, `.rh` |
+| Themes | Art for the menu and page background, with surfaces to match, in light and dark. Each theme sets its own page, card, raised, field, border and supporting-text colors, plus a matching accent (`--sky`) for links and buttons, so nothing keeps the default navy on a purple or teal page. Never change money, status or chart colors, because those carry meaning: data uses the fixed `--blue`, not `--sky`. The logo keeps its own colors. No element sits in a solid page-colored bar. Menu and page text stays at 4.5:1 or better over the art. Movement only shifts or fades whole layers, can be turned off, and stops when the device asks for less motion. Art is original and built in, with no downloads | `[data-style]`, `.fx`, `STYLES` |
 | Dropdown | The app's own down arrow, 18 px, 12 px in from the right edge, in muted ink. Never the browser's arrow, which sits against the border | `select`, `.cp-b` |
 | Money that came in on balance | No meter: name, amount and a green "Counted in Money in" tag | `barRows()` |
 | Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
@@ -156,7 +169,17 @@ Remove a line when it's fixed.
 | 12/26/2026 | Ask "Not paying off a loan or card balance?", not "Not a debt payment?", because it says what the money didn't do |
 | 12/26/2026 | Dropdowns use the app's arrow, set in from the edge |
 | 12/26/2026 | The Debts card is "Compare with your credit report", not "Credit report check", which sounds like a credit score check |
+| 12/26/2026 | Themes recolor surfaces and the accent, not only the background. Meters, month bars, charts and debt totals use the fixed `--blue` |
+| 12/26/2026 | The Bills, Subscriptions and Canceled buttons float with no bar behind them |
+| 12/26/2026 | Eight themes plus Classic, chosen in Settings → General, under light and dark |
+| 12/26/2026 | The version number sits at the bottom of the menu and opens what's new |
+| 12/26/2026 | The button that collapses the menu is an icon only, named on hover and for screen readers |
+| 12/26/2026 | Where data is saved is an info tip beside the sign-in line in the account menu |
+| 12/26/2026 | Text under page headings and in cards runs the full width, with no line-length cap |
+| 12/26/2026 | Highlighted words in a sentence share its baseline |
 | 12/26/2026 | Figure widgets keep their own height beside a taller card |
 | 12/26/2026 | A chart's lowest-point label sits under the point, clear of the line |
 | 12/26/2026 | Toward debt is blue on bars and its main total |
 | 12/26/2026 | Red means over budget or needs action |
+| 12/26/2026 | New logo: home plate, roof and "$" in the guide's colors. The name beside it is plain "Homebase", because a second "$" is redundant |
+| 12/26/2026 | The name is "Homebase" everywhere, with no "$" in the word. The "$" stays in the logo mark |

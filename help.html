@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Help &amp; privacy · Homeba$e</title>
-<link rel="icon" href="icon-192.png">
+<title>Help &amp; privacy · Homebase</title>
+<link rel="icon" href="icon-tab.png" media="(prefers-color-scheme: light)"><link rel="icon" href="icon-dark-tab.png" media="(prefers-color-scheme: dark)">
 <style>
 :root{--bg:#0a2540;--panel:#10304f;--line:#1f4468;--ink:#eaf2fb;--mute:#a9bdd3;--sky:#8fd3ff;--warn:#ffb4a8;color-scheme:dark}
 @media(prefers-color-scheme:light){:root{--bg:#f4f7fb;--panel:#fff;--line:#d9e2ee;--ink:#10263d;--mute:#4f6278;--sky:#1f6fd1;--warn:#b3261e;color-scheme:light}}
@@ -15,8 +15,7 @@ a{color:var(--sky)}
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto}
 aside{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-bottom:20px}
-.brand img{width:32px;height:32px;border-radius:9px}
-.brand b{color:var(--sky)}
+.brand svg{width:32px;height:32px}
 aside nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:15px}
 aside nav a:hover{background:var(--panel);color:var(--ink)}
 aside nav .grp{margin:16px 10px 4px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
@@ -42,13 +41,13 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 th{color:var(--mute);font-weight:600}
 kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
 .top{display:none}
-@media(max-width:860px){.shell{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside nav .grp{width:100%;margin:8px 0 0}main{padding:28px 20px 60px}}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}main,aside{min-width:0;overflow-wrap:anywhere}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}aside nav{display:flex;flex-wrap:wrap;gap:4px}aside nav .grp{width:100%;margin:8px 0 0}main{padding:28px 20px 60px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside>
-  <a class="brand" href="./"><img src="icon-192.png" alt=""><span>Homeba<b>$</b>e</span></a>
+  <a class="brand" href="./"><svg viewBox="30 30 340 340" aria-hidden="true"><path fill="var(--sky)" d="M365.02 204.98A6 6 0 0 1 356.54 204.98L200 48.44L43.46 204.98A6 6 0 0 1 34.98 204.98L31.76 201.76A6 6 0 0 1 30 197.51L30 54A24 24 0 0 1 54 30L346 30A24 24 0 0 1 370 54L370 197.51A6 6 0 0 1 368.24 201.76Z"/><path fill="currentColor" fill-rule="evenodd" d="M59.73 229.73A7 7 0 0 1 59.73 219.83L193.64 85.92A9 9 0 0 1 206.36 85.92L340.27 219.83A7 7 0 0 1 340.27 229.73L216.97 353.03A24 24 0 0 1 183.03 353.03ZM210.4 146.6A1.4 1.4 0 0 0 211.8 148L226.69 148A4 4 0 0 1 229.52 149.17L252.83 172.48A4 4 0 0 1 254 175.31L254 183.88A4 4 0 0 1 250 187.88L231.02 187.88A3.02 3.02 0 0 1 228 184.86L228 184.86A1.06 1.06 0 0 0 227.69 184.12L217.99 174.41A1.4 1.4 0 0 0 217 174L183 174A1.4 1.4 0 0 0 182.01 174.41L172.41 184.01A1.4 1.4 0 0 0 172 185L172 195A1.4 1.4 0 0 0 172.41 195.99L182.01 205.59A1.4 1.4 0 0 0 183 206L226.69 206A4 4 0 0 1 229.52 207.17L252.83 230.48A4 4 0 0 1 254 233.31L254 262.69A4 4 0 0 1 252.83 265.52L229.52 288.83A4 4 0 0 1 226.69 290L211.8 290A1.4 1.4 0 0 0 210.4 291.4L210.4 301A4 4 0 0 1 206.4 305L193.6 305A4 4 0 0 1 189.6 301L189.6 291.4A1.4 1.4 0 0 0 188.2 290L173.31 290A4 4 0 0 1 170.48 288.83L147.17 265.52A4 4 0 0 1 146 262.69L146 254.12A4 4 0 0 1 150 250.12L168.98 250.12A3.02 3.02 0 0 1 172 253.14L172 253.14A1.06 1.06 0 0 0 172.31 253.88L182.01 263.59A1.4 1.4 0 0 0 183 264L217 264A1.4 1.4 0 0 0 217.99 263.59L227.59 253.99A1.4 1.4 0 0 0 228 253L228 243A1.4 1.4 0 0 0 227.59 242.01L217.99 232.41A1.4 1.4 0 0 0 217 232L173.31 232A4 4 0 0 1 170.48 230.83L147.17 207.52A4 4 0 0 1 146 204.69L146 175.31A4 4 0 0 1 147.17 172.48L170.48 149.17A4 4 0 0 1 173.31 148L188.2 148A1.4 1.4 0 0 0 189.6 146.6L189.6 137A4 4 0 0 1 193.6 133L206.4 133A4 4 0 0 1 210.4 137Z"/></svg><span>Homebase</span></a>
   <nav aria-label="Help topics">
     <div class="grp">Start here</div>
     <a href="#ways">Ways to use it</a><a href="#start">Getting started</a><a href="#around">Getting around</a><a href="#tour">The tour &amp; demo</a>
@@ -59,13 +58,13 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   </nav>
 </aside>
 <main>
-<h1>Homeba$e help</h1>
+<h1>Homebase help</h1>
 <p class="lead">A personal finance dashboard: spending, bills, debts and trends in one place. This guide covers setup, everyday use, and exactly where your data goes.</p>
 
 <h2 id="ways">Ways to use it</h2>
-<p>Homeba$e runs in your web browser. What you can do is the same either way; what differs is where your data is saved.</p>
+<p>Homebase runs in your web browser. What you can do is the same either way; what differs is where your data is saved.</p>
 <div class="cards">
-  <div class="card"><h3>Sign in with Google</h3><p>The recommended way. Your data is saved in a private, hidden Homeba$e folder in your own Google Drive and follows you to any device. AI uses your own Gemini key.</p></div>
+  <div class="card"><h3>Sign in with Google</h3><p>The recommended way. Your data is saved in a private, hidden Homebase folder in your own Google Drive and follows you to any device. AI uses your own Gemini key.</p></div>
   <div class="card"><h3>Without an account</h3><p>Your data stays in that browser on that computer, and nothing is uploaded. AI is optional, with your own key.</p></div>
 </div>
 
@@ -77,40 +76,42 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <li><b>Add your bills and subscriptions</b> on the Bills page so due dates show up in Needs attention.</li>
   <li><b>Make a backup.</b> Once things look right, download a backup. See <a href="#backup">Backup &amp; restore</a>.</li>
 </ol>
-<p>Already have a backup from another copy of Homeba$e? Choose <b>Restore a backup</b> on the welcome screen.</p>
+<p>Already have a backup from another copy of Homebase? Choose <b>Restore a backup</b> on the welcome screen.</p>
 <h3>Moving a browser-only budget to Google Drive</h3>
-<p>If you started without an account, open the account menu (your initial, top right) and choose <b>Sign in with Google</b>. Your budget is copied into your private Homeba$e folder in Google Drive, and from then on it follows you to any device where you sign in. If your Drive already has Homeba$e data, you choose which copy to keep. <b>Sign out</b> is at the bottom of the same menu.</p>
+<p>If you started without an account, open the account menu (your initial, top right) and choose <b>Sign in with Google</b>. Your budget is copied into your private Homebase folder in Google Drive, and from then on it follows you to any device where you sign in. If your Drive already has Homebase data, you choose which copy to keep. <b>Sign out</b> is at the bottom of the same menu.</p>
 
 <h2 id="around">Getting around</h2>
-<p>Homeba$e adapts to your screen:</p>
+<p>Homebase adapts to your screen:</p>
 <table>
   <tr><th>Screen</th><th>Sections</th><th>Month</th><th>Settings</th></tr>
-  <tr><td>Computer</td><td>The sidebar on the left. <b>Collapse menu</b> shrinks it to icons.</td><td>The ‹ month › switcher at the top</td><td>The gear, top right</td></tr>
+  <tr><td>Computer</td><td>The sidebar on the left. The panel icon at the bottom shrinks it to icons, and again opens it.</td><td>The ‹ month › switcher at the top</td><td>The gear, top right</td></tr>
   <tr><td>Tablet</td><td>A slim rail of icons on the left (landscape tablets get the full sidebar)</td><td>The ‹ month › switcher at the top</td><td>The gear, top right</td></tr>
   <tr><td>Phone</td><td>Tap the <b>logo</b> (with ☰) at the top left to open the menu: every section, plus Connected accounts, Settings, the tour and Help. Tap a section, the dimmed page or ✕, or swipe the menu left, to close it.</td><td>Tap the month button at the top to pick from a grid of months</td><td><b>Menu → Settings</b></td></tr>
 </table>
 <p>The <b>refresh</b> button (two curved arrows, at the top) pulls in the latest data: anything saved from your other devices, and new transactions from bank sync if it hasn't run in the last hour. Use it after importing on another device or syncing your accounts. It's also under Settings → Accounts &amp; sync.</p>
 <p>The sparkle button at the top opens <b>Insights &amp; chat</b>. Your initial at the top right opens the account menu: sign-in status, downloads, the demo and <b>Sign out</b>. On a phone, Settings, the account menu and the month picker slide up from the bottom; tap the dimmed page or swipe down to close them.</p>
-<p><b>Settings</b> (the gear) opens in its own window with sections down the side: <b>General</b> (your name, light or dark), <b>AI</b> (your key), <b>Accounts &amp; sync</b> (where your data is saved, connected accounts, bank sync), <b>Data &amp; backups</b> (import, backup, restore, export) and <b>Help &amp; about</b> (the tour, help, install, version). On a phone the sections are tabs across the top.</p>
+<p><b>Settings</b> (the gear) opens in its own window with sections down the side: <b>General</b> (your name, light or dark, and themes), <b>AI</b> (your key), <b>Accounts &amp; sync</b> (where your data is saved, connected accounts, bank sync), <b>Data &amp; backups</b> (import, backup, restore, export) and <b>Help &amp; about</b> (the tour, help, install, version). On a phone the sections are tabs across the top.</p>
 <p><b>Light or dark:</b> the app starts in light mode. Choose Light, Dark or System under Settings → General.</p>
+<p><b>Themes:</b> just below that, pick a theme such as Snowfall, Ocean or Confetti to change the look of the whole app. Each one works in light and dark, and money colors and charts stay the same. Some themes move; turn that off with <b>Animation</b>. If your device is set to reduce motion, they stay still. Your choice is remembered on this device.</p>
+<p><b>Version:</b> the version number is at the bottom of the menu. Choose it to see what's new.</p>
 
 <h2 id="tour">The tour &amp; demo</h2>
 <p><b>The tour</b> points out each part of the app with short callouts: sections, the month picker, the dashboard, Insights, importing, budgets, accounts, debts, settings and backups. Start it from the welcome screen or any time from <b>Settings (the gear) → Help &amp; about → Take the tour</b>, or on a phone from the menu (tap the logo) → <b>Take the tour</b>. Use the arrow keys or the buttons; <kbd>Esc</kbd> ends it.</p>
 <p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (your initial, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
 
 <h2 id="import">Importing transactions</h2>
-<p>On <b>Transactions</b>, choose <b>Import</b>. In the window that opens, drop one or more CSV or Quicken files, or tap to choose them. The <b>Import</b> buttons on Connected accounts and in Settings → Data &amp; backups open the same window. Homeba$e reads files from any bank or card. It works out the columns from their names and from what is in them, including files that use semicolons or tabs, extra lines above the header, or no header at all.</p>
+<p>On <b>Transactions</b>, choose <b>Import</b>. In the window that opens, drop one or more CSV or Quicken files, or tap to choose them. The <b>Import</b> buttons on Connected accounts and in Settings → Data &amp; backups open the same window. Homebase reads files from any bank or card. It works out the columns from their names and from what is in them, including files that use semicolons or tabs, extra lines above the header, or no header at all.</p>
 <table>
   <tr><th>Source</th><th>What happens</th></tr>
   <tr><td>Rocket Money export</td><td>All accounts in the file are imported.</td></tr>
-  <tr><td>Quicken files (.qfx, .ofx)</td><td>Offered by most banks as "Quicken" or "Money" downloads. Homeba$e asks which account the file belongs to the first time, even if the file name looks familiar. After that it recognizes the same account from a one-way code, and does not keep the bank's account number.</td></tr>
-  <tr><td>Capital One checking or card, Citi card</td><td>Recognized from their column layout. Amounts and dates stay as the bank wrote them. Homeba$e still asks which account the file belongs to. Having only one card or one checking account is not enough to choose for you. It may suggest one, and you confirm it.</td></tr>
+  <tr><td>Quicken files (.qfx, .ofx)</td><td>Offered by most banks as "Quicken" or "Money" downloads. Homebase asks which account the file belongs to the first time, even if the file name looks familiar. After that it recognizes the same account from a one-way code, and does not keep the bank's account number.</td></tr>
+  <tr><td>Capital One checking or card, Citi card</td><td>Recognized from their column layout. Amounts and dates stay as the bank wrote them. Homebase still asks which account the file belongs to. Having only one card or one checking account is not enough to choose for you. It may suggest one, and you confirm it.</td></tr>
   <tr><td>PayPal activity</td><td>Used to name "PayPal" lines in your checking account with the real store.</td></tr>
   <tr><td>Any other bank or card file</td><td>Dates, descriptions, amounts, debit and credit columns, and a running balance are found even when the headings are unusual. Check, reference, card and account numbers are not treated as amounts.</td></tr>
 </table>
-<p>If Homeba$e cannot tell whether a line is money you spent, it asks with a real line from the file, such as “Is COFFEE $5.25 money you spent?” It uses one rule for the whole file, and only after the account is known. It never files a card under checking on a guess. A file name is not proof: two banks can both export <i>transactions.csv</i>. Digits in a store name, amount, check number or file name are not proof either. Homeba$e asks unless the file itself shows the account, from an account or card number column or a labeled account line above the headings, and that number matches one saved account. It may suggest an account, with one tap: “This looks like Lake Card. Is that right?” You confirm it or add a new one. If two files are for the same new account, the account you added for the first file is offered for the next. If a date could be day-first or month-first, it asks. If a file with no headings has two amount columns, it asks whether they are money out and money in. If the file has a running balance and the amounts do not add up, it says so and waits for you to decide. Lines that cannot be read are listed before you save.</p>
-<p>After you confirm a file, Homeba$e remembers how that account's file was read. The next file still asks you to confirm the account unless the file proves it is the same account. Choose <b>Change how this file was read</b> on the preview if you want to answer again.</p>
-<p>Before anything is saved you see a preview. Each file shows its account and the totals for money in and money out. A line already in Homeba$e is skipped when the bank's transaction number matches, or when the date, amount and description all match. If the amount is the same within two days but the date or wording differs, the line is listed as a possible duplicate. Keep it if it is a new purchase, or skip it if it is the same one. Bank sync and a later import can word the same purchase differently, so those lines are shown for you to decide. Each new line gets a category from your rules. Change any category in the preview, or let the AI suggest categories for the unknown ones if you've turned AI on.</p>
+<p>If Homebase cannot tell whether a line is money you spent, it asks with a real line from the file, such as “Is COFFEE $5.25 money you spent?” It uses one rule for the whole file, and only after the account is known. It never files a card under checking on a guess. A file name is not proof: two banks can both export <i>transactions.csv</i>. Digits in a store name, amount, check number or file name are not proof either. Homebase asks unless the file itself shows the account, from an account or card number column or a labeled account line above the headings, and that number matches one saved account. It may suggest an account, with one tap: “This looks like Lake Card. Is that right?” You confirm it or add a new one. If two files are for the same new account, the account you added for the first file is offered for the next. If a date could be day-first or month-first, it asks. If a file with no headings has two amount columns, it asks whether they are money out and money in. If the file has a running balance and the amounts do not add up, it says so and waits for you to decide. Lines that cannot be read are listed before you save.</p>
+<p>After you confirm a file, Homebase remembers how that account's file was read. The next file still asks you to confirm the account unless the file proves it is the same account. Choose <b>Change how this file was read</b> on the preview if you want to answer again.</p>
+<p>Before anything is saved you see a preview. Each file shows its account and the totals for money in and money out. A line already in Homebase is skipped when the bank's transaction number matches, or when the date, amount and description all match. If the amount is the same within two days but the date or wording differs, the line is listed as a possible duplicate. Keep it if it is a new purchase, or skip it if it is the same one. Bank sync and a later import can word the same purchase differently, so those lines are shown for you to decide. Each new line gets a category from your rules. Change any category in the preview, or let the AI suggest categories for the unknown ones if you've turned AI on.</p>
 <h3>No Rocket Money? No problem</h3>
 <p>Download transactions straight from each bank's or card's website. Look for <b>Download</b> or <b>Export</b> on the transactions or activity page, and choose CSV, or Quicken/QFX if that's offered. Bills and subscriptions aren't imported: add them once on the Bills page.</p>
 <h3>Adding a transaction by hand</h3>
@@ -144,7 +145,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>On <b>Debts</b>, tap an account to see its terms and notes, and use <b>Update balance</b> whenever you have a fresh number. The tiles show what you owe and your <b>scheduled payments a month</b>. Card use (utilization) shows your balances against your limits, with a mark at 30%. <b>What you owe</b> breaks your total down by account in one bar, with loans and cards totaled separately.</p>
 
 <h3 id="reminders">Update reminders</h3>
-<p>Accounts that bank sync can't reach get a reminder in <b>Needs attention</b> a month after their last export, when a new statement should be ready. Homeba$e uses the date the bank made the file, or the day you imported it if the file doesn't say. Accounts with a balance you enter by hand count from the last time you updated it. Tap the reminder to open the account. Importing a file or updating the balance clears it; if the balance is the same, choose <b>Nothing changed</b>. To set your own schedule, edit the account and change <b>Remind me to update</b>: a set day each month, every 2 weeks, every 3 months, or Never. Homeba$e can't check whether the statement is posted, and reminders show only when you open the app.</p>
+<p>Accounts that bank sync can't reach get a reminder in <b>Needs attention</b> a month after their last export, when a new statement should be ready. Homebase uses the date the bank made the file, or the day you imported it if the file doesn't say. Accounts with a balance you enter by hand count from the last time you updated it. Tap the reminder to open the account. Importing a file or updating the balance clears it; if the balance is the same, choose <b>Nothing changed</b>. To set your own schedule, edit the account and change <b>Remind me to update</b>: a set day each month, every 2 weeks, every 3 months, or Never. Homebase can't check whether the statement is posted, and reminders show only when you open the app.</p>
 <h3 id="notcounted">Money that isn't spending</h3>
 <p>Some money leaves your account without being spent: money you lend a friend, a bill you front for someone, or money you pass along. Open <b>Spending → Manage categories</b>, edit a group (or add a new one, such as "Money for others" with categories like <i>Lent to friends</i> and <i>Paid back to me</i>) and turn off <b>Count as spending</b>. That group stays out of spending, budgets and money in, and shows on its own under <b>Not counted as spending</b>, next to Toward debt. Turn on <b>Track what's owed back to me</b> to see a running total of what's still owed: everything that went out minus everything that came back, across all months. A month never turns red because of money in these groups. Money you give with no plan to get it back (gifts) is still spending.</p>
 <p>For a dinner you split, there's an easier way: put the money your friend sends back in the same category as the dinner, and the two net out.</p>
@@ -152,20 +153,20 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <h3 id="notdebt">A payment that didn't pay off a loan or card</h3>
 <p>Some lines look like card or loan payments but aren't, such as a marketplace taking money back to refund your buyer. Open <b>Spending → Toward debt</b>, tap the transaction and look for <b>Not paying off a loan or card balance?</b> Then choose what it was: <b>Refund I paid</b> takes it off Money in, <b>Purchase or fee</b> lets you pick a spending category, and <b>Don't count it</b> leaves it out of every total. You can change it again at any time.</p>
 <h3 id="rules">Sorting rules</h3>
-<p>New imports and bank syncs are sorted by rules: if a description contains certain words, it goes to a category. When you change a transaction's category, Homeba$e offers to <b>sort future transactions like this automatically</b> and suggests the words to match. For Zelle and Cash App lines it suggests the person's name, and only for the same direction (money out to them, or money in from them), so payments to a friend can go to <i>Lent to friends</i> and their payments back to <i>Paid back to me</i>. Venmo lines from most banks don't say who the money went to, so a rule would catch every Venmo payment; sort those by hand.</p>
+<p>New imports and bank syncs are sorted by rules: if a description contains certain words, it goes to a category. When you change a transaction's category, Homebase offers to <b>sort future transactions like this automatically</b> and suggests the words to match. For Zelle and Cash App lines it suggests the person's name, and only for the same direction (money out to them, or money in from them), so payments to a friend can go to <i>Lent to friends</i> and their payments back to <i>Paid back to me</i>. Venmo lines from most banks don't say who the money went to, so a rule would catch every Venmo payment; sort those by hand.</p>
 <p>See and change every rule under <b>Transactions → Sorting rules</b> (also in Manage categories). Rules are checked top to bottom, and the first match wins. You can edit the words, category and direction, move a rule up, delete it, add your own, sort past transactions by a rule, or sort uncategorized transactions that now match. Each rule shows whether it's a starter rule, one you added, or one learned from your edits.</p>
 
 <h2 id="banksync">Bank sync (SimpleFIN)</h2>
-<p>Instead of exporting CSVs, you can link your banks through <a href="https://beta-bridge.simplefin.org/" rel="noopener">SimpleFIN Bridge</a>, an independent service that shares read-only transaction data with apps you choose. It costs about $15 a year, paid to SimpleFIN. It can't move money, and Homeba$e never sees your bank passwords.</p>
+<p>Instead of exporting CSVs, you can link your banks through <a href="https://beta-bridge.simplefin.org/" rel="noopener">SimpleFIN Bridge</a>, an independent service that shares read-only transaction data with apps you choose. It costs about $15 a year, paid to SimpleFIN. It can't move money, and Homebase never sees your bank passwords.</p>
 <ol>
   <li>Sign up at SimpleFIN Bridge and connect your banks there.</li>
   <li>Create a setup token for a new app and copy it.</li>
-  <li>In Homeba$e, open <b>Connected accounts</b>, paste the token under <b>Automatic bank sync</b> and choose <b>Link</b>.</li>
-  <li>Match each SimpleFIN account to the Homeba$e account it feeds, or add it as a new one.</li>
+  <li>In Homebase, open <b>Connected accounts</b>, paste the token under <b>Automatic bank sync</b> and choose <b>Link</b>.</li>
+  <li>Match each SimpleFIN account to the Homebase account it feeds, or add it as a new one.</li>
 </ol>
-<p>After that, Homeba$e checks SimpleFIN once a day when you open it (SimpleFIN itself updates about once a day), or choose <b>Sync now</b>. Checking and card accounts you already import bring in new transactions, sorted by your rules; anything already imported from a CSV is recognized and skipped. Loans and other cards bring in their balances, which update the Debts page. Pending transactions wait until they post.</p>
+<p>After that, Homebase checks SimpleFIN once a day when you open it (SimpleFIN itself updates about once a day), or choose <b>Sync now</b>. Checking and card accounts you already import bring in new transactions, sorted by your rules; anything already imported from a CSV is recognized and skipped. Loans and other cards bring in their balances, which update the Debts page. Pending transactions wait until they post.</p>
 <p><b>Where your data comes from</b> on Connected accounts lists every account and how its data arrives: synced by SimpleFIN, a CSV you import, or a balance you update. Accounts SimpleFIN can't reach stay on CSV imports or manual balances; <b>Check support</b> searches SimpleFIN's list of banks for each one. If SimpleFIN reports a problem (for example, a bank asking you to sign in again), its message shows on the same page.</p>
-<p>The access link SimpleFIN gives Homeba$e is saved in your browser and, with Google sign-in, in your private Drive folder, like your AI key. It isn't included in downloaded backups. <b>Unlink</b> removes it from Homeba$e; to fully revoke access, also delete the connection in SimpleFIN Bridge.</p>
+<p>The access link SimpleFIN gives Homebase is saved in your browser and, with Google sign-in, in your private Drive folder, like your AI key. It isn't included in downloaded backups. <b>Unlink</b> removes it from Homebase; to fully revoke access, also delete the connection in SimpleFIN Bridge.</p>
 
 <h2 id="plan">Payoff plan</h2>
 <p><b>Payoff plan</b> (in the menu, under Debts) helps you decide how to pay off what you owe. It averages your money in and spending over your last three full months, subtracts your <b>scheduled payments a month</b>, and shows the <b>room</b> you have each month. Slide the <b>extra</b> amount (or tap a suggestion) to see what changes.</p>
@@ -195,50 +196,50 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <tr><td>Google Gemini</td><td><a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a></td><td>Turn on billing for the key's project (see below). Costs are typically a few cents a month for personal use.</td></tr>
   <tr><td>OpenAI</td><td>Your OpenAI API account (billed per use, separate from ChatGPT Plus)</td><td>OpenAI's API data policy applies; check its current terms.</td></tr>
 </table>
-<div class="note warn"><p><b>Why billing matters for Gemini:</b> Google's terms say that on Gemini's free tier, the content you send is used to improve Google's products, and human reviewers may read it. Google advises not to send sensitive or personal information to the free tier. With a billing account turned on for the key's project, Google treats all your Gemini API use, including free quota, as a paid service with stricter data handling. Financial data is sensitive, so Homeba$e recommends billing be on.</p></div>
+<div class="note warn"><p><b>Why billing matters for Gemini:</b> Google's terms say that on Gemini's free tier, the content you send is used to improve Google's products, and human reviewers may read it. Google advises not to send sensitive or personal information to the free tier. With a billing account turned on for the key's project, Google treats all your Gemini API use, including free quota, as a paid service with stricter data handling. Financial data is sensitive, so Homebase recommends billing be on.</p></div>
 <h3>What the AI sees</h3>
-<p>Only what's needed for the request: for Insights, the month's totals by category, budgets, your biggest stores, debts, bills and open items; for chat, the figures and transactions the AI looks up to answer your question. Your key is stored in your browser and sent only to the service you choose. Homeba$e itself has no server and never receives your key or your data.</p>
+<p>Only what's needed for the request: for Insights, the month's totals by category, budgets, your biggest stores, debts, bills and open items; for chat, the figures and transactions the AI looks up to answer your question. Your key is stored in your browser and sent only to the service you choose. Homebase itself has no server and never receives your key or your data.</p>
 
 <h2 id="backup">Backup &amp; restore</h2>
 <p><b>Download backup</b> (in Settings → Data &amp; backups, or in the account menu) saves one file with everything: settings, budgets, accounts, debts, bills, transactions and insights. <b>Export transactions (CSV)</b> gives a spreadsheet of your transactions.</p>
-<p><b>Restore backup</b> loads a backup file. Your settings, budgets and debts are replaced with the backup's, and each month in the backup replaces that month here. Use it to move between copies of Homeba$e, such as from the web version to Google Drive mode.</p>
-<div class="note"><p><b>Without an account, back up regularly.</b> Your data lives only in that browser. Clearing browsing data, or Safari removing data for sites you haven't visited in a while, can erase it. Adding Homeba$e to your Dock (below) helps, and a backup always protects you.</p></div>
+<p><b>Restore backup</b> loads a backup file. Your settings, budgets and debts are replaced with the backup's, and each month in the backup replaces that month here. Use it to move between copies of Homebase, such as from the web version to Google Drive mode.</p>
+<div class="note"><p><b>Without an account, back up regularly.</b> Your data lives only in that browser. Clearing browsing data, or Safari removing data for sites you haven't visited in a while, can erase it. Adding Homebase to your Dock (below) helps, and a backup always protects you.</p></div>
 
 <h2 id="install">Install, offline &amp; updates</h2>
 <ul>
-  <li><b>Install:</b> In Chrome, choose <b>Settings → Help &amp; about → Install</b> or the install icon in the address bar. On a phone, use your browser's <b>Add to Home Screen</b>; the Homeba$e logo becomes the app icon. If your phone or computer is in dark mode when you add or install it, you get the navy icon; in light mode, the white one. The icon doesn't switch afterward, so to change it, remove the app and add it again in the other mode. In Safari on a Mac, choose <b>File → Add to Dock</b>.</li>
-  <li><b>iPhone and iPad with Google sign-in:</b> Google doesn't allow sign-in inside apps added to the Home Screen, and it shows "This browser or app may not be secure." Use Homeba$e in Safari instead. For an icon, tap <b>Share → Add to Home Screen</b> in Safari and turn off <b>Open as Web App</b>, so the icon opens in Safari. Using it without an account works fine as a Home Screen app.</li>
-  <li><b>Offline:</b> once it has been opened, Homeba$e loads without internet. AI features need a connection.</li>
+  <li><b>Install:</b> In Chrome, choose <b>Settings → Help &amp; about → Install</b> or the install icon in the address bar. On a phone, use your browser's <b>Add to Home Screen</b>; the Homebase logo becomes the app icon. If your phone or computer is in dark mode when you add or install it, you get the navy icon; in light mode, the white one. The icon doesn't switch afterward, so to change it, remove the app and add it again in the other mode. In Safari on a Mac, choose <b>File → Add to Dock</b>.</li>
+  <li><b>iPhone and iPad with Google sign-in:</b> Google doesn't allow sign-in inside apps added to the Home Screen, and it shows "This browser or app may not be secure." Use Homebase in Safari instead. For an icon, tap <b>Share → Add to Home Screen</b> in Safari and turn off <b>Open as Web App</b>, so the icon opens in Safari. Using it without an account works fine as a Home Screen app.</li>
+  <li><b>Offline:</b> once it has been opened, Homebase loads without internet. AI features need a connection.</li>
   <li><b>Updates:</b> new versions arrive automatically the next time you open the app, with a short note about what changed. Your data isn't touched by updates.</li>
-  <li><b>Homeba$e Beta:</b> the next version, before everyone gets it, at <a href="https://c8creative.github.io/Homebase/beta/">c8creative.github.io/Homebase/beta</a>. It has its own app icon (with a Beta badge) and can be installed next to the regular app. The beta keeps its own copy of your data: choose <b>Copy my data from Homeba$e</b> when you first open it, or <b>Copy data from Homeba$e</b> in Settings → Data &amp; backups for a fresh copy later. Your regular data is never changed by the beta, and what you change in the beta stays there. Your theme, AI key and bank-sync link are shared.</li>
+  <li><b>Homebase Beta:</b> the next version, before everyone gets it, at <a href="https://c8creative.github.io/Homebase/beta/">c8creative.github.io/Homebase/beta</a>. It has its own app icon (with a yellow roof) and can be installed next to the regular app. The beta keeps its own copy of your data: choose <b>Copy my data from Homebase</b> when you first open it, or <b>Copy data from Homebase</b> in Settings → Data &amp; backups for a fresh copy later. Your regular data is never changed by the beta, and what you change in the beta stays there. Your theme, AI key and bank-sync link are shared.</li>
 </ul>
 
 <h2 id="privacy">Privacy policy</h2>
 <p class="mute">Effective December 19, 2026</p>
-<p>Homeba$e is a personal project, not a company. It has no advertising, no analytics, no tracking and no server of its own. This policy explains what data the app handles and where it goes, for each way of using it.</p>
+<p>Homebase is a personal project, not a company. It has no advertising, no analytics, no tracking and no server of its own. This policy explains what data the app handles and where it goes, for each way of using it.</p>
 <h3>What the app handles</h3>
 <p>Only what you put in: transactions you import, budgets, categories, accounts, debts, bills, subscriptions, notes, saved insights and payoff plans, your display name, your AI key and settings, and, if you turn on bank sync, the SimpleFIN access link and the transactions and balances it brings in.</p>
 <h3>Where it's stored and who can see it</h3>
 <table>
   <tr><th>Mode</th><th>Where your data is</th><th>Who can read it</th></tr>
-  <tr><td>Sign in with Google</td><td>In Homeba$e's hidden app folder in your own Google Drive.</td><td>Only you. The app asks only for access to its own folder, not the rest of your Drive. The app's maker cannot open your Drive.</td></tr>
+  <tr><td>Sign in with Google</td><td>In Homebase's hidden app folder in your own Google Drive.</td><td>Only you. The app asks only for access to its own folder, not the rest of your Drive. The app's maker cannot open your Drive.</td></tr>
   <tr><td>Without an account</td><td>In your browser on your computer (browser storage). Nothing is uploaded.</td><td>Only you, on that computer and browser.</td></tr>
 </table>
 <h3>AI services</h3>
 <p>AI is optional. When you use Insights, chat or AI categorizing, the data needed for that request is sent directly from your browser to the service you chose (Google Gemini or OpenAI) and is handled under that company's terms and privacy policy. See <a href="#ai">what the AI sees</a>, and the note on Gemini's free tier.</p>
 <h3>Other connections</h3>
-<p>If you turn on <a href="#banksync">bank sync</a>, your browser contacts SimpleFIN Bridge directly, about once a day, to fetch your transactions and balances. SimpleFIN and its data provider handle your bank connection under their own terms and privacy policy; Homeba$e never sees your bank sign-in. The web version loads from GitHub Pages, which, like any web host, receives standard request information such as your IP address. The app may load fonts from Google Fonts. Links to your banks open their own websites, which Homeba$e doesn't control.</p>
+<p>If you turn on <a href="#banksync">bank sync</a>, your browser contacts SimpleFIN Bridge directly, about once a day, to fetch your transactions and balances. SimpleFIN and its data provider handle your bank connection under their own terms and privacy policy; Homebase never sees your bank sign-in. The web version loads from GitHub Pages, which, like any web host, receives standard request information such as your IP address. The app may load fonts from Google Fonts. Links to your banks open their own websites, which Homebase doesn't control.</p>
 <h3>Cookies and storage</h3>
-<p>Homeba$e sets no cookies. It uses your browser's storage only to save your data and preferences (theme, menu state, layout, AI settings and the bank-sync link).</p>
+<p>Homebase sets no cookies. It uses your browser's storage only to save your data and preferences (theme, menu state, layout, AI settings and the bank-sync link).</p>
 <h3>Deleting your data</h3>
 <ul>
-  <li><b>On the web:</b> clear site data for the Homeba$e address in your browser settings. Download a backup first if you want to keep anything.</li>
-  <li><b>Google Drive:</b> in Google Drive settings, under Manage apps, choose Homeba$e and delete its hidden app data. Remove its access in your Google Account's security settings.</li>
+  <li><b>On the web:</b> clear site data for the Homebase address in your browser settings. Download a backup first if you want to keep anything.</li>
+  <li><b>Google Drive:</b> in Google Drive settings, under Manage apps, choose Homebase and delete its hidden app data. Remove its access in your Google Account's security settings.</li>
 </ul>
 <h3>Security</h3>
 <p>The app's code is public on GitHub, so anyone can see exactly what it does, and every change is visible in its history. Keep your device, browser and accounts secure; anyone using your unlocked computer and browser can open your data.</p>
 <h3>Not financial advice</h3>
-<p>Homeba$e and its AI suggestions help you understand your spending. They aren't financial, tax or legal advice.</p>
+<p>Homebase and its AI suggestions help you understand your spending. They aren't financial, tax or legal advice.</p>
 <h3>Changes and questions</h3>
 <p>Changes to this policy are published here with a new effective date. Questions or problems: open an issue on the app's GitHub repository.</p>
 
@@ -248,9 +249,9 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <h3>My data is gone on the web version</h3>
 <p>If you sign in with Google, sign in again with the same Google account; your data is in that account's Drive. Without an account, check that you're using the same browser on the same computer, at the same web address. If browsing data was cleared, restore your latest backup.</p>
 <h3>It says my data is only in this browser, but I want it in Google Drive</h3>
-<p>You're using Homeba$e without an account. Open the account menu (your initial, top right) and choose <b>Sign in with Google</b> to move it to your Drive.</p>
+<p>You're using Homebase without an account. Open the account menu (your initial, top right) and choose <b>Sign in with Google</b> to move it to your Drive.</p>
 <h3>Google says "Access blocked" or asks me to choose an account</h3>
-<p>Choose the Google account you use for Homeba$e. If you see "Google hasn't verified this app", choose <b>Continue</b>: the app only asks for its own private folder in your Drive and can't see your other files.</p>
+<p>Choose the Google account you use for Homebase. If you see "Google hasn't verified this app", choose <b>Continue</b>: the app only asks for its own private folder in your Drive and can't see your other files.</p>
 <h3>I can't delete a category</h3>
 <p>Built-in categories (Uncategorized, card payments, PayPal and the Money in and Transfers groups) can only be renamed. For any other category, open it under Spending → Manage categories and choose Delete.</p>
 <h3>"Your AI key didn't work"</h3>
