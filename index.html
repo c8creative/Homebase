@@ -3418,7 +3418,7 @@ function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').h
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.3.2',APP_NEWS='The tour shows where the themes are and lets you try one, and the menu says who makes Homebase: c8creative.';
+const APP_VER='2.3.3',APP_NEWS='You can install Homebase like an app from Settings, under Help & about. Leaving the demo takes you straight to the sign-in options, and iPhone and iPad Home Screen apps go straight to Google sign-in.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
