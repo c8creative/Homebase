@@ -1,4 +1,4 @@
-# Homeba$e
+# Homebase
 
 A personal finance dashboard: spending, bills, debts and trends in one place.
 
@@ -8,15 +8,15 @@ It works on computers, tablets and phones, installs like an app (Chrome's instal
 
 ## Where your data lives
 
-- **Sign in with Google (recommended):** your data is saved in a private, hidden Homeba$e folder in your own Google Drive. Only you can open it, and it follows you to any device where you sign in. The app asks only for its own folder and can't see your other Drive files.
+- **Sign in with Google (recommended):** your data is saved in a private, hidden Homebase folder in your own Google Drive. Only you can open it, and it follows you to any device where you sign in. The app asks only for its own folder and can't see your other Drive files.
 - **Without an account:** everything stays in that browser on that computer and nothing is uploaded. Download a backup now and then (**Settings → Data & backups → Download**). You can switch to Google later from the account menu: **Sign in with Google** moves your budget into your Drive.
 
-There are no ads, no tracking and no Homeba$e server that holds your data.
+There are no ads, no tracking and no Homebase server that holds your data.
 
 ## Getting started
 
 1. **Start my budget** sets up categories and sorting rules.
-2. **Import** a CSV or Quicken (.qfx/.ofx) export from any bank or card, or a Rocket Money export, or add transactions by hand. Homeba$e works out the file's layout, asks when it isn't sure, and shows a preview before anything is saved.
+2. **Import** a CSV or Quicken (.qfx/.ofx) export from any bank or card, or a Rocket Money export, or add transactions by hand. Homebase works out the file's layout, asks when it isn't sure, and shows a preview before anything is saved.
 3. Add your cards and loans in **Connected accounts** to see Debts, and your bills on the Bills page.
 
 Not sure yet? **Explore the demo** shows the app with made-up data, and **Take the tour** walks through each part.
@@ -33,7 +33,7 @@ Loan and card payments count as progress on what you owe, not as spending: payin
 
 ## Bank sync (optional)
 
-Link your banks through [SimpleFIN Bridge](https://beta-bridge.simplefin.org/) (about $15 a year, paid to SimpleFIN, read-only) and Homeba$e brings in new transactions and balances once a day. **Connected accounts** shows which accounts sync and which still need a CSV import or a balance update. Accounts that don't sync get a reminder when a new export should be ready. See [help](https://c8creative.github.io/Homebase/help.html#banksync).
+Link your banks through [SimpleFIN Bridge](https://beta-bridge.simplefin.org/) (about $15 a year, paid to SimpleFIN, read-only) and Homebase brings in new transactions and balances once a day. **Connected accounts** shows which accounts sync and which still need a CSV import or a balance update. Accounts that don't sync get a reminder when a new export should be ready. See [help](https://c8creative.github.io/Homebase/help.html#banksync).
 
 ## AI insights and chat (optional)
 
@@ -52,9 +52,9 @@ Choose light or dark, plus one of eight themes such as Snowfall, Ocean or Sunset
 
 New versions are published here. You get them automatically the next time you open the app. The version number is at the bottom of the menu; choose it to see what's new. Past versions are listed under [Releases](https://github.com/c8creative/Homebase/releases).
 
-**Homeba$e Beta** is the next version, for trying changes early: https://c8creative.github.io/Homebase/beta/. It keeps its own copy of your data, so it can't change your regular budget.
+**Homebase Beta** is the next version, for trying changes early: https://c8creative.github.io/Homebase/beta/. It keeps its own copy of your data, so it can't change your regular budget.
 
-## Working on Homeba$e
+## Working on Homebase
 
 - [AGENTS.md](AGENTS.md): the objective, branch rules, privacy rules and code layout, for people and AI tools.
 - [DESIGN.md](DESIGN.md): the design guide for how the app looks, behaves and reads.

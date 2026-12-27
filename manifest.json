@@ -1,6 +1,6 @@
 {
- "name": "Homeba$e",
- "short_name": "Homeba$e",
+ "name": "Homebase",
+ "short_name": "Homebase",
  "description": "Personal finance dashboard: spending, bills, debts and trends in one place.",
  "start_url": "./",
  "scope": "./",

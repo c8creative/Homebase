@@ -1,5 +1,5 @@
 # Publishes the site: the main branch at /Homebase/ (the app everyone uses)
-# and the beta branch at /Homebase/beta/ (Homeba$e Beta, for trying the next version).
+# and the beta branch at /Homebase/beta/ (Homebase Beta, for trying the next version).
 name: Publish site
 on:
   push:

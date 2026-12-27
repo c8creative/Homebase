@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Homeba$e</title>
+<title>Homebase</title>
 <script>if(/\/beta(\/|$)/i.test(location.pathname))document.documentElement.classList.add('beta');try{var t=localStorage.getItem('mt.theme')||'light';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;if(localStorage.getItem('mt.side')==='c')document.documentElement.dataset.side='c';var y=localStorage.getItem('mt.style');if(y&&y!=='classic')document.documentElement.dataset.style=y;if(localStorage.getItem('mt.motion')==='off')document.documentElement.dataset.motion='off'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="claude:search" content="A personal finance tracker and budget dashboard. Shows money in, spending and what was kept each month, a checking-balance chart, and spending by group that drills down to categories, merchants and single transactions. Includes bills, subscriptions, debt balances, AI budget insights, CSV import from bank exports and CSV export. Similar to Mint, Copilot or YNAB.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -990,7 +990,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </section>
 
 <section class="view wrap" id="v-accounts">
-  <div class="hero"><h1>Connected accounts</h1><p id="ac-p">Every account that feeds Homeba$e, how its data gets here and when it was last updated.</p></div>
+  <div class="hero"><h1>Connected accounts</h1><p id="ac-p">Every account that feeds Homebase, how its data gets here and when it was last updated.</p></div>
   <div class="line" style="margin-top:18px"><button class="btn pri" id="ac-add">Add an account</button><button class="iconbtn impbtn" type="button" data-import aria-label="Import transactions" title="Import transactions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="implab">Import</span></button></div>
   <div class="tiles ptiles" id="ac-tiles" style="margin-bottom:18px"></div>
   <div id="ac-list"></div>
@@ -1083,7 +1083,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div><div class="fb"><span class="mark" aria-hidden="true"><svg viewBox="30 30 340 340"><use href="#hb-mark"/></svg></span><span><svg class="hb-name" viewBox="0 -80 467.7 92" role="img" aria-label="Homebase"><use href="#hb-name"/></svg></span></div><div>Personal finance dashboard: spending, bills, debts and trends in one place.</div><div style="margin-top:8px" id="foot-data"></div></div>
     <div id="foot-links" style="display:contents"></div>
   </div>
-  <div class="fbot"><span>© 2026 Homeba$e · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Charts colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
+  <div class="fbot"><span>© 2026 Homebase · Built with Claude · <a href="help.html" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Help</a> · <a href="help.html#privacy" target="_blank" rel="noopener" style="display:inline;color:inherit;text-decoration:underline">Privacy</a></span><span>Charts colors checked for color-blind readability · <span id="foot-priv">Private to your Claude account</span></span></div>
 </footer>
 </div></div>
 
@@ -1311,7 +1311,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </form>
 </div>
 <div class="sheet" id="imp-sheet" hidden><div class="impbox" role="dialog" aria-modal="true" aria-labelledby="imp-t">
-  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0">Import transactions<span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homeba$e asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2></div>
+  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0">Import transactions<span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money or PayPal. If a file is unclear, Homebase asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2></div>
   <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose files</span><input type="file" id="files" accept=".csv,text/csv,.ofx,.qfx" multiple></label>
   <div class="imp" id="imp"></div>
   <div class="line" id="imp-drop-acts" style="margin:0"><button class="btn" type="button" id="imp-close">Cancel</button></div>
@@ -1346,12 +1346,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Restore a backup</b><small>Replaces your settings and the months in the file.</small></div><div class="st-c"><label class="btn sm" tabindex="0">Choose file<input type="file" accept=".json,application/json" id="st-restore" hidden></label></div></div>
 <div class="st-row"><div class="st-l"><b>Export transactions</b><small>A CSV file for Excel or Google Sheets.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-csv">Export CSV</button></div></div>
 <div class="st-row" id="st-find-row"><div class="st-l"><b>Find newer data</b><small>Compares this app's data with the Beta's and this browser's, so you can use the newest.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-find">Compare</button></div></div>
-<div class="st-row betaonly"><div class="st-l"><b>Copy data from Homeba$e</b><small>Replace the beta's copy with your regular app's latest data.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-copy">Copy</button></div></div>
+<div class="st-row betaonly"><div class="st-l"><b>Copy data from Homebase</b><small>Replace the beta's copy with your regular app's latest data.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-copy">Copy</button></div></div>
     </div></section>
     <section class="st-sec" data-sec="about"><h3>Help &amp; about</h3><div class="st-card">
 <div class="st-row"><div class="st-l"><b>Take the tour</b><small>A one-minute walk through the app.</small></div><div class="st-c"><button class="btn sm" id="tour-btn" type="button">Start</button></div></div>
 <div class="st-row"><div class="st-l"><b>Help &amp; docs</b><small>Guides, privacy and troubleshooting.</small></div><div class="st-c"><a class="btn sm" href="help.html" target="_blank" rel="noopener">Open ↗</a></div></div>
-<div class="st-row st-inst"><div class="st-l"><b>Install as an app</b><small>Open Homeba$e in its own window, with its own icon.</small></div><div class="st-c"><button class="btn sm" id="install" type="button" hidden>Install</button></div></div>
+<div class="st-row st-inst"><div class="st-l"><b>Install as an app</b><small>Open Homebase in its own window, with its own icon.</small></div><div class="st-c"><button class="btn sm" id="install" type="button" hidden>Install</button></div></div>
 <div class="st-row"><div class="st-l"><b>Version</b><small><span id="st-news"></span></small></div><div class="st-c"><span class="st-vn" id="st-vn"></span></div></div>
 <div class="st-row betaonly"><div class="st-l"><b>You’re using the beta</b><small>New features before everyone else, with its own copy of your data.</small></div><div class="st-c"><a class="btn sm" href="../" target="_blank" rel="noopener">Open the regular app ↗</a></div></div>
     </div></section>
@@ -1363,7 +1363,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <script>
 {
-const BETA=document.documentElement.classList.contains('beta'),APP_NAME=BETA?'Homeba$e Beta':'Homeba$e'; // the beta lives in /beta/
+const BETA=document.documentElement.classList.contains('beta'),APP_NAME=BETA?'Homebase Beta':'Homebase'; // the beta lives in /beta/
 const DATA_FILE=BETA?'homebase-beta.json':'homebase.json',IDB_NAME=BETA?'homebase-beta':'homebase'; // the beta keeps its own copy of your data, so a half-finished version can't touch the real thing
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2083,14 +2083,14 @@ function searchTx(i){
 const SUGG=['Where did most of my money go this month?','How much should I pay each month to clear my 0% promos on time?','Which subscriptions could I cut, and how much would I save?','How does my dining out compare month to month?'];
 function rChatEmpty(){
   const log=$('#ask-log');if(!log||S.chat.length)return;
-  log.innerHTML=S.sample?`<div class="cempty"><span class="ibox">${icon('chat')}</span><b style="color:var(--ink)">Ask about your money</b><span>Answers use your real transactions, bills and debts.</span><div class="chips">${SUGG.map(q=>`<button data-sugg="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`:(LOCAL?aiConnectHtml():`<div class="cempty"><span>Chat needs Homeba$e open inside Claude.</span></div>`);
+  log.innerHTML=S.sample?`<div class="cempty"><span class="ibox">${icon('chat')}</span><b style="color:var(--ink)">Ask about your money</b><span>Answers use your real transactions, bills and debts.</span><div class="chips">${SUGG.map(q=>`<button data-sugg="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`:(LOCAL?aiConnectHtml():`<div class="cempty"><span>Chat needs Homebase open inside Claude.</span></div>`);
   $('#ask-q').disabled=!S.sample;$('#ask-go').disabled=!S.sample;
 }
 function bubble(cls,text){const d=document.createElement('div');d.className='bub '+cls;d.textContent=text;const log=$('#ask-log');log.querySelector('.cempty')?.remove();log.append(d);log.scrollTop=log.scrollHeight;return d}
 async function ask(qq){
   const q=(qq||$('#ask-q').value).trim();if(!q||!S.sample||S.asking)return;
   const ms=months();S.asking=true;$('#ask-go').disabled=true;
-  const intro=S.chat.length?'':`You answer questions about the person's own finances in their Homeba$e app, using the tools to look up real figures first. Today is ${TODAY}. Months with data: ${ms.join(', ')}.${(S.cfg.aiNotes||[]).length?' Notes: '+S.cfg.aiNotes.join(' '):''} Category ids: ${S.cfg.cats.map(c=>c.id+'='+c.n).join('; ')}. Amounts are negative for money out. Answer in plain text with no markdown, under 150 words. You are not a financial advisor.\n\nQuestion: `;
+  const intro=S.chat.length?'':`You answer questions about the person's own finances in their Homebase app, using the tools to look up real figures first. Today is ${TODAY}. Months with data: ${ms.join(', ')}.${(S.cfg.aiNotes||[]).length?' Notes: '+S.cfg.aiNotes.join(' '):''} Category ids: ${S.cfg.cats.map(c=>c.id+'='+c.n).join('; ')}. Amounts are negative for money out. Answer in plain text with no markdown, under 150 words. You are not a financial advisor.\n\nQuestion: `;
   S.chat.push({role:'user',content:intro+q});$('#ask-q').value='';
   bubble('me',q);const out=bubble('ai wait','Thinking…');$('#ask-new').hidden=false;
   const tools=[
@@ -2683,7 +2683,7 @@ function rImport(){
   const maybe=I.maybe||[];
   const canRedo=(I.drafts||[]).some(d=>d.layout||d.ofx||d.knownFmt);
   el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Money in ${cents(tot.inn)}, money out ${cents(tot.out)}. Check the categories, then save.</p>
-  ${maybe.length?`<div class="impdups"><h3>Possible duplicates</h3><p class="mute">These look close to transactions already in Homeba$e. Keep a line if it is a new purchase, or skip it if it is the same one.</p>${maybe.map((m,i)=>`<div class="impdup"><div><b>${esc(dLabel(m.row.d))}</b> ${esc(m.row.s)} · ${esc(cents(m.row.a))}${m.keep?'':' · skipped'}</div><div class="mute">Already here: ${esc(dLabel(m.existing.d))} ${esc(m.existing.s)} · ${esc(cents(m.existing.a))}</div><div class="dupacts"><button class="btn${m.keep?' pri':''}" type="button" data-dup="${i}" data-v="keep">Keep</button><button class="btn${m.keep?'':' pri'}" type="button" data-dup="${i}" data-v="skip">Skip</button></div></div>`).join('')}</div>`:''}
+  ${maybe.length?`<div class="impdups"><h3>Possible duplicates</h3><p class="mute">These look close to transactions already in Homebase. Keep a line if it is a new purchase, or skip it if it is the same one.</p>${maybe.map((m,i)=>`<div class="impdup"><div><b>${esc(dLabel(m.row.d))}</b> ${esc(m.row.s)} · ${esc(cents(m.row.a))}${m.keep?'':' · skipped'}</div><div class="mute">Already here: ${esc(dLabel(m.existing.d))} ${esc(m.existing.s)} · ${esc(cents(m.existing.a))}</div><div class="dupacts"><button class="btn${m.keep?' pri':''}" type="button" data-dup="${i}" data-v="keep">Keep</button><button class="btn${m.keep?'':' pri'}" type="button" data-dup="${i}" data-v="skip">Skip</button></div></div>`).join('')}</div>`:''}
   ${unread.length?`<details class="impunread"><summary>${unread.length} line${unread.length===1?'':'s'} could not be read</summary><ul>${unread.map(u=>`<li>${esc(u.d||'')} ${esc(u.s||'')} — ${esc(u.why||'Could not read')}</li>`).join('')}</ul></details>`:''}
   <div class="line"><button class="btn pri" id="imp-save" ${I.files.some(f=>f.exp)?'':'disabled'}>${I.add.length||I.enrich.length?`Save ${I.add.length+I.enrich.length} changes`:'Mark as up to date'}</button>${unk&&S.sample?`<button class="btn" id="imp-ai">Ask ${AI_NAME} to categorize the ${unk} unknown</button>`:''}<button class="btn" id="imp-x">Cancel</button></div>
   ${canRedo?`<p style="margin:0"><button class="btn quiet" type="button" id="imp-redo">Change how this file was read</button></p>`:''}
@@ -2978,7 +2978,7 @@ function rSettings(){
   const c=aiCfg(),nm=c.prov==='openai'?'OpenAI':'Google Gemini';
   $('#st-ai').innerHTML=c.key?`<span class="st-ok">${icon('check','s')}AI is on, using ${esc(nm)}.</span>`:`<span class="st-off">AI is off. Add a key to turn on Insights, chat and payoff suggestions.</span>`;
   const who=S.gname||(S.me&&S.me.name)||'';
-  $('#st-store').textContent=S.demo?'The demo uses made-up data. Nothing you change is saved.':S.drive?`A private Homeba$e folder in your Google Drive${who?` (${who})`:''}. Your other devices open the same data when you sign in.`:LOCAL?'This browser on this computer. Nothing is uploaded, so download a backup now and then.':'Your Claude account.';
+  $('#st-store').textContent=S.demo?'The demo uses made-up data. Nothing you change is saved.':S.drive?`A private Homebase folder in your Google Drive${who?` (${who})`:''}. Your other devices open the same data when you sign in.`:LOCAL?'This browser on this computer. Nothing is uploaded, so download a backup now and then.':'Your Claude account.';
   $('#st-store-a').innerHTML=S.demo?'':S.drive?'<button class="btn sm" type="button" id="st-out">Sign out</button>':DRIVE_ON?'<button class="btn sm pri" type="button" id="st-in">Sign in with Google</button>':'';
   $('#st-find-row').hidden=BETA;
   const cf=(S.cfg&&S.cfg.sf)||{};
@@ -3054,7 +3054,7 @@ function rRules(){
     return `<li class="cm-r rl-r" data-rl="${i}"><div><b class="pat">${esc(rl[0])}</b> <span class="to">→ <b>${esc(C(rl[1]).n)}</b></span><small>${who(rl)}${rl[3]==='-'?'Money out only · ':rl[3]==='+'?'Money in only · ':''}${hits.length?`${hits.length} past transaction${hits.length===1?'':'s'}`:'No past transactions'}${off?` · ${off} in other categories <button class="linkbtn" type="button" data-rl-apply="${i}">Sort ${off===1?'it':'them'} this way</button>`:''}</small></div><button class="ebtn" type="button" data-rl-edit="${i}" aria-label="Edit rule" title="Edit">${PENCIL}</button>${i>0?`<button class="ebtn" type="button" data-rl-up="${i}" aria-label="Move up" title="Check this rule earlier">↑</button>`:''}</li>`}).join('');
   const unc=all.filter(r=>(r.c||'other')==='other'&&rule(r.s,r.a,r.k)[0]!=='other').length;
   $('#rl').innerHTML=`<div class="cm-top"><h2 id="rl-t">Sorting rules</h2><button class="iconbtn" type="button" data-rl-close aria-label="Close">${XIC}</button></div>
-    <p class="mute" style="margin:0">New imports and bank syncs are sorted by these rules, checked top to bottom: the first match wins. When you change a transaction's category, Homeba$e offers to add a rule so the next one sorts itself. Card payments are always treated as transfers.</p>
+    <p class="mute" style="margin:0">New imports and bank syncs are sorted by these rules, checked top to bottom: the first match wins. When you change a transaction's category, Homebase offers to add a rule so the next one sorts itself. Card payments are always treated as transfers.</p>
     <div class="cm-tools"><input id="rl-q" type="search" placeholder="Find a rule" value="${esc(RM.q||'')}" autocomplete="off" aria-label="Find a rule"><button class="btn" type="button" data-rl-add>+ Add a rule</button></div>
     ${unc?`<p class="plnow" style="margin:0">${icon('flag','s')}<span>${unc} uncategorized transaction${unc===1?' matches':'s match'} a rule. <button class="linkbtn" type="button" data-rl-unc>Sort ${unc===1?'it':'them'} now</button></span></p>`:''}
     <ul class="rl-l">${RM.add?form(-1,['',RM.addc||'other','','']):''}${rows||`<li class="cm-empty">${q?`No rules match “${esc(RM.q)}”.`:'No rules yet.'}</li>`}</ul>`;
@@ -3211,7 +3211,7 @@ async function gUpgrade(){
     toast(useLocal?'Signed in. Your data is now saved to your Google Drive.':'Signed in. Showing the data in your Google Drive.');
   };
   if(remote['cfg/main']&&local['cfg/main']){
-    sheet2(`<h2 style="margin:0">Which data should Homeba$e use?</h2><p class="mute" style="margin:0">Your Google Drive already has Homeba$e data, and this browser has some too.</p>
+    sheet2(`<h2 style="margin:0">Which data should Homebase use?</h2><p class="mute" style="margin:0">Your Google Drive already has Homebase data, and this browser has some too.</p>
       <div class="choices" style="margin:4px 0 0"><button class="choice" type="button" id="up-drive"><span class="ci">${G_ICON}</span><span class="ct"><h3>Use my Google Drive data</h3><p>This browser's copy stays here, untouched.</p></span></button>
       <button class="choice" type="button" id="up-local"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Replace it with this browser's data</h3><p>Copies what's in this browser to your Drive.</p></span></button></div>
       <div class="line" style="margin:0"><button class="btn" type="button" data-x>Cancel</button></div>`,()=>{});
@@ -3341,7 +3341,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-bill-edit]
 /* ---------- guided tour with callouts ---------- */
 const HELP_URL='help.html';
 const TOUR=[
-  {t:'Welcome to Homeba$e',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
+  {t:'Welcome to Homebase',x:'A quick tour of the main parts, about a minute. Use the buttons or your arrow keys. You can replay it any time from Settings.'},
   {sel:'#tabs',ph:'#menu',t:'Sections',x:'Overview, Spending, Transactions, Bills, Debts, Payoff plan and Budgets live here. On a phone, tap the logo at the top left to open them.'},
   {sel:'.mon',ph:'#mon-btn',t:'Pick a month',x:'Everything on screen follows the month you choose here.'},
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
@@ -3396,7 +3396,7 @@ function endTour(){TI=-1;$('#tour').hidden=true;document.body.classList.remove('
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.2.0',APP_NEWS='A new logo, and eight themes for the menu and background, from Snowfall to Sunset. Pick one in Settings under General. The version number is now at the bottom of the menu.';
+const APP_VER='2.2.0',APP_NEWS='A new logo, a simpler name (Homebase), and eight themes, from Snowfall to Sunset. Pick one in Settings under General. The version number is now at the bottom of the menu.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -3474,8 +3474,8 @@ function saveLocalSettings(){
   aiVerify({prov,key}).then(v=>toast(v==='ok'?'Your key works. Insights and chat use '+nm+' now.':v==='bad'?'That key didn\'t work with '+nm+'. Check it and the service, then save again.':'Saved. Couldn\'t reach '+nm+' to check the key right now.'));
 }
 async function restoreBackup(file){
-  let b;try{b=JSON.parse(await file.text())}catch(e){toast('That file isn\'t a Homeba$e backup.');return}
-  if(!b||!b.cfg||!Array.isArray(b.cfg.cats)||!b.tx){toast('That file isn\'t a Homeba$e backup.');return}
+  let b;try{b=JSON.parse(await file.text())}catch(e){toast('That file isn\'t a Homebase backup.');return}
+  if(!b||!b.cfg||!Array.isArray(b.cfg.cats)||!b.tx){toast('That file isn\'t a Homebase backup.');return}
   if(!R.cfg){toast('Still loading — try again in a moment.');return}
   sheet2(`<h2 style="margin:0">Restore this backup?</h2><p class="mute" style="margin:0">It has ${Object.keys(b.tx).length} months of transactions. Your settings, budgets and debts are replaced with the backup's, and each month in it replaces the same month here.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Restore</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
     $('#sheet2').hidden=true;applyBackup(b,'Backup restored.');
@@ -3511,15 +3511,15 @@ async function findNewer(){
   const here=copyInfo(cur)||{last:'',n:0},src=[];let missed=false;
   if(S.drive)src.push(['Beta, in your Google Drive',()=>driveRead('homebase-beta.json').then(r=>r.docs)]);
   src.push(['Beta, in this browser only',()=>readBrowserDocs('homebase-beta')]);
-  if(S.drive)src.push(['Homeba$e, in this browser only',()=>readBrowserDocs('homebase')]);
+  if(S.drive)src.push(['Homebase, in this browser only',()=>readBrowserDocs('homebase')]);
   const found=[];
   for(const [name,get] of src){try{const i=copyInfo(await get());if(i&&i.n)found.push({name,...i})}catch(e){if(e&&e.code)missed=true}}
   found.sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:b.n-a.n);
   $('#toast').hidden=true;
   const line=i=>`${i.n.toLocaleString('en-US')} transaction${i.n===1?'':'s'}${i.last?`, through ${esc(fullDate(i.last))}`:''}`;
-  sheet2(`<div class="cm-top"><h2 style="margin:0">Your copies of Homeba$e data</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
+  sheet2(`<div class="cm-top"><h2 style="margin:0">Your copies of Homebase data</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
     <p class="mute" style="margin:0"><b style="color:var(--ink);font-weight:600">This app now:</b> ${line(here)}.</p>
-    ${found.length?`<div class="choices" style="margin:4px 0 0">${found.map((f,i)=>`<button class="choice" type="button" data-copy="${i}"><span class="ct"><h3>${esc(f.name)}${f.last>here.last?' <span class="tag sky">Newer</span>':''}</h3><p>${line(f)}</p></span><span class="arr" aria-hidden="true">›</span></button>`).join('')}</div>`:'<p style="margin:0">No other copies found here. If you used Homeba$e on another device without signing in, open it there and download a backup.</p>'}
+    ${found.length?`<div class="choices" style="margin:4px 0 0">${found.map((f,i)=>`<button class="choice" type="button" data-copy="${i}"><span class="ct"><h3>${esc(f.name)}${f.last>here.last?' <span class="tag sky">Newer</span>':''}</h3><p>${line(f)}</p></span><span class="arr" aria-hidden="true">›</span></button>`).join('')}</div>`:'<p style="margin:0">No other copies found here. If you used Homebase on another device without signing in, open it there and download a backup.</p>'}
     ${missed?'<p class="hint" style="margin:0">One copy couldn\'t be read. Sign in to Google again and try once more.</p>':''}`,()=>{});
   $$('#sheet2 [data-copy]').forEach(b=>b.onclick=()=>useCopy(found[+b.dataset.copy],here,line));
 }
@@ -3539,11 +3539,11 @@ function useCopy(f,here,line){
 }
 async function betaCopy(){
   if(!BETA||S.demo)return;if(!R.cfg){toast('Still loading — try again in a moment.');return}
-  let docs;try{docs=await readRegularDocs()}catch(e){toast(e&&e.code==='auth'?'Sign in to Google again, then try once more.':'Couldn\'t read your regular Homeba$e data.');return}
+  let docs;try{docs=await readRegularDocs()}catch(e){toast(e&&e.code==='auth'?'Sign in to Google again, then try once more.':'Couldn\'t read your regular Homebase data.');return}
   const cfg=docs['cfg/main'],tx={},ins={};
   for(const [k,v] of Object.entries(docs)){const m=k.slice(3);if(k.startsWith('tx/')&&v)tx[m]=[...(v.rows||[]),...(v.more||[])];if(k.startsWith('ins/')&&v)ins[m]=v}
-  if(!cfg||!Array.isArray(cfg.cats)){toast(`No data found in your regular Homeba$e ${S.drive?'on this Google account':'in this browser'}.`);return}
-  sheet2(`<h2 style="margin:0">Copy your data into the beta?</h2><p class="mute" style="margin:0">Brings in a copy of your regular Homeba$e data: ${Object.keys(tx).length} months of transactions plus your budgets, accounts, debts and bills. Your regular data isn't changed, and changes you make here stay in the beta. Anything already in the beta is replaced month by month.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Copy my data</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
+  if(!cfg||!Array.isArray(cfg.cats)){toast(`No data found in your regular Homebase ${S.drive?'on this Google account':'in this browser'}.`);return}
+  sheet2(`<h2 style="margin:0">Copy your data into the beta?</h2><p class="mute" style="margin:0">Brings in a copy of your regular Homebase data: ${Object.keys(tx).length} months of transactions plus your budgets, accounts, debts and bills. Your regular data isn't changed, and changes you make here stay in the beta. Anything already in the beta is replaced month by month.</p><div class="line" style="margin:0"><button class="btn pri" type="submit">Copy my data</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
     $('#sheet2').hidden=true;applyBackup({cfg,tx,ins},'Your data is copied into the beta.');
   });
 }
@@ -3560,8 +3560,8 @@ let G_FORCE=false;
 const APP_URL='https://c8creative.github.io/Homebase/';
 function iosHelp(){
   sheet2(`<div class="cm-top"><h2 style="margin:0">Sign in from Safari on iPhone and iPad</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
-  <p class="mute" style="margin:0">Google doesn't allow sign-in inside apps added to the Home Screen on iPhone and iPad, so Homeba$e can't open your Drive from here. Your data is safe in your Drive.</p>
-  <ol class="ios-steps"><li>Open <b>Safari</b>, go to <b>c8creative.github.io/Homebase</b> and sign in there.</li><li>To keep an icon, delete this one. Then in Safari tap <b>Share → Add to Home Screen</b>, turn off <b>Open as Web App</b> and tap <b>Add</b>. The new icon opens Homeba$e in Safari, where sign-in works.</li></ol>
+  <p class="mute" style="margin:0">Google doesn't allow sign-in inside apps added to the Home Screen on iPhone and iPad, so Homebase can't open your Drive from here. Your data is safe in your Drive.</p>
+  <ol class="ios-steps"><li>Open <b>Safari</b>, go to <b>c8creative.github.io/Homebase</b> and sign in there.</li><li>To keep an icon, delete this one. Then in Safari tap <b>Share → Add to Home Screen</b>, turn off <b>Open as Web App</b> and tap <b>Add</b>. The new icon opens Homebase in Safari, where sign-in works.</li></ol>
   <div class="line" style="margin:0"><button class="btn pri" type="button" id="ios-copy">Copy link</button><button class="linkbtn" type="button" id="ios-try" style="margin-left:auto">Try signing in anyway</button></div>`,()=>{});
   $('#ios-copy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(APP_URL):Promise.reject()).then(()=>toast('Link copied. Paste it into Safari.'),()=>toast('Open Safari and go to c8creative.github.io/Homebase'))};
   $('#ios-try').onclick=()=>{G_FORCE=true;$('#sheet2').hidden=true;toast('OK. Tap the Google button again.')};
@@ -3573,7 +3573,7 @@ function gSignIn(){ // must run from a click: it opens Google's sign-in window
   if(IOS_APP&&!G_FORCE){iosHelp();return Promise.reject({code:'ios'})}
   return gisLoad().then(()=>new Promise((ok,no)=>{
     const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:GSCOPE,
-      callback:r=>{if(r&&r.access_token&&google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/drive.appdata')){GD.tok=r.access_token;GD.exp=Date.now()+(+r.expires_in||3600)*1000;ok(GD.tok)}else no({code:'denied',message:'Homeba$e needs access to its own app folder in your Drive to save your data.'})},
+      callback:r=>{if(r&&r.access_token&&google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/drive.appdata')){GD.tok=r.access_token;GD.exp=Date.now()+(+r.expires_in||3600)*1000;ok(GD.tok)}else no({code:'denied',message:'Homebase needs access to its own app folder in your Drive to save your data.'})},
       error_callback:e=>no({code:(e&&e.type)||'closed',message:'Sign-in was closed before it finished.'})});
     c.requestAccessToken({prompt:''});
   }));
@@ -3586,7 +3586,7 @@ async function gfetch(url,opt={}){
   if(!r.ok)throw {code:'drive',message:'Google Drive answered '+r.status};
   return r;
 }
-async function driveRead(name){ // {id, docs} of one data file in Homeba$e's Drive folder
+async function driveRead(name){ // {id, docs} of one data file in Homebase's Drive folder
   const q=encodeURIComponent(`name='${name}'`);
   const j=await (await gfetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,modifiedTime)&orderBy=modifiedTime%20desc&pageSize=5`)).json();
   const f=(j.files||[])[0];if(!f)return {id:null,docs:{}};
@@ -3621,8 +3621,8 @@ function driveChooser(has){driveGateHTML.cur=()=>driveChooser(has);
   driveGateHTML(`<h1>Welcome to Homeba<span style="color:var(--sky)">$</span>e</h1>
   <p class="mute gate-sub">${has?'This browser already has a budget. Choose where to keep it.':'Your money dashboard. Choose where your data lives; you can move it later with a backup.'}</p>
   <div class="choices two">
-    <div class="choice pri cw"><span class="ci">${G_ICON}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-in" aria-describedby="g-in-d">Sign in with Google</button> <span class="tag sky">Recommended</span></h3><p><span id="g-in-d">${has?'Moves this budget into your own Google Drive.':'Saved privately to your own Google Drive.'}</span>${hintHTML('g-in-h',has?'Moves this budget into a private, hidden Homeba$e folder in your own Google Drive. It then works on all your devices, and only you can open it. Homeba$e can\'t see your other Drive files.':'Your data is saved in a private, hidden Homeba$e folder in your own Google Drive. It follows you to every device where you sign in, and only you can open it. Homeba$e can\'t see your other Drive files.','help.html#privacy','How your data stays private')}</p></span><span class="arr" aria-hidden="true">›</span></div>
-    <div class="choice cw"><span class="ci">${icon('lock')}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-local" aria-describedby="g-local-d">${has?'Keep it in this browser only':'Use without an account'}</button></h3><p><span id="g-local-d">${has?'Stays on this computer. Nothing is uploaded.':'Stays in this browser. Nothing is uploaded.'}</span>${hintHTML('g-local-h',has?'Your budget stays in this browser on this computer, and nothing is uploaded. Download a backup now and then. You can sign in with Google later from the account menu.':'Everything stays in this browser on this computer, and nothing is uploaded. It won\'t follow you to other devices, so download a backup now and then. You can sign in with Google later from the account menu.','help.html#ways','Ways to use Homeba$e')}</p></span><span class="arr" aria-hidden="true">›</span></div>
+    <div class="choice pri cw"><span class="ci">${G_ICON}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-in" aria-describedby="g-in-d">Sign in with Google</button> <span class="tag sky">Recommended</span></h3><p><span id="g-in-d">${has?'Moves this budget into your own Google Drive.':'Saved privately to your own Google Drive.'}</span>${hintHTML('g-in-h',has?'Moves this budget into a private, hidden Homebase folder in your own Google Drive. It then works on all your devices, and only you can open it. Homebase can\'t see your other Drive files.':'Your data is saved in a private, hidden Homebase folder in your own Google Drive. It follows you to every device where you sign in, and only you can open it. Homebase can\'t see your other Drive files.','help.html#privacy','How your data stays private')}</p></span><span class="arr" aria-hidden="true">›</span></div>
+    <div class="choice cw"><span class="ci">${icon('lock')}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-local" aria-describedby="g-local-d">${has?'Keep it in this browser only':'Use without an account'}</button></h3><p><span id="g-local-d">${has?'Stays on this computer. Nothing is uploaded.':'Stays in this browser. Nothing is uploaded.'}</span>${hintHTML('g-local-h',has?'Your budget stays in this browser on this computer, and nothing is uploaded. Download a backup now and then. You can sign in with Google later from the account menu.':'Everything stays in this browser on this computer, and nothing is uploaded. It won\'t follow you to other devices, so download a backup now and then. You can sign in with Google later from the account menu.','help.html#ways','Ways to use Homebase')}</p></span><span class="arr" aria-hidden="true">›</span></div>
   </div>
   ${iosNote()}<p class="gate-foot"><a href="help.html#privacy" target="_blank" rel="noopener">How your data stays private</a></p>`);
   $('#g-in').onclick=has?async()=>{try{await gSignIn()}catch(e){gErr(e);return}
@@ -3632,7 +3632,7 @@ function driveChooser(has){driveGateHTML.cur=()=>driveChooser(has);
 function driveSignin(){driveGateHTML.cur=driveSignin;
   const n=LS.get('mt.gname');
   driveGateHTML(`<h1>Welcome back${n?', '+esc(n):''}</h1>
-  <p class="mute gate-sub">Your Homeba$e data is in your Google Drive.</p>
+  <p class="mute gate-sub">Your Homebase data is in your Google Drive.</p>
   <button class="choice pri wide" type="button" id="g-in"><span class="ci">${G_ICON}</span><span class="ct"><h3>Continue with Google</h3><p>Opens your data from your Google Drive.</p></span><span class="arr" aria-hidden="true">›</span></button>
   ${iosNote()}<p class="gate-foot"><button class="linkbtn" type="button" id="g-local">Use this browser only instead</button></p>`);
   $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');LS.set('mt.chose','1');startReal().then(rChrome)};
@@ -3870,10 +3870,10 @@ function starterCfg(){
 function showOnboard(){setGate(showOnboard);
   $$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';
   const o=$('#onb');o.hidden=false;
-  const where=S.drive?'Saved to a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?'Saved in this browser on this computer. Nothing is uploaded.':'Saved to your Claude account. Nobody else who uses Homeba$e can see it.';
+  const where=S.drive?'Saved to a private Homebase folder in your own Google Drive. Only you can open it.':LOCAL?'Saved in this browser on this computer. Nothing is uploaded.':'Saved to your Claude account. Nobody else who uses Homebase can see it.';
   o.innerHTML=`<h1>${S.drive||LOCAL?'Set up your budget':'Welcome to Homeba<span style="color:var(--sky)">$</span>e'}</h1>
   <p class="mute gate-sub">${where}</p>
-  ${BETA?`<button class="choice pri wide" type="button" id="onb-copy"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Copy my data from Homeba$e</h3><p>The beta keeps its own copy of your data, so you can try new features without touching your regular app. Bring in a fresh copy any time from Settings → Data &amp; backups.</p></span><span class="arr" aria-hidden="true">›</span></button>`:''}
+  ${BETA?`<button class="choice pri wide" type="button" id="onb-copy"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Copy my data from Homebase</h3><p>The beta keeps its own copy of your data, so you can try new features without touching your regular app. Bring in a fresh copy any time from Settings → Data &amp; backups.</p></span><span class="arr" aria-hidden="true">›</span></button>`:''}
   <button class="choice${BETA?'':' pri'} wide" type="button" id="onb-go"${BETA?' style="margin-top:12px"':''}><span class="ci">${icon('bag')}</span><span class="ct"><h3>${BETA?'Start fresh instead':'Start my budget'}</h3><p>Creates spending categories and sorting rules. Next you'll import transactions, add your cards and loans${LOCAL?', and can connect Gemini for AI insights':''}.</p></span><span class="arr" aria-hidden="true">›</span></button>
   <p class="gate-or">Not ready yet?</p>
   <div class="choices three">
@@ -4009,7 +4009,7 @@ function rAccounts(){
   const list=accounts(),G2={bank:'Banking & cards',loan:'Loans',check:'Cross-check',other:'Other'};
   const by={};for(const a of list)(by[a.grp||'other']=by[a.grp||'other']||[]).push(a);
   const stale=list.filter(a=>{const x=accState(a);return x.st[1]!=='ok'}).length;
-  $('#ac-p').textContent=`${list.length} accounts feed Homeba$e. ${stale?`${stale} could use a refresh.`:'Everything is up to date.'} Sign-in links open the lender's site in a new tab.`;
+  $('#ac-p').textContent=`${list.length} accounts feed Homebase. ${stale?`${stale} could use a refresh.`:'Everything is up to date.'} Sign-in links open the lender's site in a new tab.`;
   const nsf=list.filter(a=>a.src==='sfin').length;
   $('#ac-tiles').innerHTML=list.length?tileH('bank',String(list.length),'accounts')+tileH('check',String(list.length-stale),'up to date')+tileH('clock',String(stale),stale===1?'needs an update':'need an update',stale?'warn':'')+(sfURL()||nsf?tileH('repeat',String(nsf),'synced by SimpleFIN'):tileH('card',String(list.filter(a=>a.debt).length),'cards & loans')):'';
   $('#ac-list').innerHTML=(Object.entries(by).map(([g,arr])=>panel('ac-'+g,G2[g]||g,`${arr.length}`,arr.map(a=>{const x=accState(a);return `<details class="dcard" data-aid="${esc(a.id)}"><summary class="acc"><span class="ibox">${icon(accIcon(a))}</span><div><h3 style="font-size:17px;font-weight:600;margin:0">${esc(a.n)}</h3><div class="bdgs">${bdg(x.st[0],x.st[1],x.st[2])}${bdg(a.type||'','dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3" style="font-size:18px">${x.d?money(x.d.bal):x.rows.length?x.rows.length+'<small>transactions</small>':''}</div><i class="chev"></i></summary>
@@ -4119,15 +4119,15 @@ function sfSuggest(s,taken){
     if(sc>bs){bs=sc;best=a}}
   return bs>=4?best:null;
 }
-function sfMatch(list){ // pair each SimpleFIN account with a Homeba$e account, a new one, or none
+function sfMatch(list){ // pair each SimpleFIN account with a Homebase account, a new one, or none
   const taken=new Set(list.filter(s=>s.map&&s.map!=='skip'&&s.map!=='new').map(s=>s.map)),opts=accounts().filter(a=>a.grp!=='check');
   const pick=list.map(s=>{if(s.map)return s.map;const g=sfSuggest(s,taken);if(g){taken.add(g.id);return g.id}return 'new'});
   const KN={checking:'checking',savings:'savings',card:'card',loan:'loan'};
-  sheet2(`<h2 style="margin:0">Match your SimpleFIN accounts</h2><p class="mute" style="margin:0">Pick the Homeba$e account each one feeds. Checking and cards you import bring in transactions and balances; loans and other cards bring in balances.</p>
+  sheet2(`<h2 style="margin:0">Match your SimpleFIN accounts</h2><p class="mute" style="margin:0">Pick the Homebase account each one feeds. Checking and cards you import bring in transactions and balances; loans and other cards bring in balances.</p>
     <div class="sfm">${list.map((s,i)=>`<label><span><b>${esc(s.n)}</b><small>${esc(s.org||'')}${s.org?' · ':''}${money(s.bal)} · looks like a ${KN[s.kind]||'account'}</small></span><select name="m${i}"><option value="skip"${pick[i]==='skip'?' selected':''}>Don't use</option><option value="new"${pick[i]==='new'?' selected':''}>Add as a new account</option>${opts.map(a=>`<option value="${esc(a.id)}"${pick[i]===a.id?' selected':''}>${esc(a.n)}</option>`).join('')}</select></label>`).join('')}</div>
     <div class="line" style="margin:0"><button class="btn pri" type="submit">Save and sync</button><button class="btn" type="button" data-x>Cancel</button></div>`,async fd=>{
       const maps=list.map((s,i)=>fd.get('m'+i)),used=maps.filter(m=>m&&m!=='skip'&&m!=='new');
-      if(new Set(used).size!==used.length){toast('Two SimpleFIN accounts point at the same Homeba$e account. Pick one for each.');return}
+      if(new Set(used).size!==used.length){toast('Two SimpleFIN accounts point at the same Homebase account. Pick one for each.');return}
       let accs=accounts().map(a=>({...a})),debts=[...(S.cfg.debts||[])];
       for(const a of accs)if(a.src==='sfin'&&!used.includes(a.id)){a.src=a.src0||(a.k?'csv':'read');delete a.src0} // no longer synced: back to how it was
       const out=list.map((s,i)=>{let m=maps[i];
@@ -4184,7 +4184,7 @@ async function sfSync(o={}){
   SF.busy=false;render();
 }
 function sfUnlink(){
-  sheet2(`<h2 style="margin:0">Unlink SimpleFIN?</h2><p class="mute" style="margin:0">Homeba$e stops syncing and forgets its access link. Everything already brought in stays. To fully revoke access, also delete the Homeba$e connection in SimpleFIN Bridge.</p><div class="line" style="margin:0"><button class="btn danger" type="submit">Unlink</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
+  sheet2(`<h2 style="margin:0">Unlink SimpleFIN?</h2><p class="mute" style="margin:0">Homebase stops syncing and forgets its access link. Everything already brought in stays. To fully revoke access, also delete the Homebase connection in SimpleFIN Bridge.</p><div class="line" style="margin:0"><button class="btn danger" type="submit">Unlink</button><button class="btn" type="button" data-x>Cancel</button></div>`,async()=>{
     $('#sheet2').hidden=true;try{localStorage.removeItem('mt.sf')}catch(e){}savePrefs();
     const accs=accounts().map(a=>{if(a.src!=='sfin')return a;const b={...a,src:a.src0||(a.k?'csv':'read')};delete b.src0;return b});
     try{await saveCfg({...S.cfg,accounts:accs,sf:{unlinked:TODAY}});render();toast('SimpleFIN unlinked.')}catch(e){}
@@ -4193,13 +4193,13 @@ function sfUnlink(){
 function sfPanel(){
   if(!LOCAL)return '';
   const cf=S.cfg.sf||{},on=!!sfURL();
-  if(!on)return panel('ac-sf','Automatic bank sync','Optional',`<p style="margin-top:0">Link your banks through <b>SimpleFIN Bridge</b> and Homeba$e brings in new transactions and balances once a day, so you don't have to export CSVs for the accounts it supports. SimpleFIN is read-only (it can't move money), you never give Homeba$e your bank passwords, and it costs about $15 a year, paid to SimpleFIN.</p>
+  if(!on)return panel('ac-sf','Automatic bank sync','Optional',`<p style="margin-top:0">Link your banks through <b>SimpleFIN Bridge</b> and Homebase brings in new transactions and balances once a day, so you don't have to export CSVs for the accounts it supports. SimpleFIN is read-only (it can't move money), you never give Homebase your bank passwords, and it costs about $15 a year, paid to SimpleFIN.</p>
     <ol class="sfsteps"><li><a href="${SF_START}" target="_blank" rel="noopener noreferrer">Sign up at SimpleFIN Bridge ↗</a> and connect your banks there.</li><li>Create a setup token for a new app and copy it.</li><li>Paste it here and tap Link.</li></ol>
     ${S.demo?'<p class="hint">Bank sync isn\'t available in the demo.</p>':`<div class="line sfl"><input id="sf-tok" placeholder="Setup token" autocomplete="off" spellcheck="false" aria-label="SimpleFIN setup token"><button class="btn pri" type="button" id="sf-link">Link</button></div>`}
-    <p class="hint">The access link SimpleFIN gives Homeba$e stays in this browser${S.drive?' and your own Google Drive':''}, like your AI key, and isn't in downloaded backups. <a href="help.html#banksync" target="_blank" rel="noopener">How bank sync works</a></p>`,'',false,'repeat');
+    <p class="hint">The access link SimpleFIN gives Homebase stays in this browser${S.drive?' and your own Google Drive':''}, like your AI key, and isn't in downloaded backups. <a href="help.html#banksync" target="_blank" rel="noopener">How bank sync works</a></p>`,'',false,'repeat');
   const list=cf.accts||[],used=list.filter(s=>s.map&&s.map!=='skip').length,un=list.filter(s=>!s.map).length,ago=cf.at?Math.round((Date.now()-Date.parse(cf.at))/36e5):null;
   const when=cf.at?(ago<1?'less than an hour ago':ago<24?`${ago} hour${ago===1?'':'s'} ago`:dLabel(cf.at.slice(0,10))):'not yet';
-  return panel('ac-sf','Automatic bank sync',SF.busy?'Syncing…':`Last sync ${when}`,`<p style="margin-top:0">${icon('check','s')} Linked to SimpleFIN Bridge. ${list.length} account${list.length===1?'':'s'} there, ${used} feeding Homeba$e. It syncs once a day when you open Homeba$e${cf.got!=null&&cf.at?`; the last sync brought in ${cf.got} new transaction${cf.got===1?'':'s'}`:''}.</p>
+  return panel('ac-sf','Automatic bank sync',SF.busy?'Syncing…':`Last sync ${when}`,`<p style="margin-top:0">${icon('check','s')} Linked to SimpleFIN Bridge. ${list.length} account${list.length===1?'':'s'} there, ${used} feeding Homebase. It syncs once a day when you open Homebase${cf.got!=null&&cf.at?`; the last sync brought in ${cf.got} new transaction${cf.got===1?'':'s'}`:''}.</p>
     ${un?`<p class="plnow">${icon('flag','s')}<span>${un} account${un===1?' is':'s are'} new in SimpleFIN. <button class="linkbtn" type="button" id="sf-match">Match ${un===1?'it':'them'}</button></span></p>`:''}
     ${SF.err?`<p class="plnow" style="background:color-mix(in srgb,var(--pink) 10%,var(--bg))">${icon('warn','s')}<span>${esc(SF.err)}</span></p>`:''}
     ${(cf.errs||[]).length?`<div class="sferr"><b>Messages from SimpleFIN</b><ul>${cf.errs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><small>These usually mean a bank needs you to sign in again in SimpleFIN Bridge.</small></div>`:''}
@@ -4274,7 +4274,7 @@ function rChrome(){
   const syncTxt=$('#sync').textContent,ok=!syncTxt&&S.fresh.cfg;
   $('#sync-dot').classList.toggle('off',!ok&&!S.demo);$('#sync-state').textContent=S.demo?'Demo mode: sample data, changes aren\'t saved':S.drive?(GD.err?'Not saved yet — see the note below':GD.dirty||GD.saving?'Saving…':'All changes saved'):LOCAL?'':ok?'Synced and saved to your account':'Syncing…';
   $('#who-sub').textContent=S.demo?'Exploring the demo':S.drive?'Signed in with Google':LOCAL?'Saved in this browser':'Signed in with your Claude account';
-  $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homeba$e folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Settings → Data & backups.'):'Your data is private to your Claude account. Nobody else who uses Homeba$e can see it.';
+  $('#priv-txt').textContent=S.demo?'Everything here is made up for a pretend person. Nothing you change is saved.':S.drive?'Your data is saved in a private Homebase folder in your own Google Drive. Only you can open it.':LOCAL?(DRIVE_ON?'Right now your data is saved only in this browser on this computer. Sign in with Google to keep it in your own Google Drive and use it on your other devices.':'Your data stays in this browser on this computer. Download a backup now and then from Settings → Data & backups.'):'Your data is private to your Claude account. Nobody else who uses Homebase can see it.';
   $('#demo-btn .ml').textContent=S.demo?'Exit demo':'Explore demo';
   rFootLinks();{const sr=$('#sync-state');if(sr)sr.parentElement.hidden=!sr.textContent;}$('#gout').hidden=!S.drive;$('#gin-btn').hidden=!(DRIVE_ON&&!S.drive&&!S.demo);rHead();
   const li=S.cfg&&S.cfg.lastImport,lt=Object.values(S.tx).flat().reduce((a,r)=>r.d>a?r.d:a,'');

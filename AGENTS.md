@@ -1,9 +1,9 @@
-# Homeba$e: instructions for AI coding agents
+# Homebase: instructions for AI coding agents
 
-Homeba$e is a personal finance web app that real people use with real money data. Several AI tools work on it, so follow these rules and keep changes small.
+Homebase is a personal finance web app that real people use with real money data. Several AI tools work on it, so follow these rules and keep changes small.
 
 ## The objective: read this first
-**Homeba$e is a product that anyone can use for their own personal finances and banking.** Josh uses it too, but he is one user, not the specification. It will be free at first, with an optional monthly contribution.
+**Homebase is a product that anyone can use for their own personal finances and banking.** Josh uses it too, but he is one user, not the specification. It will be free at first, with an optional monthly contribution.
 
 Before you plan, build or review anything, check it against people who aren't Josh:
 - **Any bank or lender.** Never build for a named list. Work from what the data contains, ask the person when unsure, and never save a guess about whether money came in or went out, or which account it belongs to.
@@ -23,7 +23,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 ## Private data
 - This repository is public. Never commit bank data, balances, backups, CSV/OFX files, API keys or SimpleFIN tokens.
 - Test only with the built-in demo (made-up data). Don't ask for real data or sign in to anyone's Google, bank or SimpleFIN account.
-- Homeba$e has no server. Don't add analytics, tracking or anything that sends user data to a new place.
+- Homebase has no server. Don't add analytics, tracking or anything that sends user data to a new place.
 - Google access is limited to the app's own Drive folder (`drive.appdata`) and the basic profile. Don't add scopes.
 
 ## Code

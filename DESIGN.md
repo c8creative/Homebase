@@ -1,6 +1,6 @@
-# Homeba$e design guide
+# Homebase design guide
 
-The one source for how Homeba$e looks, behaves and reads. Every person and AI tool follows it. If the app and this guide disagree, say so; don't pick one quietly.
+The one source for how Homebase looks, behaves and reads. Every person and AI tool follows it. If the app and this guide disagree, say so; don't pick one quietly.
 
 **Who it's for:** anyone managing their own money, often on a phone, often new to budgeting, and wary of sharing financial data. Not one person's setup.
 
@@ -46,7 +46,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Light and dark | `--ink` | `--sky` |
 | Beta | `--ink` | `--ylfill` |
 
-- Beside the mark, the name is plain "Homebase" in one color. The mark already has the "$". In sentences, and as the installed app's name, it is still Homeba$e.
+- **The name is always written "Homebase", with no "$":** beside the mark, in sentences and as the installed app's name. Beside the mark it is one color. Only the drawing in the mark has a "$".
 - At 24 px and below, use the heavier cut (`icon-tab.png` and its dark and Beta versions).
 - One-color versions are all `--ink` or all white. No gradients, outlines or shadows on the mark.
 - App icons: white background in light mode, `#0a2540` in dark mode.
@@ -182,3 +182,4 @@ Remove a line when it's fixed.
 | 12/26/2026 | Toward debt is blue on bars and its main total |
 | 12/26/2026 | Red means over budget or needs action |
 | 12/26/2026 | New logo: home plate, roof and "$" in the guide's colors. The name beside it is plain "Homebase", because a second "$" is redundant |
+| 12/26/2026 | The name is "Homebase" everywhere, with no "$" in the word. The "$" stays in the logo mark |

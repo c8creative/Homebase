@@ -1,7 +1,7 @@
 {
- "name": "Homeba$e Beta",
- "short_name": "Homeba$e Beta",
- "description": "Beta of Homeba$e, the personal finance dashboard: try new features on your own data before they reach everyone.",
+ "name": "Homebase Beta",
+ "short_name": "Homebase Beta",
+ "description": "Beta of Homebase, the personal finance dashboard: try new features on your own data before they reach everyone.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
