@@ -21,7 +21,7 @@ There are no ads, no tracking and no Homebase server that holds your data.
 
 Not sure yet? **Explore the demo** shows the app with made-up data, and **Take the tour** walks through each part.
 
-**Link straight to the demo:** https://c8creative.github.io/Homebase/?demo. It opens in that tab only and leaves any saved budget alone. For someone new, `theme` (`light` or `dark`) and `style` (a theme such as `stars` or `ocean`) set the look, and a page name opens there: `?demo&theme=dark&style=ocean#spending`.
+**Link straight to the demo:** https://c8creative.github.io/Homebase/?demo. It opens in that tab only and leaves any saved budget alone. For someone new, `theme` (`light` or `dark`) and `style` (a theme such as `stars` or `ocean`) set the look, and a page name opens there: `?demo&theme=dark&style=ocean#spending`. Add `tour` to start the walkthrough: `?demo&tour`.
 
 ## Categories
 
