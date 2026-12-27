@@ -71,7 +71,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Labels on rows | Short status only. Green good, amber soon, red act now, gray neutral | badges |
 | Switch between views Two or three choices in one control. In a card heading on phones it takes its own row, split evenly | `.seg2` |
 | Meter row | One line to read: **name, amount, "of" budget, then a tag only if it needs attention** ("$18.50 over"). The meter goes under it. Never stack figures on the right. Used for spending, debt and card use on every page | `rowHead()`, `barRows()`, `goodRow()`, `.rh` |
-| Themes | Decoration for the menu and the page behind the cards, in light and dark. Never recolor cards, numbers, charts or status colors, because those carry meaning. Menu and page text stays at 4.5:1 or better over the art. Movement only shifts or fades whole layers, can be turned off, and stops when the device asks for less motion. Art is original and built in, with no downloads | `[data-style]`, `.fx`, `STYLES` |
+| Themes | Art for the menu and page background, with surfaces to match, in light and dark. Each theme sets its own page, card, raised, field, border and supporting-text colors, plus a matching accent (`--sky`) for links and buttons, so nothing keeps the default navy on a purple or teal page. Never change money, status or chart colors, because those carry meaning: data uses the fixed `--blue`, not `--sky`. The logo keeps its own colors. No element sits in a solid page-colored bar. Menu and page text stays at 4.5:1 or better over the art. Movement only shifts or fades whole layers, can be turned off, and stops when the device asks for less motion. Art is original and built in, with no downloads | `[data-style]`, `.fx`, `STYLES` |
 | Dropdown | The app's own down arrow, 18 px, 12 px in from the right edge, in muted ink. Never the browser's arrow, which sits against the border | `select`, `.cp-b` |
 | Money that came in on balance | No meter: name, amount and a green "Counted in Money in" tag | `barRows()` |
 | Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
@@ -169,6 +169,8 @@ Remove a line when it's fixed.
 | 12/26/2026 | Ask "Not paying off a loan or card balance?", not "Not a debt payment?", because it says what the money didn't do |
 | 12/26/2026 | Dropdowns use the app's arrow, set in from the edge |
 | 12/26/2026 | The Debts card is "Compare with your credit report", not "Credit report check", which sounds like a credit score check |
+| 12/26/2026 | Themes recolor surfaces and the accent, not only the background. Meters, month bars, charts and debt totals use the fixed `--blue` |
+| 12/26/2026 | The Bills, Subscriptions and Canceled buttons float with no bar behind them |
 | 12/26/2026 | Eight themes plus Classic, chosen in Settings → General, under light and dark |
 | 12/26/2026 | The version number sits at the bottom of the menu and opens what's new |
 | 12/26/2026 | The button that collapses the menu is an icon only, named on hover and for screen readers |
