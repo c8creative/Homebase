@@ -59,6 +59,8 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Labels on rows | Short status only. Green good, amber soon, red act now, gray neutral | badges |
 | Switch between views Two or three choices in one control. In a card heading on phones it takes its own row, split evenly | `.seg2` |
 | Meter row | One line to read: **name, amount, "of" budget, then a tag only if it needs attention** ("$18.50 over"). The meter goes under it. Never stack figures on the right. Used for spending, debt and card use on every page | `rowHead()`, `barRows()`, `goodRow()`, `.rh` |
+| Dropdown | The app's own down arrow, 18 px, 12 px in from the right edge, in muted ink. Never the browser's arrow, which sits against the border | `select`, `.cp-b` |
+| Money that came in on balance | No meter: name, amount and a green "Counted in Money in" tag | `barRows()` |
 | Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
 | Empty state | What goes here, why it helps, and one action | `emptyArt()` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
@@ -66,7 +68,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 **Page actions**
 - One filled main action per page, always with a label (`.btn.pri`).
 - A second "Add" action is outlined with a label (`.btn`).
-- **Import** is outlined. At 600 px and under it is icon only; above that it is icon plus "Import". Its screen reader name is always "Import transactions". Other repeated tools (sorting rules, categories) stay icon-only, with a name for screen readers and on hover (`.iconbtn`).
+- **Import** is outlined. At 600 px and under it is icon only; above that it is icon plus "Import". That is for page toolbars. **In a row of labeled buttons** (Settings, an account's card) it is a plain "Import" button like its neighbors, at every size. Its screen reader name in toolbars is always "Import transactions". Other repeated tools (sorting rules, categories) stay icon-only, with a name for screen readers and on hover (`.iconbtn`).
 - The same tool has the same icon, name and style on every page.
 - Occasional actions are text only (`.btn.quiet`). Deleting uses `.btn.danger` and offers undo or a confirmation.
 
@@ -147,5 +149,14 @@ Remove a line when it's fixed.
 | 12/26/2026 | Tiles inside a group, category or store cover only that part, for the chosen month |
 | 12/26/2026 | Insights & chat is a full menu item, the same size and weight as the others |
 | 12/26/2026 | Icon-only page tools (Categories, Customize) sit beside the title, not under the text |
+| 12/26/2026 | Import is a plain labeled button in Settings and account cards, where the other buttons have labels |
+| 12/26/2026 | Default Overview order: Needs attention, Checking balance, figures, Where it went, Credit cards last |
+| 12/26/2026 | Needs attention starts closed, with its count in the heading. It stays the way the person leaves it |
+| 12/26/2026 | A spending group that brings in more than it sends out counts in Money in. It never lowers Spent or hides going over budget |
+| 12/26/2026 | Ask "Not paying off a loan or card balance?", not "Not a debt payment?", because it says what the money didn't do |
+| 12/26/2026 | Dropdowns use the app's arrow, set in from the edge |
+| 12/26/2026 | The Debts card is "Compare with your credit report", not "Credit report check", which sounds like a credit score check |
+| 12/26/2026 | Figure widgets keep their own height beside a taller card |
+| 12/26/2026 | A chart's lowest-point label sits under the point, clear of the line |
 | 12/26/2026 | Toward debt is blue on bars and its main total |
 | 12/26/2026 | Red means over budget or needs action |
