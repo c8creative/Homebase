@@ -54,7 +54,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - No gradients, outlines or shadows on the mark.
 - App icon: all white on `#0a2540`, in light and dark mode. Browser tab icon: white in dark mode, `#0a2540` in light mode. Beta keeps its yellow roof, on a white background in light mode.
 
-**Maker.** Homebase is a c8creative product, and every place people meet it says so: the bottom of the app's menu, the welcome screen, Settings → Help & about, the Help page and the website's footer. The mark is `c8creative.svg`: always use that file, in its own colors, on every theme. The name is written `c8creative`, in lowercase. Homebase's own logo stays the main one; the maker's is smaller and at the bottom, once per screen.
+**Maker.** Homebase is a c8creative product, and it says so **once, in the footer**: of the app, the Help page and the website. Never in the menu. Phones have no app footer, so there it's at the bottom of the start screen and in Settings → Help & about, and nowhere else. The mark is `c8creative.svg`: always use that file, in its own colors, on every theme. The name is written `c8creative`, in lowercase. Homebase's own logo stays the main one.
 
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
 
@@ -214,3 +214,5 @@ Remove a line when it's fixed.
 | 12/27/2026 | Everyone can get back to the start screen: Sign out in the account menu and in Settings, and a link on the "Set up your budget" screen |
 | 12/27/2026 | Without an account, **Sign out** keeps the budget in the browser and says so. **Start over** erases it, lists what goes and offers a backup first. The backup never starts the erase by itself, because the app can't tell whether a download was saved |
 | 12/27/2026 | A name, AI key and bank link belong to one person's budget. They leave the browser's shared settings at sign-out, so the next person never gets them |
+| 12/27/2026 | The c8creative mark appears once, in the footer, and not in the menu (Josh: elements were getting repetitive). Before adding anything that repeats what's already on the screen, leave it out |
+| 12/27/2026 | Messages at the bottom use the screen's width, up to 560 px, so they don't become tall and narrow on phones |
