@@ -175,7 +175,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .cin textarea{min-height:52px;max-height:160px;resize:none}
 .cin .line{margin:0;justify-content:space-between}
 /* footer */
-.foot{margin-top:auto;border-top:1px solid var(--line);padding-block:28px 36px;display:grid;gap:20px;color:var(--mute);font-size:14px}
+.foot{width:100%;margin-top:auto;border-top:1px solid var(--line);padding-block:28px 36px;display:grid;gap:20px;color:var(--mute);font-size:14px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px 32px;align-items:start}.fgrid p{margin:0;max-width:44ch}.fgrid p+p{margin-top:8px}.fgrid .nb{white-space:nowrap} /* only blocks with something in them, so there are never gaps */
 .foot h4{margin:0 0 8px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);font-weight:600}
 .foot a{color:var(--mute);text-decoration:none;display:flex;align-items:center;gap:6px;padding:3px 0}
@@ -3417,7 +3417,7 @@ function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').h
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.3.1',APP_NEWS='The tour shows where the themes are and lets you try one, and the menu says who makes Homebase: c8creative.';
+const APP_VER='2.3.2',APP_NEWS='The tour shows where the themes are and lets you try one, and the menu says who makes Homebase: c8creative.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
