@@ -54,7 +54,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - No gradients, outlines or shadows on the mark.
 - App icon: all white on `#0a2540`, in light and dark mode. Browser tab icon: white in dark mode, `#0a2540` in light mode. Beta keeps its yellow roof, on a white background in light mode.
 
-**Maker.** Homebase is a c8creative product, and every place people meet it says so: the bottom of the app's menu, the welcome screen, Settings → Help & about, the Help page and the website's footer. The mark is `c8creative.svg`: always use that file, in its own colors, on every theme. The name is written `c8creative`, in lowercase. Homebase's own logo stays the main one; the maker's is smaller and at the bottom, once per screen.
+**Maker.** Homebase is a c8creative product, and it says so **once, in the footer**: of the app, the Help page and the website. Never in the menu. Phones have no app footer, so there it's at the bottom of the start screen and in Settings → Help & about, and nowhere else. The mark is `c8creative.svg`: always use that file, in its own colors, on every theme. The name is written `c8creative`, in lowercase. Homebase's own logo stays the main one.
 
 **Type.** Hanken Grotesk. Page title: light, large. Section title: 24. Card title: 19/600. Row title: 17/600. Body: 15-16. Supporting text: 13-14. Nothing new below 12. Large figures are light weight; amounts in lists line up (`tabular-nums`).
 
@@ -80,6 +80,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Dropdown | The app's own down arrow, 18 px, 12 px in from the right edge, in muted ink. Never the browser's arrow, which sits against the border | `select`, `.cp-b` |
 | Money that came in on balance | No meter: name, amount and a green "Counted in Money in" tag | `barRows()` |
 | Past months in a row | Four small bars at the right, beside the meter, with nothing else there. Every meter in a list is the same length | `.spark` |
+| Your picture | A circle: the Google picture if it's on, else the first letter of the name, else the `user` icon. Never a letter from a made-up name such as "You" | `drawAv()`, `.avatar` |
 | Empty state | What goes here, why it helps, and one action | `emptyArt()` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
 
@@ -99,6 +100,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 
 | Icon | One meaning |
 |---|---|
+| `user` | You: your settings, and your spot in the top corner when there's no name or picture |
 | `info` | Extra explanation |
 | `list` | Transactions |
 | `flag` | Payoff plan, notes, a group of fun spending |
@@ -204,3 +206,13 @@ Remove a line when it's fixed.
 | 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |
 | 12/27/2026 | Every product shows it is made by c8creative, with the mark and name at the bottom |
 | 12/27/2026 | Footer columns appear only when they have something in them, so nothing leaves a gap at any width |
+| 12/27/2026 | Ask "What should we call you?" right after someone chooses to start without an account, and the first time they sign in with Google (filled in from Google). Without an account it can be skipped |
+| 12/27/2026 | The Google profile picture shows by default for people signed in with Google, with an On/Off switch in Settings → General |
+| 12/27/2026 | With Google sign-in, a person's name is kept in their Drive and leaves the browser when they sign out, so it never shows up for the next person |
+| 12/27/2026 | When a file repeats spending that's already here, ask one question for the whole file: "Add only what's new" (the main button) or "Add everything". Lines that are only close stay in the possible duplicates list and are never skipped automatically |
+| 12/27/2026 | The import window suggests adding bank exports first. It is a tip, not a warning, because many people only have a spreadsheet |
+| 12/27/2026 | Everyone can get back to the start screen: Sign out in the account menu and in Settings, and a link on the "Set up your budget" screen |
+| 12/27/2026 | Without an account, **Sign out** keeps the budget in the browser and says so. **Start over** erases it, lists what goes and offers a backup first. The backup never starts the erase by itself, because the app can't tell whether a download was saved |
+| 12/27/2026 | A name, AI key and bank link belong to one person's budget. They leave the browser's shared settings at sign-out, so the next person never gets them |
+| 12/27/2026 | The c8creative mark appears once, in the footer, and not in the menu (Josh: elements were getting repetitive). Before adding anything that repeats what's already on the screen, leave it out |
+| 12/27/2026 | Messages at the bottom use the screen's width, up to 560 px, so they don't become tall and narrow on phones |
