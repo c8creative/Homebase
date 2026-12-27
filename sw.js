@@ -1,6 +1,6 @@
 // Homeba$e: works offline; always asks the network first (skipping the browser's short-term cache) so new versions arrive on the next open.
 const C='homebase-v1';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','icon-512.png','manifest-dark.json','icon-dark-180.png','icon-dark-192.png'])))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon-192.png','icon-512.png','manifest-dark.json','icon-dark-180.png','icon-dark-192.png','icon-tab.png','icon-dark-tab.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
