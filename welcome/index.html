@@ -159,7 +159,15 @@ h2{flex:1 1 480px;max-width:760px;font-size:clamp(38px,5vw,72px);line-height:1.0
 .calm{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;text-align:center}.calm .thb{padding-left:18px;min-height:48px}
 .cta{min-height:clamp(440px,40vw,580px);display:flex;align-items:center;padding:0}.cta .wrap{width:100%;padding-block:80px 130px}.cta h2{max-width:900px;font-size:clamp(50px,8.4vw,124px)}.cta .go2{margin-top:32px}.cta .sec{color:#fff}
 
-/* ---------- 7 and 8. your data, free to start ---------- */
+/* ---------- 7. install it ---------- */
+.inst{margin-top:28px}.inst .pri{border:0}.inst[hidden]{display:none}
+.how{list-style:none;margin:28px 0 0;padding:0}.how li{padding:16px 0;border-top:1px solid var(--line);color:var(--mute);text-wrap:pretty}.how li:last-child{border-bottom:1px solid var(--line)}.how b{display:block;color:#fff;font-weight:600;font-size:20px;line-height:1.35}
+.apps{position:relative;flex:1 1 460px;max-width:640px;padding:0 0 56px clamp(24px,7vw,64px)}
+.win{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 90px rgba(0,0,0,.5)}.win img{width:100%;height:auto}
+.win p{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;font-size:14px;font-weight:600}.win p svg{width:18px;height:auto}.win p span{margin-right:auto}.win p i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.26)}
+.mini{position:absolute;left:0;bottom:0;width:clamp(104px,28%,170px);height:auto;aspect-ratio:390/800;border-width:5px;border-radius:24px}.mini img{width:100%;height:auto}
+
+/* ---------- 8 and 9. your data, free to start ---------- */
 dl{margin-top:clamp(32px,4vw,56px)}dl>div{padding:24px 0;display:flex;flex-wrap:wrap;gap:6px 40px;border-top:1px solid var(--line)}dl>div:last-child{border-bottom:1px solid var(--line)}
 dt{flex:1 1 260px;font-size:24px;font-weight:500;line-height:1.3}dd{flex:2 1 420px;max-width:700px}
 .open{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}.open .sec{min-height:44px}
@@ -183,7 +191,7 @@ summary svg{flex:none;transition:transform .2s}details[open] summary svg{transfo
 .rv{--an:up;--a:0px;--z:230px}
 .say.rv{--a:30px;--z:280px}.thb.rv:nth-child(even){--a:50px;--z:280px}
 .step.rv{--an:left;--z:240px}.step em.rv{--an:bar;--a:80px;--z:420px}
-.cmp.rv{--an:lift;--z:420px}.card.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}.shot.rv{--an:tilt;--z:420px}
+.cmp.rv{--an:lift;--z:420px}.card.rv,.win.rv{--an:lift;--z:380px}.fone.rv{--an:fone;--z:400px}.shot.rv{--an:tilt;--z:420px}
 .me.rv{--an:right;--a:60px;--z:320px}.it.rv{--an:left;--a:100px;--z:380px}
 .b1.rv{--an:grow;--a:60px;--z:460px}.b2.rv{--an:sweep;--a:40px;--z:520px}
 @media screen and (prefers-reduced-motion:no-preference){
@@ -424,7 +432,27 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 7. your data ---------- -->
+<!-- ---------- 7. install it ---------- -->
+<section id="install">
+<div class="wrap pair">
+<div class="half">
+<h2 class="rv">Install it like an app.</h2>
+<p class="say under rv">Homebase gets its own icon and its own window, on your computer and your phone. It installs from your browser, so there’s no app store. Chrome makes it easiest.</p>
+<div class="go2 inst" hidden><button type="button" class="pri" id="inst">Install Homebase</button></div>
+<ul class="how">
+<li class="rv"><b>Windows, Mac or Chromebook</b>In Chrome, select the install icon in the address bar.</li>
+<li class="rv"><b>Android</b>In Chrome, open the menu and tap Add to Home screen, then Install.</li>
+<li class="rv"><b>iPhone or iPad</b>Tap Share, then Add to Home Screen.</li>
+</ul>
+</div>
+<div class="apps">
+<div class="win rv"><p aria-hidden="true"><svg viewBox="20 20 360 350" fill="#fff" aria-hidden="true"><path d="M365.02 204.98A6 6 0 0 1 356.54 204.98L200 48.44L43.46 204.98A6 6 0 0 1 34.98 204.98L31.76 201.76A6 6 0 0 1 30 197.51L30 54A24 24 0 0 1 54 30L346 30A24 24 0 0 1 370 54L370 197.51A6 6 0 0 1 368.24 201.76Z"/><path fill-rule="evenodd" d="M59.73 229.73A7 7 0 0 1 59.73 219.83L193.64 85.92A9 9 0 0 1 206.36 85.92L340.27 219.83A7 7 0 0 1 340.27 229.73L216.97 353.03A24 24 0 0 1 183.03 353.03ZM210.4 146.6A1.4 1.4 0 0 0 211.8 148L226.69 148A4 4 0 0 1 229.52 149.17L252.83 172.48A4 4 0 0 1 254 175.31L254 183.88A4 4 0 0 1 250 187.88L231.02 187.88A3.02 3.02 0 0 1 228 184.86L228 184.86A1.06 1.06 0 0 0 227.69 184.12L217.99 174.41A1.4 1.4 0 0 0 217 174L183 174A1.4 1.4 0 0 0 182.01 174.41L172.41 184.01A1.4 1.4 0 0 0 172 185L172 195A1.4 1.4 0 0 0 172.41 195.99L182.01 205.59A1.4 1.4 0 0 0 183 206L226.69 206A4 4 0 0 1 229.52 207.17L252.83 230.48A4 4 0 0 1 254 233.31L254 262.69A4 4 0 0 1 252.83 265.52L229.52 288.83A4 4 0 0 1 226.69 290L211.8 290A1.4 1.4 0 0 0 210.4 291.4L210.4 301A4 4 0 0 1 206.4 305L193.6 305A4 4 0 0 1 189.6 301L189.6 291.4A1.4 1.4 0 0 0 188.2 290L173.31 290A4 4 0 0 1 170.48 288.83L147.17 265.52A4 4 0 0 1 146 262.69L146 254.12A4 4 0 0 1 150 250.12L168.98 250.12A3.02 3.02 0 0 1 172 253.14L172 253.14A1.06 1.06 0 0 0 172.31 253.88L182.01 263.59A1.4 1.4 0 0 0 183 264L217 264A1.4 1.4 0 0 0 217.99 263.59L227.59 253.99A1.4 1.4 0 0 0 228 253L228 243A1.4 1.4 0 0 0 227.59 242.01L217.99 232.41A1.4 1.4 0 0 0 217 232L173.31 232A4 4 0 0 1 170.48 230.83L147.17 207.52A4 4 0 0 1 146 204.69L146 175.31A4 4 0 0 1 147.17 172.48L170.48 149.17A4 4 0 0 1 173.31 148L188.2 148A1.4 1.4 0 0 0 189.6 146.6L189.6 137A4 4 0 0 1 193.6 133L206.4 133A4 4 0 0 1 210.4 137Z"/></svg><span>Homebase</span><i></i><i></i><i></i></p><img data-img="over" src="img/stars-over.webp" loading="lazy" alt="Homebase in its own window on a computer." width="1920" height="1200"></div>
+<div class="fone mini rv"><img data-img="p1" src="img/stars-p1.webp" loading="lazy" alt="Homebase running as an app on a phone." width="780" height="1600"></div>
+</div>
+</div>
+</section>
+
+<!-- ---------- 8. your data ---------- -->
 <section id="data">
 <div class="wrap split">
 <h2 class="rv">Your data stays yours.</h2>
@@ -441,7 +469,7 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 </section>
 
-<!-- ---------- 8. free to start ---------- -->
+<!-- ---------- 9. free to start ---------- -->
 <section class="free2">
 <div class="wrap pair">
 <div class="a">
@@ -450,14 +478,14 @@ html:not(.still) .rv.wait.go,html:not(.still) .cmp.wait.go:not(.used) :is(.sheet
 </div>
 <div class="faq">
 <details class="rv" open><summary>Can I try it without adding my own data?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Yes. The demo fills the app with five months of made-up numbers, and nothing you change there is saved.</p></details>
-<details class="rv"><summary>Does it work on my phone?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Yes, in your phone’s browser, and you can add it to your home screen. On an iPhone or iPad, use it in Safari if you sign in with Google.</p></details>
+<details class="rv"><summary>Does it work on my phone?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Yes, in your phone’s browser or <a href="#install">installed like an app</a>, on Android, iPhone and iPad.</p></details>
 <details class="rv"><summary>What if I clear my browser or change phones?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>Without signing in, your budget lives only in that browser, so clearing its data can erase it. Download a backup now and then, or sign in with Google and it follows you to your other devices.</p></details>
 <details class="rv"><summary>Is it only for US dollars?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>For now, yes. You can import a file from any bank, but amounts show in US dollars.</p></details>
 </div>
 </div>
 </section>
 
-<!-- ---------- 9. last call ---------- -->
+<!-- ---------- 10. last call ---------- -->
 <section class="scene cta" aria-label="Try the demo">
 <div class="sc" aria-hidden="true"><div class="tiles"><i></i><i></i><i></i><s></s></div></div>
 <div class="wrap">
@@ -529,6 +557,10 @@ asks.forEach((b,i)=>b.onclick=()=>{clearInterval(timer);press(asks,b);$('.me').t
 
 /* debt */
 $('#extra').oninput=e=>{const p=PLAN[e.target.value/25];$('.extra output').textContent='$'+e.target.value;$('.b1').style.setProperty('--w',(p[1]/247*100).toFixed(2)+'%');$('#freeby').textContent=p[0];$('#freecost').textContent=p[2]};
+
+/* install: always the main app, never Beta. Chrome tells the page when it can be installed, and only then does the button show */
+const man=document.createElement('link');man.rel='manifest';man.href='https://c8creative.github.io/Homebase/manifest'+(matchMedia('(prefers-color-scheme: dark)').matches?'-dark':'')+'.json';document.head.append(man);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();$('.inst').hidden=false;$('#inst').onclick=()=>{e.prompt();$('.inst').hidden=true}});
 
 /* the animation switch */
 $('#calm').onclick=e=>{const off=root.classList.toggle('still');e.target.setAttribute('aria-pressed',off);e.target.textContent=off?'Turn animation on':'Turn animation off'};

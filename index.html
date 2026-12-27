@@ -360,7 +360,7 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .st-note{display:flex;gap:9px;align-items:flex-start;margin:0;font-size:13.5px;color:var(--mute);line-height:1.5}.st-note .ic{flex:none;margin-top:2px}.st-note a{color:var(--sky)}
 .st-acts{display:flex;gap:8px}
 .st-vn{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.st-inst:has(#install[hidden]){display:none}
+.st-inst:has(#install:not([hidden])) #install-how{display:none}@media(display-mode:standalone){.st-inst{display:none}}
 #sync-btn.spin .ic{animation:hbspin .9s linear infinite}@keyframes hbspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#sync-btn.spin .ic{animation:none;opacity:.5}}
 #set-sheet label.btn{display:inline-flex;align-items:center;gap:6px;font-size:inherit;color:inherit;cursor:pointer}
@@ -1282,8 +1282,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .fbar .ic{color:var(--sky)}
 .fbar .btn{margin-left:auto}
 #bl-proj .panel{margin-top:16px}
-.gate-ios{display:flex;gap:10px;align-items:flex-start;max-width:760px;margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(242,166,0,.12);border:1px solid rgba(242,166,0,.35);font-size:14.5px;line-height:1.45}
-.gate-ios .ic{color:var(--amberink);margin-top:1px}
 .ios-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px;line-height:1.45}
 #bl-proj details[open]>summary .meta{display:none}
 @media(max-width:600px){.tile.tbtn .tch{display:none}}
@@ -1364,7 +1362,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <section class="st-sec" data-sec="about"><h3>Help &amp; about</h3><div class="st-card">
 <div class="st-row"><div class="st-l"><b>Take the tour</b><small>A one-minute walk through the app.</small></div><div class="st-c"><button class="btn sm" id="tour-btn" type="button">Start</button></div></div>
 <div class="st-row"><div class="st-l"><b>Help &amp; docs</b><small>Guides, privacy and troubleshooting.</small></div><div class="st-c"><a class="btn sm" href="help.html" target="_blank" rel="noopener">Open ↗</a></div></div>
-<div class="st-row st-inst"><div class="st-l"><b>Install as an app</b><small>Open Homebase in its own window, with its own icon.</small></div><div class="st-c"><button class="btn sm" id="install" type="button" hidden>Install</button></div></div>
+<div class="st-row st-inst"><div class="st-l"><b>Install as an app</b><small>Open Homebase in its own window, with its own icon.</small></div><div class="st-c"><button class="btn sm" id="install" type="button" hidden>Install</button><a class="btn sm" id="install-how" href="help.html#install" target="_blank" rel="noopener">How to install ↗</a></div></div>
 <div class="st-row"><div class="st-l st-c8"><img src="c8creative.svg" width="32" height="28" alt=""><div><b>c8creative</b><small>The maker of Homebase.</small></div></div><div class="st-c"><a class="btn sm" href="https://github.com/c8creative" target="_blank" rel="noopener">GitHub ↗</a></div></div>
 <div class="st-row"><div class="st-l"><b>Version</b><small><span id="st-news"></span></small></div><div class="st-c"><span class="st-vn" id="st-vn"></span></div></div>
 <div class="st-row betaonly"><div class="st-l"><b>You’re using the beta</b><small>New features before everyone else, with its own copy of your data.</small></div><div class="st-c"><a class="btn sm" href="../" target="_blank" rel="noopener">Open the regular app ↗</a></div></div>
@@ -3109,6 +3107,7 @@ const VIEWS=['overview','spending','transactions','bills','debts','plan','data',
 function setGate(fn){S.gate=fn||null;document.documentElement.dataset.gate=fn?'1':'';if(fn){closePops();closeNav();if(S.drawer)closeDrawer();document.title=APP_NAME}}
 function route(){const h=location.hash.slice(1);if(S.gate&&!S.demo){if(h)history.replaceState(null,'',location.pathname+location.search);S.gate();return}if(h==='import'){history.replaceState(null,'','#transactions');S.view='transactions';closeNav();render();openImport();return}if(S.dashDraft&&h!=='overview')endEdit(true);if(h==='insights'||h==='chat'){openDrawer(h==='chat'?'chat':'ins');history.replaceState(null,'','#'+(S.view||'overview'));return}const prev=S.view;S.view=VIEWS.includes(h)?h:'overview';if(S.view==='transactions'&&prev!=='transactions'&&!S.txJump){S.txIn=0;S.txDay=null}S.txJump=0;closeNav();render()}
 function render(){
+  if(S.gate&&!S.cfg&&!S.noData&&!S.demo)return; // a sign-in screen is open and there's no data to show yet, so don't draw a page over it
   $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===S.view));
   $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+S.view));
   rHead();document.title=(VNAME[S.view]?VNAME[S.view]+' · ':'')+APP_NAME;
@@ -3368,6 +3367,7 @@ const TOUR=[
   {v:'plan',sel:'#pl-body',t:'Plan your payoff',x:'See the room you have after spending and minimums, compare payoff plans, and find your debt-free date. Debt payments count as progress, not spending.'},
   {sel:'#set-btn',ph:'#menu',t:'Settings',x:()=>'Your name and light or dark'+(LOCAL?', your AI key':'')+', where your data is saved, backups, the tour and Help, all in one place.'},
   {set:'general',sel:'#thg',t:'Pick a theme',x:'Themes are in Settings, under General. Tap one to try it now. Every theme works in light and dark, and money colors stay the same.'},
+  {set:'about',app:1,sel:'.st-inst',t:'Install as an app',x:()=>'Homebase can have its own window and icon on your computer or phone, with no app store. '+($('#install').hidden?'It\'s easiest in Chrome, and How to install has the steps.':'Select Install to add it now, or come back to it here any time.')},
   {sel:'#acct-btn',t:'Account & backups',x:'Download a backup, open your connected accounts or explore the demo with made-up data.'},
   {t:'You\'re all set',x:'Help & docs (in Settings) covers every feature in more detail, including how your data is kept private.',end:true}];
 let TI=-1;
@@ -3411,13 +3411,14 @@ function startTour(){
     addEventListener('resize',()=>{if(TI>=0)tourPlace(TOUR[TI])});
     document.addEventListener('keydown',e=>{if(TI<0||(/^Arrow/.test(e.key)&&e.target.closest('#thg')))return;if(e.key==='Escape')endTour();else if(e.key==='ArrowRight')$('#tour-next').click();else if(e.key==='ArrowLeft'&&TI>0)tourShow(TI-1)},true);
   }
+  const ap=TOUR.findIndex(s=>s.app);if(ap>0&&matchMedia('(display-mode: standalone)').matches)TOUR.splice(ap,1); // already running as an app
   closeNav&&closeNav();if(S.drawer)closeDrawer();$('#tour').hidden=false;document.body.classList.add('touring');tourShow(0);
 }
 function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').hidden=true;document.body.classList.remove('touring');LS.set('mt.tour','done');location.hash='overview'}
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.3.2',APP_NEWS='The tour shows where the themes are and lets you try one, and the menu says who makes Homebase: c8creative.';
+const APP_VER='2.3.3',APP_NEWS='You can install Homebase like an app from Settings, under Help & about. Leaving the demo takes you straight to the sign-in options, and iPhone and iPad Home Screen apps go straight to Google sign-in.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
@@ -3575,23 +3576,20 @@ const DRIVE_ON=LOCAL&&!!GOOGLE_CLIENT_ID&&(/\.github\.io$/i.test(location.hostna
 const GSCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile';
 const GD={tok:null,exp:0,file:null,docs:null,dirty:false,saving:false,again:false,timer:null,err:null};
 function gisLoad(){return new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>ok();s.onerror=()=>no({code:'gis',message:'Google sign-in couldn\'t load'});document.head.append(s)})}
-// iPhone/iPad Home Screen web apps: Google treats them as embedded browsers and refuses sign-in ("This browser or app may not be secure")
+// iPhone/iPad Home Screen web apps: Google sign-in works there now (Josh, 12/27/2026), but it has refused before ("This browser or app may not be secure"), so let people try and show the Safari steps only when a sign-in doesn't finish
 const IOS_APP=(()=>{try{return (navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&navigator.maxTouchPoints>1&&/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)}catch(e){return false}})();
-let G_FORCE=false;
 const APP_URL='https://c8creative.github.io/Homebase/';
 function iosHelp(){
-  sheet2(`<div class="cm-top"><h2 style="margin:0">Sign in from Safari on iPhone and iPad</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
-  <p class="mute" style="margin:0">Google doesn't allow sign-in inside apps added to the Home Screen on iPhone and iPad, so Homebase can't open your Drive from here. Your data is safe in your Drive.</p>
-  <ol class="ios-steps"><li>Open <b>Safari</b>, go to <b>c8creative.github.io/Homebase</b> and sign in there.</li><li>To keep an icon, delete this one. Then in Safari tap <b>Share → Add to Home Screen</b>, turn off <b>Open as Web App</b> and tap <b>Add</b>. The new icon opens Homebase in Safari, where sign-in works.</li></ol>
-  <div class="line" style="margin:0"><button class="btn pri" type="button" id="ios-copy">Copy link</button><button class="linkbtn" type="button" id="ios-try" style="margin-left:auto">Try signing in anyway</button></div>`,()=>{});
+  sheet2(`<div class="cm-top"><h2 style="margin:0">Trouble signing in?</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
+  <p class="mute" style="margin:0">If you closed Google's window, tap the Google button to try again. If Google said "This browser or app may not be secure", sign in from Safari instead. Anything already saved to your Drive is safe.</p>
+  <ol class="ios-steps"><li>Open <b>Safari</b>, go to <b>c8creative.github.io/Homebase</b> and sign in there.</li><li>To keep an icon, delete this one. If it holds a budget you use without an account, download a backup first, because deleting the app erases it. Then in Safari tap <b>Share → Add to Home Screen</b>, turn off <b>Open as Web App</b> and tap <b>Add</b>. The new icon opens Homebase in Safari, where sign-in works.</li></ol>
+  <div class="line" style="margin:0"><button class="btn pri" type="button" id="ios-copy">Copy link</button></div>`,()=>{});
   $('#ios-copy').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(APP_URL):Promise.reject()).then(()=>toast('Link copied. Paste it into Safari.'),()=>toast('Open Safari and go to c8creative.github.io/Homebase'))};
-  $('#ios-try').onclick=()=>{G_FORCE=true;$('#sheet2').hidden=true;toast('OK. Tap the Google button again.')};
 }
-const iosNote=()=>IOS_APP?`<p class="gate-ios">${icon('info')}<span>On iPhone and iPad, Google sign-in works in Safari but not in a Home Screen app. <button class="linkbtn" type="button" data-ios-help>How to fix</button></span></p>`:'';
+const iosNote=()=>IOS_APP?`<p class="gate-foot">Trouble signing in with Google? <button class="linkbtn" type="button" data-ios-help>Get help</button></p>`:'';
 document.addEventListener('click',e=>{if(e.target.closest('[data-ios-help]'))iosHelp()});
-const gErr=(e,fb='Couldn\'t sign in with Google.')=>{if(e&&e.code==='ios')return;toast(e&&e.message?e.message:fb)};
+const gErr=(e,fb='Couldn\'t sign in with Google.')=>{if(IOS_APP&&e&&/^(popup_|closed|unknown)/.test(e.code)){iosHelp();return}toast(e&&e.message?e.message:fb)};
 function gSignIn(){ // must run from a click: it opens Google's sign-in window
-  if(IOS_APP&&!G_FORCE){iosHelp();return Promise.reject({code:'ios'})}
   return gisLoad().then(()=>new Promise((ok,no)=>{
     const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:GSCOPE,
       callback:r=>{if(r&&r.access_token&&google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/drive.appdata')){GD.tok=r.access_token;GD.exp=Date.now()+(+r.expires_in||3600)*1000;ok(GD.tok)}else no({code:'denied',message:'Homebase needs access to its own app folder in your Drive to save your data.'})},
@@ -3639,7 +3637,7 @@ function driveGateHTML(inner){setGate(driveGateHTML.cur||null);$$('section.view'
 const G_ICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z"/></svg>';
 function hintHTML(id,txt,href,link){return `<span class="htip"><button class="htip-b" type="button" aria-label="More about this option" aria-expanded="false" aria-controls="${id}">${icon('info')}</button><span class="htip-p" role="tooltip" id="${id}">${txt}<br><a href="${href}" target="_blank" rel="noopener">${link} ›</a></span></span>`}
 function driveChooser(has){driveGateHTML.cur=()=>driveChooser(has);
-  driveGateHTML(`<h1>Welcome to Homeba<span style="color:var(--sky)">$</span>e</h1>
+  driveGateHTML(`<h1>Welcome to Homebase</h1>
   <p class="mute gate-sub">${has?'This browser already has a budget. Choose where to keep it.':'Your money dashboard. Choose where your data lives; you can move it later with a backup.'}</p>
   <div class="choices two">
     <div class="choice pri cw"><span class="ci">${G_ICON}</span><span class="ct"><h3><button class="cbtn" type="button" id="g-in" aria-describedby="g-in-d">Sign in with Google</button> <span class="tag sky">Recommended</span></h3><p><span id="g-in-d">${has?'Moves this budget into your own Google Drive.':'Saved privately to your own Google Drive.'}</span>${hintHTML('g-in-h',has?'Moves this budget into a private, hidden Homebase folder in your own Google Drive. It then works on all your devices, and only you can open it. Homebase can\'t see your other Drive files.':'Your data is saved in a private, hidden Homebase folder in your own Google Drive. It follows you to every device where you sign in, and only you can open it. Homebase can\'t see your other Drive files.','help.html#privacy','How your data stays private')}</p></span><span class="arr" aria-hidden="true">›</span></div>
@@ -3659,7 +3657,7 @@ function driveSignin(){driveGateHTML.cur=driveSignin;
   $('#g-in').onclick=gStart;$('#g-local').onclick=()=>{LS.set('mt.mode','local');LS.set('mt.chose','1');startReal().then(rChrome)};
 }
 async function gStart(){
-  const b=$('#g-in');if(b){b.disabled=true}
+  const b=$('#g-in');if(b){b.disabled=true;if(IOS_APP)setTimeout(()=>b.disabled=false,4000)} // a Home Screen app may never hear that Google's window was closed
   try{await gSignIn();LS.set('mt.mode','drive');await driveOpen()}
   catch(e){if(b)b.disabled=false;gErr(e)}
 }
@@ -3735,7 +3733,7 @@ function startDemo(announce){
   bar.hidden=false;rChrome();setNav();
   if(announce){location.hash='overview';toast('Showing the demo. Exit any time from the banner or the account menu.')}
 }
-function exitDemo(){LS.set('mt.demo','');window.DEMO_LINK=0;LOOK.leave();closePops();startReal().then(()=>{rChrome();setNav();location.hash='overview';render();setTimeout(()=>{if(!S.gate&&!S.demo)toast('Back to your own data.')},600)})}
+function exitDemo(){LS.set('mt.demo','');window.DEMO_LINK=0;LOOK.leave();closePops();startReal().then(()=>{rChrome();setNav();location.hash='overview';scrollTo(0,0);render();setTimeout(()=>{if(!S.gate&&!S.demo)toast('Back to your own data.')},600)})}
 async function boot(){
   await 0; // let the rest of the script finish setting up first
   if(LOCAL){S.user=null;S.me={name:LS.get('mt.name')||'',isOwner:true};S.owner=true;S.dl=localDL;S.sample=aiAdapter(aiCfg());localChrome();
@@ -3894,7 +3892,7 @@ function showOnboard(){setGate(showOnboard);
   $$('section.view').forEach(s=>s.classList.remove('on'));$('#mlabel').textContent='—';
   const o=$('#onb');o.hidden=false;
   const where=S.drive?'Saved to a private Homebase folder in your own Google Drive. Only you can open it.':LOCAL?'Saved in this browser on this computer. Nothing is uploaded.':'Saved to your Claude account. Nobody else who uses Homebase can see it.';
-  o.innerHTML=`<h1>${S.drive||LOCAL?'Set up your budget':'Welcome to Homeba<span style="color:var(--sky)">$</span>e'}</h1>
+  o.innerHTML=`<h1>${S.drive||LOCAL?'Set up your budget':'Welcome to Homebase'}</h1>
   <p class="mute gate-sub">${where}</p>
   ${BETA?`<button class="choice pri wide" type="button" id="onb-copy"><span class="ci">${icon('repeat')}</span><span class="ct"><h3>Copy my data from Homebase</h3><p>The beta keeps its own copy of your data, so you can try new features without touching your regular app. Bring in a fresh copy any time from Settings → Data &amp; backups.</p></span><span class="arr" aria-hidden="true">›</span></button>`:''}
   <button class="choice${BETA?'':' pri'} wide" type="button" id="onb-go"${BETA?' style="margin-top:12px"':''}><span class="ci">${icon('bag')}</span><span class="ct"><h3>${BETA?'Start fresh instead':'Start my budget'}</h3><p>Creates spending categories and sorting rules. Next you'll import transactions, add your cards and loans${LOCAL?', and can connect Gemini for AI insights':''}.</p></span><span class="arr" aria-hidden="true">›</span></button>

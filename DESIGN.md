@@ -138,6 +138,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
 - **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps.
 - **Motion** stops with the page's own switch and the device's reduced-motion setting, and nothing may stay hidden if it doesn't run.
+- **Install always means the main app.** Google sign-in works inside Home Screen apps on iPhone and iPad (Josh tried it, 12/27/2026), so never block it or warn against it up front. Offer the Safari steps only when a sign-in doesn't finish.
 - No analytics, cookies or outside services. The font is served with the page.
 
 ## Words
@@ -198,6 +199,7 @@ Remove a line when it's fixed.
 | 12/26/2026 | New logo: home plate, roof and "$" in the guide's colors. The name beside it is plain "Homebase", because a second "$" is redundant |
 | 12/26/2026 | The name is "Homebase" everywhere, with no "$" in the word. The "$" stays in the logo mark |
 | 12/27/2026 | The logo is one color: white, or navy on light pages. The app icon is white on navy in both modes. Only Beta keeps a colored roof |
+| 12/27/2026 | Installing Homebase like an app is shown on the website and in the walkthrough. An Install button appears only when the browser offers it; everyone else gets the steps |
 | 12/27/2026 | The website lives beside the app at `/Homebase/welcome/`; its links always open the main app |
 | 12/27/2026 | Walkthrough callouts are the opposite of the page, navy on light and white on dark, and never take the theme's colors, so they stand out in all nine themes |
 | 12/27/2026 | Every product shows it is made by c8creative, with the mark and name at the bottom |
