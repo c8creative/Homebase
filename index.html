@@ -3365,12 +3365,13 @@ function tourEl(s){if(!s)return null;const e=(innerWidth<=600&&s.ph)?$(s.ph):$(s
 function tourShow(i){
   TI=i;const s=TOUR[i];closePops();
   if(s.set)openSettings(s.set);else if(!$('#set-sheet').hidden)closeSettings(); // a step can point inside Settings
-  if(s.v&&S.view!==s.v){location.hash=s.v;setTimeout(()=>tourPlace(s),380)}else tourPlace(s);
+  if(s.v&&S.view!==s.v){location.hash=s.v;setTimeout(()=>{if(TI===i)tourPlace(s)},380)}else tourPlace(s); // skip it if they've already moved on
 }
 function tourPlace(s){
   let e=tourEl(s);
   if(e){const r0=e.getBoundingClientRect();e.scrollIntoView({block:r0.height>innerHeight*0.6?'start':'center',behavior:'instant'})}
   requestAnimationFrame(()=>{
+    if(TOUR[TI]!==s)return;
     e=tourEl(s);const hole=$('#tour-hole'),tip=$('#tour-tip'),block=$('.tour-block');block.style.clipPath='';
     $('#tour-t').textContent=s.t;$('#tour-x').textContent=typeof s.x==='function'?s.x():s.x;
     $('#tour-n').textContent=`${TI+1} of ${TOUR.length}`;$('#tour-back').hidden=TI===0;$('#tour-next').textContent=s.end?'Done':'Next';
@@ -3406,7 +3407,7 @@ function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').h
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.2.0',APP_NEWS='A new logo, a simpler name (Homebase), and eight themes, from Snowfall to Sunset. Pick one in Settings under General. The version number is now at the bottom of the menu.';
+const APP_VER='2.3.0',APP_NEWS='The logo is now one color, and the tour shows where the themes are and lets you try one.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
