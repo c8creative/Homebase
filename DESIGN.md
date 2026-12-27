@@ -209,3 +209,5 @@ Remove a line when it's fixed.
 | 12/27/2026 | Ask "What should we call you?" right after someone chooses to start without an account, and the first time they sign in with Google (filled in from Google). Without an account it can be skipped |
 | 12/27/2026 | The Google profile picture shows by default for people signed in with Google, with an On/Off switch in Settings → General |
 | 12/27/2026 | With Google sign-in, a person's name is kept in their Drive and leaves the browser when they sign out, so it never shows up for the next person |
+| 12/27/2026 | When a file repeats spending that's already here, ask one question for the whole file: "Add only what's new" (the main button) or "Add everything". Lines that are only close stay in the possible duplicates list and are never skipped automatically |
+| 12/27/2026 | The import window suggests adding bank exports first. It is a tip, not a warning, because many people only have a spreadsheet |
