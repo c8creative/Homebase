@@ -36,7 +36,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 - The beta keeps separate data (the `BETA` flag, `DATA_FILE`, `IDB_NAME`). Don't merge the two stores.
 - `help.html` is the user guide, `PRIVACY.md` the privacy policy, `sw.js` the offline support.
 - `pdfjs/` is Mozilla's pdf.js 5.7.284 (legacy build, Apache 2.0), unchanged. It loads only when someone imports a PDF. Don't edit it or load it from another site.
-- The public website is a separate repository, `c8creative/homebase-website`. `welcome/` here is the old copy; don't update it.
+- The public website is a separate repository, `c8creative/homebase-website`. `welcome/` here only forwards the old address there.
 
 ## Product decisions to keep
 - Paying down debt is progress. It is never counted as spending or as over budget.
