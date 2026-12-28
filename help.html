@@ -289,8 +289,10 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>Built-in categories (Uncategorized, card payments, PayPal and the Money in and Transfers groups) can only be renamed. For any other category, open it under Spending → Manage categories and choose Delete.</p>
 <h3>"Your AI key didn't work"</h3>
 <p>Copy the key again with no spaces, check the service matches the key, and for Gemini make sure the key's project is active in Google AI Studio. Clear the Model box to use the default.</p>
-<h3>"AI is busy — try again in a minute"</h3>
-<p>The service hit a rate limit, which is common on free tiers. Wait a minute and try again.</p>
+<h3>"Your AI key reached its limit for now"</h3>
+<p>The service limits how much a key can be used, which is common on free tiers. Wait a few minutes and try again.</p>
+<h3>"The AI service is overloaded" or "took too long to answer"</h3>
+<p>This is on the AI company's side; your key and data are fine. With Gemini and the recommended model, Homebase switches to a lighter Gemini model by itself when the main one is overloaded or slow, so you see this only when both are. If you typed your own model in Settings → AI, clear the Model box to get that backup.</p>
 <h3>An import says it couldn't find the transactions</h3>
 <p>The file needs a date, a description and an amount on each line (or separate debit and credit amounts). Some banks offer several export formats; choose CSV, Excel or "spreadsheet". If the dates or amounts look wrong in the preview, choose <b>Change how this file was read</b> and answer the questions again.</p>
 <h3>Something looks wrong in a month</h3>
