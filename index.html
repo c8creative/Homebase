@@ -681,6 +681,7 @@ a.btn,label.btn{color:inherit}a.btn.pri,label.btn.pri{color:var(--onacc)}
 .imph #imp-close{margin-left:auto;padding:0;width:44px;flex:none}
 .cm-top .iconbtn{padding:0;width:44px;flex:none}
 .impbox:has(.htip.open){overflow:visible}
+.tabpick{display:grid;gap:4px;max-height:46vh;overflow:auto}.impq .tabpick label{display:flex;flex-direction:row;color:var(--ink);gap:12px;align-items:center;min-height:44px;cursor:pointer}.tabpick input{width:20px;height:20px;flex:none;margin:0}.tabpick span{display:grid;min-width:0;overflow-wrap:anywhere}.tabpick small{color:var(--mute)}
 .drop .dico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--skyrgb),.14);color:var(--sky)}
 .drop .dico svg{width:26px;height:26px}
 .hero .hh{display:flex;gap:16px;align-items:center}
@@ -1375,8 +1376,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </form>
 </div>
 <div class="sheet" id="imp-sheet" hidden><div class="impbox" role="dialog" aria-modal="true" aria-labelledby="imp-t">
-  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0">Import transactions<span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money, PayPal, or your own spreadsheet saved as CSV. If a file is unclear, Homebase asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2></div>
-  <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose files</span><input type="file" id="files" accept=".csv,text/csv,.ofx,.qfx" multiple></label>
+  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0">Import transactions<span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">PDF statements, Excel (.xlsx), CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money, PayPal, or your own spreadsheet. Files are read on this device. If a file is unclear, Homebase asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2></div>
+  <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose PDF, Excel, CSV or Quicken files</span><input type="file" id="files" accept=".csv,text/csv,.tsv,.txt,.ofx,.qfx,.xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.pdf,application/pdf" multiple></label>
   <p class="hint" id="imp-tip" style="margin:0">Have bank exports? Add those first. Your own spreadsheet can fill in cash and older months.</p>
   <div class="imp" id="imp"></div>
   <div class="line" id="imp-drop-acts" style="margin:0"><button class="btn" type="button" id="imp-close">Cancel</button></div>
@@ -1407,7 +1408,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="st-row"><div class="st-l"><b>Latest transactions</b><small><span id="set-last"></span></small></div><div class="st-c"><button class="btn sm" type="button" id="st-refresh">Refresh now</button></div></div>
     </div></section>
     <section class="st-sec" data-sec="data"><h3>Data &amp; backups</h3><div class="st-card">
-<div class="st-row"><div class="st-l"><b>Import transactions</b><small>CSV or Quicken files from your bank, card, PayPal or Rocket Money. <span id="st-imp"></span></small></div><div class="st-c"><button class="btn sm" type="button" id="imp-open" data-import>Import</button></div></div>
+<div class="st-row"><div class="st-l"><b>Import transactions</b><small>PDF, Excel, CSV or Quicken files from your bank, card, PayPal or Rocket Money. <span id="st-imp"></span></small></div><div class="st-c"><button class="btn sm" type="button" id="imp-open" data-import>Import</button></div></div>
 <div class="st-row"><div class="st-l"><b>Download a backup</b><small>Everything in one file you can restore later.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-json">Download</button></div></div>
 <div class="st-row"><div class="st-l"><b>Restore a backup</b><small>Replaces your settings and the months in the file.</small></div><div class="st-c"><label class="btn sm" tabindex="0">Choose file<input type="file" accept=".json,application/json" id="st-restore" hidden></label></div></div>
 <div class="st-row"><div class="st-l"><b>Export transactions</b><small>A CSV file for Excel or Google Sheets.</small></div><div class="st-c"><button class="btn sm" type="button" id="st-csv">Export CSV</button></div></div>
@@ -2386,7 +2387,7 @@ async function ask(qq){
   S.asking=false;$('#ask-go').disabled=false;
 }
 
-/* ---------- import: read a table (CSV now; statement text can use the same steps later) ---------- */
+/* ---------- import: read a table (CSV and Excel; PDFs are read further down) ---------- */
 function parseDelimited(text,delim){
   const rows=[];let row=[],f='',q=false;
   for(let i=0;i<text.length;i++){const ch=text[i];
@@ -2631,7 +2632,7 @@ function balFits(rows,acct){
 function savedLayouts(){return (S.cfg&&S.cfg.impLayouts)||[]}
 function savedLayout(sig){return savedLayouts().find(x=>x.sig===sig)||null}
 function savedFor(sig,acct){return savedLayouts().find(x=>x.sig===sig&&x.acct===acct)||null}
-function fileNamePattern(name){return String(name||'').toLowerCase().replace(/\.(csv|ofx|qfx)$/,'').replace(/20\d{2}[-_.]?\d{2}[-_.]?\d{2}/g,'').replace(/\d{1,2}[-_.]\d{1,2}[-_.]20\d{2}/g,'').replace(/[^a-z]+/g,' ').trim()}
+function fileNamePattern(name){return String(name||'').toLowerCase().replace(/\.(csv|ofx|qfx|xlsx|xlsm|xls|pdf)$/,'').replace(/20\d{2}[-_.]?\d{2}[-_.]?\d{2}/g,'').replace(/\d{1,2}[-_.]\d{1,2}[-_.]20\d{2}/g,'').replace(/[^a-z]+/g,' ').trim()}
 function acctChoices(){
   const pending=((S.imp&&S.imp.drafts)||[]).flatMap(d=>d.pending||[]);
   const seen=new Set(),out=[];
@@ -2728,9 +2729,316 @@ function newAcctKey(type,id,pending){
   if(!hasChk)return 'chk';
   return 'acct:'+id;
 }
+/* ---------- import: Excel workbooks and PDF statements ---------- */
+// every reader ends in the same place as a CSV: plain rows, the same questions and the same preview. Files are read on this device
+const latin=u=>{let o='';for(const b of u)o+=String.fromCharCode(b);return o};
+const xmlOf=(t,type)=>new DOMParser().parseFromString(t,type||'application/xml');
+const xEls=(n,tag)=>[...n.getElementsByTagNameNS('*',tag)];
+async function readUpload(f){ // what a file is comes from its contents, because banks often name a web page or a text file .xls
+  const b=new Uint8Array(await f.arrayBuffer()),head=latin(b.subarray(0,1024));
+  if(b.length>4e7)return [{name:f.name,fmt:'Too large',err:'This file is over 40 MB. Try a shorter date range.'}];
+  if(head.startsWith('PK'))return [await readXlsx(b,f.name)];
+  if(head.includes('%PDF-'))return readPdf(b,f.name);
+  if(head.startsWith('\xd0\xcf\x11\xe0'))return [{name:f.name,fmt:'Older or locked workbook',err:'Homebase can\'t open old .xls files or workbooks with a password. Open it in Excel or Google Sheets, save it as .xlsx without a password, then add it again.'}];
+  const t=new TextDecoder(head.startsWith('\xff\xfe')?'utf-16le':head.startsWith('\xfe\xff')?'utf-16be':'utf-8').decode(b).replace(/^\ufeff/,'');
+  if(/^\s*(<!doctype html|<html|<table|<meta)/i.test(t)){
+    const tables=[...xmlOf(t,'text/html').querySelectorAll('table')].filter(x=>!x.querySelector('table')).map((x,i)=>({n:'Table '+(i+1),rows:[...x.rows].map(r=>[...r.cells].map(c=>c.textContent.replace(/\s+/g,' ').trim())).filter(r=>r.some(Boolean))}));
+    return [tabsDraft(tables,f.name,'Web page table')];
+  }
+  const o=readImportFile(t,f.name);if(o.ofx){const m=t.match(/<DTSERVER>\s*(\d{4})(\d\d)(\d\d)/i);if(m)o.made=`${m[1]}-${m[2]}-${m[3]}`}
+  return [o];
+}
+/* Excel: a .xlsx file is a zip of small XML files */
+function zipIndex(b){
+  const v=new DataView(b.buffer,b.byteOffset,b.length);let e=b.length-22;
+  while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+  const out=new Map();let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i>0&&v.getUint32(p,true)===0x02014b50;i--){
+    const nl=v.getUint16(p+28,true);
+    out.set(new TextDecoder().decode(b.subarray(p+46,p+46+nl)).replace(/^\//,'').toLowerCase(),{how:v.getUint16(p+10,true),len:v.getUint32(p+20,true),full:v.getUint32(p+24,true),at:v.getUint32(p+42,true)});
+    p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+  }
+  return {b,v,out};
+}
+async function zipText(z,name){
+  const e=z.out.get(name.toLowerCase());if(!e)return '';
+  if(e.full>2e8)throw Error('size');
+  const s=e.at+30+z.v.getUint16(e.at+26,true)+z.v.getUint16(e.at+28,true),raw=z.b.subarray(s,s+e.len);
+  if(!e.how)return new TextDecoder().decode(raw);
+  return new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+}
+const xDateFmt=c=>{c=String(c||'').replace(/"[^"]*"|\\.|\[[^\]]*\]|_.|\*./g,'');return /[dy]/i.test(c)&&!/[#0?]/.test(c)};
+async function readXlsx(b,name){
+  const fmt='Excel workbook';let z;
+  try{z=zipIndex(b)}catch(e){return {name,fmt,err:'This file looks damaged. Try downloading or saving it again.'}}
+  if(typeof DecompressionStream==='undefined')return {name,fmt,err:'This browser is too old to open Excel files. Update it, or save the file as a CSV.'};
+  const wbT=await zipText(z,'xl/workbook.xml');
+  if(!wbT)return {name,fmt:'Unrecognized',err:'This isn\'t an Excel workbook. If it\'s a zip, open it first and add the files inside. From Numbers, export as Excel or CSV.'};
+  const wb=xmlOf(wbT),rel=new Map(xEls(xmlOf(await zipText(z,'xl/_rels/workbook.xml.rels')),'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')||'']));
+  const strs=xEls(xmlOf(await zipText(z,'xl/sharedStrings.xml')||'<x/>'),'si').map(si=>xEls(si,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join(''));
+  const st=xmlOf(await zipText(z,'xl/styles.xml')||'<x/>'),custom=new Map(xEls(st,'numFmt').map(n=>[+n.getAttribute('numFmtId'),n.getAttribute('formatCode')]));
+  const styles=xEls(st,'cellXfs').flatMap(x=>xEls(x,'xf')).map(x=>{const i=+x.getAttribute('numFmtId'),c=custom.get(i);return {date:c!=null?xDateFmt(c):(i>=14&&i<=17)||i===22||(i>=27&&i<=36)||(i>=50&&i<=58),dec:c!=null?/0\.0/.test(c):[2,4,7,8,39,40,43,44].includes(i)}});
+  const pr=xEls(wb,'workbookPr')[0],off=pr&&/^(1|true)$/.test(pr.getAttribute('date1904')||'')?1462:0;
+  const tabs=[];
+  for(const s of xEls(wb,'sheet')){
+    if(/hidden/i.test(s.getAttribute('state')||''))continue;
+    const id=[...s.attributes].find(a=>a.localName==='id'&&a.name!=='id'),target=rel.get(id&&id.value)||'';if(!/sheet/i.test(target))continue;
+    const doc=xmlOf(await zipText(z,target.startsWith('/')?target.slice(1):'xl/'+target)),rows=[];
+    for(const r of xEls(doc,'row')){
+      const row=[];let at=0;
+      for(const c of xEls(r,'c')){
+        const ref=(c.getAttribute('r')||'').match(/^[A-Z]+/);if(ref)at=[...ref[0]].reduce((n,ch)=>n*26+ch.charCodeAt(0)-64,0)-1;
+        if(at>200)break;
+        const t=c.getAttribute('t'),v=(xEls(c,'v')[0]||{}).textContent||'';let o='';
+        if(t==='s')o=strs[+v]||'';else if(t==='inlineStr')o=xEls(c,'t').map(x=>x.textContent).join('');
+        else if(t==='d')o=v.slice(0,10);else if(t==='str')o=v;else if(t==='e'||t==='b')o='';
+        else if(v!==''){const n=+v,y=styles[+(c.getAttribute('s')||0)]||{};
+          if(y.date&&n+off>0&&n+off<110000)o=new Date(Math.round((Math.floor(n+off)-25569)*864e5)).toISOString().slice(0,10);
+          else o=!isFinite(n)?v:y.dec||!Number.isInteger(n)?n.toFixed(2):String(n)}
+        while(row.length<at)row.push('');row[at]=o.replace(/\s+/g,' ').trim();at++;
+      }
+      if(row.some(Boolean))rows.push(row);
+    }
+    if(rows.length)tabs.push({n:s.getAttribute('name')||'Sheet '+(tabs.length+1),rows});
+  }
+  return tabsDraft(tabs,name,fmt);
+}
+/* a workbook with one list reads like a CSV. With several, ask which tabs to add */
+function tabsDraft(tabs,name,fmt){
+  const as=d=>{if(d.fmt==='Bank CSV'||d.fmt==='Bank file')d.fmt=fmt;return d};
+  const read=tabs.map(t=>({n:t.n,rows:t.rows,d:readImportRows(t.rows,',',name,'')})),ok=read.filter(t=>!t.d.err&&(t.d.rows||t.d.pp||[]).length);
+  if(!ok.length)return {name,fmt,err:tabs.length?'Couldn\'t find a list with a date, a description and an amount on each line.':'No rows found.'};
+  if(ok.length===1)return as(ok[0].d);
+  const key=r=>r.d+'|'+r.a+'|'+(r.s||r.n),seen=new Set(); // a tab that repeats a longer one starts unticked
+  for(const t of ok.slice().sort((a,b)=>(b.d.rows||b.d.pp).length-(a.d.rows||a.d.pp).length)){const k=(t.d.rows||t.d.pp).map(key);t.dup=k.filter(x=>seen.has(x)).length>=k.length/2;if(!t.dup)k.forEach(x=>seen.add(x))}
+  return {name,fmt,tabs:ok.map(t=>({n:t.n,rows:t.rows,count:(t.d.rows||t.d.pp).length,dup:t.dup,sig:t.d.layout&&!t.d.layout.noHeader?t.d.layout.sig:'tab:'+t.n,start:t.d.layout?t.d.layout.bodyStart:0})),answers:{},as};
+}
+function pickTabs(d,picked){ // tabs with the same headings (one per month, say) become one list, so the questions come once
+  const groups=new Map();for(const i of picked){const t=d.tabs[i];if(!groups.has(t.sig))groups.set(t.sig,[]);groups.get(t.sig).push(t)}
+  return [...groups.values()].map(g=>{
+    const nm=groups.size>1?`${d.name}, ${g.map(t=>t.n).join(', ')}`:d.name;
+    const o=d.as(readImportRows(g.flatMap((t,i)=>i?t.rows.slice(t.start):t.rows),',',nm,''));
+    o.from=d;o.expFor=d.expFor;return o});
+}
+/* PDF: the reader (Mozilla's pdf.js, kept in pdfjs/) loads only when someone adds a PDF */
+let pdfLib=null;
+function loadPdfLib(){return pdfLib||(pdfLib=import(new URL('pdfjs/pdf.min.mjs',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs',location.href).href;return m}).catch(e=>{pdfLib=null;throw e}))}
+async function readPdf(b,name){
+  const fmt='PDF statement',bad=err=>[{name,fmt,err}];let lib,task,pages=[];
+  try{lib=await loadPdfLib()}catch(e){return bad('Homebase couldn\'t load its PDF reader. Check your connection and try again.')}
+  try{
+    task=lib.getDocument({data:b,isEvalSupported:false,verbosity:0});const doc=await task.promise;
+    for(let i=1;i<=Math.min(doc.numPages,150);i++){const p=await doc.getPage(i),vt=p.getViewport({scale:1}).transform,c=await p.getTextContent();pages.push(pdfLines(c.items,vt));p.cleanup()}
+  }catch(e){return bad(e&&e.name==='PasswordException'?'This PDF has a password. Open it, print or save it as a new PDF without one, then add that copy.':'Homebase couldn\'t open this PDF. Try downloading it again.')}
+  finally{if(task)task.destroy()}
+  if(pages.flat().flatMap(l=>l.w).length<15)return bad('This PDF is a picture, like a scan or photo, so there is no text to read. Download the statement from the bank\'s website instead.');
+  const got=readStatement(pages,name);
+  if(!got.length)return bad('Couldn\'t find transactions in this PDF. If the account offers a CSV, Excel or Quicken download, use that.');
+  return got;
+}
+const PMON='(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const P_AMT=/^[-−–+]?\(?[-−–+]?(?:US|CA|AU?|NZ)?[$£€]?[-−–+]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)?\.\d{2}|(?:\d{1,3}(?:\.\d{3})+|\d+),\d{2})\)?[-−–]?(?:CR|DR)?$/i;
+function pdfLines(items,vt){ // text placed on a page becomes lines of words, each with its left and right edge
+  const its=[],seen=new Set();
+  for(const i of items){
+    if(!i.str||!i.str.trim())continue;
+    const [a,b,c,d,e,f]=i.transform,A=vt[0]*a+vt[2]*b,B=vt[1]*a+vt[3]*b,x=vt[0]*e+vt[2]*f+vt[4],y=vt[1]*e+vt[3]*f+vt[5],h=Math.hypot(c,d)||i.height||8;
+    if(Math.abs(B)>Math.abs(A)*0.1||A<0)continue; // text printed sideways
+    const k=i.str+'|'+Math.round(x)+'|'+Math.round(y);if(seen.has(k))continue;seen.add(k); // bold drawn twice
+    its.push({s:i.str,x,y,w:i.width,h});
+  }
+  its.sort((p,q)=>p.y-q.y||p.x-q.x);
+  const lines=[];for(const i of its){const l=lines[lines.length-1];if(l&&Math.abs(l.y-i.y)<=Math.max(1.6,Math.min(l.h,i.h)*0.35))l.it.push(i);else lines.push({y:i.y,h:i.h,it:[i]})}
+  return lines.map(l=>{
+    const w=[];l.it.sort((p,q)=>p.x-q.x);
+    for(const i of l.it){const per=i.w/i.s.length;
+      for(const m of i.s.matchAll(/\S+/g)){const x=i.x+m.index*per,r=x+m[0].length*per,p=w[w.length-1];
+        if(p&&m.index===0&&!p.end&&x-p.r<i.h*0.12){p.s+=m[0];p.r=r}else w.push({s:m[0],x,r});
+        w[w.length-1].end=m.index+m[0].length<i.s.length}}
+    const o=[]; // "$ 12.00", "- $12.00" and "12.00 CR" are each one amount
+    for(const c of w){const p=o[o.length-1];
+      if(p&&/^[-−–+(]?[$£€]?$/.test(p.s)&&P_AMT.test(p.s+c.s)&&c.x-p.r<l.h*1.5){p.s+=c.s;p.r=c.r}
+      else if(p&&/^[-−–+]$/.test(p.s)&&/^[$£€]$/.test(c.s)){p.s+=c.s;p.r=c.r}
+      else if(p&&P_AMT.test(p.s)&&/^(CR|DR|-|−)$/i.test(c.s)&&c.x-p.r<l.h*1.2){p.s+=c.s;p.r=c.r}
+      else o.push({s:c.s,x:c.x,r:c.r})}
+    for(const c of o)if(P_AMT.test(c.s))c.a=pdfAmt(c.s);
+    return {y:l.y,h:l.h,w:o,t:o.map(c=>c.s).join(' ')};
+  });
+}
+function pdfAmt(s){const m=s.match(/(CR|DR)$/i),n=s.replace(/[^\d.,]/g,''),eu=/,\d{2}$/.test(n);return {v:+(eu?n.replace(/\./g,'').replace(',','.'):n.replace(/,/g,'')),neg:/[-−–(]/.test(s),mark:m?(/CR/i.test(m[1])?1:-1):0}}
+function dateWords(w,i){ // a date at word i: {n: words used, named: [y,m,d]} or {n, num: [a,b,y]}
+  const s=k=>w.slice(i,i+k).map(x=>x.s).join(' ').replace(/[.,:*†‡]+$/,'');let m;
+  if(m=s(1).match(/^(\d{4})-(\d\d)-(\d\d)$/))return {n:1,named:[+m[1],+m[2],+m[3]]};
+  if(m=s(1).match(/^(\d{1,2})([\/.-])(\d{1,2})(?:\2(\d{4}|\d{2}))?$/)){if(m[2]!=='.'||m[4])return +m[1]&&+m[3]&&+m[1]<32&&+m[3]<32&&Math.min(+m[1],+m[3])<13?{n:1,num:[+m[1],+m[3],m[4]?(m[4].length<4?2000+ +m[4]:+m[4]):0]}:null}
+  for(const k of [3,2,1]){const t=s(k);if(i+k>w.length)continue;
+    if(m=t.match(new RegExp('^'+PMON+'\\.?[ -]?(\\d{1,2})(?:st|nd|rd|th)?(?:,? ?-?(20\\d\\d))?$','i')))if(+m[2]&&+m[2]<32)return {n:k,named:[+m[3]||0,MON3[m[1].slice(0,3).toLowerCase()],+m[2]]};
+    if(m=t.match(new RegExp('^(\\d{1,2})[ -]?'+PMON+'\\.?(?:,?[ -]?(20\\d\\d|\\d\\d(?!\\d)))?$','i')))if(+m[1]&&+m[1]<32&&!(k===3&&m[3]&&m[3].length<4))return {n:k,named:[m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):0,MON3[m[2].slice(0,3).toLowerCase()],+m[1]]}}
+  return null;
+}
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+function pdfDate(t,order,close){
+  let [y,m,d]=t.named||[t.num[2],...(order==='dmy'?[t.num[1],t.num[0]]:[t.num[0],t.num[1]])];
+  if(y)return ymdOk(y,m,d);
+  const cy=+close.slice(0,4),a=ymdOk(cy+1,m,d),b=ymdOk(cy,m,d),lim=addDays(close,7);
+  return !b?null:a<=lim?a:b<=lim?b:ymdOk(cy-1,m,d);
+}
+function pdfPeriod(lines,order){ // the dates the statement covers, for lines that print no year
+  let open='',close='',latest='';
+  for(const l of lines){const ds=[];
+    for(let i=0;i<l.w.length;i++){const t=dateWords(l.w,i);if(t){ds.push({t,i,e:i+t.n});i+=t.n-1}}
+    if(!ds.length)continue;
+    const yr=t=>(t.named?t.named[0]:t.num[2]);
+    for(let k=0;k<ds.length;k++){const x=ds[k];if(!yr(x.t))continue;const d=pdfDate(x.t,order,'');if(!d)continue;
+      const p=ds[k-1],between=p&&l.w.slice(p.e,x.i).map(c=>c.s).join(' ');
+      if(!close&&p&&/^([-−–]|to|through|thru|and|until)$/i.test(between)){const o=pdfDate(p.t,order,d);if(o&&o<=d&&dayGap(o,d)<400){open=o;close=d}}
+      else if(!latest||d>latest)latest=d;
+      if(!close&&/(closing|statement|ending) date/i.test(l.t)&&ds.length===1)close=d}
+    if(!close){const m=l.t.match(new RegExp(PMON+'\\.? (\\d{1,2}) ?[-−–] ?(\\d{1,2}),? (20\\d\\d)','i'));if(m){const mo=MON3[m[1].slice(0,3).toLowerCase()];open=ymdOk(m[4],mo,m[2])||'';close=ymdOk(m[4],mo,m[3])||''}}
+  }
+  return {open,close,at:close||(latest&&latest<=TODAY?latest:TODAY)};
+}
+const P_BEGIN=/\b(beginning|opening|previous|prior|starting|start|last)( statement| account| ledger)? balance|balance (brought )?forward\b|balance (last|previous) statement/i;
+const P_END=/\b(ending|closing|new|current|end)( statement| account| ledger)? balance\b|balance carried forward/i;
+const P_SKIP=/^(sub)?total\b|^(page|continued)\b|\btotal\b.*\b(for|fees|interest|withdrawals|deposits|credits|debits|purchases|payments)\b/i;
+const P_FILL=/^(and|or|other|your|electronic|online|atm|debit|card|account|transactions?|activity|daily|continued|summary|regular|banking|standard|the|of|from|details?|adjustments|posted|direct|history|new|this|period|made|sent|cash|number|visa|mastercard|teller|mobile|bill|cleared|&|\/|,|-|–)$/i;
+const P_OUTW=/^(withdrawals?|debits?|purchases?|checks?|cheques?|paid|fees?|charged?|charges|payments?|advances?|subtractions?|spending)$/i,P_INW=/^(deposits?|credits?|additions?|received|refunds?|returns?|earned)$/i;
+function pdfSection(l,kind){ // a heading over a group of lines: 1 money in, -1 money out, 0 a mixed list, null not a heading
+  const w=l.t.replace(/[()*:]/g,' ').replace(/\//g,' / ').replace(/,/g,' ').trim().split(/\s+/);
+  if(w.length>9||l.w.some(c=>c.a)||/[.!?]$/.test(l.t))return null;
+  if(w.filter(x=>!P_FILL.test(x)&&!P_OUTW.test(x)&&!P_INW.test(x)&&!/^interest$/i.test(x)).length>0)return null;
+  const t=w.join(' ').replace(/debit card/ig,'card'),has=re=>t.split(' ').some(x=>re.test(x));
+  let inn=has(P_INW)||/interest paid|interest earned/i.test(t),out=t.split(' ').some(x=>P_OUTW.test(x)&&!/^payments?$/i.test(x))&&!/interest paid/i.test(t);
+  if(/payments?/i.test(t)&&!out&&(kind==='card'||inn))inn=true;else if(/payments?/i.test(t)&&!inn)out=true;
+  if(inn===out)return inn||/transactions?|activity|history/i.test(t)?0:null;
+  return inn?1:-1;
+}
+function pdfHeader(ls,i,kind){ // column headings can be stacked over two or three lines
+  const l=ls[i];if(!/\bdates?\b/i.test(l.t)||l.w.some(c=>c.a)||dateWords(l.w,0)||l.w.length>16)return null;
+  const near=[ls[i-2],ls[i-1],l,ls[i+1]].filter(x=>x&&x.p===l.p&&Math.abs(x.y-l.y)<l.h*2.9&&!x.w.some(c=>c.a)&&!dateWords(x.w,0)&&x.w.length<=16),cols=[];
+  for(const x of near){let g=null;const put=()=>{if(!g)return;const s=g.s.toLowerCase();let k='';
+      const out=/withdraw|debit|money out|paid out|subtraction|charges|spent/.test(s)||(/^payments?$/.test(s)&&kind!=='card'),inn=/deposit|credit|money in|paid in|addition|receipt/.test(s)||(/^payments?$/.test(s)&&kind==='card');
+      if(/balance/.test(s))k='bal';else if(/date|descri|detail|number|reference|check|card/.test(s)&&!/amount/.test(s))k='';else if(out&&inn)k='amt';else if(out)k='out';else if(inn)k='in';else if(/amount|^amt|value$/.test(s))k='amt';
+      if(k)cols.push({k,x:g.x,r:g.r});g=null};
+    for(const c of x.w){if(g&&c.x-g.r<l.h*0.9){g.s+=' '+c.s;g.r=c.r}else{put();g={s:c.s,x:c.x,r:c.r}}}put()}
+  return /descri|detail|transaction|merchant|payee|particular|narrat|activity|name|check|cheque|reference|number/i.test(near.map(x=>x.t).join(' '))||cols.length?cols:null;
+}
+function readStatement(pages,name){
+  const ls=pages.flatMap((p,i)=>p.map(l=>({...l,p:i}))),all=ls.map(l=>l.t).join('\n');
+  const card=/minimum (payment|amount)|credit limit|available credit|payment due date|credit line/i.test(all)&&/new balance|previous balance|minimum (payment|amount) due/i.test(all);
+  const kind=card?'card':/\b(checking|savings|overdraft|deposits?|withdrawals?|current account)\b/i.test(all)?'bank':'';
+  const segs=new Map(),seg=k=>{if(!segs.has(k.id))segs.set(k.id,{...k,rows:[],begin:[],end:[],fee:[]});return segs.get(k.id)};
+  let cur=seg({id:'',n:''}),cols=null,sec=0,last=null;
+  const below=(i,x,r)=>{for(let j=i+1;j<ls.length&&j<i+4&&ls[j].p===ls[i].p;j++){const c=ls[j].w.find(c=>c.a&&c.r>x-15&&c.x<r+30);if(c)return c}return null};
+  const signed=a=>(a.neg||a.mark>0&&card?-1:1)*a.v;
+  const balances=(l,i,s)=>{for(const [re,to] of [[P_BEGIN,s.begin],[P_END,s.end]]){const m=l.t.match(re);if(!m)continue;
+    let n=0,at=0;for(;at<l.w.length&&n+l.w[at].s.length<m.index;at++)n+=l.w[at].s.length+1;
+    const w=l.w[at]||l.w[0],c=l.w.slice(at).find(c=>c.a)||below(i,w.x,(l.w[at+1]||w).r);if(c)to.push(signed(c.a))}};
+  for(let i=0;i<ls.length;i++){
+    const l=ls[i],h=pdfHeader(ls,i,kind);if(h){cols=h.some(c=>c.k!=='bal')||h.length?h:cols;last=null;continue}
+    let at=0,dt=dateWords(l.w,0);if(!dt&&l.w.length>2&&!/[A-Za-z]{2}/.test(l.w[0].s)&&!l.w[0].a){dt=dateWords(l.w,1);if(dt)at=1}
+    if(!dt){
+      const m=!card&&l.w.length<=12&&!l.w.some(c=>c.a)&&!/routing|customer|card|phone|call|page|reference|\bto\b|\bfrom\b/i.test(l.t)&&l.t.match(/\b(checking|savings|money market|certificate|current account|account)\b.*?([x*•.…\d][x*•.…\d\s-]*\d{4})\)?$/i);
+      if(m&&acctDigits(m[2])){const id=acctDigits(m[2]).slice(-4),ty=(l.t.match(/checking|savings|money market|certificate/i)||[''])[0];
+        if(cur.id!==id){cur=seg({id,n:ty?ty[0].toUpperCase()+ty.slice(1).toLowerCase():''});sec=0;last=null}else if(ty&&!cur.n)cur.n=ty;continue}
+      if(P_BEGIN.test(l.t)||P_END.test(l.t)){balances(l,i,cur);last=null;continue}
+      const s=pdfSection(l,kind);if(s!=null){sec=s;last=null;continue}
+      const amts=l.w.filter(c=>c.a);
+      if(P_SKIP.test(l.t)){last=null;continue}
+      if(amts.length){
+        if(/interest|fee|finance charge/i.test(l.t)&&amts[amts.length-1].a.v)cur.fee.push({s:l.w.filter(c=>!c.a).map(c=>c.s).join(' '),v:amts[amts.length-1].a.v});
+        if(!last||!cols||!cols.length||l.p!==last.p)continue;
+      }else{ // the rest of a long description
+        if(last&&last.p===l.p&&l.y-last.y<l.h*1.9&&last.more<2&&l.w[0].x>=last.x-3&&l.w[l.w.length-1].r<last.ax+4&&!/^page\b/i.test(l.t)){last.s+=' '+l.t;last.more++;last.y=l.y}else last=null;
+        continue}
+    }
+    // two lists side by side: one line can hold several transactions
+    const parts=[];let from=at;
+    if(dt)for(let j=at+dt.n;j<l.w.length;j++)if(l.w[j-1].a&&dateWords(l.w,j)&&l.w.slice(j).some(c=>c.a)){parts.push(l.w.slice(from,j));from=j}
+    parts.push(l.w.slice(from));
+    for(const w of parts){
+      let t=dt?dateWords(w,0):null,k=t?t.n:0;if(t){const t2=dateWords(w,k);if(t2&&k+t2.n<w.length&&!w[k].a)k+=t2.n}
+      const got={},desc=[];let lastText=-1;w.forEach((c,j)=>{if(j>=k&&!c.a)lastText=j});
+      const tail=w.filter((c,j)=>c.a&&j>lastText);
+      w.forEach((c,j)=>{if(j<k)return;
+        let role='';
+        if(c.a){
+          if(cols&&cols.length){let best=null;for(const h of cols){const g=Math.min(Math.abs(c.r-h.r),Math.abs(c.x-h.x),Math.abs((c.x+c.r-h.x-h.r)/2));if(!best||g<best.g)best={g,k:h.k}}if(best.g<45)role=best.k}
+          else if(j>lastText)role=tail.length>1&&c===tail[tail.length-1]?'bal':c===tail[0]?'amt':''}
+        if(role&&!got[role])got[role]=c;else if(!/^[$£€]$/.test(c.s))desc.push(c)});
+      if(desc.length>1){const z=desc[desc.length-1];if(/^(debit|credit)$/i.test(z.s)&&z.x-desc[desc.length-2].r>l.h*1.5)desc.pop()} // a separate Debit/Credit column isn't part of the name
+      let s=desc.map(c=>c.s).join(' ').trim();const nums=Object.values(got);
+      if(P_BEGIN.test(s)||P_END.test(s)){const c=got.bal||nums[0];if(c)(P_BEGIN.test(s)?cur.begin:cur.end).push(signed(c.a));last=null;continue}
+      const a=got.amt||(got.out&&got.out.a.v?got.out:got.in||got.out);
+      if(!a||!a.a.v||!s||P_SKIP.test(s)){if(!t||!s)last=null;continue}
+      if(/^\d{2,6}\*?$/.test(s))s='Check '+s.replace('*','');
+      last={t,s,p:l.p,y:l.y,x:desc[0].x,ax:Math.min(...nums.map(c=>c.x)),more:0,v:a.a.v,neg:a.a.neg,mark:a.a.mark,col:got.amt?0:a===got.out?-1:1,sec,bal:got.bal?signed(got.bal.a):null,carry:!t};
+      cur.rows.push(last);
+    }
+  }
+  const full=[...segs.values()].filter(s=>s.rows.some(r=>r.t));
+  if(full.length===1){const s=full[0];for(const o of segs.values())if(o!==s){s.begin.push(...o.begin);s.end.push(...o.end);s.fee.push(...o.fee)}}
+  const nums=full.flatMap(s=>s.rows).filter(r=>r.t&&r.t.num);
+  const fit=o=>{const p=pdfPeriod(ls,o);let n=0;for(const r of nums){const d=pdfDate(r.t,o,p.at);if(d&&d<=addDays(p.at,7)&&(!p.close||d>=addDays(p.open||p.close,p.open?-45:-75)))n++}return {n,p}};
+  const M=fit('mdy'),D=fit('dmy'),ask=nums.length>0&&M.n===D.n&&nums.some(r=>r.t.num[0]!==r.t.num[1]);
+  const ex=(nums.find(r=>r.t.num[0]!==r.t.num[1])||{t:{}}).t.num,ids=[...new Set(ls.slice(0,400).flatMap(l=>labeledAcctIds(l.t)))].slice(0,3);
+  return full.map(s=>{
+    const nm=full.length>1?`${name}, ${s.n||'account'} ${s.id}`.trim():name,sum=addUp(s,kind);
+    const d={name:nm,fmt:'PDF statement',needAcct:true,answers:{},stmt:sum.stmt,text:(s.id?['Account ending in '+s.id]:full.length>1?[]:ids.map(x=>'Account ending in '+x)).join('\n'),
+      layout:{sig:'pdf:'+fileNamePattern(name),header:null,headerAt:-1,bodyStart:0,bal:-1,acctCol:-1,txId:-1,dateOrder:D.n>M.n?'dmy':'mdy',dateAsk:ask,dateExample:ask?`${ex[0]}/${ex[1]}/${ex[2]||M.p.at.slice(0,4)}`:''}};
+    d.redate=o=>{const p=(o==='dmy'?D:M).p;let prev='';
+      d.unread=sum.left.map(r=>({d:'',s:r.s+' '+cents(r.v),why:'No date on this line'}));d.rows=[];d.made=p.close||'';
+      for(const r of sum.rows){const x=r.t?pdfDate(r.t,o,p.at):r.last?p.at:prev;if(!x){d.unread.push({d:'',s:r.s+' '+cents(r.v),why:'Date could not be read'});continue}prev=x;
+        const q={d:x,s:r.s,a:r.a,raw:r.a,dirKnown:sum.known};if(r.bal!=null&&!card)q.bal=r.bal;d.rows.push(q)}
+      d.rows.unread=d.unread};
+    d.redate(d.layout.dateOrder);d.suggest=suggestImportAccount(d);return d;
+  });
+}
+function addUp(s,kind){ // work out money in or out for each line, and prove it with the statement's own balances
+  const c2=n=>Math.round(n*100),dated=s.rows.filter(r=>r.t),carry=s.rows.filter(r=>r.carry);
+  const sign=(r,mode,useSec)=>{
+    if(r.col)return r.col*(r.neg?-1:1);
+    if(r.mark)return r.mark;
+    if(useSec&&r.sec)return kind==='card'&&r.neg?1:r.sec;
+    return mode==='card'?(r.neg?1:-1):(r.neg?-1:1)};
+  const as=(rows,mode,useSec)=>rows.map(r=>({...r,a:+(r.v*sign(r,mode,useSec)).toFixed(2)}));
+  const want=[];for(const b of new Set(s.begin))for(const e of new Set(s.end))want.push({b,e,d:c2(e)-c2(b)});
+  const total=rows=>rows.reduce((n,r)=>n+c2(r.a),0),modes=kind==='bank'?['bank','card']:['card','bank'];
+  const owed=mode=>kind==='card'||(!kind&&mode==='card');
+  const fits=(rows,mode)=>want.find(w=>total(rows)===(owed(mode)?-w.d:w.d)&&(w.d||rows.length>1));
+  const running=rows=>{ // the balance beside each line says which way it went
+    if(rows.filter(r=>r.bal!=null).length<Math.max(2,rows.length*0.3))return null;
+    for(const list of [rows,rows.slice().reverse()])for(const b of [...new Set(s.begin),null]){
+      let prev=b,grp=[],ok=true;const out=[];
+      for(const r of list){grp.push(r);if(r.bal==null)continue;
+        if(prev==null){if(grp.length>1){ok=false;break}out.push({...r,a:null});prev=r.bal;grp=[];continue}
+        const need=c2(r.bal)-c2(prev),hit=[];
+        if(grp.length<=12)for(let m=0;m<1<<grp.length&&hit.length<2;m++)if(grp.reduce((n,g,j)=>n+(m>>j&1?-1:1)*c2(g.v),0)===need)hit.push(m);
+        const own=as(grp,'bank',true);
+        if(total(own)===need)out.push(...own);else if(hit.length===1)out.push(...grp.map((g,j)=>({...g,a:(hit[0]>>j&1?-1:1)*g.v})));else{ok=false;break}
+        prev=r.bal;grp=[]}
+      if(!ok)continue;
+      const x=out.find(r=>r.a==null);if(x){const o=as([x],'bank',true)[0];if(!(x.col||x.mark||x.sec||x.neg))continue;x.a=o.a}
+      out.push(...as(grp,'bank',true));
+      const w=want.find(w=>total(out)===w.d);
+      if(grp.length&&!w)continue;
+      return {rows:out,w,b:b!=null?b:null,e:prev}}
+    return null};
+  const okay=(rows,w)=>({rows,left:[],known:!!kind||rows.every(r=>r.col||r.mark||r.sec||r.last),stmt:{ok:true,b:w&&w.b,e:w&&w.e}});
+  for(const set of carry.length?[dated,s.rows]:[dated]){
+    if(kind!=='card'){const r=running(set);if(r&&(r.w||!want.length))return okay(r.rows,r.w)}
+    for(const useSec of [true,false])for(const mode of modes){
+      const rows=as(set,mode,useSec),w=fits(rows,mode);if(w)return okay(rows,w);
+      for(const f of s.fee){const more=[...rows,{s:f.s,v:f.v,a:/paid|earned/i.test(f.s)?f.v:-f.v,last:true}],x=fits(more,mode);if(x)return okay(more,x)}
+    }
+  }
+  const sure=dated.every(r=>r.col||r.mark||r.sec),rows=as(dated,modes[0],sure);
+  let stmt=null;if(want.length){const m=modes[0],w=want.slice().sort((x,y)=>Math.abs(total(rows)-(owed(m)?-x.d:x.d))-Math.abs(total(rows)-(owed(m)?-y.d:y.d)))[0];stmt={off:Math.abs(total(rows)-(owed(m)?-w.d:w.d))/100,b:w.b,e:w.e}}
+  return {rows,left:carry,known:sure,stmt};
+}
 /* ---------- import: questions, then preview ---------- */
 function draftQuestions(d){
   const q=[];
+  if(d.tabs)return [{kind:'tabs',file:d.name}];
   if(d.layout&&d.layout.dateAsk&&!d.answers.dateOrder)q.push({kind:'date',file:d.name,example:d.layout.dateExample});
   if(d.layout&&d.layout.pairAsk&&!d.answers.pairDone)q.push({kind:'pair',file:d.name,cols:d.layout.pairCols});
   if(d.needAcct&&!d.answers.acct){
@@ -2748,7 +3056,7 @@ function draftQuestions(d){
   }
   if(d.answers.dirDone&&d.answers.acct&&d.rows&&!d.answers.balDone){
     const built=applyFlip(d.rows,!!d.answers.flip).map(r=>({...r,k:d.answers.acct}));
-    const fit=balFits(built,d.answers.acct);
+    const fit=d.redate?{ok:!(d.stmt&&d.stmt.off)}:balFits(built,d.answers.acct); // a PDF was already checked against its own balances
     if(fit.ok)d.answers.balDone=true;
     else q.push({kind:'bal',file:d.name});
   }
@@ -2762,13 +3070,13 @@ function finishDrafts(drafts){
   const files=[];
   for(const d of drafts){
     if(d.err){files.push({name:d.name,fmt:d.fmt||'Unrecognized',err:d.err,exp:d.exp});continue}
-    if(d.skip){files.push({name:d.name,fmt:d.fmt,err:'Not saved. The amounts did not match the running balance.',exp:d.exp});continue}
+    if(d.skip){files.push({name:d.name,fmt:d.fmt,err:d.stmt?'Not saved. The lines did not add up to the statement\'s balances.':'Not saved. The amounts did not match the running balance.',exp:d.exp});continue}
     if(d.pp){files.push({name:d.name,fmt:d.fmt,pp:d.pp,exp:d.exp});continue}
     if(d.known&&d.fmt==='Rocket Money'){files.push({name:d.name,fmt:d.fmt,rows:d.rows,exp:d.exp,answers:d.answers,unread:d.unread||[]});continue}
     let rows=(d.known?d.rows:applyFlip(d.rows,!!d.answers.flip)).map(r=>({...r,k:d.answers.acct||r.k}));
     if(rows.length>1&&rows[0].d>rows[rows.length-1].d)rows.reverse();
     const last=rows.reduce((x,r)=>r.d>x?r.d:x,'');if(last&&d.expFor)d.exp=d.expFor(last);
-    files.push({name:d.name,fmt:d.fmt,rows,exp:d.exp,own:ownList(d),layout:d.layout,answers:d.answers,pending:d.pending||[],unread:d.unread||(d.rows&&d.rows.unread)||[]});
+    files.push({name:d.name,fmt:d.fmt,rows,exp:d.exp,own:ownList(d),pdf:!!d.redate,stmt:d.stmt,layout:d.layout,answers:d.answers,pending:d.pending||[],unread:d.unread||(d.rows&&d.rows.unread)||[]});
   }
   const I=prepare(files);I.drafts=drafts;I.pending=drafts.flatMap(d=>d.pending||[]);
   I.layouts=drafts.filter(d=>d.answers&&d.answers.acct&&(d.layout||d.ofxHash||d.knownFmt)).map(d=>({sig:(d.layout&&d.layout.sig)||d.fmt||'file',dateOrder:(d.answers.dateOrder||(d.layout&&d.layout.dateOrder)||'mdy'),flip:!!d.answers.flip,acct:d.answers.acct,name:d.name,filePat:fileNamePattern(d.name),ofxHash:d.ofxHash||null,acctIds:fileProvenIds(d)}));
@@ -2790,7 +3098,9 @@ function readImportFile(text,name){
     const draft={name,fmt:o.fmt,rows,needAcct:true,answers:{},ofx:true,card:o.card,last4:o.last4,ofxHash:o.acctHash,text:''};
     draft.suggest=suggestImportAccount(draft);return draft;
   }
-  const table=readTable(text),rows=table.rows;
+  const table=readTable(text);return readImportRows(table.rows,table.delim,name,text);
+}
+function readImportRows(rows,delim,name,text){
   if(rows.length<1)return {name,fmt:'Empty',err:'No rows found.'};
   const ki=findKnownHeader(rows);
   if(ki>=0){const known=normalize(rows.slice(ki),name);if(known){
@@ -2800,7 +3110,7 @@ function readImportFile(text,name){
     const draft={name,fmt:known.fmt,rows:parsed,known:true,knownFmt:true,needAcct:true,answers:{},text,table:rows,headerAt:ki,unread:[]};
     draft.suggest=suggestImportAccount(draft);return draft;
   }}
-  const layout=detectLayout(rows,table.delim);
+  const layout=detectLayout(rows,delim);
   if(layout.err)return {name,fmt:'Unrecognized',err:layout.err};
   const order=layout.dateOrder||'mdy';
   const raw=layout.pairAsk?Object.assign([],{unread:[]}):rawGeneric(rows,layout,order);
@@ -2811,7 +3121,8 @@ function readImportFile(text,name){
 function answerImport(btn){
   const I=S.imp;if(!I||!I.ask)return;
   const d=I.ask.draft,q=I.ask.q,v=btn.dataset.v,kind=btn.dataset.iq;
-  if(kind==='date'){d.answers.dateOrder=v;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,v);d.unread=d.rows.unread||[]}}
+  if(kind==='tabs'){const picked=$$('#imp [data-tab]').filter(x=>x.checked).map(x=>+x.dataset.tab);if(!picked.length){toast('Tick at least one tab.');return}I.drafts.splice(I.drafts.indexOf(d),1,...pickTabs(d,picked))}
+  else if(kind==='date'){d.answers.dateOrder=v;if(d.redate)d.redate(v);if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,v);d.unread=d.rows.unread||[]}}
   else if(kind==='pair'){
     if(v!=='one'&&d.layout&&d.layout.pairCols){const [x,y]=d.layout.pairCols;d.layout.debit=v==='inout'?y:x;d.layout.credit=v==='inout'?x:y;d.layout.amount=-1;d.layout.pairAsk=false}
     else if(d.layout){d.layout.pairAsk=false;d.layout.amount=d.layout.pairCols?d.layout.pairCols[0]:d.layout.amount}
@@ -2839,8 +3150,9 @@ function answerImport(btn){
 }
 function redoImport(){
   const I=S.imp;if(!I||!I.drafts)return;
+  I.drafts=[...new Set(I.drafts.map(d=>d.from||d))];
   for(const d of I.drafts)if(d.answers)delete d.answers.overlap;
-  for(const d of I.drafts)if(d.layout||d.ofx||d.knownFmt){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;d.acctProven=false;d.acctConfirmed=false;if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
+  for(const d of I.drafts)if(d.layout||d.ofx||d.knownFmt){d.answers={};d.skip=false;d.pending=[];d.ignoreSaved=true;d.acctProven=false;d.acctConfirmed=false;if(d.redate)d.redate(d.layout.dateOrder);if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,d.layout.dateOrder||'mdy');d.unread=d.rows.unread||[]}}
   S.imp={drafts:I.drafts};showImportState();
 }
 function rule(desc,a,k){
@@ -2925,6 +3237,13 @@ function prepare(files,opt){
 }
 function rImportAsk(ask){
   const el=$('#imp'),q=ask.q,d=ask.draft;
+  if(q.kind==='tabs'){
+    el.innerHTML=`<div class="impq"><h2>Which tabs should be added?</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">${d.tabs.length} tabs in this workbook have transactions.${d.tabs.some(t=>t.dup)?' Tabs that repeat another one are left out.':''}</p>
+      <div class="tabpick" role="group" aria-label="Tabs">${d.tabs.map((t,i)=>`<label><input type="checkbox" data-tab="${i}"${t.dup?'':' checked'}><span><b>${esc(t.n)}</b><small>${t.count} line${t.count===1?'':'s'}${t.dup?', already in another tab':''}</small></span></label>`).join('')}</div>
+      <div class="qacts"><button class="btn pri" type="button" data-iq="tabs">Use these tabs</button></div>
+      <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
+    return;
+  }
   if(q.kind==='date'){
     const ex=q.example||'03/04/2026',m=ex.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)||['','3','4','2026'];
     const a=+m[1],b=+m[2],y=(+m[3]<100?2000:+m[3]);
@@ -2969,6 +3288,13 @@ function rImportAsk(ask){
       <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
     return;
   }
+  if(q.kind==='bal'&&d.stmt){
+    const s=d.stmt;
+    el.innerHTML=`<div class="impq"><h2>This statement doesn't add up</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">It starts at ${esc(cents(s.b))} and ends at ${esc(cents(s.e))}, but the ${d.rows.length} lines Homebase read are off by <b>${esc(cents(s.off))}</b>. A line was probably missed or misread. A CSV, Excel or Quicken file from the bank is safer.</p>
+      <div class="qacts two"><button class="btn" type="button" data-iq="bal" data-v="save">Show me what was read</button><button class="btn pri" type="button" data-iq="bal" data-v="stop">Don't save this file</button></div>
+      <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
+    return;
+  }
   if(q.kind==='bal'){
     el.innerHTML=`<div class="impq"><h2>The balance doesn't add up</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">The amounts in this file don't match its running balance, whether the newest line is first or last. Nothing is saved until you decide.</p>
       <div class="qacts two"><button class="btn" type="button" data-iq="bal" data-v="save">Save anyway</button><button class="btn pri" type="button" data-iq="bal" data-v="stop">Don't save this file</button></div>
@@ -3010,13 +3336,13 @@ function rImport(){
     const m=fileMoney(f.rows);
     const unread=(f.unread||[]).length;
     const maybeN=f.maybe||0;
-    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${maybeN?`, ${maybeN} possible duplicate${maybeN===1?'':'s'}`:''}${acct?` · ${esc(acct)}`:''}${f.rows?` · in ${cents(m.inn)}, out ${cents(m.out)}`:''}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}</li>`;
+    return `<li>${esc(f.name)} — <b>${esc(f.fmt)}</b>${f.err?`: <span style="color:var(--pink)">${esc(f.err)}</span>`:f.pp?`: ${f.pp.length} payments`:`: ${f.add} new, ${f.dup} already here`}${maybeN?`, ${maybeN} possible duplicate${maybeN===1?'':'s'}`:''}${acct?` · ${esc(acct)}`:''}${f.rows?` · in ${cents(m.inn)}, out ${cents(m.out)}`:''}${unread?` · ${unread} line${unread===1?'':'s'} could not be read`:''}${f.pdf&&!f.err?`<br><span class="mute">${f.stmt&&f.stmt.ok?`Checked: every line adds up to the statement's ${f.stmt.e!=null?'ending balance of '+cents(f.stmt.e):'balances'}.`:f.stmt?`Off by ${cents(f.stmt.off)} from the statement's ending balance. Compare it with the PDF before saving.`:'Homebase found no balances to check this against. Compare it with the PDF before saving.'}</span>`:''}</li>`;
   }).join('');
   const unk=I.add.filter(r=>r.c==='other').length;
   const tot=fileMoney(I.add);
   const unread=I.files.flatMap(f=>f.unread||[]);
   const maybe=I.maybe||[],skipped=I.files.flatMap(f=>f.skipped||[]);
-  const canRedo=(I.drafts||[]).some(d=>d.layout||d.ofx||d.knownFmt||(d.answers&&d.answers.overlap));
+  const canRedo=(I.drafts||[]).some(d=>d.layout||d.from||d.ofx||d.knownFmt||(d.answers&&d.answers.overlap));
   el.innerHTML=`<h2>Ready to import</h2><ul>${fl}</ul><p class="mute">${I.add.length} new transactions${unk?`, ${unk} need a category`:''}${I.enrich.length?`; ${I.enrich.length} PayPal lines in checking get store names`:''}. Money in ${cents(tot.inn)}, money out ${cents(tot.out)}. Check the categories, then save.</p>
   ${maybe.length?`<div class="impdups"><h3>Possible duplicates</h3><p class="mute">These look close to transactions you already have. Keep a line if it is a new purchase, or skip it if it is the same one.</p>${maybe.map((m,i)=>`<div class="impdup"><div><b>${esc(dLabel(m.row.d))}</b> ${esc(m.row.s)} · <span class="amt1">${esc(cents(m.row.a))}</span>${m.keep?'':' · skipped'}</div><div class="mute">${m.twice?'Listed twice in this file':'Already here'}: ${esc(dLabel(m.existing.d))} ${esc(m.existing.s)} · <span class="amt1">${esc(cents(m.existing.a))}</span></div><div class="dupacts"><button class="btn${m.keep?' pri':''}" type="button" data-dup="${i}" data-v="keep">Keep</button><button class="btn${m.keep?'':' pri'}" type="button" data-dup="${i}" data-v="skip">Skip</button></div></div>`).join('')}</div>`:''}
   ${skipped.length?`<details class="impunread"><summary>${skipped.length} line${skipped.length===1?'':'s'} skipped, already here</summary><ul>${skipped.map(x=>`<li>${esc(dLabel(x.row.d))} ${esc(x.row.s)} · <span class="amt1">${esc(cents(x.row.a))}</span> <span class="mute">matches ${esc(dLabel(x.existing.d))} ${esc(x.existing.s)}</span></li>`).join('')}</ul></details>`:''}
@@ -3530,7 +3856,15 @@ $('#ef').addEventListener('click',e=>{if(e.target.id==='ef-rules'){$('#sheet').h
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sheet').hidden=true;$('#cat-sheet').hidden=true;$('#rules-sheet').hidden=true;if(!$('#set-sheet').hidden)closeSettings()}});
 $('#in-go').onclick=analyze;$('#ask-go').onclick=()=>ask();$('#ask-new').onclick=()=>{S.chat=[];$('#ask-log').innerHTML='';$('#ask-new').hidden=true;rChatEmpty()};
-const files=async list=>{if(!S.cfg)return;const drafts=[];for(const f of list){try{const t=(await f.text()).replace(/^﻿/,'');const o=readImportFile(t,f.name);const last=(o.rows||o.pp||[]).reduce((x,r)=>r.d>x?r.d:x,'');const made=(/\.(ofx|qfx)$/i.test(f.name)||/<OFX>/i.test(t.slice(0,4000)))?((t.match(/<DTSERVER>\s*(\d{8})/i)||[])[1]):null;const madeD=made?`${made.slice(0,4)}-${made.slice(4,6)}-${made.slice(6,8)}`:null;o.expFor=d=>exportDate(f,madeD,d);if(last)o.exp=o.expFor(last);drafts.push(o)}catch(e){drafts.push({name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'})}}S.imp={drafts};showImportState();openImport()};
+let reading=0;
+const files=async list=>{
+  if(!S.cfg||reading||!list.length)return;const drafts=[],nm=$('#drop b'),was=nm.textContent;
+  reading=1;nm.textContent=list.length>1?'Reading your files…':'Reading your file…';$('#drop').setAttribute('aria-busy','true');openImport();
+  try{for(const f of list){let got;try{got=await readUpload(f)}catch(e){got=[{name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'}]}
+    for(const o of got){const last=(o.rows||o.pp||[]).reduce((x,r)=>r.d>x?r.d:x,'');o.expFor=d=>exportDate(f,o.made,d);if(last)o.exp=o.expFor(last);drafts.push(o)}}}
+  finally{reading=0;nm.textContent=was;$('#drop').removeAttribute('aria-busy')}
+  if($('#imp-sheet').hidden)return; // closed while reading
+  S.imp={drafts};showImportState()};
 $('#files').onchange=e=>{files([...e.target.files]);e.target.value=''};
 const drop=$('#drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');files([...e.dataTransfer.files])};
 $('#imp').addEventListener('click',e=>{if(e.target.id==='imp-save')saveImport();else if(e.target.id==='imp-x'){S.imp=null;rImport()}else if(e.target.id==='imp-ai')aiCategorize();else if(e.target.id==='imp-redo')redoImport();else{const dup=e.target.closest('[data-dup]');if(dup){toggleImportDup(+dup.dataset.dup,dup.dataset.v);return}const b=e.target.closest('[data-iq]');if(b)answerImport(b)}});
@@ -3693,7 +4027,7 @@ const TOUR=[
   {v:'overview',sel:'#dash',t:'Your dashboard',x:'Cards show your checking balance, the month at a glance, card use, where the money went and what needs attention. Tap any bar or slice to drill into the details.'},
   {v:'overview',sel:'#dash-edit',t:'Make it yours',x:'Customize lets you move, resize, add and remove dashboard cards.'},
   {sel:'#ins-btn',t:'Insights & chat',x:()=>LOCAL?'Connect your Gemini key here to get a monthly review against your budgets and to chat about your money.':'Claude reviews each month against your budgets and answers questions about your money. The badge counts this month\'s findings.'},
-  {v:'transactions',sel:'#tx-imp',t:'Import your transactions',x:'Opens a window where you drop CSV or Quicken files from your bank, card or Rocket Money. Each line is sorted into a category and duplicates are skipped, and you check everything before it\'s saved.'},
+  {v:'transactions',sel:'#tx-imp',t:'Import your transactions',x:'Opens a window where you drop PDF statements, or Excel, CSV or Quicken files, from your bank, card or Rocket Money. Each line is sorted into a category and duplicates are skipped, and you check everything before it\'s saved.'},
   {v:'data',sel:'#bud',t:'Set your budgets',x:'Type a monthly amount for each category. Totals update as you go, changes save as you type, and the dashboard flags anything over budget.'},
   {v:'accounts',sel:'#ac-add',t:'Add your accounts',x:'Add each checking account, card and loan. For a card or loan, enter the balance, limit, payment and APR to see it under Debts.'},
   {v:'debts',sel:'#db-cards',t:'Track your debts',x:'Tap an account for its terms, promos and notes, and update its balance whenever you have a fresh number.'},
@@ -4436,7 +4770,7 @@ function rWidgets(){
 /* ---------- connected accounts ---------- */
 const ACC_DEFAULT=[];
 const accounts=()=>(S.cfg&&S.cfg.accounts)||ACC_DEFAULT;
-const SRC={sfin:'SimpleFIN bank sync, daily',csv:'CSV export you import',enrich:'Export used to name PayPal lines in checking',read:'Balance read from the lender\'s site',check:'Cross-check only',manual:'Entered by hand'};
+const SRC={sfin:'SimpleFIN bank sync, daily',csv:'Files you import',enrich:'Export used to name PayPal lines in checking',read:'Balance read from the lender\'s site',check:'Cross-check only',manual:'Entered by hand'};
 // update reminders: accounts bank sync can't reach come due a month after the export was made (or the balance was last read)
 const addMonth=d=>{const y=+d.slice(0,4),m=+d.slice(5,7),n=new Date(y,m+1,0).getDate();return dStr(new Date(y,m,Math.min(+d.slice(8,10),n)))};
 const nextUpd=(ref,a)=>{ // automatic: a month after the last one; or the schedule set on the account
@@ -4664,7 +4998,7 @@ function sfUnlink(){
 function sfPanel(){
   if(!LOCAL)return '';
   const cf=S.cfg.sf||{},on=!!sfURL();
-  if(!on)return panel('ac-sf','Automatic bank sync','Optional',`<p style="margin-top:0">Link your banks through <b>SimpleFIN Bridge</b> and Homebase brings in new transactions and balances once a day, so you don't have to export CSVs for the accounts it supports. SimpleFIN is read-only (it can't move money), you never give Homebase your bank passwords, and it costs about $15 a year, paid to SimpleFIN.</p>
+  if(!on)return panel('ac-sf','Automatic bank sync','Optional',`<p style="margin-top:0">Link your banks through <b>SimpleFIN Bridge</b> and Homebase brings in new transactions and balances once a day, so you don't have to import files for the accounts it supports. SimpleFIN is read-only (it can't move money), you never give Homebase your bank passwords, and it costs about $15 a year, paid to SimpleFIN.</p>
     <ol class="sfsteps"><li><a href="${SF_START}" target="_blank" rel="noopener noreferrer">Sign up at SimpleFIN Bridge ↗</a> and connect your banks there.</li><li>Create a setup token for a new app and copy it.</li><li>Paste it here and tap Link.</li></ol>
     ${S.demo?'<p class="hint">Bank sync isn\'t available in the demo.</p>':`<div class="line sfl"><input id="sf-tok" placeholder="Setup token" autocomplete="off" spellcheck="false" aria-label="SimpleFIN setup token"><button class="btn pri" type="button" id="sf-link">Link</button></div>`}
     <p class="hint">The access link SimpleFIN gives Homebase stays in this browser${S.drive?' and your own Google Drive':''}, like your AI key, and isn't in downloaded backups. <a href="help.html#banksync" target="_blank" rel="noopener">How bank sync works</a></p>`,'',false,'repeat');
@@ -4680,7 +5014,7 @@ function sfPanel(){
 function covPanel(){
   const list=accounts().filter(a=>a.grp!=='check');if(!list.length)return '';
   const cf=S.cfg.sf||{},on=!!sfURL(),orgs=(cf.accts||[]).map(s=>(s.org||'').toLowerCase()).filter(Boolean);
-  const how=a=>a.src==='sfin'?['SimpleFIN, daily','ok','repeat']:a.src==='csv'?['CSV you import','amber','clock']:a.src==='enrich'?['CSV you import (store names)','amber','clock']:a.src==='read'?['Balance you update','amber','clock']:a.src==='manual'?['Entered by hand','amber','clock']:[SRC[a.src]||a.src||'—','dim',''];
+  const how=a=>a.src==='sfin'?['SimpleFIN, daily','ok','repeat']:a.src==='csv'?['Files you import','amber','clock']:a.src==='enrich'?['CSV you import (store names)','amber','clock']:a.src==='read'?['Balance you update','amber','clock']:a.src==='manual'?['Entered by hand','amber','clock']:[SRC[a.src]||a.src||'—','dim',''];
   const rows=list.map(a=>{const h=how(a),inst=(a.inst||'').toLowerCase().split(/[ (]/)[0];
     const st=a.src==='sfin'?bdg('Synced','ok','check'):on&&inst&&orgs.some(o=>o.includes(inst))?bdg('In SimpleFIN, not matched','amber','flag'):on?bdg('Not in your SimpleFIN','dim',''):bdg('Not linked yet','dim','');
     const chk=a.src!=='sfin'&&(a.inst||a.n)?` <a class="go" href="${SF_FIND+encodeURIComponent((a.inst||a.n).split(/[ (]/)[0])}" target="_blank" rel="noopener noreferrer">Check support ↗</a>`:'';
