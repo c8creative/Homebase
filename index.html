@@ -2150,7 +2150,7 @@ async function planAI(){
     const items=(Array.isArray(out)?out:(out&&out.items)||[]).filter(i=>i&&i.title).slice(0,5).map(i=>({title:String(i.title),detail:String(i.detail||''),monthly:+i.monthly||0,kind:['save','warn','good'].includes(i.kind)?i.kind:'save'}));
     if(!items.length)throw {code:'empty'};
     await saveCfg({...S.cfg,plan:{...(S.cfg.plan||{}),ai:{at:TODAY,items}}});rPlan();
-  }catch(e){toast(e&&e.code==='bad_key'?'Your AI key didn\'t work. Check it in Settings.':e&&e.code==='rate_limited'?'The AI service is busy. Try again in a minute.':'Couldn\'t get suggestions right now.');b.disabled=false;b.textContent='Try again'}
+  }catch(e){toast(aiErrText(e,'get suggestions'));b.disabled=false;b.textContent='Try again'}
 }
 
 /* ---------- investments ---------- */
@@ -2585,7 +2585,7 @@ async function analyze(){
     if(!items.length)throw {message:'No findings came back'};
     S.ins[S.month]={at:Date.now(),items};rInsights();rChrome();
     if(S.db)await insDoc(S.month).set({at:Date.now(),items});
-  }catch(e){toast(e&&e.code==='bad_key'?'Your AI key didn\'t work. Check it in Settings.':e&&e.code==='rate_limited'?(AI_NAME+' is busy — try again in a minute.'):e&&e.code==='not_granted'?'AI insights weren\'t allowed.':'Couldn\'t analyze right now.')}
+  }catch(e){toast(aiErrText(e,'analyze this month'))}
   btn.disabled=false;rInsights();
 }
 function searchTx(i){
@@ -2616,7 +2616,7 @@ async function ask(qq){
     {name:'bills_and_subscriptions',description:'Monthly bills (with due day and autopay) and active subscriptions.',inputSchema:{type:'object',properties:{}},execute:()=>({bills:S.cfg.bills.filter(b=>b.b>0).map(b=>({name:b.n,monthly:b.b,due_day:b.due,autopay:b.auto})),subscriptions:S.cfg.subs.filter(x=>x.act).map(x=>({name:x.n,monthly:x.amt,billed_via:x.via,status:x.st}))})}
   ];
   try{const r=await S.sample(S.chat,{tools,cache:false,modelTier:'default',onText:({text})=>{out.classList.remove('wait');out.textContent=text;$('#ask-log').scrollTop=1e9}});out.classList.remove('wait');out.textContent=r.text;S.chat.push({role:'assistant',content:r.text})}
-  catch(e){out.textContent=e&&e.code==='bad_key'?'Your AI key didn\'t work. Check it in Settings.':e&&e.code==='rate_limited'?(AI_NAME+' is busy — try again in a minute.'):'Couldn\'t get an answer right now.';S.chat.pop()}
+  catch(e){out.classList.remove('wait');out.textContent=aiErrText(e,'get an answer');S.chat.pop()}
   S.asking=false;$('#ask-go').disabled=false;
 }
 
@@ -3609,7 +3609,7 @@ async function aiCategorize(){
   const b=$('#imp-ai');b.disabled=true;b.textContent='Categorizing…';
   try{const out=await S.sample.json(`Assign each bank transaction to one category id from this list: ${S.cfg.cats.map(c=>c.id+' ('+c.n+')').join(', ')}. Negative amounts are money out. Return only a JSON array of {"i": number, "c": "category id"}; use "other" when unsure.\n\n${JSON.stringify(unk.map(x=>({i:x.i,desc:x.r.s,amount:x.r.a})))}`,{modelTier:'quick'});
     for(const o of Array.isArray(out)?out:[]){const r=I.add[o.i];if(r&&S.cfg.cats.some(c=>c.id===o.c))r.c=o.c}
-  }catch(e){toast('Couldn\'t categorize right now.')}
+  }catch(e){toast(aiErrText(e,'categorize'))}
   rImport();
 }
 let wq=Promise.resolve();
@@ -4471,6 +4471,11 @@ const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname
 const AI_NAME=LOCAL?'AI':'Claude';
 const APP_VER='2.4.0',APP_NEWS='You can import a spreadsheet you keep yourself, and Homebase asks before counting the same spending twice. Without an account, you can now sign out or start over.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
+const AI_BACKUP={gemini:'gemini-flash-lite-latest'}; // used when the recommended model is overloaded or too slow; never replaces a model the person typed in
+const AI_WAIT={first:25000,last:60000};let AI_SLOW=0; // AI_SLOW: until when to go straight to the backup model
+/* one place for what people read when an AI request fails; `what` finishes "Couldn't …" */
+function aiErrText(e,what){const c=e&&e.code;
+  return c==='bad_key'?'Your AI key didn\'t work. Check it in Settings.':c==='rate_limited'?'Your AI key reached its limit for now. Try again in a few minutes.':c==='overloaded'?(LOCAL&&aiCfg().model?'That AI model is overloaded. Try again soon, or clear the Model box in Settings → AI.':'The AI service is overloaded right now. Try again in a few minutes.'):c==='timeout'?'The AI took too long to answer. Try again in a few minutes.':c==='no_model'?'That AI model isn\'t available. Clear the Model box in Settings → AI.':c==='offline'?'Couldn\'t reach the AI service. Check your connection.':c==='not_granted'?'AI insights weren\'t allowed.':`Couldn't ${what} right now.`}
 function aiCfg(){try{return JSON.parse(LS.get('mt.ai')||'null')||{}}catch(e){return {}}}
 function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');try{return JSON.parse(t)}catch(e){}
   const i=Math.min(...['[','{'].map(c=>{const k=t.indexOf(c);return k<0?1e9:k})),j=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));if(i<j)try{return JSON.parse(t.slice(i,j+1))}catch(e){}throw {code:'bad_json',message:'The AI answer wasn\'t valid JSON'}}
@@ -4478,9 +4483,20 @@ function parseLooseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,''
 function aiAdapter(c){
   if(!c||!c.key)return null;
   const prov=c.prov==='openai'?'openai':'gemini',model=(c.model||'').trim()||AI_DEF[prov],key=c.key.trim();
-  const fail=async r=>{if(r.status===429)throw {code:'rate_limited'};let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}throw {code:r.status===400||r.status===401||r.status===403?'bad_key':'ai_error',message:m||('HTTP '+r.status)}};
-  const gem=async body=>{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});if(!r.ok)await fail(r);return r.json()};
-  const oai=async body=>{const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify({model,...body})});if(!r.ok)await fail(r);return r.json()};
+  const fail=async r=>{let m='';try{const j=await r.json();m=(j.error&&j.error.message)||''}catch(e){}const n=r.status;
+    throw {code:n===429?'rate_limited':n===401||n===403||(n===400&&/api.?key/i.test(m))?'bad_key':n===404?'no_model':n>=500?'overloaded':'ai_error',message:m||('HTTP '+n)}};
+  /* every request has a time limit, so a stuck service can't leave a button on "Analyzing…" */
+  const post=async(url,headers,body,ms)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+    try{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body),signal:ac.signal});if(!r.ok)await fail(r);return await r.json()}
+    catch(e){if(ac.signal.aborted)throw {code:'timeout',message:'No answer in '+ms/1000+' seconds'};if(e instanceof TypeError)throw {code:'offline',message:String(e.message)};throw e}finally{clearTimeout(t)}};
+  const again=async(go,ms)=>{try{return await go(ms)}catch(e){if(e.code!=='overloaded')throw e;await new Promise(r=>setTimeout(r,1500));return go(ms)}};
+  const backup=!(c.model||'').trim()&&AI_BACKUP[prov];
+  const gemUse=(m,body)=>ms=>post(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{'x-goog-api-key':key},body,ms);
+  const gem=async body=>{
+    if(!backup)return again(gemUse(model,body),AI_WAIT.last);
+    if(Date.now()>AI_SLOW)try{return await gemUse(model,body)(AI_WAIT.first)}catch(e){if(!['overloaded','timeout','rate_limited','no_model'].includes(e.code))throw e;AI_SLOW=Date.now()+6e5}
+    return again(gemUse(backup,body),AI_WAIT.last)};
+  const oai=body=>again(ms=>post('https://api.openai.com/v1/chat/completions',{authorization:'Bearer '+key},{model,...body},ms),AI_WAIT.last);
   const gTools=tools=>tools&&tools.length?[{functionDeclarations:tools.map(t=>({name:t.name,description:t.description,...(t.inputSchema&&Object.keys(t.inputSchema.properties||{}).length?{parameters:t.inputSchema}:{})}))}]:undefined;
   const run=async(t,args)=>{try{return await t.execute(args||{})}catch(e){return {error:String(e&&e.message||e)}}};
   const sample=async(messages,o={})=>{
