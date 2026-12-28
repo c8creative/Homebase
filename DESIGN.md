@@ -231,3 +231,5 @@ Remove a line when it's fixed.
 | 12/27/2026 | Nothing in a report is ticked for people, and suggested names can always be changed, because only they know what was for work. Reports say they aren't tax advice |
 | 12/27/2026 | A report keeps the dates it was made for. It never rolls over to a new year by itself |
 | 12/27/2026 | Support Homebase is in the account menu only: $3, $5 or $10 a month, or any amount once, paid on Stripe's page. It shows in the main app only when the real payment links are in (Josh chose voluntary support with a one-time option) |
+| 12/27/2026 | PDF statements are checked against their own starting and ending balances. The preview always says whether they matched, were off, or had nothing to check against. When they're off, "Don't save this file" is the main button |
+| 12/27/2026 | When several tabs of a workbook have transactions, ask once which to add. Tabs that repeat another one start unticked, and tabs with the same headings are read as one list |

@@ -16,7 +16,7 @@ There are no ads, no tracking and no Homebase server that holds your data.
 ## Getting started
 
 1. **Start my budget** sets up categories and sorting rules.
-2. **Import** a CSV or Quicken (.qfx/.ofx) export from any bank or card, or a Rocket Money export, or add transactions by hand. Homebase works out the file's layout, asks when it isn't sure, and shows a preview before anything is saved.
+2. **Import** a PDF statement, or an Excel (.xlsx), CSV or Quicken (.qfx/.ofx) export, from any bank or card, or a Rocket Money export, or add transactions by hand. Homebase works out the file's layout, asks when it isn't sure, and shows a preview before anything is saved.
 3. Add your cards and loans in **Connected accounts** to see Debts, and your bills on the Bills page.
 
 Not sure yet? **Explore the demo** shows the app with made-up data, and **Take the tour** walks through each part.
