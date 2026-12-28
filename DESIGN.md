@@ -87,8 +87,9 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Month | One slim pill, 36 px tall, with no fill: the short month and year between two arrows, or on phones the month and a down arrow. The tap area is 44 px. It stays quieter than the buttons beside it | `.mon`, `.mbtn` |
 | Top button with a name | Icon and label above 600 px, icon only on phones: Insights | `.aib`, `.aibl` |
 | Report | What goes in on the left, the finished report on the right and always in view. On phones the report comes after the choices, and each heading shows how many are ticked and the total | `.rpg`, `rReports()` |
+| Beta tag | A small tag beside the name in the menu and the page title, for a feature that's out for everyone while it's still being tested. The page ends with one line that says so and a link to report problems. Not used for small changes | `.btag`, `BETA_PAGES` |
 | Statement type | A two-way switch at the top of the import window: Bank or card, Investment. It opens on the kind that fits the page. If the file looks like the other kind, ask once | `#imp-type`, `impSetType()` |
-| Balance over time | One solid line for the balance and a dashed one for the starting balance plus what went in, so the gap is the market. The same figures are listed under it, in cents, and add up | `drawInv()`, `.ivkv` |
+| Balance over time | One solid line for the balance and a dashed one for everything put in, so the gap is the market. Estimates are lighter, plans are dotted, and both are named in the legend. Month, Year and All, remembered for both places it appears. The figures under it are in cents and add up | `drawInv()`, `ivSeg()`, `.ivkv` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
 
 **Page actions**
@@ -146,14 +147,10 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | `data` | Where data comes from, backups |
 
 ## Website
-`welcome/index.html` is the page for people who have never heard of Homebase. It is dark only and wears one of the app's eight themes, starting with Starry night; visitors can switch it.
-- **Links always open the main app, never Beta.** The demo button starts the walkthrough in the light Classic theme (`?demo&tour&theme=light&style=classic`).
-- **Every number and picture comes from the demo.** If the demo data or the app's look changes, update the figures in the page and retake the pictures in `welcome/img/` (dark theme, demo data, November 2026): `over` and `spend` at 1280 x 800, 1.5x; `p1` to `p4` at 390 x 800, 2x.
-- **Text stays easy to read:** the theme art sits at 11% (`--art-level`), the same on phones and computers, and page backgrounds are darker than the app's.
-- **Words:** "Free to start", never "free forever" or "always free". AI is optional and uses the person's own key. Don't name other finance apps.
-- **Motion** stops with the page's own switch and the device's reduced-motion setting, and nothing may stay hidden if it doesn't run.
+The website, https://homebasemoney.app, has its own repository, `c8creative/homebase-website`, with its own rules in its README. `welcome/` here is the old copy; don't update it.
+- **Links open the main app, never the separate Beta app.** The demo button starts the walkthrough in the light Classic theme (`?demo&tour&theme=light&style=classic`).
+- **Every number and picture on it comes from the demo.** If the demo data or the app's look changes, the website changes the same day.
 - **Install always means the main app.** Google sign-in works inside Home Screen apps on iPhone and iPad (Josh tried it, 12/27/2026), so never block it or warn against it up front. Offer the Safari steps only when a sign-in doesn't finish.
-- No analytics, cookies or outside services. The font is served with the page.
 
 ## Words
 - Plain and short. No finance jargon, and explain any term that can't be avoided.
@@ -237,6 +234,7 @@ Remove a line when it's fixed.
 | 12/27/2026 | A report keeps the dates it was made for. It never rolls over to a new year by itself |
 | 12/27/2026 | Support Homebase is in the account menu only: $3, $5 or $10 a month, or any amount once, paid on Stripe's page. It shows in the main app only when the real payment links are in (Josh chose voluntary support with a one-time option) |
 | 12/27/2026 | PDF statements are checked against their own starting and ending balances. The preview always says whether they matched, were off, or had nothing to check against. When they're off, "Don't save this file" is the main button |
+| 12/28/2026 | A wait on an outside service always has a time limit and ends with what happened and what to do. AI features switch to a lighter Gemini model when the recommended one is overloaded or slow, but never replace a model the person typed in |
 | 12/27/2026 | When several tabs of a workbook have transactions, ask once which to add. Tabs that repeat another one start unticked, and tabs with the same headings are read as one list |
 | 12/28/2026 | Investing is progress, like debt payments: never spending, never over budget, and it can't turn a month red (Josh) |
 | 12/28/2026 | Money that goes in through a paycheck is worked out from what the person enters. It's always called an estimate, and stays out of Money in and Kept because it never reaches the bank |
@@ -247,3 +245,7 @@ Remove a line when it's fixed.
 | 12/28/2026 | An investment statement fills in a form the person checks. It's never saved straight from the file, and the form says whether the lines added up |
 | 12/28/2026 | Where a statement covers the dates, its totals replace estimates |
 | 12/28/2026 | Statements only, not plan agreements (Josh) |
+| 12/28/2026 | Big new features go to the main app with a Beta tag, so people can try them with their real budget (Josh). The separate Beta app stays for changes that could affect saved data |
+| 12/28/2026 | A Beta tag comes off when the feature has been checked with real files: Reports after someone uses a saved PDF, Investments after a real contribution and statement |
+| 12/28/2026 | The investments graph starts on day one. With no history yet, it shows what's planned to go in, never a guess at growth |
+| 12/28/2026 | The Investments card joins the standard Overview only once there's an account to show, so nobody gets an empty card |

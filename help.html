@@ -97,7 +97,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <tr><td>Phone</td><td>Tap the <b>logo</b> (with ☰) at the top left to open the menu: every section, plus Connected accounts, Settings, the tour and Help. Tap a section, the dimmed page or ✕, or swipe the menu left, to close it.</td><td>Tap the month button at the top to pick from a grid of months</td><td><b>Menu → Settings</b></td></tr>
 </table>
 <p>The <b>refresh</b> button (two curved arrows, at the top) pulls in the latest data: anything saved from your other devices, and new transactions from bank sync if it hasn't run in the last hour. Use it after importing on another device or syncing your accounts. It's also under Settings → Accounts &amp; sync.</p>
-<p>The <b>Insights</b> button at the top (on a phone, the sparkle icon) opens Insights and chat. Your picture or initial at the top right opens the account menu: sign-in status, downloads, the demo and <b>Sign out</b>. In Beta it also has a preview of <b>Support Homebase</b>, a voluntary way to chip in. It isn't open yet, and every feature will stay the same whether you chip in or not. On a phone, Settings, the account menu and the month picker slide up from the bottom; tap the dimmed page or swipe down to close them.</p>
+<p>The <b>Insights</b> button at the top (on a phone, the sparkle icon) opens Insights and chat. Your picture or initial at the top right opens the account menu: sign-in status, downloads, the demo and <b>Sign out</b>. In the separate Beta app it also has a preview of <b>Support Homebase</b>, a voluntary way to chip in. It isn't open yet, and every feature will stay the same whether you chip in or not. On a phone, Settings, the account menu and the month picker slide up from the bottom; tap the dimmed page or swipe down to close them.</p>
 <p><b>Settings</b> (the gear) opens in its own window with sections down the side: <b>General</b> (your name, your Google profile picture, light or dark, and themes), <b>AI</b> (your key), <b>Accounts &amp; sync</b> (where your data is saved, connected accounts, bank sync), <b>Data &amp; backups</b> (import, backup, restore, export) and <b>Help &amp; about</b> (the tour, help, install, version). On a phone the sections are tabs across the top.</p>
 <p><b>Your name and picture:</b> Homebase asks what to call you when you start without an account, or the first time you sign in with Google. Change it any time under Settings → General. With Google sign-in, the account menu shows the picture from your Google Account, and a new one appears the next time you sign in. Turn off <b>Google profile picture</b> to show your initial instead.</p>
 <p><b>Light or dark:</b> the app starts in light mode. Choose Light, Dark or System under Settings → General.</p>
@@ -194,6 +194,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>It's an estimate: minimum payments are held steady, new card purchases aren't included, and cards without a known APR assume 24% after any 0% period (add the real APR on Connected accounts). Not financial advice.</p>
 
 <h2 id="investments">Investments</h2>
+<p><b>Beta:</b> Investments and <a href="#reports">Reports</a> have a Beta tag. They work with your real budget, and they're still being tested, so check their numbers. The bottom of each page has a <b>Tell us what's off</b> link.</p>
 <p><b>Investments</b> (in the menu, under Payoff plan) keeps track of what you put away: a 401(k) or another plan at work, an IRA, a brokerage account, an HSA or a 529 plan. Money you put away isn't counted as spending, is never over budget and can't turn a month red.</p>
 <h3>Add an account</h3>
 <ul>
@@ -215,11 +216,12 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <h3>What the page shows</h3>
 <ul>
   <li><b>What went in</b> for the month at the top: transfers from your bank by category, then your paycheck and employer amounts. Those are estimates. They come out before your pay reaches the bank, so they aren't in Money in or Kept.</li>
-  <li><b>Balance over time:</b> the solid line is your balance. The dashed line is your starting balance plus what went in. The gap between them is the market.</li>
+  <li><b>Balance over time:</b> the solid line is your balance. The dashed line is everything put in, with your starting balance. The gap between them is the market. Switch between <b>Month</b>, <b>Year</b> and <b>All</b>. After your last balance the line is lighter: it's an estimate that adds what has gone in since.</li>
+  <li><b>Just starting?</b> If money goes in from your paycheck, <b>All</b> shows a dotted line of what's planned to go in over the next 12 months. It doesn't guess at market change.</li>
   <li><b>Market change</b> is an estimate: whatever your balance did beyond the money Homebase knows went in or out. For a rollover or another move Homebase can't see, fill in <b>Moved in or out</b> when you update the balance.</li>
 </ul>
 <h3>Transfers from your bank</h3>
-<p>The <b>Investing</b> group has categories for retirement, brokerage, savings goals and education. File a transfer there and it stops counting as spending. A few well-known companies are sorted for you. If something you already track looks like investing, the page offers to <b>review</b> it, and nothing moves until you say so. Set a monthly goal for each category on <b>Budgets</b>. To see investments on the Overview, use <b>Customize</b> to add the Investments card.</p>
+<p>The <b>Investing</b> group has categories for retirement, brokerage, savings goals and education. File a transfer there and it stops counting as spending. A few well-known companies are sorted for you. If something you already track looks like investing, the page offers to <b>review</b> it, and nothing moves until you say so. Set a monthly goal for each category on <b>Budgets</b>. The same graph is on the Overview once you have an account with a balance. If you've arranged the Overview yourself, add it with <b>Customize</b>.</p>
 <p>Homebase shows where you stand. It doesn't suggest what to invest in, and neither does its AI. Your plan's own statements are the final word.</p>
 
 <h2 id="bills">Bills &amp; subscriptions</h2>
@@ -318,8 +320,10 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p>Built-in categories (Uncategorized, card payments, PayPal and the Money in and Transfers groups) can only be renamed. For any other category, open it under Spending → Manage categories and choose Delete.</p>
 <h3>"Your AI key didn't work"</h3>
 <p>Copy the key again with no spaces, check the service matches the key, and for Gemini make sure the key's project is active in Google AI Studio. Clear the Model box to use the default.</p>
-<h3>"AI is busy — try again in a minute"</h3>
-<p>The service hit a rate limit, which is common on free tiers. Wait a minute and try again.</p>
+<h3>"Your AI key reached its limit for now"</h3>
+<p>The service limits how much a key can be used, which is common on free tiers. Wait a few minutes and try again.</p>
+<h3>"The AI service is overloaded" or "took too long to answer"</h3>
+<p>This is on the AI company's side; your key and data are fine. With Gemini and the recommended model, Homebase switches to a lighter Gemini model by itself when the main one is overloaded or slow, so you see this only when both are. If you typed your own model in Settings → AI, clear the Model box to get that backup.</p>
 <h3>An import says it couldn't find the transactions</h3>
 <p>The file needs a date, a description and an amount on each line (or separate debit and credit amounts). Some banks offer several export formats; choose CSV, Excel or "spreadsheet". If the dates or amounts look wrong in the preview, choose <b>Change how this file was read</b> and answer the questions again.</p>
 <h3>Something looks wrong in a month</h3>
