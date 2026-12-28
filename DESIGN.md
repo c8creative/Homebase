@@ -87,6 +87,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | Month | One slim pill, 36 px tall, with no fill: the short month and year between two arrows, or on phones the month and a down arrow. The tap area is 44 px. It stays quieter than the buttons beside it | `.mon`, `.mbtn` |
 | Top button with a name | Icon and label above 600 px, icon only on phones: Insights | `.aib`, `.aibl` |
 | Report | What goes in on the left, the finished report on the right and always in view. On phones the report comes after the choices, and each heading shows how many are ticked and the total | `.rpg`, `rReports()` |
+| Statement type | A two-way switch at the top of the import window: Bank or card, Investment. It opens on the kind that fits the page. If the file looks like the other kind, ask once | `#imp-type`, `impSetType()` |
 | Balance over time | One solid line for the balance and a dashed one for the starting balance plus what went in, so the gap is the market. The same figures are listed under it, in cents, and add up | `drawInv()`, `.ivkv` |
 | Dialog | Bottom sheet on phones, centered on desktop. Title left | `sheet2()`, `.cm-top` |
 
@@ -242,3 +243,7 @@ Remove a line when it's fixed.
 | 12/28/2026 | Changing a contribution takes a start date, so past paychecks keep their old amount |
 | 12/28/2026 | Homebase keeps what went in apart from market change, and never suggests what to invest in, including in the AI |
 | 12/28/2026 | Spending that looks like investing is only suggested. Nothing moves until the person reviews the list |
+| 12/28/2026 | The import window asks what kind of statement it is, so the file is read the right way (Josh) |
+| 12/28/2026 | An investment statement fills in a form the person checks. It's never saved straight from the file, and the form says whether the lines added up |
+| 12/28/2026 | Where a statement covers the dates, its totals replace estimates |
+| 12/28/2026 | Statements only, not plan agreements (Josh) |

@@ -109,7 +109,7 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
 <p><b>The demo</b> fills the app with five months of made-up data for a pretend person, so you can try everything safely. Open it from the welcome screen or the account menu (your picture or initial, top right). A banner stays at the top while it's on, and nothing you change in the demo is saved. Choose <b>Exit demo</b> to return to your own data.</p>
 
 <h2 id="import">Importing transactions</h2>
-<p>On <b>Transactions</b>, choose <b>Import</b>. In the window that opens, drop one or more files, or tap to choose them: PDF statements, Excel workbooks (.xlsx), CSV or Quicken. Files are read on your device and aren't uploaded anywhere. The <b>Import</b> buttons on Connected accounts and in Settings → Data &amp; backups open the same window. Homebase reads files from any bank or card. It works out the columns from their names and from what is in them, including files that use semicolons or tabs, extra lines above the header, or no header at all.</p>
+<p>On <b>Transactions</b>, choose <b>Import</b>. In the window that opens, leave <b>Bank or card</b> selected (for a 401(k), IRA or brokerage, see <a href="#investments">Investments</a>), then drop one or more files, or tap to choose them: PDF statements, Excel workbooks (.xlsx), CSV or Quicken. Files are read on your device and aren't uploaded anywhere. The <b>Import</b> buttons on Connected accounts and in Settings → Data &amp; backups open the same window. Homebase reads files from any bank or card. It works out the columns from their names and from what is in them, including files that use semicolons or tabs, extra lines above the header, or no header at all.</p>
 <table>
   <tr><th>Source</th><th>What happens</th></tr>
   <tr><td>Rocket Money export</td><td>All accounts in the file are imported.</td></tr>
@@ -202,6 +202,16 @@ kbd,code{background:var(--panel);border:1px solid var(--line);border-radius:6px;
   <li><b>Changing your percentage:</b> edit the account and enter the first paycheck the new one applies to. Earlier paychecks keep the old amount. If it stopped, choose <b>It did, but it stopped</b>.</li>
   <li><b>Bank transfers mention:</b> a word from your bank's description, so Homebase knows which transfers went to which account. It's only needed when you have more than one of the same kind.</li>
 </ul>
+<h3 id="invstatement">Import a statement</h3>
+<p>Choose <b>Import a statement</b> on Investments, or open any Import window and pick <b>Investment</b> under <b>What kind of statement is it?</b> Then add one or more PDF statements from your plan, IRA, brokerage, HSA or 529 company. The files are read on your device and aren't uploaded.</p>
+<ul>
+  <li>Homebase finds the starting and ending balances, what you put in, what your employer added, and money moved in or out. It adds the lines up against the ending balance and says whether they match.</li>
+  <li>You check every number, choose the account or add a new one, and then save. A file that covers several accounts gets a step for each one.</li>
+  <li>For the dates a statement covers, its totals replace the paycheck estimates. Adding the same statement twice changes nothing.</li>
+  <li>Older statements fill in your history. If a statement only gives a total for the period, Homebase spreads it evenly over those dates.</li>
+  <li>To take out a wrong balance, open the account, then <b>Balance history</b>.</li>
+</ul>
+<p>Scans, PDFs with a password, and CSV or Excel files from investment companies can't be read this way yet. You can always enter a balance yourself. If you pick the wrong kind of statement, Homebase asks before it goes on.</p>
 <h3>What the page shows</h3>
 <ul>
   <li><b>What went in</b> for the month at the top: transfers from your bank by category, then your paycheck and employer amounts. Those are estimates. They come out before your pay reaches the bank, so they aren't in Money in or Kept.</li>

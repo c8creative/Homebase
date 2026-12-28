@@ -1145,6 +1145,16 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .kv b{font-weight:600;color:var(--ink)}
 .ivb{padding:0 16px 16px;display:grid;gap:10px}.ivb .kv{margin:0}.ivb .hint{margin:0}
 .ivfoot{margin-top:18px}
+.imptype{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.imptype[hidden]{display:none}.imptype>span{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.imptype .seg2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}}
+.sheet form.ivs{width:auto;max-height:none;overflow:visible;padding:0;border:0;border-radius:0;background:none}
+.ivs label{color:var(--mute);align-content:start}.ivs label input,.ivs label select{width:100%;min-width:0}.ivs small{font-size:13px;color:var(--mute)}
+.ivs .ivc{margin:0}.ivs .ivc.ok .ic{color:var(--okink)}
+.ivsg,.ivsn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ivsn[hidden]{display:none}
+.ivsm{display:grid;gap:6px;align-content:start;font-size:15px;color:var(--mute)}.ivsm b{font-weight:600;color:var(--ink);font-size:17px;min-height:44px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+@media(max-width:380px){.ivsg,.ivsn{grid-template-columns:minmax(0,1fr)}}
+.ivh{list-style:none!important;padding:0!important}.ivh li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:4px 0}.ivh b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.eart .btn+.btn{margin-top:8px}
 .ivp[hidden],.fgrid2 [hidden]{display:none}
 .ivp{padding:14px;border:1px solid var(--line);border-radius:14px}
 .ivamt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,132px);gap:8px;align-items:end}
@@ -1153,7 +1163,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <section class="view wrap" id="v-investments">
   <div class="hero"><h1 id="iv-h">Investments</h1><p id="iv-p"></p></div>
-  <div class="line" style="margin-top:18px" hidden><button class="btn pri" type="button" id="iv-add">Add an account</button></div>
+  <div class="line" style="margin-top:18px" hidden><button class="btn pri" type="button" id="iv-add">Add an account</button><button class="btn" type="button" data-inv-imp>Import a statement</button></div>
   <div class="tiles ptiles" id="iv-tiles"></div>
   <div id="iv-body"></div>
 </section>
@@ -1398,7 +1408,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </form>
 </div>
 <div class="sheet" id="imp-sheet" hidden><div class="impbox" role="dialog" aria-modal="true" aria-labelledby="imp-t">
-  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0">Import transactions<span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">PDF statements, Excel (.xlsx), CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money, PayPal, or your own spreadsheet. Files are read on this device. If a file is unclear, Homebase asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2></div>
+  <div class="imph"><span class="ibox"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h2 id="imp-t" style="margin:0"><span id="imp-tt">Import transactions</span><span class="htip"><button class="htip-b" type="button" aria-label="How import works" aria-expanded="false" aria-controls="imp-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5M12 7.8h.01"/></svg></button><span class="htip-p" role="tooltip" id="imp-hint">PDF statements, Excel (.xlsx), CSV or Quicken (.qfx, .ofx) files from any bank or card, Rocket Money, PayPal, or your own spreadsheet. Files are read on this device. If a file is unclear, Homebase asks before saving. Lines already here are skipped and each new one is sorted into a category. You check everything before it's saved.</span></span></h2></div>
+  <div class="imptype" id="imp-type" role="group" aria-label="Statement type"><span>What kind of statement is it?</span><div class="seg2"><button type="button" data-it="bank" aria-pressed="true">Bank or card</button><button type="button" data-it="inv" aria-pressed="false">Investment</button></div></div>
   <label class="drop" id="drop"><span class="dico"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><b>Drop files here</b><span class="mute">or tap to choose PDF, Excel, CSV or Quicken files</span><input type="file" id="files" accept=".csv,text/csv,.tsv,.txt,.ofx,.qfx,.xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.pdf,application/pdf" multiple></label>
   <p class="hint" id="imp-tip" style="margin:0">Have bank exports? Add those first. Your own spreadsheet can fill in cash and older months.</p>
   <div class="imp" id="imp"></div>
@@ -1564,7 +1575,7 @@ function debtBlock(s,max){
   if(!d&&!iv&&!ns.length&&!s.back.length)return '';
   const mx=Math.max(max,s.debt,s.plan,s.inv,ib,only?pt:0,...ns.map(g=>Math.abs(s.grp[g.id]||0)),1);
   return `<p class="debth">${icon('debt','s')}Not counted as spending</p>`+(d?goodRow({go:'g:'+DEBT,label:'Toward debt',tip:cardHint('ov-card'),note:s.extra>0.5?'':'Loan and card payments',v:s.debt,b:s.plan,sw:'var(--blue)',debt:1},mx):'')
-    +(iv?goodRow({go:only?'v:investments':'g:'+INV,label:G(INV).n,note:only?'through work, before your pay reaches the bank':pt>=0.5?`plus ${money(pt)} through work`:'',v:only?pt:s.inv,b:ib,sw:'var(--invest)',inv:1},mx):'')
+    +(iv?goodRow({go:only?'v:investments':'g:'+INV,label:G(INV).n,note:only?'didn\'t go through your bank':pt>=0.5?`plus ${money(pt)} that didn't go through your bank`:'',v:only?pt:s.inv,b:ib,sw:'var(--invest)',inv:1},mx):'')
     +ns.map(g=>goodRow({go:'g:'+g.id,label:g.n,note:owedNote(g),v:s.grp[g.id]||0,b:0,sw:'var(--mute)'},mx)).join('')
     +barRows(s.back.filter(x=>x.v>0.5).map(x=>({go:'g:'+x.g.id,label:x.g.n,v:-x.v,sw:'var(--mute)',inTag:'Counted in Money in'})),mx);
 }
@@ -2178,10 +2189,21 @@ function invDeps(){ // which account each bank transfer went to: by the words en
     if(a)(by[a.id]=by[a.id]||[]).push({d:r.d,v:-r.a});else loose.push(r)}
   return {by,loose};
 }
-function invFlow(a,D,after,to){const p=invPay(a,after,to),inn=x=>x.d>after&&x.d<=to;
-  return {you:p.you+(D.by[a.id]||[]).filter(inn).reduce((s,x)=>s+x.v,0),er:p.er,x:invHist(a).filter(inn).reduce((s,x)=>s+(x.x||0),0)}}
+function invEvents(a,D){ // every contribution, dated. Where a statement covers the dates, its totals win: known bank transfers count first, then the paycheck estimates are scaled to match, and anything with no date of its own is spread over the period
+  D.ev=D.ev||{};if(D.ev[a.id])return D.ev[a.id];
+  let ev=(D.by[a.id]||[]).map(x=>({d:x.d,you:x.v,er:0,k:'bank'}));
+  (a.pay||[]).forEach((p,i)=>{if(invStopped(p))return;const nx=a.pay[i+1],e=payEach(p);for(const d of payDates(p,TODAY))if(!nx||d<nx.from)ev.push({d,you:e.you,er:e.er,k:'pay'})});
+  for(const s of a.act||[]){const on=ev.filter(x=>x.d>s.a&&x.d<=s.b),T=(k,f)=>on.filter(x=>x.k===k).reduce((t,x)=>t+x[f],0),B=T('bank','you'),P=T('pay','you'),E=T('pay','er'),rest=s.you-B;
+    ev=ev.filter(x=>!on.includes(x));const out=on.map(x=>x.k==='bank'?{...x,you:rest<0&&B>0?x.you*s.you/B:x.you}:{...x,you:P>0?x.you*Math.max(0,rest)/P:0,er:E>0?x.er*s.er/E:0});
+    const y=P>0?0:Math.max(0,rest),r=E>0?0:s.er;if(y>0.005||Math.abs(r)>0.005){const n=Math.min(400,dayGap(s.a,s.b));for(let i=1;i<=n;i++)out.push({d:addDays(s.a,i),you:y/n,er:r/n,k:'pay'})}
+    ev.push(...out)}
+  return D.ev[a.id]=ev;
+}
+function invFlow(a,D,after,to){const inn=x=>x.d>after&&x.d<=to,ev=invEvents(a,D).filter(inn);
+  return {you:ev.reduce((s,x)=>s+x.you,0),er:ev.reduce((s,x)=>s+x.er,0),x:invHist(a).filter(inn).reduce((s,x)=>s+(x.x||0),0)}}
 function invCalc(a,D){const h=invHist(a);if(!h.length)return null;const s=h[0],n=h[h.length-1],f=invFlow(a,D,s.d,n.d);return {s,n,...f,mkt:n.v-s.v-f.you-f.er-f.x}}
-function invMonth(m){const e=eom(m),b=addDays(m+'-01',-1);return invAccts().reduce((s,a)=>{const p=invPay(a,b,e);return {you:s.you+p.you,er:s.er+p.er}},{you:0,er:0})}
+const invOut=(a,D,m)=>invEvents(a,D).filter(x=>x.k==='pay'&&x.d.slice(0,7)===m).reduce((s,x)=>({you:s.you+x.you,er:s.er+x.er}),{you:0,er:0}); // what went in without passing through the bank
+function invMonth(m){const A=invAccts();if(!A.length)return {you:0,er:0};const D=invDeps();return A.reduce((s,a)=>{const p=invOut(a,D,m);return {you:s.you+p.you,er:s.er+p.er}},{you:0,er:0})}
 function invPayLine(a){const p=(a.pay||[])[(a.pay||[]).length-1];if(!p||invStopped(p))return '';const e=payEach(p);return `${cents(e.you)} from you${e.er?` and ${cents(e.er)} from your employer`:''} each paycheck${p.from>TODAY?`, starting ${dLabel(p.from)}`:''}`}
 
 const INV_RX=/ROBINHOOD|VANGUARD|FIDELITY|SCHWAB|BETTERMENT|WEALTHFRONT|ACORNS|WEBULL|E\*?TRADE\b|BROKERAGE|\bBKG\b|\bROTH\b|\bIRA\b|\b529\b/,INV_CX=/invest|retire|401|\bira\b|roth|brokerage|\b529\b/i;
@@ -2215,16 +2237,16 @@ function invReview(){
 function rInvest(){
   const A=invAccts(),D=invDeps(),m=S.month,mn=mShort(m),s=sum(m),P=invMonth(m),calc=A.map(a=>({a,c:invCalc(a,D)})),K=calc.filter(x=>x.c),tot=K.reduce((t,x)=>t+x.c.n.v,0);
   const add=k=>K.reduce((t,x)=>t+x.c[k],0),st=K.reduce((t,x)=>t+x.c.s.v,0),mk=add('mkt'),since=K.map(x=>x.c.s.d).sort()[0],moved=K.some(x=>x.c.n.d>x.c.s.d);
-  const F=invFind(),nf=F.cats.length+F.tx.length,cs=S.cfg.cats.filter(c=>c.g===INV).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0),pay=A.map(a=>({a,p:invPay(a,addDays(m+'-01',-1),eom(m))})).filter(x=>x.p.n);
+  const F=invFind(),nf=F.cats.length+F.tx.length,cs=S.cfg.cats.filter(c=>c.g===INV).map(c=>({c,v:s.cat[c.id]||0})).filter(x=>Math.abs(x.v)>0.5||x.c.b>0),pay=A.map(a=>({a,p:invOut(a,D,m)})).filter(x=>x.p.you>0.5||x.p.er>0.5);
   const you=s.inv+P.you,ask=nf?`<p class="plnow">${icon('invest','s')}<span>${nf===1?'Something you already track looks':nf+' things you already track look'} like investing, but ${nf===1?'it counts':'they count'} as something else. <button class="linkbtn" type="button" data-inv-find>Review ${nf===1?'it':'them'}</button></span></p>`:'';
   $('#iv-h').textContent='Investments';$('#iv-add').parentElement.hidden=!A.length;
   const any=A.length||Math.abs(s.inv)>0.5||cs.length;
   $('#iv-p').textContent=!any?'Keep track of what you put away: a retirement plan at work, an IRA, a brokerage account or savings for school.'
     :`${you>0.5||P.er>0.5?`${money(you+P.er)} went in during ${mLabel(m)}${P.er>0.5?`, including ${money(P.er)} from your employer`:''}. `:you<-0.5?`${money(-you)} came out in ${mLabel(m)}. `:`Nothing went in during ${mLabel(m)}. `}Money you put away isn't counted as spending.`;
   $('#iv-tiles').innerHTML=any?tileH('invest',K.length?money(tot):'—',K.length?'total, latest balances':'no balances yet')+tileH('check',money(you),(you<-0.5?'net change in ':'you put in, ')+mn)+tileH('work',money(P.er),'employer added, '+mn)+tileH('net',moved?sgn(mk):'—',moved?'market change since '+dLabel(since):'market change'):'';
-  if(!any){$('#iv-body').innerHTML=ask+emptyArt('invest','Nothing tracked yet','Add an account with its balance. If money goes in from your paycheck, Homebase can keep count of that too.','<button class="btn pri" type="button" data-inv-new>Add an investment account</button>');return}
+  if(!any){$('#iv-body').innerHTML=ask+emptyArt('invest','Nothing tracked yet','Add an account with its balance. If money goes in from your paycheck, Homebase can keep count of that too. Have a PDF statement? Import it and Homebase fills in the numbers.','<button class="btn pri" type="button" data-inv-new>Add an investment account</button> <button class="btn" type="button" data-inv-imp>Import a statement</button>');return}
   const mx=Math.max(1,...cs.map(x=>Math.max(x.v,x.c.b||0)),...pay.map(x=>Math.max(x.p.you,x.p.er)));
-  const going=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1,inv:1})),mx)+barRows(pay.flatMap(({a,p})=>[...(p.you?[{go:'a:'+a.id,label:a.n,note:'from your paycheck',v:p.you,good:1,inv:1}]:[]),...(p.er?[{go:'a:'+a.id,label:a.n,note:'from your employer',v:p.er,good:1,inv:1}]:[])]),mx);
+  const going=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1,inv:1})),mx)+barRows(pay.flatMap(({a,p})=>[...(p.you>0.5?[{go:'a:'+a.id,label:a.n,note:(a.pay||[]).length?'from your paycheck':'from its statement, spread evenly',v:p.you,good:1,inv:1}]:[]),...(p.er>0.5?[{go:'a:'+a.id,label:a.n,note:'from your employer',v:p.er,good:1,inv:1}]:[])]),mx);
   const loose=D.loose.filter(r=>r.d>=(since||'9')),ambiguous=A.length&&loose.length?`<p class="hint">${loose.length} bank transfer${loose.length===1?" isn't":"s aren't"} linked to an account. If ${loose.length===1?'it':'any'} went to one of these, edit that account and fill in "Bank transfers mention". Until then ${loose.length===1?'it looks':'they look'} like market change.</p>`:'';
   const kv=(l,v)=>`<span>${l}</span><span>${v}</span>`,split=(c,l)=>kv(l||`Balance on ${esc(fullDate(c.s.d))}`,cents(c.s.v))+kv('You put in',sgc(c.you))+(Math.abs(c.er)>0.5?kv('Employer added',sgc(c.er)):'')+(Math.abs(c.x)>0.5?kv('Moved in or out',sgc(c.x)):'')+kv('Market change',sgc(c.mkt));
   const chart=K.length?panel('iv-line','Balance over time',money(tot),moved?`<div class="ivwrap"><svg id="iv-svg" role="img"></svg></div><div class="lg"><span><i style="background:var(--invest)"></i>Balance</span><span><i class="ivd"></i>Starting balance plus what went in</span></div>
@@ -2232,10 +2254,11 @@ function rInvest(){
     :'<p class="mute" style="margin:0">This is your starting point. Update a balance next month and the line begins here, with what you put in kept apart from market change.</p>','',true,'net'):'';
   const cards=calc.map(({a,c})=>{const x=accState(a),pl=invPayLine(a),open=panelSaved('mt.d.iv-'+a.id)===true,since2=c&&c.n.d<TODAY?invFlow(a,D,c.n.d,TODAY):null,later=since2?since2.you+since2.er:0;
     return `<details class="dcard" data-did="iv-${esc(a.id)}" data-iv="${esc(a.id)}"${open?' open':''}><summary><span class="ibox">${icon('invest')}</span><div><h3>${esc(a.n)}</h3><div class="bdgs">${x.st[1]==='ok'?'':bdg(...x.st)}${bdg(a.type,'dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3">${c?money(c.n.v):'—'}${c&&c.n.d>c.s.d?`<small>${sgn(c.mkt)} market</small>`:''}</div><i class="chev"></i></summary>
-    <div class="ivb">${c?`<div class="kv">${c.n.d>c.s.d?split(c):''}${kv('Latest balance',`${cents(c.n.v)} on ${esc(dLabel(c.n.d))}`)}</div>`:'<p class="mute" style="margin:0">Add a balance to start tracking this account.</p>'}${pl?`<p class="hint">${esc(pl)}. That's an estimate from what you entered.</p>`:''}${later>0.5?`<p class="hint">About ${money(later)} more has gone in since this balance.</p>`:''}
-    <div class="line" style="margin:4px 0 0"><button class="btn sm" type="button" data-inv-bal="${esc(a.id)}">Update balance</button><button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">Edit</button>${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}</div></div></details>`}).join('');
-  $('#iv-body').innerHTML=ask+panel('iv-in','What went in',mLabel(m),(going||'<p class="mute" style="margin:0">Nothing this month.</p>')+(pay.length?'<p class="hint" style="margin-top:10px">Paycheck and employer amounts are estimates. They come out before your pay reaches the bank, so they aren\'t in Money in or Kept.</p>':'')+'<a class="cfoot" href="#data">Set a monthly goal in Budgets<i class="cchev" aria-hidden="true"></i></a>','',true,'check')+chart
-    +(A.length?`<h2 style="margin:28px 0 4px">Accounts</h2><p class="hint">Tap an account for its details.</p>${cards}${ambiguous}`:emptyArt('invest','Add an account to see it grow','Add its balance now and update it about once a month.','<button class="btn pri" type="button" data-inv-new>Add an investment account</button>'))
+    <div class="ivb">${c?`<div class="kv">${c.n.d>c.s.d?split(c):''}${kv('Latest balance',`${cents(c.n.v)} on ${esc(dLabel(c.n.d))}`)}</div>`:'<p class="mute" style="margin:0">Add a balance to start tracking this account.</p>'}${pl?`<p class="hint">${esc(pl)}. That's an estimate from what you entered.</p>`:''}${(a.act||[]).length?`<p class="hint">Statements cover this account through ${esc(fullDate(a.act[a.act.length-1].b))}.</p>`:''}${later>0.5?`<p class="hint">About ${money(later)} more has gone in since this balance.</p>`:''}
+    <div class="line" style="margin:4px 0 0"><button class="btn sm" type="button" data-inv-bal="${esc(a.id)}">Update balance</button><button class="btn sm" type="button" data-inv-imp>Import a statement</button><button class="btn sm" type="button" data-acc-edit="${esc(a.id)}">Edit</button>${a.url?`<a class="btn sm" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Sign in ↗</a>`:''}</div>
+    ${invHist(a).length?`<details class="nt"><summary>Balance history · ${invHist(a).length}</summary><ul class="ivh">${[...invHist(a)].reverse().map(p=>`<li><span>${esc(fullDate(p.d))}</span><b>${cents(p.v)}</b><button class="btn sm" type="button" data-inv-del="${esc(a.id)}|${p.d}" aria-label="Remove the balance from ${esc(fullDate(p.d))}">Remove</button></li>`).join('')}</ul></details>`:''}</div></details>`}).join('');
+  $('#iv-body').innerHTML=ask+panel('iv-in','What went in',mLabel(m),(going||'<p class="mute" style="margin:0">Nothing this month.</p>')+(pay.length?'<p class="hint" style="margin-top:10px">These didn\'t go through your bank, so they aren\'t in Money in or Kept. Paycheck and employer amounts are estimates until a statement covers them.</p>':'')+'<a class="cfoot" href="#data">Set a monthly goal in Budgets<i class="cchev" aria-hidden="true"></i></a>','',true,'check')+chart
+    +(A.length?`<h2 style="margin:28px 0 4px">Accounts</h2><p class="hint">Tap an account for its details.</p>${cards}${ambiguous}`:emptyArt('invest','Add an account to see it grow','Add its balance now and update it about once a month.','<button class="btn pri" type="button" data-inv-new>Add an investment account</button> <button class="btn" type="button" data-inv-imp>Import a statement</button>'))
     +'<p class="hint ivfoot">Market change is an estimate: it\'s whatever your balance did beyond the money Homebase knows went in or out. Fees and dividends are part of it. Not financial advice.</p>';
   drawInv();
 }
@@ -3033,16 +3056,21 @@ function pickTabs(d,picked){ // tabs with the same headings (one per month, say)
 /* PDF: the reader (Mozilla's pdf.js, kept in pdfjs/) loads only when someone adds a PDF */
 let pdfLib=null;
 function loadPdfLib(){return pdfLib||(pdfLib=import(new URL('pdfjs/pdf.min.mjs',location.href).href).then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdfjs/pdf.worker.min.mjs',location.href).href;return m}).catch(e=>{pdfLib=null;throw e}))}
-async function readPdf(b,name){
-  const fmt='PDF statement',bad=err=>[{name,fmt,err}];let lib,task,pages=[];
+async function pdfPages(b){ // the text of a PDF as positioned lines, or why it can't be read
+  const bad=err=>({err});let lib,task,pages=[];
   try{lib=await loadPdfLib()}catch(e){return bad('Homebase couldn\'t load its PDF reader. Check your connection and try again.')}
   try{
     task=lib.getDocument({data:b,isEvalSupported:false,verbosity:0});const doc=await task.promise;
     for(let i=1;i<=Math.min(doc.numPages,150);i++){const p=await doc.getPage(i),vt=p.getViewport({scale:1}).transform,c=await p.getTextContent();pages.push(pdfLines(c.items,vt));p.cleanup()}
   }catch(e){return bad(e&&e.name==='PasswordException'?'This PDF has a password. Open it, print or save it as a new PDF without one, then add that copy.':'Homebase couldn\'t open this PDF. Try downloading it again.')}
   finally{if(task)task.destroy()}
-  if(pages.flat().flatMap(l=>l.w).length<15)return bad('This PDF is a picture, like a scan or photo, so there is no text to read. Download the statement from the bank\'s website instead.');
-  const got=readStatement(pages,name);
+  if(pages.flat().flatMap(l=>l.w).length<15)return bad('This PDF is a picture, like a scan or photo, so there is no text to read. Download the statement from the company\'s website instead.');
+  return {pages};
+}
+async function readPdf(b,name){
+  const fmt='PDF statement',bad=err=>[{name,fmt,err}],g=await pdfPages(b);if(g.err)return bad(g.err);
+  const got=readStatement(g.pages,name),iv=invRead1(g.pages);
+  if(iv.looks)return [{name,fmt,answers:{},iv,bank:got}]; // ask before reading it as a bank statement
   if(!got.length)return bad('Couldn\'t find transactions in this PDF. If the account offers a CSV, Excel or Quicken download, use that.');
   return got;
 }
@@ -3248,6 +3276,7 @@ function addUp(s,kind){ // work out money in or out for each line, and prove it 
 /* ---------- import: questions, then preview ---------- */
 function draftQuestions(d){
   const q=[];
+  if(d.iv)return [{kind:'type',file:d.name}];
   if(d.tabs)return [{kind:'tabs',file:d.name}];
   if(d.layout&&d.layout.dateAsk&&!d.answers.dateOrder)q.push({kind:'date',file:d.name,example:d.layout.dateExample});
   if(d.layout&&d.layout.pairAsk&&!d.answers.pairDone)q.push({kind:'pair',file:d.name,cols:d.layout.pairCols});
@@ -3331,7 +3360,12 @@ function readImportRows(rows,delim,name,text){
 function answerImport(btn){
   const I=S.imp;if(!I||!I.ask)return;
   const d=I.ask.draft,q=I.ask.q,v=btn.dataset.v,kind=btn.dataset.iq;
-  if(kind==='tabs'){const picked=$$('#imp [data-tab]').filter(x=>x.checked).map(x=>+x.dataset.tab);if(!picked.length){toast('Tick at least one tab.');return}I.drafts.splice(I.drafts.indexOf(d),1,...pickTabs(d,picked))}
+  if(kind==='type'){
+    if(v==='inv'){const rest=I.drafts.filter(x=>x!==d);impSetType('inv');S.imp={iv:ivSplit({name:d.name,r:d.iv}),at:0,rest};rImport();return}
+    const got=d.bank.length?d.bank:[{name:d.name,fmt:d.fmt,err:'Couldn\'t find transactions in this PDF. If the account offers a CSV, Excel or Quicken download, use that.'}];
+    for(const o of got){const last=(o.rows||[]).reduce((x,r)=>r.d>x?r.d:x,'');if(last&&o.expFor)o.exp=o.expFor(last)}I.drafts.splice(I.drafts.indexOf(d),1,...got);
+  }
+  else if(kind==='tabs'){const picked=$$('#imp [data-tab]').filter(x=>x.checked).map(x=>+x.dataset.tab);if(!picked.length){toast('Tick at least one tab.');return}I.drafts.splice(I.drafts.indexOf(d),1,...pickTabs(d,picked))}
   else if(kind==='date'){d.answers.dateOrder=v;if(d.redate)d.redate(v);if(d.table&&d.layout){d.rows=rawGeneric(d.table,d.layout,v);d.unread=d.rows.unread||[]}}
   else if(kind==='pair'){
     if(v!=='one'&&d.layout&&d.layout.pairCols){const [x,y]=d.layout.pairCols;d.layout.debit=v==='inout'?y:x;d.layout.credit=v==='inout'?x:y;d.layout.amount=-1;d.layout.pairAsk=false}
@@ -3447,6 +3481,12 @@ function prepare(files,opt){
 }
 function rImportAsk(ask){
   const el=$('#imp'),q=ask.q,d=ask.draft;
+  if(q.kind==='type'){
+    el.innerHTML=`<div class="impq"><h2>Is this an investment statement?</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">It looks like one, but you chose Bank or card.</p>
+      <div class="qacts two"><button class="btn pri" type="button" data-iq="type" data-v="inv">Yes, it's an investment</button><button class="btn" type="button" data-iq="type" data-v="bank">No, it's a bank or card</button></div>
+      <button class="btn quiet" type="button" id="imp-x">Cancel</button></div>`;
+    return;
+  }
   if(q.kind==='tabs'){
     el.innerHTML=`<div class="impq"><h2>Which tabs should be added?</h2><p class="mute" style="margin:0">${esc(d.name)}</p><p class="qline">${d.tabs.length} tabs in this workbook have transactions.${d.tabs.some(t=>t.dup)?' Tabs that repeat another one are left out.':''}</p>
       <div class="tabpick" role="group" aria-label="Tabs">${d.tabs.map((t,i)=>`<label><input type="checkbox" data-tab="${i}"${t.dup?'':' checked'}><span><b>${esc(t.n)}</b><small>${t.count} line${t.count===1?'':'s'}${t.dup?', already in another tab':''}</small></span></label>`).join('')}</div>
@@ -3515,6 +3555,7 @@ function importChrome(asking){
   const drop=$('#drop'),acts=$('#imp-drop-acts'),imp=$('#imp'),tip=$('#imp-tip');
   if(tip)tip.hidden=!!asking||!!(imp&&imp.innerHTML);
   if(drop)drop.hidden=!!asking;
+  $('#imp-type').hidden=!!asking||!!(imp&&imp.innerHTML);
   if(acts)acts.hidden=!!asking||!!(imp&&imp.innerHTML);
 }
 function fileMoney(rows){
@@ -3539,6 +3580,7 @@ function toggleImportDup(i,v){
 }
 function rImport(){
   const el=$('#imp'),I=S.imp;if(!I){el.innerHTML='';importChrome(false);return}
+  if(I.iv){if(I.iv.length)rInvImport();return}
   if(I.ask){importChrome(true);rImportAsk(I.ask);el.scrollIntoView({block:'nearest'});return}
   importChrome(false);
   const fl=I.files.map(f=>{
@@ -3589,6 +3631,132 @@ async function saveImport(){
     const ms=months();S.month=ms[ms.length-1];render();
   }catch(e){toast(e&&e.code==='quota_exceeded'?'Storage is full.':'Couldn\'t save — try again.');btn.disabled=false}
 }
+
+/* ---------- import: investment statements (PDF) ---------- */
+// the summary on these runs from a starting balance to an ending one, with what changed in between. Everything is read as label and amount pairs and proved by adding it up
+const IS_BEGIN=/\b(beginning|opening|starting|previous|prior)\b.{0,30}\b(balance|value)\b/i,IS_END=/\b(ending|closing)\b.{0,30}\b(balance|value)\b/i,IS_NOW=/\b(total|current)\b.{0,20}\b(balance|value)\b|\b(account|portfolio) (balance|value)\b/i;
+const IS_SKIP=/vested|rate of return|personal return|per share|\bprice\b|annual limit|loan balance|since inception|estimated annual/i;
+const IS_KIND=[['er',/\b(employer|company|matching|match|profit[- ]sharing|safe harbor|non-?elective|agency)\b/i],['x-',/\b(withdrawals?|distributions?|transfers? out|roll(ed)?[- ]?overs? out|loans? (issued|taken)|subtractions?|money out)\b/i],['x+',/\b(roll(ed)?[- ]?overs?|transfers? in|loan (re)?payments?|conversions?)\b/i],
+  ['mkt',/gain|loss|earnings|dividends?|interest|apprecia|market|investment (results|return|performance|change)|change in (account |investment |portfolio )?value|income/i],['fee',/\b(fees?|expenses?|charges)\b/i],['you',/contributions?|deferrals?|deposits?|additions?|\b(roth|pre-?tax|after-?tax)\b|money in/i]];
+const isKind=t=>(IS_KIND.find(([,re])=>re.test(t))||['?'])[0];
+const isSigned=a=>(a.neg||a.mark<0?-1:1)*a.v;
+function invRead1(pages){
+  let whole=0; // some companies print whole dollars
+  const ls=pages.flatMap((p,i)=>p.map(l=>({...l,p:i,w:l.w.map(c=>{if(c.a||!/^[-−–+(]*\$[-−–]?(\d{1,3}(,\d{3})+|\d+)\)?$/.test(c.s))return c;whole=1;return {...c,a:pdfAmt(c.s)}})}))),per=pdfPeriod(ls,'mdy'),blocks=[];let col=0,open=null; // col: which amount on a line is this period's, when a year-to-date column sits beside it
+  const words=l=>l.w.filter(c=>!c.a).map(c=>c.s).join(' ').replace(/[$*†‡]+/g,'').trim(),dates=l=>{const o=[];for(let i=0;i<l.w.length;i++){const t=dateWords(l.w,i);if(t){const d=(t.named?t.named[0]:t.num[2])?pdfDate(t,'mdy',''):null;if(d)o.push(d);i+=t.n-1}}return o};
+  const amt=(l,i)=>{const a=l.w.filter(c=>c.a);if(a.length)return a[col&&a.length>1?a.length-1:0].a;const n=ls[i+1];if(n&&n.p===l.p&&n.y-l.y<l.h*3&&n.w.length&&n.w.every(c=>c.a)&&l.w.length<9){const c=n.w.find(c=>c.r>l.w[0].x-5&&c.x<l.w[l.w.length-1].r+30);return c?c.a:null}return null};
+  const shut=(b,v,l)=>{b.end=v;b.ed=dates(l).pop()||'';blocks.push(b)};
+  for(let i=0;i<ls.length;i++){
+    const l=ls[i],t=l.t,has=l.w.some(c=>c.a);
+    if(!has){const y=t.search(/year[- ]to[- ]date|\bytd\b/i),q=t.search(/this (period|quarter|month|statement)|current (period|quarter|month)|\bperiod\b|\bquarter\b/i);if(y>=0&&q>=0)col=y<q?1:0}
+    if(!has&&IS_BEGIN.test(t)&&(IS_END.test(t)||IS_NOW.test(t.replace(IS_BEGIN,'')))){ // the summary printed sideways: headings in one line, amounts under them
+      const n=ls.slice(i+1,i+4).find(x=>x.p===l.p&&x.w.filter(c=>c.a).length>1);if(!n)continue;
+      const g=[];for(const c of l.w){const p=g[g.length-1];if(p&&c.x-p.r<l.h*0.9){p.s+=' '+c.s;p.r=c.r}else g.push({s:c.s,x:c.x,r:c.r})}
+      const b={items:[],h:''},am=n.w.filter(c=>c.a);let e=null;
+      for(const c of am){const m=(c.x+c.r)/2,h=g.reduce((a,x)=>!a||Math.abs((x.x+x.r)/2-m)<Math.abs((a.x+a.r)/2-m)?x:a,null);if(!h)continue;const v=isSigned(c.a);if(IS_BEGIN.test(h.s))b.begin=v;else if(IS_END.test(h.s)||IS_NOW.test(h.s))e=v;else b.items.push({t:h.s,v})}
+      if(e!=null){b.end=e;b.ed='';blocks.push(b)}continue}
+    if(IS_SKIP.test(t)&&!IS_BEGIN.test(t)&&!IS_END.test(t))continue;
+    if(/^\s*(year[- ]to[- ]date|ytd)\b/i.test(t))continue;
+    if(IS_BEGIN.test(t)){const a=amt(l,i);if(a){let h='';for(let j=i-1;j>=0&&j>i-6;j--)if(!ls[j].w.some(c=>c.a)&&ls[j].w.length<9&&!/summary|activity|period|page|date/i.test(ls[j].t)){h=ls[j].t;break}open={begin:isSigned(a),bd:dates(l).pop()||'',items:[],h,i}}continue}
+    if(IS_END.test(t)||(open&&open.items.length&&IS_NOW.test(t)&&!/change/i.test(t))){const a=amt(l,i);if(a){shut(open&&i-open.i<60?open:{items:[],h:''},isSigned(a),l);open=null}continue}
+    if(open&&has){const a=amt(l,i),w=words(l);if(a&&/[A-Za-z]{3}/.test(w)&&!dateWords(l.w,0))open.items.push({t:w,v:isSigned(a)})}
+  }
+  if(!blocks.length){const i=ls.findIndex(l=>IS_NOW.test(l.t)&&!IS_SKIP.test(l.t)&&l.w.some(c=>c.a));if(i>=0)shut({items:[],h:''},isSigned(amt(ls[i],i)),ls[i])}
+  const out=[];const asof=per.close?'':(ls.filter(l=>/\bas of\b/i.test(l.t)).map(l=>dates(l).pop()).find(Boolean)||'');for(const b of blocks){const r=invSolve(b,whole);r.ed=per.close||b.ed||asof;r.bd=b.begin==null?'':b.bd&&b.bd!==per.open?b.bd:per.open?addDays(per.open,-1):'';if(r.bd&&r.ed&&r.bd>=r.ed)r.bd='';
+    if(!out.some(o=>o.end===r.end&&o.begin===r.begin))out.push(r);else if(r.ok){const k=out.findIndex(o=>o.end===r.end&&o.begin===r.begin);if(!out[k].ok)out[k]=r}}
+  out.sort((a,b)=>(b.ok?1:0)-(a.ok?1:0));
+  const all=ls.map(l=>l.t).join('\n'),top=ls.slice(0,60).map(l=>l.t).join('\n'),TY=[['401(k) or similar',/\b(401|403|457) ?\(?[kb]\)?|thrift savings|retirement savings plan|\bsavings plan\b/i],['529 plan',/\b529\b|college savings/i],['HSA',/\bHSA\b|health savings/i],['Roth IRA',/roth ira/i],['Traditional IRA',/\bIRA\b/i],['Brokerage',/brokerage|individual (account|tod)|joint (account|tenan)/i]];
+  const typeOf=s=>(TY.map(([n,re])=>({n,at:s.search(re)})).filter(x=>x.at>=0).sort((a,b)=>a.at-b.at)[0]||{}).n||'',type=typeOf(top);
+  const m=all.match(/account\s*(?:number|no\.?|#|id)?\s*:?\s*[x*•.\w-]*?(\d{4})\b/i);
+  const looks=[/\b(401|403) ?\(?[kb]\)?|\bIRA\b|\b529\b/i,/contributions?\b/i,/mutual funds?|\bshares\b|securities|holdings/i,/vested|asset allocation|brokerage/i,/(market|investment|account) value|gain ?(\/|or) ?loss/i].filter(re=>re.test(all)).length;
+  const plan=/\b(401|403|457) ?\(?[kb]\)?|\bIRA\b|\b529\b/i.test(top);
+  for(const b of out){b.type=typeOf(b.h);b.l4=(b.h.match(/(\d{4})\)?$/)||[])[1]||''}
+  return {blocks:out,type,l4:m?m[1]:'',looks:out.some(b=>b.begin!=null&&b.n)&&looks>=(plan?2:3)&&!/credit limit|minimum payment|overdraft/i.test(all)};
+}
+function invSolve(b,whole){ // leave out subtotals, put each line in its place, and see whether it all adds up
+  const near=(x,y)=>Math.abs(x-y)<(whole?b.items.length*0.5+1:0.015),need=b.begin==null?null:b.end-b.begin;let it=b.items.map(x=>({...x,k:isKind(x.t)}));
+  for(const x of it)if(x.k==='x-'||x.k==='fee')x.v=-Math.abs(x.v);
+  const sumOf=l=>l.reduce((s,x)=>s+x.v,0);
+  if(need!=null&&!near(sumOf(it),need)){
+    const drop=new Set();it.forEach((x,i)=>{if(drop.has(i))return;const tot=/\btotal\b|\bnet\b|^change in/i.test(x.t);
+      for(const dir of [-1,1]){let s=0;for(let n=1,j=i+dir;j>=0&&j<it.length;j+=dir){if(drop.has(j))continue;s+=it[j].v;if((n>1||tot)&&near(s,x.v)&&x.v){drop.add(i);return}n++}}});
+    const less=it.filter((x,i)=>!drop.has(i));if(near(sumOf(less),need)||less.length)it=near(sumOf(it.filter(x=>!/\btotal\b/i.test(x.t))),need)?it.filter(x=>!/\btotal\b/i.test(x.t)):less}
+  const by=k=>r2(it.filter(x=>x.k===k).reduce((s,x)=>s+x.v,0)),off=need==null?null:r2(need-sumOf(it));
+  return {begin:b.begin,end:b.end,h:b.h,you:by('you'),er:by('er'),x:r2(by('x+')+by('x-')),odd:it.filter(x=>x.k==='?'&&Math.abs(x.v)>0.004),n:it.length,off,ok:need!=null&&it.length>0&&near(off,0)};
+}
+async function readInvFile(f){
+  const b=new Uint8Array(await f.arrayBuffer()),head=latin(b.subarray(0,1024));
+  if(!head.includes('%PDF-'))return {name:f.name,err:'For investments, Homebase reads PDF statements. Download the PDF from the company\'s website, or enter the balance yourself.'};
+  if(b.length>4e7)return {name:f.name,err:'This file is over 40 MB.'};
+  const g=await pdfPages(b);if(g.err)return {name:f.name,err:g.err};
+  const r=invRead1(g.pages);if(!r.blocks.length)return {name:f.name,err:'Couldn\'t find a balance in this PDF. If it\'s a bank or card statement, go back and choose Bank or card.'};
+  if(!r.looks&&/\b(checking|overdraft|credit limit|minimum payment)\b/i.test(g.pages.flat().map(l=>l.t).join('\n'))){const bank=readStatement(g.pages,f.name);if(bank.length){for(const q of bank){q.expFor=d=>exportDate(f,q.made,d);const last=q.rows.reduce((x,w)=>w.d>x?w.d:x,'');if(last)q.exp=q.expFor(last)}return {name:f.name,r,bank}}}
+  return {name:f.name,r};
+}
+const ivSplit=s=>{const ok=s.r?s.r.blocks.filter(b=>b.ok):[];return ok.length<2?[s]:ok.map(b=>({name:s.name+(b.h?` · ${b.h.slice(0,40)}`:''),r:{...s.r,blocks:[b],type:b.type,l4:b.l4}}))}; // one file, several accounts: each gets its own step
+const ivEnd=s=>s.r&&s.r.blocks[0].ed||'9';
+function impSetType(t){ // the person says what kind of statement it is, so nothing has to be guessed
+  S.impType=t;const v=t==='inv';$$('#imp-type button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.it===t)));
+  $('#imp-tt').textContent=v?'Import a statement':'Import transactions';$('#imp-hint').innerHTML=v?'Download the PDF from the website of the company that holds the account. Homebase reads it on your device and nothing is uploaded.':IMP_HINT;$('#drop .mute').textContent=v?'or tap to choose PDF statements':'or tap to choose PDF, Excel, CSV or Quicken files';
+  $('#files').accept=v?'.pdf,application/pdf':IMP_ACCEPT;$('#imp-tip').textContent=v?'Works with 401(k), IRA, brokerage, HSA and 529 statements. Add older ones too, and Homebase fills in your history. You check the numbers before anything is saved.':IMP_TIP;
+}
+const IMP_HINT=$('#imp-hint').innerHTML,IMP_ACCEPT=$('#files').accept,IMP_TIP=$('#imp-tip').textContent;
+$('#imp-type').onclick=e=>{const b=e.target.closest('[data-it]');if(b)impSetType(b.dataset.it)};
+function ivGuess(s){ // the account this statement most likely belongs to. It's only filled in, never saved without a look
+  const A=invAccts(),r=s.r,n=r.l4&&A.filter(a=>a.l4===r.l4);if(n&&n.length===1)return n[0].id;if(S.imp.lastAcc&&S.imp.lastL4===r.l4&&S.imp.lastType===r.type)return S.imp.lastAcc;
+  const t=A.filter(a=>a.type===r.type&&!(r.l4&&a.l4&&a.l4!==r.l4));return t.length===1?t[0].id:A.length?'':'new';
+}
+function rInvImport(){
+  const el=$('#imp'),I=S.imp,s=I.iv[I.at];importChrome(true);
+  const head=I.iv.length>1?`<p class="mute" style="margin:0">Statement ${I.at+1} of ${I.iv.length} · ${esc(s.name)}</p>`:`<p class="mute" style="margin:0">${esc(s.name)}</p>`;
+  if(s.err){el.innerHTML=`<div class="impq"><h2>Couldn't read this one</h2>${head}<p class="qline">${esc(s.err)}</p><div class="line" style="margin:0">${I.at<I.iv.length-1?'<button class="btn pri" type="button" data-ivs="skip">Next statement</button>':''}<button class="btn" type="button" data-ivs="back">${I.at<I.iv.length-1?'Cancel':'Choose another file'}</button></div></div>`;return}
+  if(s.bank){el.innerHTML=`<div class="impq"><h2>Is this a bank or card statement?</h2>${head}<p class="qline">It looks like one, but you chose Investment.</p><div class="qacts two"><button class="btn pri" type="button" data-ivs="bank">Yes, it's a bank or card</button><button class="btn" type="button" data-ivs="keep">No, it's an investment</button></div><button class="btn quiet" type="button" data-ivs="back">Cancel</button></div>`;return}
+  const r=s.r,b=r.blocks[s.b||0],A=invAccts(),g=s.acc??ivGuess(s);s.acc=g;const v=n=>n==null?'':(+n).toFixed(2);
+  const chk=b.ok?`${icon('check','s')}<span>Checked: the lines on this statement add up to its ending balance.</span>`:b.begin==null?`${icon('info','s')}<span>Homebase found a balance but no starting balance, so there was nothing to check it against. Compare it with the PDF.</span>`:!b.n?`${icon('info','s')}<span>Homebase found both balances but not what changed in between. Fill in what went in, if you know it.</span>`:`${icon('warn','s')}<span>The lines Homebase read are off by ${esc(cents(Math.abs(b.off)))}. Compare these numbers with the PDF before saving.</span>`;
+  const num=(n,l,x,h)=>`<label>${l}<input name="${n}" type="number" step="0.01" inputmode="decimal" value="${v(x)}">${h?`<small>${h}</small>`:''}</label>`;
+  el.innerHTML=`<form class="impq ivs" id="ivs"><h2>Check this statement</h2>${head}<p class="plnow ivc${b.ok?' ok':''}">${chk}</p>
+    ${r.blocks.length>1?`<label>This file shows more than one balance<select name="b">${r.blocks.map((q,i)=>`<option value="${i}"${i===(s.b||0)?' selected':''}>${esc(cents(q.end))}${q.h?` · ${esc(q.h.slice(0,50))}`:''}</option>`).join('')}</select></label>`:''}
+    <label>Account<select name="acc">${g===''?'<option value="" selected>Choose the account</option>':''}${A.map(a=>`<option value="${esc(a.id)}"${a.id===g?' selected':''}>${esc(a.n)}</option>`).join('')}<option value="new"${g==='new'?' selected':''}>Add a new account</option></select></label>
+    <div class="ivsn" id="ivs-new"${g==='new'?'':' hidden'}><label>Type<select name="type">${r.type?'':'<option value="" selected>Choose a type</option>'}${INVT.map(([t])=>`<option${t===r.type?' selected':''}>${esc(t)}</option>`).join('')}</select></label><label>Name<input name="n" placeholder="e.g. Work 401(k)" value="${esc(r.type&&r.type!=='401(k) or similar'?r.type:r.type?'Work 401(k)':'')}"></label></div>
+    <div class="ivsg"><label>Starting balance on<input name="bd" type="date" max="${TODAY}" value="${b.bd}"></label>${num('begin','Starting balance',b.begin)}<label>Ending balance on<input name="ed" type="date" required max="${TODAY}" value="${b.ed>TODAY?'':b.ed}"></label>${num('end','Ending balance',b.end)}
+      ${num('you','You put in',b.you)}${num('er','Employer added',b.er)}${num('x','Moved in or out',b.x,'Rollovers in, less withdrawals.')}<div class="ivsm"><span>Market change</span><b id="ivs-m"></b><small>What's left, with dividends and fees.</small></div></div>
+    ${b.odd.length?`<p class="hint">Not sure about ${b.odd.slice(0,4).map(o=>`“${esc(o.t.slice(0,40))}” ${esc(cents(o.v))}`).join(', ')}. It's part of market change for now. If it was money going in or out, add it above.</p>`:''}
+    <p class="hint" id="ivs-e"></p>
+    <div class="line" style="margin:0"><button class="btn pri" type="submit">${I.at<I.iv.length-1?'Save and next':'Save'}</button>${I.iv.length>1?'<button class="btn" type="button" data-ivs="skip">Skip</button>':''}<button class="btn" type="button" data-ivs="back">Cancel</button></div></form>`;
+  ivLive();el.scrollIntoView({block:'nearest'});
+}
+function ivVals(){const f=new FormData($('#ivs')),n=k=>{const t=String(f.get(k)??'').trim();return t===''?null:+t};return {acc:f.get('acc'),type:f.get('type'),n:String(f.get('n')||'').trim(),bd:f.get('bd')||'',ed:f.get('ed')||'',begin:n('begin'),end:n('end'),you:n('you')||0,er:n('er')||0,x:n('x')||0}}
+function ivLive(){
+  if(!$('#ivs'))return;const V=ivVals();$('#ivs-new').hidden=V.acc!=='new';$('#ivs-m').textContent=V.begin==null||V.end==null?'—':sgc(r2(V.end-V.begin-V.you-V.er-V.x));
+  const a=invAccts().find(q=>q.id===V.acc),e=$('#ivs-e');let t='';
+  if(a&&V.bd&&V.ed&&V.bd<V.ed&&(a.pay||[]).length){const p=invPay(a,V.bd,V.ed);if(p.n)t=`Homebase had estimated ${cents(p.you)} from your paychecks and ${cents(p.er)} from your employer for these dates. The statement replaces that.`}
+  e.textContent=t;e.hidden=!t;
+}
+async function ivSave(){
+  const V=ivVals(),I=S.imp,s=I.iv[I.at];
+  if(!V.acc){toast('Choose the account first.');return}if(V.end==null||!V.ed||V.ed>TODAY){toast('Enter the ending balance and its date.');return}
+  if(V.begin!=null&&!V.bd){toast('Enter the date of the starting balance, or clear the balance.');return}if(V.bd&&V.bd>=V.ed){toast('The starting date has to come before the ending date.');return}
+  let a=invAccts().find(q=>q.id===V.acc);const isNew=!a;
+  if(isNew){if(!V.type){toast('Choose the type of account.');return}if(!V.n){toast('Give the account a name.');return}a={id:V.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,24)+'-'+Date.now().toString(36).slice(-4),n:V.n,inst:'',type:V.type,src:'manual',grp:'inv'}}
+  let o={...a};if(s.r.l4&&!o.l4)o.l4=s.r.l4;
+  if(V.begin!=null&&V.bd){o=invSet(o,V.bd,V.begin);o.act=[...(o.act||[]).filter(q=>q.b<=V.bd||q.a>=V.ed),{a:V.bd,b:V.ed,you:V.you,er:V.er}].sort((p,q)=>p.a<q.a?-1:1)}
+  o=invSet(o,V.ed,V.end,V.x);
+  const prev=S.cfg,btn=$('#ivs button[type=submit]');btn.disabled=true;
+  try{await saveCfg({...S.cfg,accounts:isNew?[...accounts(),o]:accounts().map(q=>q.id===o.id?o:q)});I.lastAcc=o.id;I.lastL4=s.r.l4;I.lastType=s.r.type;I.saved=(I.saved||0)+1;I.prev=I.prev||prev;ivNext()}
+  catch(e){btn.disabled=false;toast('Couldn\'t save — try again.')}
+}
+function ivNext(){
+  const I=S.imp;if(I.at<I.iv.length-1){I.at++;rImport();return}
+  if(I.rest&&I.rest.length){S.imp={drafts:I.rest};impSetType('bank');render();if(I.saved)toast('Statement saved.');showImportState();return}
+  S.imp=null;rImport();if(!I.saved){impSetType('inv');return}
+  impSetType('bank');$('#imp-sheet').hidden=true;location.hash='investments';render();toast(I.saved===1?'Statement saved.':`${I.saved} statements saved.`,()=>saveCfg(I.prev).then(render));
+}
+$('#imp').addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ivs')ivSave()});
+$('#imp').addEventListener('input',e=>{if(e.target.closest('#ivs'))ivLive()});
+$('#imp').addEventListener('change',e=>{if(!e.target.closest('#ivs'))return;const s=S.imp.iv[S.imp.at];if(e.target.name==='b'){s.b=+e.target.value;s.acc=$('#ivs [name=acc]').value;rInvImport()}else ivLive()});
+$('#imp').addEventListener('click',e=>{const b=e.target.closest('[data-ivs]');if(!b)return;if(b.dataset.ivs==='skip')ivNext();else if(b.dataset.ivs==='keep'){delete S.imp.iv[S.imp.at].bank;rImport()}else if(b.dataset.ivs==='bank'){S.imp.rest=[...(S.imp.rest||[]),...S.imp.iv[S.imp.at].bank];ivNext()}else{const I=S.imp;if(I.saved){I.at=I.iv.length;I.rest=null;I.iv.length=0;ivNext();return}S.imp=null;rImport()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-inv-imp]')){e.preventDefault();if(!S.imp)impSetType('inv');openImport()}
+  const h=e.target.closest('[data-inv-del]');if(h){const [id,d]=h.dataset.invDel.split('|'),prev=S.cfg;saveCfg({...S.cfg,accounts:accounts().map(a=>{if(a.id!==id)return a;const hist=invHist(a).filter(p=>p.d!==d),l=hist[hist.length-1],o={...a,hist,act:(a.act||[]).filter(q=>q.b!==d)};if(l){o.bal=l.v;o.at=l.d}else{delete o.bal;delete o.at;delete o.hist}return o})}).then(()=>{render();toast('Balance removed.',()=>saveCfg(prev).then(render))}).catch(()=>{})}});
 
 /* ---------- budgets & data ---------- */
 function rData(){
@@ -4072,8 +4240,10 @@ let reading=0;
 const files=async list=>{
   if(!S.cfg||reading||!list.length)return;const drafts=[],nm=$('#drop b'),was=nm.textContent;
   reading=1;nm.textContent=list.length>1?'Reading your files…':'Reading your file…';$('#drop').setAttribute('aria-busy','true');openImport();
+  if(S.impType==='inv'){const iv=[];try{for(const f of list)iv.push(await readInvFile(f).catch(()=>({name:f.name,err:'Couldn\'t read this file.'})))}finally{reading=0;nm.textContent=was;$('#drop').removeAttribute('aria-busy')}
+    if($('#imp-sheet').hidden)return;iv.sort((a,b)=>ivEnd(a)<ivEnd(b)?-1:1);S.imp={iv:iv.flatMap(s=>s.bank?[s]:ivSplit(s)),at:0};rImport();return}
   try{for(const f of list){let got;try{got=await readUpload(f)}catch(e){got=[{name:f.name,fmt:'Unreadable',err:'Couldn\'t read this file.'}]}
-    for(const o of got){const last=(o.rows||o.pp||[]).reduce((x,r)=>r.d>x?r.d:x,'');o.expFor=d=>exportDate(f,o.made,d);if(last)o.exp=o.expFor(last);drafts.push(o)}}}
+    for(const o of got){if(o.bank)for(const q of o.bank)q.expFor=d=>exportDate(f,q.made,d);const last=(o.rows||o.pp||[]).reduce((x,r)=>r.d>x?r.d:x,'');o.expFor=d=>exportDate(f,o.made,d);if(last)o.exp=o.expFor(last);drafts.push(o)}}}
   finally{reading=0;nm.textContent=was;$('#drop').removeAttribute('aria-busy')}
   if($('#imp-sheet').hidden)return; // closed while reading
   S.imp={drafts};showImportState()};
@@ -4140,7 +4310,7 @@ for(const [v,[a,b]] of Object.entries(HICO)){const sec=$('#v-'+v),h1=sec&&sec.qu
   const ico=document.createElement('span');ico.className='hico';ico.setAttribute('aria-hidden','true');ico.style.setProperty('--hc',a);
   ico.innerHTML=src?src.outerHTML:icon('bank');h1.before(wrap);wrap.append(ico,h1)}
 function openImport(){const s=$('#imp-sheet');if(!s.hidden)return;s.hidden=false;setTimeout(()=>$('#drop').focus&&$('#imp-close').focus(),30)}
-function closeImport(){$('#imp-sheet').hidden=true}
+function closeImport(){$('#imp-sheet').hidden=true;if(!S.imp)impSetType('bank')}
 $('#tx-imp').onclick=openImport;$('#imp-close').onclick=closeImport;
 document.addEventListener('click',e=>{if(e.target.closest('[data-import]')){e.preventDefault();if(e.target.closest('#set-sheet'))closeSettings();openImport()}});
 $('#imp-sheet').onclick=e=>{if(e.target.id==='imp-sheet')closeImport()};
@@ -5111,7 +5281,7 @@ function sfNote(latest){ // how fresh the data is, for the Overview's opening li
   return ` Bank sync last checked ${when}; new transactions appear once your bank posts them. <button class="linkbtn" type="button" data-sfsync>Check now</button>`;
 }
 function sfDate(ts){if(!ts)return null;const d=new Date(ts*1000);if(isNaN(d))return null;return ts%86400===0?d.toISOString().slice(0,10):`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`} // date-only stamps sit at midnight UTC
-function sfKind(n,org,bal){const t=(n+' '+org).toLowerCase(),nm=n.toLowerCase();
+function sfKind(n,org,bal,hold){if(hold&&hold.length)return 'invest';const t=(n+' '+org).toLowerCase(),nm=n.toLowerCase();
   if(/401|403\(?b|457|\btsp\b|\bira\b|roth|brokerage|invest|retire|\bhsa\b|\b529\b/.test(nm)||(/robinhood|vanguard|brokerage|invest|retirement|securities/.test(org.toLowerCase())&&!/card|credit|checking|spending|saving|loan|cash/.test(nm)))return 'invest';
   if(/saving|money market|\bmma\b|\bcd\b/.test(t))return 'savings';
   if(/loan|auto|mortgage|student|lending|installment/.test(t))return 'loan';
@@ -5151,16 +5321,16 @@ function sfSuggest(s,taken){
 }
 function sfMatch(list){ // pair each SimpleFIN account with a Homebase account, a new one, or none
   const taken=new Set(list.filter(s=>s.map&&s.map!=='skip'&&s.map!=='new').map(s=>s.map)),opts=accounts().filter(a=>a.grp!=='check');
-  const pick=list.map(s=>{if(s.map)return s.map;const g=sfSuggest(s,taken);if(g){taken.add(g.id);return g.id}return 'new'});
+  const pick=list.map(s=>{if(s.map)return s.map;const g=sfSuggest(s,taken);if(g){taken.add(g.id);return g.id}return s.kind==='invest'?'inv':'new'});
   const KN={checking:'checking',savings:'savings',card:'card',loan:'loan',invest:'investment'};
   sheet2(`<h2 style="margin:0">Match your SimpleFIN accounts</h2><p class="mute" style="margin:0">Pick the Homebase account each one feeds. Checking and cards you import bring in transactions and balances; loans, investments and other cards bring in balances.</p>
-    <div class="sfm">${list.map((s,i)=>`<label><span><b>${esc(s.n)}</b><small>${esc(s.org||'')}${s.org?' · ':''}${money(s.bal)} · looks like ${s.kind==='invest'?'an':'a'} ${KN[s.kind]||'account'}${s.kind==='invest'?' account':''}</small></span><select name="m${i}"><option value="skip"${pick[i]==='skip'?' selected':''}>Don't use</option><option value="new"${pick[i]==='new'?' selected':''}>Add as a new account</option>${opts.map(a=>`<option value="${esc(a.id)}"${pick[i]===a.id?' selected':''}>${esc(a.n)}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="sfm">${list.map((s,i)=>`<label><span><b>${esc(s.n)}</b><small>${esc(s.org||'')}${s.org?' · ':''}${money(s.bal)} · looks like ${s.kind==='invest'?'an':'a'} ${KN[s.kind]||'account'}${s.kind==='invest'?' account':''}</small></span><select name="m${i}"><option value="skip"${pick[i]==='skip'?' selected':''}>Don't use</option><option value="new"${pick[i]==='new'?' selected':''}>Add as a new account</option><option value="inv"${pick[i]==='inv'?' selected':''}>Add as an investment account</option>${opts.map(a=>`<option value="${esc(a.id)}"${pick[i]===a.id?' selected':''}>${esc(a.n)}</option>`).join('')}</select></label>`).join('')}</div>
     <div class="line" style="margin:0"><button class="btn pri" type="submit">Save and sync</button><button class="btn" type="button" data-x>Cancel</button></div>`,async fd=>{
-      const maps=list.map((s,i)=>fd.get('m'+i)),used=maps.filter(m=>m&&m!=='skip'&&m!=='new');
+      const maps=list.map((s,i)=>fd.get('m'+i)),used=maps.filter(m=>m&&m!=='skip'&&m!=='new'&&m!=='inv');
       if(new Set(used).size!==used.length){toast('Two SimpleFIN accounts point at the same Homebase account. Pick one for each.');return}
       let accs=accounts().map(a=>({...a})),debts=[...(S.cfg.debts||[])];
       for(const a of accs)if(a.src==='sfin'&&!used.includes(a.id)){a.src=a.src0||(a.k?'csv':'read');delete a.src0} // no longer synced: back to how it was
-      const out=list.map((s,i)=>{let m=maps[i];
+      const out=list.map((s0,i)=>{let m=maps[i];const s=m==='inv'?{...s0,kind:'invest'}:m==='new'&&s0.kind==='invest'?{...s0,kind:'savings'}:s0;if(m==='inv')m='new';
         if(m==='new'){const id='sf-'+(s.n||'acct').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)+'-'+Date.now().toString(36).slice(-3)+i;
           const ty={checking:'Checking',savings:'Savings',card:'Credit card',loan:'Personal loan',invest:invName(s.n)}[s.kind]||'Other',o={id,n:s.n,inst:s.org||'',type:ty,src:'sfin',grp:s.kind==='loan'?'loan':s.kind==='invest'?'inv':'bank'};
           if(s.kind==='checking')o.k=accs.some(a=>a.k==='chk')?'acct:'+id:'chk';
@@ -5179,7 +5349,7 @@ async function sfLink(){
   const b=$('#sf-link');b.disabled=true;b.textContent='Linking…';SF.tried=true;
   try{const acc=await sfClaim(tok);LS.set('mt.sf',acc);savePrefs();SF.err=null;
     const {accts,errs}=await sfFetch(1,true);
-    const list=accts.map(a=>({id:a.id,n:a.name,org:a.org,kind:sfKind(a.name,a.org,+a.balance),bal:+a.balance,at:sfDate(a['balance-date'])}));
+    const list=accts.map(a=>({id:a.id,n:a.name,org:a.org,kind:sfKind(a.name,a.org,+a.balance,a.holdings),bal:+a.balance,at:sfDate(a['balance-date'])}));
     await saveCfg({...S.cfg,sf:{linked:TODAY,accts:list,errs}});render();
     if(list.length)sfMatch(list);else toast('Linked. SimpleFIN has no accounts yet: connect your banks in SimpleFIN Bridge, then tap Sync now.');
   }catch(e){toast(e.message||'Couldn\'t link SimpleFIN.');b.disabled=false;b.textContent='Link'}
@@ -5192,7 +5362,7 @@ async function sfSync(o={}){
     const cf=S.cfg.sf||{},last=cf.at?Date.parse(cf.at):0,days=Math.min(45,last?Math.ceil((Date.now()-last)/864e5)+5:45);
     const {accts,errs}=await sfFetch(days);
     const old=Object.fromEntries((cf.accts||[]).map(a=>[a.id,a]));
-    const list=accts.map(a=>({id:a.id,n:a.name,org:a.org,kind:(old[a.id]||{}).kind||sfKind(a.name,a.org,+a.balance),bal:+a.balance,at:sfDate(a['balance-date']),...(old[a.id]&&old[a.id].map?{map:old[a.id].map}:{})}));
+    const list=accts.map(a=>({id:a.id,n:a.name,org:a.org,kind:(old[a.id]||{}).kind||sfKind(a.name,a.org,+a.balance,a.holdings),bal:+a.balance,at:sfDate(a['balance-date']),...(old[a.id]&&old[a.id].map?{map:old[a.id].map}:{})}));
     let accs=accounts().map(a=>({...a})),debts=[...(S.cfg.debts||[])],nb=0;const files=[];
     for(const s of accts){const m=(old[s.id]||{}).map,a=m&&accs.find(x=>x.id===m);if(!a)continue;
       const bd=sfDate(s['balance-date'])||TODAY,bal=+s.balance;
