@@ -29,7 +29,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 ## Code
 - `index.html` holds the whole app: HTML, CSS and plain JavaScript. No framework, build step or package manager. Don't add one, split the file or reformat it without asking.
 - Sections are marked with comments such as `/* ---------- payoff plan ---------- */`. Search for these.
-- `S` is the app state. `render()` draws the current view through `rOverview`, `rSpending`, `rTx`, `rBills`, `rDebts`, `rPlan`, `rData` and `rAccounts`.
+- `S` is the app state. `render()` draws the current view through `rOverview`, `rSpending`, `rTx`, `rBills`, `rDebts`, `rPlan`, `rInvest`, `rData` and `rAccounts`.
 - Reuse the helpers: `$`, `$$`, `money()`, `cents()`, `icon()`, `toast()`. Pass any user or bank text through `esc()` before putting it in HTML.
 - Saved data is `cfg/main` (settings, categories, rules, bills, debts, accounts), `tx/YYYY-MM` (transactions) and `ins/YYYY-MM` (insights). Transaction amounts are negative for money out. Existing data must keep loading, so new fields are optional.
 - The beta keeps separate data (the `BETA` flag, `DATA_FILE`, `IDB_NAME`). Don't merge the two stores.
@@ -39,6 +39,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 
 ## Product decisions to keep
 - Paying down debt is progress. It is never counted as spending or as over budget.
+- Money put into investments is progress too. It is never counted as spending or as over budget, and the app and its AI never say what to invest in.
 - Groups marked "not counted as spending" stay out of Spent and the budgets.
 - Every section must be easy to reach on a phone. Josh rejected a bottom tab bar because it hid sections under "More"; the logo opens a drawer instead.
 - Settings is a dialog with sections on desktop and a bottom sheet on phones.
