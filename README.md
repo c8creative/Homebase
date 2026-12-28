@@ -35,7 +35,7 @@ Loan and card payments count as progress on what you owe, not as spending: payin
 
 ## Investments
 
-Money you put away isn't counted as spending. **Investments** tracks a 401(k), IRA, brokerage account, HSA or 529 plan, with balances you enter or sync, and keeps what you put in, what your employer added and market change apart. Contributions that come out of your paycheck are estimated from your percentage and pay. Homebase doesn't give investment advice.
+Money you put away isn't counted as spending. **Investments** tracks a 401(k), IRA, brokerage account, HSA or 529 plan, with balances you enter or sync, and keeps what you put in, what your employer added and market change apart. Contributions that come out of your paycheck are estimated from your percentage and pay. Import a PDF statement to fill in the real numbers. Homebase doesn't give investment advice.
 
 ## Reports
 
