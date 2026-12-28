@@ -1,6 +1,6 @@
 # Homebase
 
-A personal finance dashboard: spending, bills, debts and trends in one place.
+A personal finance dashboard: spending, bills, debts, investments and trends in one place.
 
 **Website:** https://c8creative.github.io/Homebase/welcome/ · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
@@ -32,6 +32,10 @@ Money you lend, front for someone or pass along can stay out of your spending: t
 ## Debts and the payoff plan
 
 Loan and card payments count as progress on what you owe, not as spending: paying more than planned shows as extra payoff. **Payoff plan** compares paying the highest interest first, the smallest balance first and minimums only, with a debt-free date for each.
+
+## Investments
+
+Money you put away isn't counted as spending. **Investments** tracks a 401(k), IRA, brokerage account, HSA or 529 plan, with balances you enter or sync, and keeps what you put in, what your employer added and market change apart. Contributions that come out of your paycheck are estimated from your percentage and pay. Homebase doesn't give investment advice.
 
 ## Reports
 
