@@ -187,6 +187,9 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
 .fown{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.foot .c8{gap:9px;padding:0}.foot .c8:hover{color:var(--ink)}
 .fbot{align-items:center;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
 
+/* a feature that's out for everyone while it's still being tested */
+.btag{flex:none;display:inline-block;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--ylfill) 24%,var(--bg));color:var(--ink);font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.02em}
+#tabs .btag{margin-left:auto}[data-side=c] #tabs .btag{display:none}.hh .btag{font-size:13px;padding:5px 10px;align-self:center}
 /* ---------- tablets: icon rail with short labels ---------- */
 .slbl,.side-x,.side-close,.dm-s,.ds{display:none}
 @media(min-width:601px) and (max-width:1023px){
@@ -198,12 +201,14 @@ html.sheet-open header{backdrop-filter:none;-webkit-backdrop-filter:none;z-index
  .side .lbl{display:none!important}.side .slbl{display:block}
  .nver{text-align:center;padding-inline:0!important}.nv-w{display:none!important}
  #tabs a:not(:has(.slbl)) .lbl{display:block!important}
+ #tabs .btag,[data-side=c] #tabs .btag{display:inline-block;margin:0;padding:2px 6px}
  #tabs a .lbl,.side .slbl{font-size:11.5px;line-height:1.15;font-weight:600;letter-spacing:.01em}
  .ptitle{flex:1 1 auto!important}.mon{flex:0 0 auto!important}
  .top{flex-wrap:nowrap}
 }
 /* ---------- phones ---------- */
 @media(max-width:600px){
+ [data-side=c] #tabs .btag{display:inline-block}.hh .btag{font-size:12px;padding:4px 8px}
  #set-btn,.foot{display:none!important}
  .top{flex-wrap:nowrap!important;gap:8px!important;padding-block:8px!important}
  .ptitle{display:none!important}
@@ -504,9 +509,9 @@ html[data-motion=off] .fx i,html[data-motion=off] .fx s{animation-play-state:pau
     <a href="#bills" data-v="bills" title="Bills &amp; subscriptions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span class="lbl">Bills &amp; subscriptions</span><span class="slbl">Bills</span></a>
     <a href="#debts" data-v="debts" title="Debts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span class="lbl">Debts</span></a>
     <a href="#plan" data-v="plan" title="Payoff plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><span class="lbl">Payoff plan</span></a>
-    <a href="#investments" data-v="investments" title="Investments"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5l6-6 4 4 7-8"/><path d="M15.5 7.5h5v5"/></svg><span class="lbl">Investments</span><span class="slbl">Investing</span></a>
+    <a href="#investments" data-v="investments" title="Investments"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5l6-6 4 4 7-8"/><path d="M15.5 7.5h5v5"/></svg><span class="lbl">Investments</span><span class="slbl">Investing</span><span class="btag">Beta</span></a>
     <a href="#data" data-v="data" title="Budgets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/><path d="M4 14v5a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-5"/></svg><span class="lbl">Budgets</span><span class="slbl">Budgets</span></a>
-    <a href="#reports" data-v="reports" title="Reports"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 17v-3M12 17v-6M15 17v-4"/></svg><span class="lbl">Reports</span></a>
+    <a href="#reports" data-v="reports" title="Reports"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 17v-3M12 17v-6M15 17v-4"/></svg><span class="lbl">Reports</span><span class="btag">Beta</span></a>
   </nav>
   <div class="side-x">
     <a class="sidebtn" href="#accounts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span class="lbl">Connected accounts</span></a>
@@ -923,7 +928,7 @@ a.util:hover{border-color:var(--sky)}
     <div class="w" data-w="att"><details class="panel" data-pid="ov-att"><summary><span class="ibox hic" id="ov-att-ico" data-ic="check"></span><div class="pt"><h2>Needs attention</h2><span class="meta" id="ov-att-meta"></span></div><i class="chev"></i></summary><div class="pbody"><ul class="att" id="ov-att"></ul></div></details></div>
     <div class="w" data-w="bills"><details class="panel" data-pid="ov-bills" open><summary><span class="ibox hic" data-ic="cal"></span><div class="pt"><h2>Upcoming bills</h2><span class="meta" id="wb-meta"></span></div><i class="chev"></i></summary><div class="pbody" id="wb-body"></div></details></div>
     <div class="w" data-w="debt"><details class="panel" data-pid="ov-debt" open><summary><span class="ibox hic" data-ic="debt"></span><div class="pt"><h2>Debt snapshot</h2><span class="meta" id="wd-meta"></span></div><i class="chev"></i></summary><div class="pbody" id="wd-body"></div></details></div>
-    <div class="w" data-w="inv" hidden><details class="panel" data-pid="ov-inv" open><summary><span class="ibox hic" data-ic="invest"></span><div class="pt"><h2>Investments</h2><span class="meta" id="wv-meta"></span></div><i class="chev"></i></summary><div class="pbody" id="wv-body"></div></details></div>
+    <div class="w" data-w="inv" hidden><details class="panel" data-pid="ov-inv" open><summary><span class="ibox hic" data-ic="invest"></span><div class="pt"><h2>Investments</h2><span class="meta" id="wv-meta"></span></div><span id="wv-seg" style="display:contents"></span><i class="chev"></i></summary><div class="pbody" id="wv-body"></div></details></div>
     <div class="w" data-w="trend"><details class="panel" data-pid="ov-trend" open><summary><span class="ibox hic" data-ic="cal"></span><div class="pt"><h2>Month by month</h2><span class="meta" id="wt-meta"></span></div><i class="chev"></i></summary><div class="pbody" id="wt-body"></div></details></div>
     <div class="w" data-w="subs"><details class="panel" data-pid="ov-subs" open><summary><span class="ibox hic" data-ic="repeat"></span><div class="pt"><h2>Subscriptions</h2><span class="meta" id="ws-meta"></span></div><i class="chev"></i></summary><div class="pbody" id="ws-body"></div></details></div>
     <div class="w" data-w="ins"><details class="panel" data-pid="ov-ins" open><summary><span class="ibox hic" data-ic="chat"></span><div class="pt"><h2>Latest insights</h2><span class="meta" id="wi-meta"></span></div><i class="chev"></i></summary><div class="pbody" id="wi-body"></div></details></div>
@@ -1139,7 +1144,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <style>
 .track i{transition:none}.row.invr .track i{background:var(--invest)}
-.ivwrap{position:relative}.ivwrap svg{display:block;width:100%;height:230px}
+.ivwrap{position:relative}.ivwrap svg{display:block;width:100%;height:240px}.ivtip{white-space:nowrap}
+.ivsay{margin:10px 0 0!important}.wvs{margin:12px 0 0;font-size:15px;color:var(--mute)}.wvs b{color:var(--ink);font-weight:600}
+.lg .ivp2{background:radial-gradient(circle,var(--invest) 1.4px,transparent 1.6px) 0 50%/6px 6px repeat-x;height:6px;width:18px;border-radius:0;vertical-align:1px}
+.betan{margin:22px 0 0!important}.betan a{color:var(--blue)}
 .lg .ivd{background:repeating-linear-gradient(90deg,var(--mute) 0 4px,transparent 4px 7px);height:3px;width:18px;border-radius:0;vertical-align:3px}
 .ivkv{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .kv b{font-weight:600;color:var(--ink)}
@@ -2159,7 +2167,7 @@ const INVT=[['401(k) or similar',null],['Roth IRA','inv-ret'],['Traditional IRA'
 const isInvType=t=>INVT.some(x=>x[0]===t);
 const invAccts=()=>accounts().filter(a=>a.grp==='inv');
 const invHist=a=>a.hist&&a.hist.length?a.hist:a.bal!=null&&a.at?[{d:a.at,v:+a.bal}]:[];
-const invName=n=>/401|403|457|\btsp\b/i.test(n)?'401(k) or similar':/roth/i.test(n)?'Roth IRA':/\bira\b/i.test(n)?'Traditional IRA':/\bhsa\b/i.test(n)?'HSA':/529/.test(n)?'529 plan':'Brokerage';
+const invName=(n,org='')=>/401|403|457|\btsp\b/i.test(n)?'401(k) or similar':/roth/i.test(n)?'Roth IRA':/\bira\b/i.test(n)?'Traditional IRA':/\bhsa\b|health savings/i.test(n)?'HSA':/529|college/i.test(n+' '+org)?'529 plan':/workplace|retirement|\bplan\b|401|403/i.test(n+' '+org)?'401(k) or similar':'Brokerage'; // a work plan often has only its own name, so the company's name counts too
 const sgn=v=>(v>0.5?'+':'')+money(v,Math.abs(v)<100&&Math.abs(v)>=0.5?false:undefined),sgc=v=>(v>0.004?'+':'')+cents(v);
 function histAdd(a,d,v,x){ // one balance a month is enough to draw the line, so earlier ones in a month fold into the last. The first is always kept: it's where tracking started
   const old=invHist(a),was=old.find(p=>p.d===d),mv=x==null?(was&&was.x)||0:x,h=[...old.filter(p=>p.d!==d),{d,v:+(+v).toFixed(2),...(mv?{x:mv}:{})}].sort((p,q)=>p.d<q.d?-1:1),out=[];let carry=0;
@@ -2249,9 +2257,9 @@ function rInvest(){
   const going=barRows(cs.map(x=>({go:'c:'+x.c.id,label:x.c.n,v:x.v,b:x.c.b,good:1,inv:1})),mx)+barRows(pay.flatMap(({a,p})=>[...(p.you>0.5?[{go:'a:'+a.id,label:a.n,note:(a.pay||[]).length?'from your paycheck':'from its statement, spread evenly',v:p.you,good:1,inv:1}]:[]),...(p.er>0.5?[{go:'a:'+a.id,label:a.n,note:'from your employer',v:p.er,good:1,inv:1}]:[])]),mx);
   const loose=D.loose.filter(r=>r.d>=(since||'9')),ambiguous=A.length&&loose.length?`<p class="hint">${loose.length} bank transfer${loose.length===1?" isn't":"s aren't"} linked to an account. If ${loose.length===1?'it':'any'} went to one of these, edit that account and fill in "Bank transfers mention". Until then ${loose.length===1?'it looks':'they look'} like market change.</p>`:'';
   const kv=(l,v)=>`<span>${l}</span><span>${v}</span>`,split=(c,l)=>kv(l||`Balance on ${esc(fullDate(c.s.d))}`,cents(c.s.v))+kv('You put in',sgc(c.you))+(Math.abs(c.er)>0.5?kv('Employer added',sgc(c.er)):'')+(Math.abs(c.x)>0.5?kv('Moved in or out',sgc(c.x)):'')+kv('Market change',sgc(c.mkt));
-  const chart=K.length?panel('iv-line','Balance over time',money(tot),moved?`<div class="ivwrap"><svg id="iv-svg" role="img"></svg></div><div class="lg"><span><i style="background:var(--invest)"></i>Balance</span><span><i class="ivd"></i>Starting balance plus what went in</span></div>
-    <div class="kv ivkv">${split({s:{d:since,v:st},you:add('you'),er:add('er'),x:add('x'),mkt:mk},K.some(x=>x.c.s.d!==since)?'Starting balances':'')}${kv('<b>Latest total</b>',`<b>${cents(tot)}</b>`)}</div>${K.some(x=>x.c.s.d!==since)?'<p class="hint">Accounts you added later count from the balance they started with.</p>':''}`
-    :'<p class="mute" style="margin:0">This is your starting point. Update a balance next month and the line begins here, with what you put in kept apart from market change.</p>','',true,'net'):'';
+  const draw=K.length&&invHas(),chart=K.length?panel('iv-line','Balance over time',`${money(tot)}${since?` · ${dLabel(K.map(x=>x.c.n.d).sort().pop())}`:''}`,draw?`${ivChart()}${moved?`
+    <div class="kv ivkv">${split({s:{d:since,v:st},you:add('you'),er:add('er'),x:add('x'),mkt:mk},K.some(x=>x.c.s.d!==since)?'Starting balances':'')}${kv('<b>Latest total</b>',`<b>${cents(tot)}</b>`)}</div>${K.some(x=>x.c.s.d!==since)?'<p class="hint">Accounts you added later count from the balance they started with.</p>':''}`:''}`
+    :'<p class="mute" style="margin:0">This is your starting point. The graph begins with your next balance or contribution.</p>','ivpan',true,'net'):'';
   const cards=calc.map(({a,c})=>{const x=accState(a),pl=invPayLine(a),open=panelSaved('mt.d.iv-'+a.id)===true,since2=c&&c.n.d<TODAY?invFlow(a,D,c.n.d,TODAY):null,later=since2?since2.you+since2.er:0;
     return `<details class="dcard" data-did="iv-${esc(a.id)}" data-iv="${esc(a.id)}"${open?' open':''}><summary><span class="ibox">${icon('invest')}</span><div><h3>${esc(a.n)}</h3><div class="bdgs">${x.st[1]==='ok'?'':bdg(...x.st)}${bdg(a.type,'dim')}${x.last?bdg('Updated '+(x.age===0?'today':x.age===1?'yesterday':dLabel(x.last)),'dim','cal'):''}</div></div><div class="amt3">${c?money(c.n.v):'—'}${c&&c.n.d>c.s.d?`<small>${sgn(c.mkt)} market</small>`:''}</div><i class="chev"></i></summary>
     <div class="ivb">${c?`<div class="kv">${c.n.d>c.s.d?split(c):''}${kv('Latest balance',`${cents(c.n.v)} on ${esc(dLabel(c.n.d))}`)}</div>`:'<p class="mute" style="margin:0">Add a balance to start tracking this account.</p>'}${pl?`<p class="hint">${esc(pl)}. That's an estimate from what you entered.</p>`:''}${(a.act||[]).length?`<p class="hint">Statements cover this account through ${esc(fullDate(a.act[a.act.length-1].b))}.</p>`:''}${later>0.5?`<p class="hint">About ${money(later)} more has gone in since this balance.</p>`:''}
@@ -2260,26 +2268,71 @@ function rInvest(){
   $('#iv-body').innerHTML=ask+panel('iv-in','What went in',mLabel(m),(going||'<p class="mute" style="margin:0">Nothing this month.</p>')+(pay.length?'<p class="hint" style="margin-top:10px">These didn\'t go through your bank, so they aren\'t in Money in or Kept. Paycheck and employer amounts are estimates until a statement covers them.</p>':'')+'<a class="cfoot" href="#data">Set a monthly goal in Budgets<i class="cchev" aria-hidden="true"></i></a>','',true,'check')+chart
     +(A.length?`<h2 style="margin:28px 0 4px">Accounts</h2><p class="hint">Tap an account for its details.</p>${cards}${ambiguous}`:emptyArt('invest','Add an account to see it grow','Add its balance now and update it about once a month.','<button class="btn pri" type="button" data-inv-new>Add an investment account</button> <button class="btn" type="button" data-inv-imp>Import a statement</button>'))
     +'<p class="hint ivfoot">Market change is an estimate: it\'s whatever your balance did beyond the money Homebase knows went in or out. Fees and dividends are part of it. Not financial advice.</p>';
+  {const p=draw&&$('#iv-body details[data-pid="iv-line"] .pt');if(p)p.insertAdjacentHTML('afterend',ivSeg())}
   drawInv();
 }
-function invLine(){ // balance, and what went in, on every day a balance was recorded. The gap between the two lines is the market
-  const D=invDeps(),A=invAccts().filter(a=>invHist(a).length),ds=[...new Set(A.flatMap(a=>invHist(a).map(p=>p.d)))].sort();
-  return ds.map(d=>{let v=0,i=0;for(const a of A){const h=invHist(a).filter(p=>p.d<=d);if(!h.length)continue;const l=h[h.length-1],f=invFlow(a,D,h[0].d,l.d);v+=l.v;i+=h[0].v+f.you+f.er+f.x}return {d,v,i}});
+/* the trend: total balance and what went in, on any day. Between two balances the line is straight; after the last one it carries on with what has gone in since, and is drawn as an estimate */
+function invCurve(){
+  const D=invDeps(),day=d=>Date.parse(d+'T00:00:00Z')/864e5,upTo=(l,d)=>{let a=0,b=l.length;while(a<b){const m=(a+b)>>1;if(l[m].d<=d)a=m+1;else b=m}return a-1};
+  const A=invAccts().filter(a=>invHist(a).length).map(a=>{const h=invHist(a);let s=0;
+    const c=[...invEvents(a,D).map(e=>({d:e.d,v:e.you+e.er})),...h.slice(1).filter(p=>p.x).map(p=>({d:p.d,v:p.x}))].filter(e=>e.d>h[0].d).sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0).map(e=>({d:e.d,s:s+=e.v}));
+    return {h,sum:d=>{const i=upTo(c,d);return i<0?0:c[i].s}}});
+  if(!A.length)return null;
+  const at=d=>{let v=0,i=0,est=false;for(const {h,sum} of A){const k=upTo(h,d);if(k<0)continue;const p=h[k],n=h[k+1];i+=h[0].v+sum(d);
+    if(n)v+=p.v+(n.v-p.v)*(day(d)-day(p.d))/(day(n.d)-day(p.d));else{v+=p.v+sum(d)-sum(p.d);if(d>p.d)est=true}}return {d,v,i,est}};
+  return {at,first:A.map(x=>x.h[0].d).sort()[0],known:A.map(x=>x.h[x.h.length-1].d).sort()[0],days:new Set(A.flatMap(x=>x.h.map(p=>p.d))),moved:A.some(x=>x.h.length>1)};
 }
+function invPlanned(to){ // paydays still to come, from the paycheck settings
+  const out=[];for(const a of invAccts())(a.pay||[]).forEach((p,i)=>{if(invStopped(p))return;const nx=a.pay[i+1],e=payEach(p);for(const d of payDates(p,to))if(d>TODAY&&(!nx||d<nx.from))out.push({d,...e})});
+  return out.sort((a,b)=>a.d<b.d?-1:1);
+}
+const plusYear=d=>{const y=+d.slice(0,4)+1,m=+d.slice(5,7);return `${y}-${pad(m)}-${pad(Math.min(+d.slice(8,10),new Date(y,m,0).getDate()))}`};
+function invView(){ // the stretch of time to draw. With little history yet, All looks a year ahead at what's planned to go in
+  const C=invCurve();if(!C)return null;const rng=S.ivRng,m=S.month,yr=m.slice(0,4),young=dayGap(C.first,TODAY)<45,plan=young&&rng==='all'?invPlanned(plusYear(TODAY)):[];
+  let a=C.first,b=TODAY;if(rng==='month'){a=m+'-01';b=eom(m)}else if(rng==='year'){a=yr+'-01-01'>C.first?yr+'-01-01':C.first;b=yr+'-12-31'<TODAY||(dayGap(a<TODAY?a:TODAY,TODAY)<45&&!(yr+'-12-31'<TODAY))?yr+'-12-31':TODAY}
+  else if(plan.length)b=plusYear(TODAY);else if(a===b)b=addDays(a,30);
+  return {C,rng,a,b,plan,blank:b<C.first||a>TODAY,from:a>C.first?a:C.first,to:b<TODAY?b:TODAY};
+}
+const invHas=()=>{const C=invCurve();return !!C&&(C.moved||C.at(TODAY).i!==C.at(C.first).i||invPlanned(plusYear(TODAY)).length>0)}; // is there anything to draw yet?
+const ivSeg=()=>`<span class="seg2 ivseg" role="group" aria-label="Chart range">${[['month','Month'],['year','Year'],['all','All']].map(([k,l])=>`<button type="button" data-ivr="${k}" aria-pressed="${S.ivRng===k}">${l}</button>`).join('')}</span>`;
+const ivChart=()=>'<div class="ivwrap"><svg class="ivsvg" role="img"></svg><div class="tip ivtip"></div></div><div class="lg ivlg"></div><p class="hint ivsay" hidden></p>';
 function drawInv(){
-  const svg=$('#iv-svg');if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight,ps=invLine();if(!W||!H||ps.length<2)return;
-  const t=d=>Date.parse(d+'T00:00:00Z'),t0=t(ps[0].d),t1=t(ps[ps.length-1].d);let lo=Math.min(...ps.flatMap(p=>[p.v,p.i])),hi=Math.max(...ps.flatMap(p=>[p.v,p.i]));
-  const sp=niceStep((hi-lo)/3||1000);lo=Math.max(0,Math.floor(lo/sp)*sp);hi=Math.ceil(hi/sp)*sp;if(hi<=lo)hi=lo+sp;
-  const L=58,R=16,T=26,B=28,x=d=>L+(t(d)-t0)/(t1-t0)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),ax=v=>v>=1000||!v?'$'+(v/1000).toLocaleString('en-US',{maximumFractionDigits:1})+(v?'k':''):money(v);
+  const box=$$('section.view.on .ivwrap');if(!box.length)return;$$('.ivseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ivr===S.ivRng)));
+  const V=invView();for(const w of box)drawInvIn(w,V);
+}
+function drawInvIn(wrap,V){
+  const svg=wrap.querySelector('svg'),tip=wrap.querySelector('.ivtip'),lg=wrap.nextElementSibling,say=lg.nextElementSibling,W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const tell=t=>{say.textContent=t;say.hidden=!t};
+  if(!V||V.blank){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" style="fill:var(--mute)" font-size="14">${V?`Tracking started ${esc(fullDate(V.C.first))}`:'No balances yet'}</text>`;svg.setAttribute('aria-label','Nothing to show for these dates');lg.innerHTML='';tell('');return}
+  const {C,a,b,plan,rng}=V,t=d=>Date.parse(d+'T00:00:00Z'),t0=t(a),t1=Math.max(t(b),t0+864e5),n=dayGap(V.from,V.to),step=Math.max(1,Math.ceil(n/240)),ds=new Set([V.from,V.to]);
+  for(let i=0;i<n;i+=step)ds.add(addDays(V.from,i));for(const d of C.days)if(d>=V.from&&d<=V.to)ds.add(d);
+  const ps=[...ds].sort().map(C.at),l=ps[ps.length-1];let s=l.i;const fut=plan.length?[{d:l.d,i:l.i},...plan.flatMap(p=>{const was=s;s+=p.you+p.er;return [{d:addDays(p.d,-1),i:was},{d:p.d,i:s}]}),{d:b,i:s}]:[];
+  const all=[...ps.flatMap(p=>[p.v,p.i]),...fut.map(p=>p.i)];let lo=Math.min(...all),hi=Math.max(...all);
+  const sp=niceStep((hi-lo)/3||hi/4||100);lo=Math.max(0,Math.floor(lo/sp)*sp);hi=Math.ceil(hi/sp)*sp;if(hi<=lo)hi=lo+sp;
+  const L=58,R=18,T=26,B=28,x=d=>L+(t(d)-t0)/(t1-t0)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),ax=v=>v>=1000?'$'+(v/1000).toLocaleString('en-US',{maximumFractionDigits:sp<1000?1:sp<100?2:1})+'k':money(v);
   let g='';for(let v=lo;v<=hi+sp/10;v+=sp)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:rgba(var(--bluergb),.14)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" style="fill:var(--mute)" font-size="12">${ax(v)}</text>`;
-  const lab=d=>dLabel(d),mid=ps.slice(1,-1).filter(p=>x(p.d)>L+70&&x(p.d)<W-R-80);
-  g+=`<text x="${L}" y="${H-8}" style="fill:var(--mute)" font-size="12">${esc(lab(ps[0].d))}</text><text x="${W-R}" y="${H-8}" text-anchor="end" style="fill:var(--mute)" font-size="12">${esc(lab(ps[ps.length-1].d))}</text>`;
-  if(mid.length&&W>420){const p=mid[Math.floor((mid.length-1)/2)];g+=`<text x="${x(p.d)}" y="${H-8}" text-anchor="middle" style="fill:var(--mute)" font-size="12">${esc(lab(p.d))}</text>`}
-  const path=k=>ps.map((p,i)=>(i?'L':'M')+x(p.d).toFixed(1)+','+y(p[k]).toFixed(1)).join('');
-  g+=`<path d="${path('v')}L${x(ps[ps.length-1].d)},${H-B}L${x(ps[0].d)},${H-B}Z" style="fill:color-mix(in srgb,var(--invest) 12%,transparent)"/><path d="${path('i')}" fill="none" style="stroke:var(--mute)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path('v')}" fill="none" style="stroke:var(--invest)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  const l=ps[ps.length-1];g+=ps.map(p=>`<circle cx="${x(p.d)}" cy="${y(p.v)}" r="4" style="fill:var(--invest);stroke:var(--panel)" stroke-width="1.5"><title>${esc(`${dLabel(p.d)}: ${money(p.v)}, ${money(p.i)} went in`)}</title></circle>`).join('');
-  g+=`<text x="${W-R}" y="${Math.max(14,Math.min(y(l.v),y(l.i))-12)}" text-anchor="end" style="fill:var(--ink);stroke:var(--panel);stroke-width:4px;paint-order:stroke;stroke-linejoin:round" font-size="13" font-weight="600">${esc(money(l.v))}</text>`;
-  svg.innerHTML=g;svg.setAttribute('aria-label',`Balance over time: ${ps.map(p=>`${dLabel(p.d)} ${money(p.v)}`).join(', ')}`);
+  const tick=(d,s,an='middle')=>`<text x="${x(d)}" y="${H-8}" text-anchor="${an}" style="fill:var(--mute)" font-size="12">${esc(s)}</text>`;
+  if(rng==='month'){for(const k of W<330?[1,15,29]:[1,8,15,22,29]){const d=a.slice(0,8)+pad(k);if(d<=b&&x(d)<=W-R)g+=tick(d,`${mShort(a)} ${k}`,k===1?'start':'middle')}}
+  else{const span=(+b.slice(0,4)-+a.slice(0,4))*12+ +b.slice(5,7)-+a.slice(5,7),every=[1,2,3,6,12,24,60].find(k=>span/k<=Math.max(2,(W-L-R)/74))||120,long=span>14;let lastX=-99;
+    for(let k=span>1&&+a.slice(8)>14?1:0;k<=span;k++){const mo=(+a.slice(5,7)-1+k)%12,yy=+a.slice(0,4)+Math.floor((+a.slice(5,7)-1+k)/12),d=`${yy}-${pad(mo+1)}-01`;if((every>=12?mo:k-(span>1&&+a.slice(8)>14?1:0))%every&&!(every>=12&&mo===0&&(yy%(every/12))===0))continue;if(every>=12&&mo)continue;const at=d<a?a:d,X=x(at);if(X-lastX<52||X>W-R-22)continue;lastX=X;g+=tick(at,every>=12?String(yy):MN[mo]+(long||(mo===0&&k)?" '"+String(yy).slice(2):''),X<L+16?'start':'middle')}}
+  const path=(l,k)=>l.map((p,i)=>(i?'L':'M')+x(p.d).toFixed(1)+','+y(p[k]).toFixed(1)).join(''),cut=ps.findIndex(p=>p.est),sure=cut<0?ps:ps.slice(0,cut),est=cut<0?[]:ps.slice(Math.max(0,cut-1)),ln='fill="none" stroke-linejoin="round" stroke-linecap="round"';
+  if(ps.length>1)g+=`<path d="${path(ps,'v')}L${x(l.d)},${H-B}L${x(ps[0].d)},${H-B}Z" style="fill:color-mix(in srgb,var(--invest) 12%,transparent)"/>`;
+  if(fut.length)g+=`<path d="${path(fut,'i')}" ${ln} style="stroke:var(--invest)" stroke-width="2.5" stroke-dasharray="1 6"/>`;
+  g+=`<path d="${path(ps,'i')}" ${ln} style="stroke:var(--mute)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  if(sure.length>1)g+=`<path d="${path(sure,'v')}" ${ln} style="stroke:var(--invest)" stroke-width="2.5"/>`;
+  if(est.length>1)g+=`<path d="${path(est,'v')}" ${ln} style="stroke:var(--invest)" stroke-opacity=".55" stroke-width="2.5"/>`;
+  const dots=ps.filter(p=>C.days.has(p.d));if(dots.length<=26)for(const p of dots)g+=`<circle cx="${x(p.d)}" cy="${y(p.v)}" r="3.5" style="fill:var(--invest);stroke:var(--panel)" stroke-width="1.5"/>`;
+  const halo='style="fill:var(--ink);stroke:var(--panel);stroke-width:4px;paint-order:stroke;stroke-linejoin:round" font-size="13" font-weight="600"',e=fut.length?{d:b,v:s}:l,txt=fut.length?`${money(s)} planned`:l.est?`About ${money(l.v)}`:money(l.v),half=txt.length*3.9,ex=Math.max(L+half*2+4,Math.min(W-R,x(e.d)+(x(e.d)<W-R-half?half:0)));
+  g+=`<text x="${ex}" y="${Math.max(14,Math.min(y(e.v),fut.length?1e9:y(l.i))-11)}" text-anchor="end" ${halo}>${esc(txt)}</text><line class="ivx" y1="${T}" y2="${H-B}" style="stroke:var(--ink)" stroke-opacity=".5" visibility="hidden"/><rect class="ivhit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  svg.innerHTML=g;const ends=ps.filter((p,i)=>!i||i===ps.length-1||C.days.has(p.d));
+  svg.setAttribute('aria-label',`Investments over time. ${ends.slice(-14).map(p=>`${fullDate(p.d)}: ${p.est?'about ':''}${money(p.v)}, with ${money(p.i)} put in`).join('. ')}${fut.length?`. Planned by ${fullDate(b)}: ${money(s)} put in`:''}`);
+  lg.innerHTML=`<span><i style="background:var(--invest)"></i>Balance</span><span><i class="ivd"></i>Total put in</span>${est.length>1?`<span><i style="background:var(--invest);opacity:.55"></i>Estimated since ${esc(dLabel(C.known))}</span>`:''}${fut.length?'<span><i class="ivp2"></i>Planned</span>':''}`;
+  const Y=r2(plan.reduce((q,p)=>q+p.you,0)),E=r2(plan.reduce((q,p)=>q+p.er,0));
+  tell(fut.length?`If your contributions stay the same, ${money(Y+E)} more goes in by ${fullDate(b)}${E?`: ${money(Y)} from you and ${money(E)} from your employer`:''}. That's before any market change.`:'');
+  const hx=svg.querySelector('.ivx'),hit=svg.querySelector('.ivhit'),pool=[...ps,...fut.slice(1).map(p=>({...p,plan:1}))].sort((p,q)=>p.d<q.d?-1:1);
+  hit.onpointermove=ev=>{const px=ev.clientX-svg.getBoundingClientRect().left;let q=pool[0];for(const p of pool){if(x(p.d)<=px+1)q=p}const X=x(q.d);hx.setAttribute('x1',X);hx.setAttribute('x2',X);hx.setAttribute('visibility','visible');
+    tip.textContent=q.plan?`${dLabel(q.d)}: ${money(q.i)} planned`:`${dLabel(q.d)}: ${q.est?'about ':''}${money(q.v)}, ${money(q.i)} put in`;tip.style.display='block';const h=tip.offsetWidth/2+4;tip.style.left=Math.min(W-h,Math.max(h,X))+'px';tip.style.top=y(q.plan?q.i:q.v)+'px'};
+  hit.onpointerleave=()=>{tip.style.display='none';hx.setAttribute('visibility','hidden')};
 }
 function invBal(id){
   const a=accounts().find(x=>x.id===id);if(!a)return;
@@ -2336,7 +2389,9 @@ $('#f2').addEventListener('input',invFormLive);$('#f2').addEventListener('change
   if(e.target.name==='type'&&!$('#ivp')&&isInvType(e.target.value)){const fd=new FormData($('#f2')),id=$('#f2').dataset.aid,a=id&&accounts().find(x=>x.id===id);invForm({...(a||{}),n:fd.get('n'),inst:fd.get('inst'),url:fd.get('url'),type:e.target.value})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inv-bal]');if(b){invBal(b.dataset.invBal);return}if(e.target.closest('[data-inv-new]')){invForm();return}if(e.target.closest('[data-inv-find]'))invReview()});
 $('#iv-add').onclick=()=>invForm();
-new ResizeObserver(()=>{if(S.cfg&&S.view==='investments')drawInv()}).observe($('#v-investments'));
+S.ivRng='all';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ivr]');if(!b)return;e.preventDefault();S.ivRng=b.dataset.ivr;LS.set('mt.ivrng',S.ivRng);drawInv()});
+{const o=new ResizeObserver(()=>{if(S.cfg&&(S.view==='investments'||S.view==='overview'))drawInv()});o.observe($('#v-investments'));o.observe($('#wv-body'))}
 
 /* ---------- reports ---------- */
 /* A report picks from the categories people already have. It never changes a budget, a category or a transaction.
@@ -4303,12 +4358,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('.aic-go');if(!b)
   $('#ai-prov').value='gemini';$('#ai-key').value=k;$('#ai-model').value='';saveLocalSettings();if(S.drawer)rInsights()});
 
 /* ---------- page heading icons, empty states, import window ---------- */
+const BETA_PAGES={investments:'Investments is in Beta: it works, and it\'s still being tested. Check its numbers against your statements.',reports:'Reports is in Beta: it works, and it\'s still being tested. Check a report before you hand it to anyone.'}; // features out for everyone while they're being tested. Take a page off this list, and its tag out of the menu, when it's done
 function emptyArt(ic,t,x,btn){return `<div class="eart"><span class="eico">${icon(ic)}</span><h3>${t}</h3><p>${x}</p>${btn||''}</div>`}
 const HICO={overview:['#4f8cff','#7b61ff'],spending:['#ff8a4c','#f0447a'],transactions:['#14b8a6','#3b82f6'],bills:['#f59e0b','#f97316'],debts:['#f43f5e','#a855f7'],plan:['#22c55e','#3b82f6'],investments:['#7c6cf0','#3f3a8c'],data:['#22c55e','#0ea5e9'],reports:['#0ea5e9','#6366f1'],accounts:['#6366f1','#0ea5e9']};
 for(const [v,[a,b]] of Object.entries(HICO)){const sec=$('#v-'+v),h1=sec&&sec.querySelector('.hero h1');if(!h1||h1.parentElement.classList.contains('hh'))continue;
   const src=$(`#tabs a[data-v="${v}"] svg`),wrap=document.createElement('div');wrap.className='hh';
   const ico=document.createElement('span');ico.className='hico';ico.setAttribute('aria-hidden','true');ico.style.setProperty('--hc',a);
-  ico.innerHTML=src?src.outerHTML:icon('bank');h1.before(wrap);wrap.append(ico,h1)}
+  ico.innerHTML=src?src.outerHTML:icon('bank');h1.before(wrap);wrap.append(ico,h1);if(BETA_PAGES[v]){wrap.insertAdjacentHTML('beforeend','<span class="btag">Beta</span>');sec.insertAdjacentHTML('beforeend',`<p class="hint betan">${esc(BETA_PAGES[v])} <a href="mailto:josh@c8creates.com?subject=${encodeURIComponent('Homebase '+VNAME[v]+' (Beta)')}">Tell us what's off</a>, and leave out account numbers and statements.</p>`)}}
 function openImport(){const s=$('#imp-sheet');if(!s.hidden)return;s.hidden=false;setTimeout(()=>$('#drop').focus&&$('#imp-close').focus(),30)}
 function closeImport(){$('#imp-sheet').hidden=true;if(!S.imp)impSetType('bank')}
 $('#tx-imp').onclick=openImport;$('#imp-close').onclick=closeImport;
@@ -4469,7 +4525,7 @@ function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').h
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.4.0',APP_NEWS='You can import a spreadsheet you keep yourself, and Homebase asks before counting the same spending twice. Without an account, you can now sign out or start over.';
+const APP_VER='2.5.0',APP_NEWS='Track your investments, make reports for taxes or work, and import PDF and Excel statements. Investments and Reports are in Beta, so tell us what\'s off.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 const AI_BACKUP={gemini:'gemini-flash-lite-latest'}; // used when the recommended model is overloaded or too slow; never replaces a model the person typed in
 const AI_WAIT={first:25000,last:60000};let AI_SLOW=0; // AI_SLOW: until when to go straight to the backup model
@@ -5039,7 +5095,7 @@ function makeDemo(){
       {id:'ck',n:'Credit report',inst:'Credit bureau',type:'Credit report',src:'check',grp:'check'}]};
   const ry=ms[3].slice(0,4),some=(c,f)=>ms.flatMap(m=>tx[m]).filter(r=>r.c===c&&f(r)).map(r=>r.id);
   cfg.reports=[{id:'side',n:'Side work expenses',f:'cpa',a:ry+'-01-01',b:ry+'-12-31',by:'Alex',c:{util:{h:'part',p:25},phone:{h:'part',p:40},online:{h:'pick',k:some('online',r=>-r.a>45)},shop:{h:'pick',k:some('shop',r=>/LAPTOP/.test(r.s)),l:'Office expense'}}}];
-  const seed={'cfg/main':cfg};
+  const grocV=-tx[ms[3]].filter(r=>r.c==='groc').reduce((a,r)=>a+r.a,0),seed={'cfg/main':cfg};
   for(const m of ms)seed['tx/'+m]={rows:tx[m]};
   seed['ins/'+ms[2]]={at:Date.now()-864e5*33,items:[
     {title:'A car repair pushed the month into the red',detail:'$684 at Quick Auto Repair on top of regular gas. Setting aside about $60 a month would cover the next one.',monthly:60,kind:'warn',link:'spending:gas'},
@@ -5050,7 +5106,7 @@ function makeDemo(){
     {title:'FitClub costs $40 a month',detail:'Three visits works out to about $13 each. A pay-per-visit plan could save most of it.',monthly:30,kind:'save',link:'transactions:fitclub'},
     {title:'Online orders crept up',detail:'Shoply orders on the Harbor card add up month after month. A monthly cap would keep about $40.',monthly:40,kind:'save',link:'spending:online'},
     {title:'Dining out back under budget',detail:'Six meals out, down from ten the month before.',monthly:0,kind:'good',link:'spending:dine'},
-    {title:'Groceries stayed under budget',detail:'In-store groceries came in under the $420 budget again.',monthly:0,kind:'good',link:'spending:groc'}]};
+    grocV>420?{title:'Groceries ran a little over budget',detail:`${money(grocV)} against a $420 budget. One smaller trip would cover it.`,monthly:0,kind:'warn',link:'spending:groc'}:{title:'Groceries stayed under budget',detail:`${money(grocV)} at the store, under the $420 budget.`,monthly:0,kind:'good',link:'spending:groc'}]};
   seed['ins/'+cur]={at:Date.now()-36e5*5,items:[
     {title:'Pay more than the minimum on the Harbor card',detail:'$1,842 is on it and the 0% intro ends '+dLabel(promoH)+'. About $615 a month would clear it in time.',monthly:0,kind:'warn',link:'debts'},
     {title:'StreamPlus is now a paid plan',detail:'$9.99 a month since the trial ended. Cancel it if you don\'t use it.',monthly:10,kind:'save',link:'bills'},
@@ -5118,12 +5174,13 @@ boot();
 const setNav=()=>document.documentElement.style.setProperty('--navh',((document.querySelector('header')||{}).offsetHeight||0)+'px');addEventListener('resize',setNav);setTimeout(setNav,50);
 /* ---------- dashboard widgets ---------- */
 const WIDGETS={bal:{n:'Checking balance',d:'Daily balance with Month and Year views',z:'l',ic:'bank'},figs:{n:'Month at a glance',d:'Money in, spent, kept and lowest balance',z:'l',ic:'cal'},util:{n:'Credit card use',d:'Total utilization across your cards',z:'l',ic:'card'},where:{n:'Where it went',d:'All money out, by group, with debt kept separate',z:'l',ic:'bag'},att:{n:'Needs attention',d:'Due dates, overspending and open items',z:'l',ic:'warn'},
-  bills:{n:'Upcoming bills',d:'What\'s due soon',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'debt'},inv:{n:'Investments',d:'What you put away this month and your latest balances',z:'m',ic:'invest'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'cal'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
-const DASH_DEFAULT=[{id:'att',z:'l'},{id:'bal',z:'l'},{id:'figs',z:'l'},{id:'where',z:'l'},{id:'util',z:'l'}];
+  bills:{n:'Upcoming bills',d:'What\'s due soon',z:'m',ic:'cal'},debt:{n:'Debt snapshot',d:'Total owed, biggest balances and the next promo deadline',z:'m',ic:'debt'},inv:{n:'Investments',d:'Your balance and what you put in, over time',z:'l',ic:'invest'},trend:{n:'Month by month',d:'Money in vs spent for each month',z:'m',ic:'cal'},subs:{n:'Subscriptions',d:'Monthly total and the biggest ones',z:'m',ic:'repeat'},ins:{n:'Latest insights',d:'This month\'s AI findings with links',z:'m',ic:'chat'}};
+const DASH_BASE=[{id:'att',z:'l'},{id:'bal',z:'l'},{id:'figs',z:'l'},{id:'where',z:'l'},{id:'util',z:'l'}];
+const dashDef=()=>invAccts().some(a=>invHist(a).length)?[...DASH_BASE.slice(0,4),{id:'inv',z:'l'},...DASH_BASE.slice(4)]:DASH_BASE; // the Investments card joins the standard layout once there's an account to show
 // before 2.1.2, Reset saved a copy of the default of the day. Those copies follow the current default; layouts saved since then carry dashV and always stand
 const DASH_OLD=['att,bal,figs,util,where','bal,figs,util,where,att'];
 const dashCustom=()=>{const d=S.cfg.dash;return d&&(S.cfg.dashV||!(d.every(x=>x.z==='l')&&DASH_OLD.includes(d.map(x=>x.id).join())))?d:null};
-const dashStored=()=>(dashCustom()||DASH_DEFAULT).filter(x=>WIDGETS[x.id]);
+const dashStored=()=>(dashCustom()||dashDef()).filter(x=>WIDGETS[x.id]);
 const dashLayout=()=>(S.dashDraft||dashStored()).filter(x=>WIDGETS[x.id]);
 function layoutDash(){
   const L=dashLayout(),dash=$('#dash'),on=new Set(L.map(x=>x.id));
@@ -5136,7 +5193,7 @@ function layoutDash(){
 function setDraft(fn){S.dashDraft=fn(dashLayout().map(x=>({...x})));layoutDash();if(S.view==='overview')rOverview()}
 function startEdit(){S.dashDraft=dashStored().map(x=>({...x}));document.body.classList.add('editing');$('#editbar').hidden=false;$('#dash-edit').hidden=true;layoutDash()}
 async function endEdit(save=true){const d=S.dashDraft;document.body.classList.remove('editing');$('#editbar').hidden=true;$('#dash-edit').hidden=false;S.dashDraft=null;
-  if(save&&d&&JSON.stringify(d)!==JSON.stringify(dashCustom()||DASH_DEFAULT)){const prev=S.cfg,next={...S.cfg,dash:d,dashV:2};if(JSON.stringify(d)===JSON.stringify(DASH_DEFAULT)){delete next.dash;delete next.dashV}try{await saveCfg(next);toast('Dashboard saved.',()=>saveCfg(prev).then(render))}catch(e){toast('Couldn\'t save the layout.')}}
+  if(save&&d&&JSON.stringify(d)!==JSON.stringify(dashCustom()||dashDef())){const prev=S.cfg,next={...S.cfg,dash:d,dashV:2};if(JSON.stringify(d)===JSON.stringify(dashDef())){delete next.dash;delete next.dashV}try{await saveCfg(next);toast('Dashboard saved.',()=>saveCfg(prev).then(render))}catch(e){toast('Couldn\'t save the layout.')}}
   layoutDash();render()}
 function addWidgetSheet(){
   const on=new Set(dashLayout().map(x=>x.id)),avail=Object.entries(WIDGETS).filter(([k])=>!on.has(k));
@@ -5164,9 +5221,9 @@ function rWidgets(){
     const pr=S.cfg.debts.flatMap(d=>(d.promos||[]).map(p=>({...p,dn:d.n}))).sort((a,b)=>a.ends<b.ends?-1:1)[0];
     $('#wd-meta').textContent=`${money(tot)} · ${money(pay)}/mo`;
     $('#wd-body').innerHTML=`${sbar(sbParts(ds.map(x=>({label:x.d.n,v:x.est})),'accounts'),'Debt by account')}${pr?`<p class="wpromo">${bdg(`Next promo deadline: ${fullDate(pr.ends)} · ${pr.dn.split(' (')[0]}`,'amber','clock')}</p>`:''}<a class="cfoot" href="#debts">Open Debts<i class="cchev" aria-hidden="true"></i></a>`;wireSbar($('#wd-body'))}
-  if(on.has('inv')){const p=invMonth(m),A=invAccts(),B=A.filter(a=>invHist(a).length),l=[['You put in',sum(m).inv+p.you],['Your employer added',p.er],...B.map(a=>[a.n,invHist(a).slice(-1)[0].v,'balance'])].filter((x,i)=>i===0||x[1]>0.5);
-    $('#wv-meta').textContent=B.length?`${money(B.reduce((t,a)=>t+invHist(a).slice(-1)[0].v,0))} in ${B.length} account${B.length===1?'':'s'}`:'';
-    $('#wv-body').innerHTML=`<div class="mini">${l.map(([n,v,k])=>`<div class="mrow"><span>${esc(n)}</span><span class="rv">${money(v)}</span><small>${k?'latest balance':mLabel(m)}</small></div>`).join('')}</div><a class="cfoot" href="#investments">Open Investments<i class="cchev" aria-hidden="true"></i></a>`}
+  if(on.has('inv')){const B=invAccts().filter(a=>invHist(a).length),p=invMonth(m),you=sum(m).inv+p.you,has=B.length&&invHas(),foot='<a class="cfoot" href="#investments">Open Investments<i class="cchev" aria-hidden="true"></i></a>',mn=MF[+m.slice(5,7)-1];
+    $('#wv-meta').textContent=B.length?`${money(B.reduce((t,a)=>t+invHist(a).slice(-1)[0].v,0))} · ${B.length} account${B.length===1?'':'s'}`:'';$('#wv-seg').innerHTML=has?ivSeg():'';
+    $('#wv-body').innerHTML=B.length?`${has?ivChart():'<p class="mute" style="margin:0">The graph begins with your next balance or contribution.</p>'}<p class="wvs">${you>0.5?`You put in <b>${money(you)}</b>${p.er>0.5?` and your employer added <b>${money(p.er)}</b>`:''} in ${mn}.`:you<-0.5?`${money(-you)} came out in ${mn}.`:`Nothing went in during ${mn}.`}</p>${foot}`:`<p class="mute" style="margin:0">Add a retirement plan, an IRA or a brokerage account to see it here.</p>${foot}`;drawInv()}
   if(on.has('trend')){const ms=months().slice(-6),vs=ms.map(mm=>sum(mm)),mx=Math.max(1,...vs.flatMap(v=>[v.inc,v.spent,v.debt,v.inv])),hd=vs.some(v=>v.debt>0.5),hi=vs.some(v=>v.inv>0.5);
     const kc=v=>v.kept>=-0.5?'var(--okink)':v.base>=-0.5?'var(--sky)':'var(--warnink)';
     $('#wt-meta').textContent=`Last ${ms.length} months`;
@@ -5348,7 +5405,7 @@ function sfMatch(list){ // pair each SimpleFIN account with a Homebase account, 
       for(const a of accs)if(a.src==='sfin'&&!used.includes(a.id)){a.src=a.src0||(a.k?'csv':'read');delete a.src0} // no longer synced: back to how it was
       const out=list.map((s0,i)=>{let m=maps[i];const s=m==='inv'?{...s0,kind:'invest'}:m==='new'&&s0.kind==='invest'?{...s0,kind:'savings'}:s0;if(m==='inv')m='new';
         if(m==='new'){const id='sf-'+(s.n||'acct').toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,18)+'-'+Date.now().toString(36).slice(-3)+i;
-          const ty={checking:'Checking',savings:'Savings',card:'Credit card',loan:'Personal loan',invest:invName(s.n)}[s.kind]||'Other',o={id,n:s.n,inst:s.org||'',type:ty,src:'sfin',grp:s.kind==='loan'?'loan':s.kind==='invest'?'inv':'bank'};
+          const ty={checking:'Checking',savings:'Savings',card:'Credit card',loan:'Personal loan',invest:invName(s.n,s.org)}[s.kind]||'Other',o={id,n:s.n,inst:s.org||'',type:ty,src:'sfin',grp:s.kind==='loan'?'loan':s.kind==='invest'?'inv':'bank'};
           if(s.kind==='checking')o.k=accs.some(a=>a.k==='chk')?'acct:'+id:'chk';
           if(s.kind==='card'){o.k='card:'+id}
           if(s.kind==='card'||s.kind==='loan'){o.debt=id;debts.push({id,n:s.n,t:ty,kind:s.kind==='card'?'card':'loan',bal:+Math.abs(s.bal).toFixed(2),asof:s.at||TODAY,pay:0,apr:null,rate:null,closed:0})}
@@ -5561,12 +5618,12 @@ let panelUser=0;
 function markPanelUser(e){const sum=e.target.closest&&e.target.closest('summary');if(!sum)return;const d=sum.closest('details');if(!(d instanceof HTMLDetailsElement)||!(d.dataset.pid||d.dataset.did))return;if(e.target.closest('button,a,input,select,textarea'))return;panelUser=1}
 document.addEventListener('pointerdown',markPanelUser,true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')markPanelUser(e)},true);
-document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement))return;if(d.dataset.pid){if(panelUser){try{localStorage.setItem('mt.p.'+d.dataset.pid,d.open?'2':'0')}catch(x){}}if(d.dataset.pid==='ov-bal'&&d.open)setTimeout(drawBal,0)}if(d.dataset.did&&panelUser){try{localStorage.setItem('mt.d.'+d.dataset.did,d.open?'2':'0')}catch(x){}}panelUser=0},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement))return;if(d.dataset.pid){if(panelUser){try{localStorage.setItem('mt.p.'+d.dataset.pid,d.open?'2':'0')}catch(x){}}if(d.dataset.pid==='ov-bal'&&d.open)setTimeout(drawBal,0);if((d.dataset.pid==='ov-inv'||d.dataset.pid==='iv-line')&&d.open)setTimeout(drawInv,0)}if(d.dataset.did&&panelUser){try{localStorage.setItem('mt.d.'+d.dataset.did,d.open?'2':'0')}catch(x){}}panelUser=0},true);
 $('#bal-seg').onclick=e=>{const b=e.target.closest('[data-rng]');if(!b)return;e.preventDefault();S.balRng=b.dataset.rng;LS.set('mt.rng',S.balRng);drawBal()};
-S.balRng=LS.get('mt.rng')||'month';
+S.balRng=LS.get('mt.rng')||'month';if(['month','year'].includes(LS.get('mt.ivrng')))S.ivRng=LS.get('mt.ivrng');
 $$('#v-overview details[data-pid]').forEach(d=>{const o=panelSaved('mt.p.'+d.dataset.pid);if(o!=null)d.open=o});
 $('#ac-add').onclick=()=>accForm();
-$('#dash-edit').onclick=startEdit;$('#dash-done').onclick=()=>endEdit(true);$('#dash-add').onclick=addWidgetSheet;$('#dash-reset').onclick=()=>setDraft(()=>DASH_DEFAULT.map(x=>({...x})));
+$('#dash-edit').onclick=startEdit;$('#dash-done').onclick=()=>endEdit(true);$('#dash-add').onclick=addWidgetSheet;$('#dash-reset').onclick=()=>setDraft(()=>dashDef().map(x=>({...x})));
 $('#sheet2').onclick=e=>{if(e.target.id==='sheet2')$('#sheet2').hidden=true};
 document.addEventListener('click',e=>{const ig=e.target.closest('[data-ins-go]');if(ig){goLink(ig.dataset.insGo);return}const ao=e.target.closest('[data-acc-open]');if(ao){const id=ao.dataset.accOpen;location.hash='accounts';setTimeout(()=>{const d=$(`#ac-list details[data-aid="${CSS.escape(id)}"]`);if(!d)return;const p=d.closest('details.panel');if(p)p.open=true;d.open=true;d.scrollIntoView({block:'center'});d.querySelector('summary').focus({preventScroll:true})},120);return}
   const ak=e.target.closest('[data-acc-ok]');if(ak){const prev=S.cfg;saveCfg({...S.cfg,accounts:accounts().map(a=>a.id===ak.dataset.accOk?{...a,exp:TODAY}:a)}).then(()=>{render();toast('Marked as up to date.',()=>saveCfg(prev).then(render))}).catch(()=>{});return}

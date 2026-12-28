@@ -18,6 +18,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 - `beta` is the next version: https://c8creative.github.io/Homebase/beta/
 - **A push to `main` or `beta` publishes to the web by itself.** Never push to either, and never merge, unless Josh says so for that specific change.
 - Start from the latest `beta` on a new branch named for the tool and topic, such as `grok/bills-calendar`. Open a pull request into `beta`.
+- Big new features are released to `main` with a Beta tag (`BETA_PAGES`, `.btag`). `beta` is where everything is tested first.
 - One tool edits at a time. Nearly all the code is in one file, so parallel branches conflict. Pull before starting, and don't run parallel sub-agents that edit `index.html`.
 
 ## Private data
@@ -35,7 +36,7 @@ Josh's accounts and requests are examples of a wider need. Solve the general nee
 - The beta keeps separate data (the `BETA` flag, `DATA_FILE`, `IDB_NAME`). Don't merge the two stores.
 - `help.html` is the user guide, `PRIVACY.md` the privacy policy, `sw.js` the offline support.
 - `pdfjs/` is Mozilla's pdf.js 5.7.284 (legacy build, Apache 2.0), unchanged. It loads only when someone imports a PDF. Don't edit it or load it from another site.
-- `welcome/` is the public website, separate from the app: one plain page with its own pictures and font. Its rules are under **Website** in `DESIGN.md`.
+- The public website is a separate repository, `c8creative/homebase-website`. `welcome/` here is the old copy; don't update it.
 
 ## Product decisions to keep
 - Paying down debt is progress. It is never counted as spending or as over budget.

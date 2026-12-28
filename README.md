@@ -2,7 +2,7 @@
 
 A personal finance dashboard: spending, bills, debts, investments and trends in one place.
 
-**Website:** https://c8creative.github.io/Homebase/welcome/ · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
+**Website:** https://homebasemoney.app · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
 It works on computers, tablets and phones, installs like an app (Chrome's install icon, Safari's File > Add to Dock, or Add to Home Screen on a phone), and works offline once it's been opened.
 
@@ -33,11 +33,11 @@ Money you lend, front for someone or pass along can stay out of your spending: t
 
 Loan and card payments count as progress on what you owe, not as spending: paying more than planned shows as extra payoff. **Payoff plan** compares paying the highest interest first, the smallest balance first and minimums only, with a debt-free date for each.
 
-## Investments
+## Investments (Beta)
 
 Money you put away isn't counted as spending. **Investments** tracks a 401(k), IRA, brokerage account, HSA or 529 plan, with balances you enter or sync, and keeps what you put in, what your employer added and market change apart. Contributions that come out of your paycheck are estimated from your percentage and pay. Import a PDF statement to fill in the real numbers. Homebase doesn't give investment advice.
 
-## Reports
+## Reports (Beta)
 
 **Reports** turns the categories you already have into something you can hand to a tax preparer, an employer or keep for yourself. Tick the categories that belong, count all of one, a percentage or single transactions, and save it as a PDF or CSV. Everything is made on your device. Reports organize your records and aren't tax advice.
 
