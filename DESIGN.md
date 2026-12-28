@@ -105,6 +105,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 |---|---|
 | `user` | You: your settings, and your spot in the top corner when there's no name or picture |
 | `info` | Extra explanation |
+| `heart` | Support Homebase |
 | `list` | Transactions |
 | `flag` | Payoff plan, notes, a group of fun spending |
 | `chev` | Opens or goes onward |
@@ -156,6 +157,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 - Bills are only: **Autopay**, **Autopay, minimum only**, **Pay manually**.
 - "Due soon" is 10 days. Never call a bill overdue; the app doesn't check payments.
 - Whole dollars in summaries, cents in lists.
+- **Support**, never donation, pledge, premium, upgrade or subscribe. It's voluntary and unlocks nothing.
 - APR is fine. Write **Pay later**, not BNPL.
 
 **Menu.** Every main page has the same size, weight and icon style. Something that already has a button at the top of every page isn't in the menu too. Settings, help and similar links are smaller and sit apart.
@@ -228,3 +230,4 @@ Remove a line when it's fixed.
 | 12/27/2026 | A report uses the categories people already have and never changes them. Names in a report belong to that report only |
 | 12/27/2026 | Nothing in a report is ticked for people, and suggested names can always be changed, because only they know what was for work. Reports say they aren't tax advice |
 | 12/27/2026 | A report keeps the dates it was made for. It never rolls over to a new year by itself |
+| 12/27/2026 | Support Homebase is in the account menu only: $3, $5 or $10 a month, or any amount once, paid on Stripe's page. It shows in the main app only when the real payment links are in (Josh chose voluntary support with a one-time option) |
