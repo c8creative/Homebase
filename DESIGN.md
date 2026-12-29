@@ -147,7 +147,7 @@ A new pattern needs a reason why an existing one doesn't work. Ask Josh before a
 | `data` | Where data comes from, backups |
 
 ## Website
-The website, https://homebasemoney.app, has its own repository, `c8creative/homebase-website`, with its own rules in its README. `welcome/` here is the old copy; don't update it.
+The website, https://homebasemoney.app, has its own repository, `c8creative/homebase-website`, with its own rules in its README. `welcome/` here only forwards the old address there.
 - **Links open the main app, never the separate Beta app.** The demo button starts the walkthrough in the light Classic theme (`?demo&tour&theme=light&style=classic`).
 - **Every number and picture on it comes from the demo.** If the demo data or the app's look changes, the website changes the same day.
 - **Install always means the main app.** Google sign-in works inside Home Screen apps on iPhone and iPad (Josh tried it, 12/27/2026), so never block it or warn against it up front. Offer the Safari steps only when a sign-in doesn't finish.
