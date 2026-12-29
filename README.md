@@ -1,8 +1,8 @@
 # Homebase
 
-A personal finance dashboard: spending, bills, debts and trends in one place.
+A personal finance dashboard: spending, bills, debts, investments and trends in one place.
 
-**Website:** https://c8creative.github.io/Homebase/welcome/ · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
+**Website:** https://homebasemoney.app · **Open the app:** https://c8creative.github.io/Homebase/ · **Help & docs:** [help.html](https://c8creative.github.io/Homebase/help.html) · **Privacy:** [PRIVACY.md](PRIVACY.md)
 
 It works on computers, tablets and phones, installs like an app (Chrome's install icon, Safari's File > Add to Dock, or Add to Home Screen on a phone), and works offline once it's been opened.
 
@@ -16,7 +16,7 @@ There are no ads, no tracking and no Homebase server that holds your data.
 ## Getting started
 
 1. **Start my budget** sets up categories and sorting rules.
-2. **Import** a CSV or Quicken (.qfx/.ofx) export from any bank or card, or a Rocket Money export, or add transactions by hand. Homebase works out the file's layout, asks when it isn't sure, and shows a preview before anything is saved.
+2. **Import** a PDF statement, or an Excel (.xlsx), CSV or Quicken (.qfx/.ofx) export, from any bank or card, or a Rocket Money export, or add transactions by hand. Homebase works out the file's layout, asks when it isn't sure, and shows a preview before anything is saved.
 3. Add your cards and loans in **Connected accounts** to see Debts, and your bills on the Bills page.
 
 Not sure yet? **Explore the demo** shows the app with made-up data, and **Take the tour** walks through each part.
@@ -33,13 +33,21 @@ Money you lend, front for someone or pass along can stay out of your spending: t
 
 Loan and card payments count as progress on what you owe, not as spending: paying more than planned shows as extra payoff. **Payoff plan** compares paying the highest interest first, the smallest balance first and minimums only, with a debt-free date for each.
 
+## Investments (Beta)
+
+Money you put away isn't counted as spending. **Investments** tracks a 401(k), IRA, brokerage account, HSA or 529 plan, with balances you enter or sync, and keeps what you put in, what your employer added and market change apart. Contributions that come out of your paycheck are estimated from your percentage and pay. Import a PDF statement to fill in the real numbers. Homebase doesn't give investment advice.
+
+## Reports (Beta)
+
+**Reports** turns the categories you already have into something you can hand to a tax preparer, an employer or keep for yourself. Tick the categories that belong, count all of one, a percentage or single transactions, and save it as a PDF or CSV. Everything is made on your device. Reports organize your records and aren't tax advice.
+
 ## Bank sync (optional)
 
 Link your banks through [SimpleFIN Bridge](https://beta-bridge.simplefin.org/) (about $15 a year, paid to SimpleFIN, read-only) and Homebase brings in new transactions and balances once a day. **Connected accounts** shows which accounts sync and which still need a CSV import or a balance update. Accounts that don't sync get a reminder when a new export should be ready. See [help](https://c8creative.github.io/Homebase/help.html#banksync).
 
 ## AI insights and chat (optional)
 
-Open **Insights** (the sparkle button) and choose **Connect Gemini**, or use **Settings**:
+Open **Insights** at the top and choose **Connect Gemini**, or use **Settings**:
 
 - **Google Gemini:** a key from [Google AI Studio](https://aistudio.google.com/apikey). Turn on billing for its project: on Gemini's free tier, Google may use and review what's sent.
 - **OpenAI:** a key from your OpenAI API account (billed per use, separate from ChatGPT Plus).
