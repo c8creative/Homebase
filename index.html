@@ -629,7 +629,7 @@ html[data-gate="1"] header{display:none}
 @media(max-width:900px){.side{box-shadow:none!important;visibility:hidden;transition:transform .22s,visibility 0s .22s}.navopen .side{box-shadow:var(--shadow)!important;visibility:visible;transition:transform .22s,visibility 0s}}
 .choices.three .choice{grid-template-columns:auto minmax(0,1fr);padding:14px}.choices.three .choice h3{font-size:16px}.choices.three .ci{width:38px;height:38px;border-radius:12px}
 .choice.wide{max-width:760px}
-.nm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;max-width:460px;padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}.nm .nm-w{grid-column:1/-1;margin:0}.nm .chk{min-height:44px}
+.nmcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;max-width:460px;padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}.nmcard .nm-w{grid-column:1/-1;margin:0}.nmcard .chk{min-height:44px}
 .nm-l{display:grid;gap:6px;font-size:15px;color:var(--mute)}.nm-l input{font:inherit;font-size:17px;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:48px;width:100%;box-sizing:border-box}
 .gate-or{margin:26px 0 10px;color:var(--mute);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .gate-foot{margin:18px 0 0;font-size:14.5px}.gate-foot a,.linkbtn{color:var(--sky)}
@@ -4780,7 +4780,7 @@ function askName({google,name='',done,back}){ // one question before a new perso
   const draw=()=>{if($('#nm-form')&&!$('#onb').hidden)return; // already open: keep what's typed
   driveGateHTML(`<h1>What should we call you?</h1>
   <p class="mute gate-sub">Your name is for greetings and the account menu. ${google?'It\'s saved in your own Google Drive.':'It stays in this browser.'} You can change it any time in Settings.</p>
-  <form class="nm" id="nm-form" novalidate><span class="avatar big" id="nm-av" aria-hidden="true"><span class="av-t"></span></span>
+  <form class="nmcard" id="nm-form" novalidate><span class="avatar big" id="nm-av" aria-hidden="true"><span class="av-t"></span></span>
     <label class="nm-l">Your name<input id="nm-in" autocomplete="given-name" maxlength="40" placeholder="First name" value="${esc(name)}"></label>
     ${google&&S.gpic?'<label class="chk nm-w"><input type="checkbox" id="nm-pic" checked> Use my Google profile picture</label>':''}
     <div class="line nm-w"><button class="btn pri" type="submit">Continue</button>${google?'':'<button class="btn quiet" type="button" id="nm-skip">Skip for now</button>'}</div></form>
