@@ -4525,7 +4525,7 @@ function endTour(){TI=-1;if(!$('#set-sheet').hidden)closeSettings();$('#tour').h
 /* ---------- local mode: runs outside Claude (GitHub Pages or a file) ---------- */
 const LOCAL=location.protocol==='file:'||/\.github\.io$/i.test(location.hostname)||/[?&]local\b/.test(location.search);
 const AI_NAME=LOCAL?'AI':'Claude';
-const APP_VER='2.5.0',APP_NEWS='Track your investments, make reports for taxes or work, and import PDF and Excel statements. Investments and Reports are in Beta, so tell us what\'s off.';
+const APP_VER='2.5.1',APP_NEWS='Support Homebase is now in the account menu, if you\'d like to chip in. Every feature stays the same either way.';
 const AI_DEF={gemini:'gemini-flash-latest',openai:'gpt-6-luna'};
 const AI_BACKUP={gemini:'gemini-flash-lite-latest'}; // used when the recommended model is overloaded or too slow; never replaces a model the person typed in
 const AI_WAIT={first:25000,last:60000};let AI_SLOW=0; // AI_SLOW: until when to go straight to the backup model
@@ -4702,13 +4702,13 @@ function gisLoad(){return new Promise((ok,no)=>{if(window.google&&google.account
 const IOS_APP=(()=>{try{return (navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&navigator.maxTouchPoints>1&&/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)}catch(e){return false}})();
 /* ---------- support Homebase ---------- */
 // Voluntary, and unlocks nothing. Stripe's own pages take the payment. Empty links show as not open yet; never put test links here.
-const SUPPORT={3:'',5:'',10:'',once:'',manage:''},supOpen=()=>!!(SUPPORT[3]&&SUPPORT[5]&&SUPPORT[10]&&SUPPORT.once&&SUPPORT.manage);
+const SUPPORT={3:'https://buy.stripe.com/9B600kbKR0J41YidBb8Vi02',5:'https://buy.stripe.com/6oU4gA4ipdvQdH08gR8Vi01',10:'https://buy.stripe.com/5kQaEY6qx4ZkfP8dBb8Vi03',once:'https://buy.stripe.com/9B65kEcOV0J41Yi2Wx8Vi00',manage:'https://billing.stripe.com/p/login/9B65kEcOV0J41Yi2Wx8Vi00'},supOpen=()=>!!(SUPPORT[3]&&SUPPORT[5]&&SUPPORT[10]&&SUPPORT.once&&SUPPORT.manage);
 function openSupport(){const on=supOpen(),b=(k,t,name)=>on?`<a class="btn" href="${esc(SUPPORT[k])}" target="_blank" rel="noopener noreferrer" aria-label="${name}, opens Stripe">${t}</a>`:`<button class="btn" type="button" disabled aria-label="${name}">${t}</button>`;
   sheet2(`<div class="cm-top"><span class="ibox">${icon('heart','s')}</span><h2 style="margin:0">Support Homebase</h2><button class="iconbtn" type="button" data-x aria-label="Close" title="Close">${XIC}</button></div>
   <p style="margin:0">Homebase is free, and every feature stays the same whether you chip in or not. If it's helped you, you can help keep it going.</p>
   ${on?'':'<p class="mute" style="margin:0"><b>Not open yet.</b> This is a preview, so nothing can be charged.</p>'}
   <div class="sup"><h3>Every month</h3><div class="sup-m">${[3,5,10].map(n=>b(n,'$'+n,`$${n} every month`)).join('')}</div>
-  <h3>Just once</h3>${b('once','Choose an amount','Choose an amount to give once')}</div>
+  <h3>Just once</h3>${b('once','Choose an amount, from $3','Choose an amount to give once, from $3')}</div>
   <p class="hint" style="margin:0">Stripe handles the payment on its own page. Homebase never sees your card details, and nothing from your budget is sent. ${on?`<a href="${esc(SUPPORT.manage)}" target="_blank" rel="noopener noreferrer" style="color:var(--sky)">Change or cancel monthly support</a> any time.`:'You\'ll be able to change or cancel monthly support any time.'}</p>`,()=>{});
   $('#f2 [data-x]').focus()}
 $('#acct-sup').hidden=!BETA&&!supOpen();$('#acct-sup').onclick=()=>{closePops();openSupport()};

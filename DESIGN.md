@@ -249,3 +249,4 @@ Remove a line when it's fixed.
 | 12/28/2026 | A Beta tag comes off when the feature has been checked with real files: Reports after someone uses a saved PDF, Investments after a real contribution and statement |
 | 12/28/2026 | The investments graph starts on day one. With no history yet, it shows what's planned to go in, never a guess at growth |
 | 12/28/2026 | The Investments card joins the standard Overview only once there's an account to show, so nobody gets an empty card |
+| 12/30/2026 | Support Homebase is open in the app (account menu) and on homebasemoney.app, with Stripe's real links. Not on c8creates.com (Josh) |
