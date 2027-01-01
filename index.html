@@ -581,7 +581,9 @@ section.view.on{display:block}
 .figs b{display:block;font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.1}
 .figs span{font-size:14px;color:var(--mute)}
 .figs b+span{display:block;line-height:1.4;margin-top:3px}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:819px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs.lg b{font-size:clamp(17px,2.2vw,30px)}
+@media(max-width:819px){.figs.lg b{font-size:clamp(17px,5.2vw,26px)}}
 .cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;margin-top:32px}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:24px;margin-bottom:12px}
@@ -1662,7 +1664,7 @@ function rOverview(){
   {const kept=s.kept>=-0.5?[money(Math.max(0,s.kept)),'Kept (not spent)','in']:s.base>=-0.5?[money(-s.kept),s.extra>0.5&&s.aside<=0.5&&s.inv<=0.5?'Drawn from savings to pay extra':'Drawn from savings','neu']:[money(s.kept),'Overspent (more out than in)','bad'];
    S.lowDay=s.low?s.low.d:null;
    const fs=[[money(s.inc),'Money in','in','in'],[money(s.spent),'Spent','out','out'],[...kept,null],[s.low?money(s.low.v):'—',s.low?'Lowest balance, '+dLabel(s.low.d):'Lowest balance','low',s.low?'low':null]];
-   const f=$('#ov-figs');f.innerHTML=fs.map(([b,l,k,go])=>go?`<button class="fig f-${k} tbtn" type="button" data-fig="${go}"><span><b>${esc(b)}</b><span>${esc(l)}</span></span><span class="tch" aria-hidden="true">${icon('chev')}</span></button>`:`<div class="fig f-${k}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');}
+   const f=$('#ov-figs');f.classList.toggle('lg',fs.some(x=>x[0].length>7));f.innerHTML=fs.map(([b,l,k,go])=>go?`<button class="fig f-${k} tbtn" type="button" data-fig="${go}"><span><b>${esc(b)}</b><span>${esc(l)}</span></span><span class="tch" aria-hidden="true">${icon('chev')}</span></button>`:`<div class="fig f-${k}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');}
   const gs=spendGroups().map(g=>({g,v:s.grp[g.id]||0,b:gBudget(g.id)})).filter(x=>x.v>0.5||(x.b>0&&x.v>-0.5)).sort((a,b)=>b.v-a.v);
   const mx=Math.max(1,...gs.map(x=>Math.max(x.v,x.b)));
   const nsOut=nsGroups().map(g=>({g,v:s.grp[g.id]||0})).filter(x=>x.v>0.5);

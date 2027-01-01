@@ -250,3 +250,4 @@ Remove a line when it's fixed.
 | 12/28/2026 | The investments graph starts on day one. With no history yet, it shows what's planned to go in, never a guess at growth |
 | 12/28/2026 | The Investments card joins the standard Overview only once there's an account to show, so nobody gets an empty card |
 | 12/30/2026 | Support Homebase is open in the app (account menu) and on homebasemoney.app, with Stripe's real links. Not on c8creates.com (Josh) |
+| 1/1/2027 | The Overview's four money figures sit two by two below 820 px, so an arrow never touches an amount. When any amount is longer than seven characters, all four use smaller type |
